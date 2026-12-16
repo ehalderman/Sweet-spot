@@ -1,0 +1,25 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const U=new URL('../index.html',import.meta.url).href+'#';
+const drag=async(x0,y0,x1,y1)=>p.evaluate(([x0,y0,x1,y1])=>{const el=document.querySelector('#app h1')||document.querySelector('#app');const mk=(x,y)=>new Touch({identifier:1,target:el,clientX:x,clientY:y});
+ el.dispatchEvent(new TouchEvent('touchstart',{touches:[mk(x0,y0)],changedTouches:[mk(x0,y0)],bubbles:true}));
+ for(let i=1;i<=5;i++){const x=x0+(x1-x0)*i/5,y=y0+(y1-y0)*i/5;el.dispatchEvent(new TouchEvent('touchmove',{touches:[mk(x,y)],changedTouches:[mk(x,y)],bubbles:true}))}
+ el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(x1,y1)],bubbles:true}));},[x0,y0,x1,y1]);
+const st=()=>p.evaluate(()=>({h:location.hash,on:document.querySelector('.stages [aria-pressed=true]')?.textContent,hint:document.querySelector('#pullhint')?.hidden?'(none)':document.querySelector('#pullhint')?.textContent,open:document.querySelector('#pullhint')?.classList.contains('open')}));
+const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
+await p.goto(U+'log');await p.waitForTimeout(400);console.log('start',await st());
+await drag(200,600,200,480);await p.waitForTimeout(200);console.log('pull1',await st(),'H',await H());
+await p.screenshot({path:'/tmp/t/pu2-open.png'});
+await drag(200,600,200,480);await p.waitForTimeout(200);console.log('pull2',await st());
+await drag(300,400,100,410);await p.waitForTimeout(200);console.log('swipe left',await st());
+await drag(100,400,300,410);await p.waitForTimeout(200);console.log('swipe right',await st());
+await p.goto(U+'recipes');await p.goto(U+'recipe-v60');await p.waitForTimeout(300);
+await drag(10,400,300,405);await p.waitForTimeout(400);console.log('edge swipe',await st());
+await p.goto(U+'suggestions');await p.waitForTimeout(300);console.log('sugg',await p.evaluate(()=>[...document.querySelectorAll('#app a.item')].map(a=>a.getAttribute('href')+' '+a.textContent.trim()).join(' | ')),'H',await H());
+await p.screenshot({path:'/tmp/t/pu2-sugg.png'});
+await p.click('a[href="#method-aeropress"]');await p.waitForTimeout(300);console.log('method',await p.evaluate(()=>document.querySelector('#app').innerText.replace(/\n+/g,' | ')),'H',await H());
+await p.screenshot({path:'/tmp/t/pu2-method.png'});
+await p.goto(U+'home');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t/pu2-home.png'});console.log('homeH',await H());
+console.log('errs',errs);await b.close();

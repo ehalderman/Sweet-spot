@@ -1,0 +1,15 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const U=new URL('../index.html',import.meta.url).href+'#';
+await p.goto(U+'profile');await p.waitForTimeout(300);
+await p.selectOption('#pga','Wilfa Svart');await p.waitForTimeout(150);await p.click('#pg button >> nth=0');await p.click('#pg button >> nth=2');
+await p.selectOption('#pga',{index:15});await p.waitForTimeout(200);
+console.log('on',await p.evaluate(()=>[...document.querySelectorAll('#pg .on')].map(b=>b.dataset.g)),'H',await p.evaluate(()=>(document.querySelector('header.top').offsetHeight+document.querySelector('#app').scrollHeight)));
+await p.screenshot({path:'/tmp/t/mg.png'});
+await p.reload();await p.waitForTimeout(300);
+console.log('after reload',await p.evaluate(()=>[...document.querySelectorAll('#pg .on')].map(b=>b.dataset.g)));
+await p.click('#pg button.on >> nth=0');await p.waitForTimeout(100);console.log('after off',await p.evaluate(()=>[...document.querySelectorAll('#pg .on')].length));
+await p.goto(U+'log');await p.waitForTimeout(300);await p.click('.stages button[data-p="grind"]');console.log('gseg',await p.textContent('#gseg'));
+console.log('errs',errs);await b.close();

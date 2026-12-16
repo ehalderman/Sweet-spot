@@ -1,0 +1,14 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const U=new URL('../index.html',import.meta.url).href+'#';
+const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
+await p.goto(U+'home');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t/ag-empty.png'});console.log('empty H',await H());
+await p.evaluate(()=>{localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'x1',ts:Date.now(),method:'aeropress',roaster:'Friedhats',coffee:'Kii AA',dose:11,water:200,temp:96,grinder:'Wilfa Svart',grind:'18',roast:'light',rated:true,useNext:true,taste:{strength:-1,flavor:-1,finish:0},stars:3}]}))});
+await p.reload();await p.waitForTimeout(400);await p.screenshot({path:'/tmp/t/ag-home.png'});console.log('home H',await H(),await p.evaluate(()=>document.querySelector('#again-h')?.innerText));
+await p.click('#again-h');await p.waitForTimeout(400);console.log(await p.evaluate(()=>location.hash),await p.evaluate(()=>[document.querySelector('#in-d').value,document.querySelector('#in-w').value,document.querySelector('.by').textContent,document.querySelector('#facts').innerText]));
+await p.screenshot({path:'/tmp/t/ag-recipe.png'});console.log('recipe H',await H());
+await p.click('.stages [data-p=result]');await p.click('#tolog');await p.waitForTimeout(400);console.log('log',await p.evaluate(()=>[location.hash,document.querySelector('#f-coffee')?.value,document.querySelector('#f-roaster')?.value]));
+await p.goto(U+'brew-x1');await p.waitForTimeout(300);await p.click('#again');await p.waitForTimeout(300);console.log('detail again ->',await p.evaluate(()=>location.hash));
+console.log('errs',errs);await b.close();
