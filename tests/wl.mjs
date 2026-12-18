@@ -1,0 +1,15 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'?welcome';
+const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
+await p.goto(U);await p.waitForTimeout(400);console.log('view',await p.evaluate(()=>document.querySelector('#app h1')?.innerText),'H',await H());
+await p.click('#pm [data-m=phin]');await p.click('#pm [data-m=v60]');await p.click('#pg [data-g="Comandante C40 MK4"]');await p.click('#pr [data-r=medium]');
+console.log('H after',await H());await p.screenshot({path:'/tmp/t/wl-1.png'});
+await p.click('#wdone');await p.waitForTimeout(300);console.log('home',await p.evaluate(()=>location.hash+' | '+document.querySelector('#app').innerText.replace(/\n+/g,' | ').slice(0,160)),'H',await H());
+await p.screenshot({path:'/tmp/t/wl-2.png'});
+await p.click('#start-h');await p.waitForTimeout(300);console.log('start ->',await p.evaluate(()=>location.hash+' '+document.querySelector('#app h1')?.innerText));
+await p.goto(new URL('../index.html',import.meta.url).href+'?welcome#recipe-v60');await p.waitForTimeout(300);
+console.log('v60 roast/grinder',await p.evaluate(()=>[document.querySelector('#in-g').selectedOptions[0].text,document.querySelector('#in-ro').selectedOptions[0].text]));
+await p.goto(new URL('../index.html',import.meta.url).href+'?welcome#home');await p.reload();await p.waitForTimeout(300);console.log('again home (done):',await p.evaluate(()=>document.querySelector('#app h1')?.innerText));
+await p.goto(new URL('../index.html',import.meta.url).href+'?welcome#profile');await p.waitForTimeout(300);console.log('profile H',await H());
+console.log('errs',errs);await b.close();
