@@ -13,8 +13,200 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Sweet Spot</title>
 <meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, Moccamaster and French press that scale by coffee, water or cups. After brewing you rate strength, flavour and finish on sliders and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>/* Inter and Inter Tight (SIL Open Font License), self-hosted */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/InterTight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/InterTight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/InterTight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/InterTight-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/InterTight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/InterTight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/InterTight-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/InterTight-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/InterTight-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14241c,#eaf2ec);--mut:light-dark(#566a5d,#9fb3a6);
@@ -409,8 +601,16 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .sbar{display:grid;grid-template-columns:40% 1fr 32px;align-items:center;gap:6px;font-size:14px;margin:4px 0}.sbar i{height:12px;background:#cf5a12;display:block}.sbar b{text-align:right}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl td{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top}.stbl td:not(:nth-child(2)){white-space:nowrap}
 #sdays button{min-height:32px;padding:0 8px;font-size:13px}
+.af{display:grid;gap:12px}
+.prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a{color:#cf5a12}
+#fbk{position:fixed;right:0;top:46%;z-index:40;writing-mode:vertical-rl;transform:rotate(180deg);background:#cf5a12;color:#fff;border:0;padding:10px 5px;font:800 12px "Inter Tight",sans-serif;letter-spacing:.04em;opacity:.9}
+#fbk:disabled{opacity:.5}body.fbopen #fbk,body:has(#splash) #fbk{display:none}
+.fbo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end}
+.fbs{background:#fff;width:100%;max-height:92dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:3px solid #111}
+.fbs textarea{width:100%;border:2px solid #111;padding:8px 10px;font-size:16px;border-radius:0}
+.fbsh{display:grid;grid-template-columns:auto 72px 1fr;align-items:center;gap:10px;font-weight:600}.fbsh img{width:72px;border:1px solid #111}
+.fbi{border:2px solid #111;padding:10px;margin-bottom:8px}.fbi.done{opacity:.55}.fbh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.fbi p{margin:6px 0}.fbimg{width:100%;border:1px solid #111;margin-top:6px}
 </style>
-</head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
 <script>(function(){var sp=document.getElementById('splash');var seen=false;try{seen=sessionStorage.getItem('ss.splash')==='1';sessionStorage.setItem('ss.splash','1')}catch(e){}
@@ -1218,15 +1418,16 @@ function paintPull(){
 }
 
 function route(){
-  stopTimer(true);flow=null;
+  stopTimer(true);flow=null;trailPush();
   const h=(location.hash||'#home').slice(1);
-  const sec=/^(recipe-|suggestions|method-)/.test(h)?'s':/^(my-brews|log|brew-|edit-)/.test(h)?'m':/^(profile|account|stats)$/.test(h)?'p':'';
+  const sec=/^(recipe-|suggestions|method-)/.test(h)?'s':/^(my-brews|log|brew-|edit-)/.test(h)?'m':/^(profile|account|stats|privacy)$/.test(h)?'p':'';
   document.body.classList.toggle('is-home',!sec);
   const cur=(id,on)=>on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
   cur('#nav-p',/^(profile|account|stats)$/.test(h));cur('#nav-s',sec==='s');cur('#nav-m',sec==='m');
   
   if(h==='welcome'||(h==='home'&&needsSetup())){view='welcome';return renderWelcome()}
   if(h==='account'){view='account';return renderAccount()}
+  if(h==='privacy'){view='privacy';return renderPrivacy()}
   if(h==='stats'){view='stats';return renderStats()}
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';return renderRecipe(h.slice(7))}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
@@ -1291,17 +1492,17 @@ const RDR=()=>encodeURIComponent(location.origin+location.pathname);
 function renderAccount(){
   let body='';
   if(!SB_ON)body=`<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, sweetspot.halderman.eu.</p>`;
-  else if(acctMode==='newpw')body=`<h2>Choose a new password</h2><label class="fl">New password<input id="apw" type="password" autocomplete="new-password" minlength="8"></label><button type="button" class="btn" id="ago">Save password</button>`;
-  else if(SESS)body=`<p>Signed in as <b>${esc(SESS.email||'…')}</b></p><p class="hint">${lastSync?'Brews synced '+ago(lastSync):'Not synced yet'}. Changes sync by themselves.</p><div class="row" style="gap:8px"><button type="button" class="btn sm" id="asy">Sync now</button><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><div id="adm"></div>`;
-  else if(acctMode==='forgot')body=`<h2>Reset your password</h2><label class="fl">Email<input id="aem" type="email" autocomplete="email" inputmode="email"></label><button type="button" class="btn" id="ago">Send reset link</button><button type="button" class="lnk" id="aback">Back to sign in</button>`;
+  else if(acctMode==='newpw')body=`<form id="af" class="af" action="#" method="post"><h2>Choose a new password</h2><input type="email" name="email" autocomplete="username" value="${esc(SESS?.email||'')}" hidden><label class="fl">New password<input id="apw" name="password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit" class="btn" id="ago">Save password</button></form>`;
+  else if(SESS)body=`<p>Signed in as <b>${esc(SESS.email||'…')}</b></p><p class="hint">${lastSync?'Brews synced '+ago(lastSync):'Not synced yet'}. Changes sync by themselves.</p><div class="row" style="gap:8px"><button type="button" class="btn sm" id="asy">Sync now</button><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><div id="adm"></div><button type="button" class="lnk" id="adel" style="margin-top:6px">Delete my account</button>`;
+  else if(acctMode==='forgot')body=`<form id="af" class="af" action="#" method="post"><h2>Reset your password</h2><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" required></label><button type="submit" class="btn" id="ago">Send reset link</button></form><button type="button" class="lnk" id="aback">Back to sign in</button>`;
   else{const up=acctMode==='up';body=`<div class="seg" id="aseg"><button type="button" data-a="" class="${up?'':'on'}">Sign in</button><button type="button" data-a="up" class="${up?'on':''}">Create account</button></div>
-    <label class="fl">Email<input id="aem" type="email" autocomplete="email" inputmode="email"></label>
-    <label class="fl">Password<input id="apw" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="8" placeholder="${up?'8 characters or more':''}"></label>
-    <button type="button" class="btn" id="ago">${up?'Create account':'Sign in'}</button>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
+    <form id="af" class="af" action="#" method="post"><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+    <label class="fl">Password<input id="apw" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="8" passwordrules="minlength: 8;"':''} placeholder="${up?'8 characters or more':''}" required></label>
+    <button type="submit" class="btn" id="ago">${up?'Create account':'Sign in'}</button></form>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Account</h1><p class="hint" style="margin:4px 0 0">Optional. Sign in to keep your brews safe and use them on more devices.</p></div></section>
    <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
    <section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
-   ${SB_ON?'<p class="hint" style="margin-top:14px">Sweet Spot counts anonymous use (which recipes are brewed, no names or emails) to improve the app.</p>':''}</div></section>`;
+   ${SB_ON?'<p class="hint" style="margin-top:14px">Sweet Spot counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p>':''}</div></section>`;
   bkUI(renderAccount);if(!SB_ON)return;
   const msg=t=>{app.querySelector('#amsg').textContent=t},q=x=>app.querySelector(x),busy=(on)=>{const b=q('#ago');if(b)b.disabled=on};
   q('#aseg')&&q('#aseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.a;renderAccount()});
@@ -1309,8 +1510,10 @@ function renderAccount(){
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
   q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this phone.')});
   if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="btn alt sm" href="#stats" style="margin-top:6px">Usage stats ›</a>'}).catch(()=>{});
-  const go=q('#ago');if(!go)return;
-  go.onclick=async()=>{const em=(q('#aem')?.value||'').trim(),pw=q('#apw')?.value||'';busy(true);msg('');
+  q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this phone stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
+    q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email erwin@halderman.eu and it will be done by hand.')}}});
+  const go=q('#ago'),af=q('#af');if(!go||!af)return;
+  const run=async()=>{const em=(q('#aem')?.value||'').trim(),pw=q('#apw')?.value||'';busy(true);msg('');
     try{
       if(acctMode==='newpw'){if(pw.length<8)throw new Error('Choose a longer password (8 characters or more).');await sbFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pw})});acctMode='';renderAccount();toast('Password changed.');return}
       if(!/^\S+@\S+\.\S+$/.test(em))throw new Error('Fill in your email address.');
@@ -1320,7 +1523,7 @@ function renderAccount(){
         if(j&&j.access_token){sessFrom(j);acctMode='';await syncNow();renderAccount();toast('Account created. Your brews are backed up.')}else msg('Almost done: open the email we just sent to '+em+' and tap the link.');return}
       const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);sessFrom(j);track('login');await syncNow();renderAccount();toast('Signed in. Your brews are synced.');
     }catch(e){msg(AERR(e.message||String(e)))}finally{busy(false)}};
-  app.querySelectorAll('#aem,#apw').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});
+  af.onsubmit=e=>{e.preventDefault();run()};
 }
 let statsDays=30;
 async function renderStats(){
@@ -1334,13 +1537,51 @@ async function renderStats(){
   const kp=[['Phones using it',d.devices],['Accounts',d.accounts],['Brews started',n('recipe_start')],['Brews finished',n('recipe_done')],['Brews saved',n('brew_saved')],['Brew again',n('brew_again')],['Setups done',n('setup_done')],['Suggestions',(d.suggestions||[]).filter(x=>x.status==='new').length+' new']];
   const days=d.by_day||[],mx=Math.max(1,...days.map(x=>x.devices));
   const bars=o=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
-  box.innerHTML=`<div class="kpis">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+  let fb=[];try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
+  if(view!=='stats')return;
+  box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl">${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div><p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
+   <div class="kpis" style="margin-top:18px">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <h3>Phones per day</h3><div class="spark">${days.map(x=>`<i title="${esc(x.d)}: ${x.devices}" style="height:${Math.max(4,Math.round(x.devices/mx*100))}%"></i>`).join('')||'<p class="hint">No visits yet.</p>'}</div>
    <h3>Recipes: started · finished</h3>${(d.recipes||[]).length?`<table class="stbl">${d.recipes.map(r=>`<tr><td>${esc(rname(r.k))}</td><td>${r.starts}</td><td>${r.done}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
    <h3>Saved brews by method</h3>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
    <h3>Grinders (phones)</h3>${bars(d.grinders)}
    <h3>Suggestions from users</h3>${(d.suggestions||[]).length?`<table class="stbl">${d.suggestions.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.text)}${x.extra&&x.extra.roaster?' <span class="hint">('+esc(x.extra.roaster)+')</span>':''}${x.note?'<br><span class="hint">'+esc(x.note)+'</span>':''}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>`:'<p class="hint">None yet.</p>'}`;
+  box.querySelectorAll('[data-shot]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi');b.disabled=true;try{const d=await sbFetch('/rest/v1/rpc/admin_feedback_shot',{method:'POST',body:JSON.stringify({fid:+it.dataset.id})});if(d){const im=document.createElement('img');im.src=d;im.className='fbimg';im.alt='Screenshot';b.replaceWith(im)}}catch(e){b.disabled=false;toast('Could not load the screenshot.')}});
+  box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
+const APPV='v32';
+function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
+<p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
+<h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › My data).</p>
+<h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every device. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
+<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. No names, emails, coffees or notes are sent this way. Usage data is deleted after 12 months.</p>
+<h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
+<h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
+<h3>Your rights</h3><p>You can save all your data as a file (Profile › My data › Save backup), delete your account and its online data (Profile › My data › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
+<h3>Legal basis</h3><p>Accounts: to provide the service you asked for. Anonymous usage, suggestions and feedback: our legitimate interest in improving the app, kept as small as we can.</p>
+</div></section>`}
+const TRAILK='mygrind.trail';
+function trailPush(){try{const t=JSON.parse(sessionStorage.getItem(TRAILK)||'[]');const h=(location.hash||'#home').slice(1);if(!t.length||t[t.length-1].h!==h)t.push({h,t:Math.round(Date.now()/1000)});sessionStorage.setItem(TRAILK,JSON.stringify(t.slice(-15)))}catch(e){}}
+function pageInfo(){const st=app.querySelector('.stages [aria-pressed="true"]');return (location.hash||'#home').slice(1)+(st?' › '+st.innerText.replace(/\s+/g,' ').trim():'')}
+let h2cP=null;const loadH2C=()=>h2cP||(h2cP=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='vendor/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
+async function snap(){try{await loadH2C();const c=await html2canvas(document.body,{scale:Math.min(2,devicePixelRatio||1),width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,scrollX:0,scrollY:0,logging:false,backgroundColor:'#ffffff',ignoreElements:el=>el.id==='fbk'||el.id==='toast'});
+  const w=Math.min(c.width,780),k=w/c.width,o=document.createElement('canvas');o.width=w;o.height=Math.round(c.height*k);o.getContext('2d').drawImage(c,0,0,o.width,o.height);let d=o.toDataURL('image/jpeg',0.6);if(d.length>880000)d=o.toDataURL('image/jpeg',0.35);return d}catch(e){return null}}
+function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.textContent='Feedback';b.setAttribute('aria-label','Send feedback');document.body.appendChild(b);b.onclick=openFeedback}
+async function openFeedback(){const b=document.getElementById('fbk');b.disabled=true;const page=pageInfo(),shot=await snap();b.disabled=false;
+  const ov=document.createElement('div');ov.className='fbo';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Send feedback');
+  ov.innerHTML=`<form class="fbs" id="fbf"><div class="row" style="justify-content:space-between;align-items:center"><h2>Feedback</h2><button type="button" class="btn ghost sm" id="fbx">Close</button></div>
+   <p class="hint">What happened, what confused you, or what would you change? Page: <b>${esc(page)}</b></p>
+   <textarea id="fbt" rows="4" required placeholder="Type your note here"></textarea>
+   ${shot?`<label class="fbsh"><input type="checkbox" id="fbi" checked><img src="${shot}" alt="Screenshot of the screen you were on"><span>Include this screenshot</span></label>`:'<p class="hint">No screenshot could be made on this phone.</p>'}
+   <label class="fl">Your name (optional)<input id="fbn" autocomplete="name" value="${esc(localStorage.getItem('mygrind.fbname')||'')}"></label>
+   <button type="submit" class="btn" id="fbgo">Send feedback</button><p class="hint amsg" id="fbm"></p></form>`;
+  document.body.appendChild(ov);document.body.classList.add('fbopen');const q=x=>ov.querySelector(x),close=()=>{ov.remove();document.body.classList.remove('fbopen')};
+  q('#fbx').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};setTimeout(()=>q('#fbt').focus(),50);
+  q('#fbf').onsubmit=async e=>{e.preventDefault();const note=q('#fbt').value.trim(),name=q('#fbn').value.trim().slice(0,60);if(!note)return q('#fbt').focus();localStorage.setItem('mygrind.fbname',name);q('#fbgo').disabled=true;
+    let trail=[];try{trail=JSON.parse(sessionStorage.getItem(TRAILK)||'[]')}catch(e){}
+    const ctx={v:APPV,trail,ua:navigator.userAgent.slice(0,160),w:innerWidth,h:innerHeight,pwa:matchMedia('(display-mode: standalone)').matches,brews:S.brews.length,acct:!!SESS};
+    try{await sbFetch('/rest/v1/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name:name||null,note:note.slice(0,2000),page,context:ctx,shot:shot&&q('#fbi')?.checked?shot:null})});track('feedback',{page:page.slice(0,40)});close();toast('Thanks! Your feedback was sent.')}
+    catch(err){q('#fbgo').disabled=false;q('#fbm').textContent=/fetch|network/i.test(err.message)?'No connection. Try again when you are online.':'Could not send: '+err.message}}}
 function renderHome(){
   const nr=Object.keys(RECIPES).length;
   const lb=S.brews[0];let card='';
@@ -1737,7 +1978,7 @@ function renderBrew(b){
     setTimeout(()=>toast(acctMode==='newpw'?'Choose a new password.':'Email confirmed. You are signed in.'),300)}
   else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
   history.replaceState(null,'',location.pathname+location.search+'#account')})();
-route();
+route();fbButton();
 track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
