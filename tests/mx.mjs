@@ -1,0 +1,18 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})).newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'#';
+const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
+const st=()=>p.evaluate(()=>({d:document.querySelector('#in-d').value,w:document.querySelector('#in-w')?.value,r:document.querySelector('#in-r').value,rt:document.querySelector('#rt').textContent}));
+await p.goto(U+'recipe-phin');await p.waitForTimeout(300);console.log('phin',await st());
+await p.evaluate(()=>{const r=document.querySelector('#in-r');r.value=7.5;r.dispatchEvent(new Event('input'))});console.log('ratio 7.5 untouched',await st());
+await p.evaluate(()=>{const r=document.querySelector('#in-d');r.value=22;r.dispatchEvent(new Event('input'))});console.log('dose 22',await st());
+await p.evaluate(()=>{const r=document.querySelector('#in-r');r.value=5;r.dispatchEvent(new Event('input'))});console.log('ratio 5 touched',await st());
+const g=await p.evaluate(()=>[...document.querySelectorAll('.rgs select')].map(s=>{const r=s.getBoundingClientRect();return [s.id,Math.round(r.x),Math.round(r.width),s.selectedOptions[0]?.text]}));console.log('selects',g);
+await p.screenshot({path:'/tmp/t/mx-setup.png'});
+await p.goto(U+'recipe-phinegg');await p.waitForTimeout(300);
+console.log('stages',await p.evaluate(()=>[...document.querySelectorAll('.stages button')].map(x=>x.innerText.replace(/\n/g,'')).join(' | ')));
+await p.click('.stages [data-p=prep]');await p.waitForTimeout(200);console.log('prep H',await H(),await p.evaluate(()=>document.querySelector('#mixl').innerText));
+await p.click('#mixl li');await p.screenshot({path:'/tmp/t/mx-prep.png'});
+await p.click('#torate');await p.waitForTimeout(200);console.log('result H',await H(),(await p.evaluate(()=>document.querySelector('#p-result').innerText)).slice(0,600));
+await p.screenshot({path:'/tmp/t/mx-result.png'});
+console.log('errs',errs);await b.close();
