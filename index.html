@@ -1249,7 +1249,7 @@ function renderMethod(d){
 }
 const BK='mygrind.bk';const bkAt=()=>+localStorage.getItem(BK)||0;
 function bkSince(){const t=bkAt();return S.brews.filter(b=>(b.ts||0)>t).length}
-function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');
+function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.claude){app.querySelector('#bks').parentNode.hidden=true;h.textContent=(S.brews.length?S.brews.length+' brews · ':'')+'saved to your Claude account';return}
   h.textContent=(S.brews.length?S.brews.length+' brews · ':'')+(t?'last backup '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'not backed up yet');
   app.querySelector('#bks').onclick=async()=>{const d=new Date(),name='sweet-spot-backup-'+d.toISOString().slice(0,10)+'.json';
     const txt=JSON.stringify({app:'sweet-spot',v:1,at:d.toISOString(),brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof},null,1);
