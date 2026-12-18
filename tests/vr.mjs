@@ -13,8 +13,8 @@ for(const k of ['apcold','apconc','fpcold','v60iced']){await p.goto(U+'recipe-'+
 }
 await p.screenshot({path:'/tmp/t/vr1.png'});
 // multiple grinders
-await p.goto(U+'profile');await p.waitForTimeout(200);await p.selectOption('#pga','Wilfa Svart');await p.waitForTimeout(100);await p.selectOption('#pga',{index:3});await p.waitForTimeout(100);
-console.log('prof grinders',await p.textContent('#pg'),await p.evaluate(()=>document.querySelector('label[for],#pga').parentElement.textContent.slice(0,25)));
+await p.goto(U+'profile');await p.waitForTimeout(200);await p.fill('#pgs','Wilfa Svart');await p.waitForTimeout(80);await p.click('.cbx button[data-k="0"]');await p.waitForTimeout(100);await p.fill('#pgs','1Zpresso K');await p.waitForTimeout(80);await p.click('.cbx button[data-k="0"]');await p.waitForTimeout(100);
+console.log('prof grinders',await p.textContent('#pg'),await p.evaluate(()=>document.querySelector('#pgs').placeholder));
 await p.goto(U+'log');await p.waitForTimeout(300);await p.click('.stages button[data-p="grind"]');await p.waitForTimeout(200);
 console.log('gseg',await p.textContent('#gseg'),'sel',await p.inputValue('#f-grinder'));
 await p.click('#gseg button >> nth=1');await p.waitForTimeout(200);console.log('after chip',await p.inputValue('#f-grinder'),await p.evaluate(()=>document.querySelector('#gseg .on')?.textContent),await p.evaluate(()=>(document.querySelector('header.top').offsetHeight+document.querySelector('#app').scrollHeight)));

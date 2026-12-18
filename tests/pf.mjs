@@ -7,7 +7,7 @@ await p.goto(U+'home');await p.waitForTimeout(300);
 await p.screenshot({path:'/tmp/t/pf0.png'});
 await p.click('#nav-p');await p.waitForTimeout(200);
 await p.click('#pm button[data-m="aeropress"]');await p.click('#pm button[data-m="v60"]');
-await p.selectOption('#pga','Wilfa Svart');await p.waitForTimeout(200);
+await p.fill('#pgs','Wilfa Svart');await p.waitForTimeout(80);await p.click('.cbx button[data-k="0"]');await p.waitForTimeout(200);
 console.log('prof H',await p.evaluate(()=>(document.querySelector('header.top').offsetHeight+document.querySelector('#app').scrollHeight)),await p.textContent('#pg'));
 await p.screenshot({path:'/tmp/t/pf1.png'});
 await p.goto(U+'log');await p.waitForTimeout(400);

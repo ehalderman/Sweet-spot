@@ -398,6 +398,17 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .rg{display:grid!important;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-top:0}
 .rg select{width:100%}
 .again.start{text-decoration:none;color:inherit;display:block}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
+.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
+#pg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}
+.seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #111;padding:10px 12px;text-decoration:none;color:inherit}.acct>span{display:grid;gap:2px}.acct .chev{width:14px;height:22px;flex:none}
+.lnk{background:none;border:0;padding:4px 0;text-align:left;color:#cf5a12;font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}
+.ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.kpis div{border:2px solid #111;padding:8px 10px;display:grid}.kpis b{font:900 26px/1.1 "Inter Tight",sans-serif}.kpis span{font-size:13px}
+#stb h3{margin:18px 0 8px}.spark{display:flex;align-items:flex-end;gap:2px;height:70px;border-bottom:2px solid #111}.spark i{flex:1;background:#1f4d3a;min-width:3px}
+.sbar{display:grid;grid-template-columns:40% 1fr 32px;align-items:center;gap:6px;font-size:14px;margin:4px 0}.sbar i{height:12px;background:#cf5a12;display:block}.sbar b{text-align:right}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl td{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top}.stbl td:not(:nth-child(2)){white-space:nowrap}
+#sdays button{min-height:32px;padding:0 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -720,17 +731,58 @@ function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.tem
 /* ---------- storage ---------- */
 const LS='mygrind.v1';
 let S={brews:[],gear:[],catalog:[],rs:{},prof:{methods:[],grinders:[]}};
-try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',done:j.prof.done||0,ts:j.prof.ts||0}}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof}))}catch(e){}};
+try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',done:j.prof.done||0,extra:j.prof.extra||[],ts:j.prof.ts||0}}catch(e){}
+const saveLocalOnly=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}}))}catch(e){}};
+const saveLocal=()=>{saveLocalOnly();sbQueue()};
+/* ---------- Sweet Spot backend (website only): accounts, sync, suggestions, anonymous usage ---------- */
+const SB={url:'https://gjpvibbsuyjriwpzpejz.supabase.co',key:'sb_publishable_xoek-GZvshDhY0LWvHAmbg_xA9l4nCH'};
+const SB_ON=!window.claude;
+const DEV=(()=>{try{let d=localStorage.getItem('mygrind.dev');if(!d){d=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();localStorage.setItem('mygrind.dev',d)}return d}catch(e){return 'x'}})();
+let SESS=null;try{SESS=JSON.parse(localStorage.getItem('mygrind.sess')||'null')}catch(e){}
+const setSess=x=>{SESS=x;try{x?localStorage.setItem('mygrind.sess',JSON.stringify(x)):localStorage.removeItem('mygrind.sess')}catch(e){}};
+function sessFrom(j){setSess({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(+j.expires_in||3600),email:j.user?.email||SESS?.email||'',uid:j.user?.id||SESS?.uid||''})}
+async function sbRefresh(){if(!SESS||SESS.expires_at*1000-Date.now()>60000)return;
+  try{const r=await fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:SESS.refresh_token})});
+    if(r.ok)sessFrom(await r.json());else if(r.status>=400&&r.status<500)setSess(null)}catch(e){}}
+async function sbFetch(path,opt={},auth=true){
+  const h={apikey:SB.key,'Content-Type':'application/json',...(opt.headers||{})};
+  if(auth&&SESS){await sbRefresh();if(SESS)h.Authorization='Bearer '+SESS.access_token}
+  const r=await fetch(SB.url+path,{...opt,headers:h});const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message||j.error))||('Error '+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}
+  return j}
+function track(name,props={}){if(!SB_ON||navigator.webdriver)return;try{fetch(SB.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name,props,site:location.hostname.slice(0,20)})}).catch(()=>{})}catch(e){}}
+async function suggest(kind,text,extra={}){text=String(text||'').trim().slice(0,500);if(!text||!SB_ON)return false;
+  const k='mygrind.sg',seen=JSON.parse(localStorage.getItem(k)||'[]'),id=kind+':'+norm(text)+':'+norm(extra.roaster||'');if(seen.includes(id))return true;
+  try{await sbFetch('/rest/v1/suggestions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,text,extra,device:DEV})});seen.push(id);localStorage.setItem(k,JSON.stringify(seen.slice(-300)));track('suggest',{kind});return true}catch(e){return false}}
+let syncT=null,syncing=false,lastSync=+localStorage.getItem('mygrind.sync')||0;
+function sbQueue(){if(!SB_ON||!SESS)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
+function mergeState(r){let ch=false;const del={...(r.del||{}),...(S.del||{})};S.del=del;
+  const m=new Map();for(const b of (r.brews||[]))if(b&&b.id)m.set(b.id,b);
+  for(const b of S.brews){const o=m.get(b.id);if(!o||(b.mt||b.ts||0)>=(o.mt||o.ts||0))m.set(b.id,b)}
+  const nb=[...m.values()].filter(b=>!del[b.id]).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(nb.map(b=>b.id+(b.mt||'')).join()!==S.brews.map(b=>b.id+(b.mt||'')).join())ch=true;S.brews=nb;
+  const g=new Map();for(const x of (r.gear||[]))if(x&&x.id)g.set(x.id,x);for(const x of S.gear)g.set(x.id,x);if(g.size!==S.gear.length)ch=true;S.gear=[...g.values()];
+  S.rs={...(r.rs||{}),...S.rs};
+  if(r.prof&&(r.prof.ts||0)>(S.prof.ts||0)){S.prof={...S.prof,...r.prof};ch=true}
+  return ch}
+async function syncNow(){if(!SB_ON||!SESS||syncing)return;syncing=true;
+  try{await sbRefresh();if(!SESS||!SESS.uid)return;
+    const rows=await sbFetch('/rest/v1/user_data?select=data&user_id=eq.'+encodeURIComponent(SESS.uid));
+    const ch=mergeState(rows&&rows[0]?rows[0].data||{}:{});saveLocalOnly();
+    await sbFetch('/rest/v1/user_data?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:SESS.uid,data:{v:1,brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}},updated_at:new Date().toISOString()})});
+    lastSync=Date.now();localStorage.setItem('mygrind.sync',String(lastSync));
+    if(ch&&['home','my-brews','brew','profile','welcome'].includes(view))route();else if(view==='account')renderAccount();
+  }catch(e){if(e.status===401)setSess(null)}finally{syncing=false}}
+const ago=ts=>{const m=Math.round((Date.now()-ts)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fmtDate(ts)};
 let DB=null,UID=null,cloud='local',synced=false;
 const brewsCol=()=>DB.collection('data/users/'+UID);
 const gearCol=()=>DB.doc('data/users/'+UID+'/profile').collection('gear');
 async function putBrew(b){
-  const i=S.brews.findIndex(x=>x.id===b.id);if(i>=0)S.brews[i]=b;else S.brews.unshift(b);saveLocal();
+  b={...b,mt:Date.now()};if(S.del)delete S.del[b.id];const i=S.brews.findIndex(x=>x.id===b.id);if(i>=0)S.brews[i]=b;else S.brews.unshift(b);saveLocal();
   if(DB&&UID){try{await brewsCol().doc(b.id).set(JSON.parse(JSON.stringify(b)))}catch(e){toast('Saved on this device only. Cloud save failed.')}}
 }
 async function delBrew(id){
-  S.brews=S.brews.filter(x=>x.id!==id);saveLocal();
+  S.brews=S.brews.filter(x=>x.id!==id);(S.del=S.del||{})[id]=Date.now();saveLocal();
   if(DB&&UID){try{await brewsCol().doc(id).delete()}catch(e){}}
 }
 async function addGear(kind,name,extra){
@@ -764,7 +816,7 @@ async function addGear(kind,name,extra){
     gearCol().onSnapshot(s=>{
       const rows=s.docs.map(d=>({...d.data(),id:d.id}));
       if(!s.metadata.fromCache){const have=new Set(rows.map(r=>r.id));(async()=>{for(const g of lgear)if(!have.has(g.id)){try{await gearCol().doc(g.id).set(g)}catch(e){}}})();for(const g of lgear)if(!have.has(g.id))rows.push(g)}
-      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',done:pr.done||S.prof.done||0,ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
+      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',done:pr.done||S.prof.done||0,extra:S.prof.extra||[],ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
       if(rows.length||!s.metadata.fromCache){S.gear=rows;saveLocal()}
     },()=>{});
   }catch(e){}
@@ -1168,12 +1220,14 @@ function paintPull(){
 function route(){
   stopTimer(true);flow=null;
   const h=(location.hash||'#home').slice(1);
-  const sec=/^(recipe-|suggestions|method-)/.test(h)?'s':/^(my-brews|log|brew-|edit-)/.test(h)?'m':h==='profile'?'p':'';
+  const sec=/^(recipe-|suggestions|method-)/.test(h)?'s':/^(my-brews|log|brew-|edit-)/.test(h)?'m':/^(profile|account|stats)$/.test(h)?'p':'';
   document.body.classList.toggle('is-home',!sec);
   const cur=(id,on)=>on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
-  cur('#nav-p',h==='profile');cur('#nav-s',sec==='s');cur('#nav-m',sec==='m');
+  cur('#nav-p',/^(profile|account|stats)$/.test(h));cur('#nav-s',sec==='s');cur('#nav-m',sec==='m');
   
   if(h==='welcome'||(h==='home'&&needsSetup())){view='welcome';return renderWelcome()}
+  if(h==='account'){view='account';return renderAccount()}
+  if(h==='stats'){view='stats';return renderStats()}
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';return renderRecipe(h.slice(7))}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
   if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';return renderMethod(h.slice(7))}
@@ -1190,7 +1244,7 @@ const rkOf=b=>RECIPES[b.rk]&&RECIPES[b.rk].method===b.method?b.rk:(ORDER.find(k=
 function againOf(b){const n=b.rated&&b.useNext?(b.next||advise(b,b.taste).next):b;
   const v={dose:+n.dose||+b.dose,water:+n.water||+b.water,temp:n.temp===''||n.temp==null?(b.temp===''?null:b.temp??null):n.temp,grind:n.grind||b.grind||''};
   v.ch={dose:v.dose!=+b.dose,water:v.water!=+b.water,temp:v.temp!=null&&b.temp!==''&&b.temp!=null&&+v.temp!==+b.temp,grind:String(v.grind)!==String(b.grind||'')};return v}
-function brewAgain(b){const v=againOf(b),rk=rkOf(b);
+function brewAgain(b){const v=againOf(b),rk=rkOf(b);track('brew_again',{rk:rk||'',m:b.method});
   if(rk){againCtx={key:rk,b,dose:v.dose,water:v.water,temp:v.temp,grind:v.grind,grinder:b.grinder||'',roast:b.roast||''};location.hash='recipe-'+rk;return}
   pendingDraft={method:b.method,roaster:b.roaster,coffee:b.coffee,grinder:b.grinder,grind:v.grind,dose:v.dose,water:v.water,temp:v.temp??'',roast:b.roast||'',taste:{strength:0,flavor:0,finish:0},rated:false};location.hash='log'}
 
@@ -1204,23 +1258,88 @@ function brewRow(b){
 }
 const needsSetup=()=>!S.prof.done&&!S.brews.length&&!S.prof.methods.length&&!S.prof.grinders.length&&!(navigator.webdriver&&!/welcome/.test(location.search));
 function startHref(){for(const m of myMethods()){const ks=ORDER.filter(k=>RECIPES[k].method===m);if(ks.length>1&&DEVICES.some(d=>d.k===m||d.key===m||d.id===m||d===m))return {h:'#method-'+m,m};if(ks.length)return {h:'#recipe-'+ks[0],m}}return null}
+function grinderPickHTML(){const mg=myGrinders();return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}</div>
+  <span class="cw gpick"><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
+function grinderPickWire(redraw){
+  app.querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
+  const inp=app.querySelector('#pgs');combo(inp,()=>allGrinders().filter(g=>!myGrinders().some(x=>norm(x)===norm(g.name))).map(g=>({v:g.name,sub:g.custom?'Added by you':''})),(v,isNew)=>{v=String(v||'').trim();if(!v)return;
+    if(!S.prof.grinders.some(x=>norm(x)===norm(v)))S.prof.grinders=[...S.prof.grinders,v];saveProf();
+    if(isNew){addGear('grinder',v);suggest('grinder',v);toast('Grinder added. We will look up its settings.')}
+    redraw();setTimeout(()=>{},0)},'grinder')}
+function addMethodUI(redraw){const b=app.querySelector('#pmadd');if(!b)return;b.onclick=()=>{const w=document.createElement('span');w.className='madd';w.innerHTML='<input id="pmi" placeholder="What do you brew with?" aria-label="Other brew method"><button type="button" class="btn sm" id="pmok">Add</button>';b.replaceWith(w);const i=w.querySelector('#pmi');i.focus();
+  const go=async()=>{const v=i.value.trim();if(!v)return;S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!');redraw()};
+  w.querySelector('#pmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
 function renderWelcome(){
-  const draw=()=>{const mm=myMethods(),mg=myGrinders(),ro=S.prof.roast||'';
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Welcome</h1><button type="button" class="btn ghost sm" id="wskip">Skip</button></div><p class="hint" style="margin:4px 0 0">Three quick taps and every recipe is set up for you.</p></div></section>
-    <section class="band"><div class="wrap f welcome" style="display:grid;gap:12px">
-     <div><h3>1. How do you brew?</h3><div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>k!=='other').map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}</div></div>
-     <div><h3>2. Which grinder?</h3><div class="seg" id="pg">${(()=>{const all=allGrinders(),show=all.filter(g=>g.top||g.custom||mg.some(x=>norm(x)===norm(g.name)));return show.map(g=>{const on=mg.some(x=>norm(x)===norm(g.name));return `<button type="button" data-g="${esc(g.name)}" class="${on?'on':''}" aria-pressed="${on}">${on?'✓ ':''}${esc(g.name)}</button>`}).join('')})()}</div>
-      <select id="pga" aria-label="Another grinder" style="margin-top:8px;width:100%">${grinderOptions('',false).replace('Choose your grinder','Not listed? Pick another…')}</select></div>
+  const draw=()=>{const mm=myMethods(),ro=S.prof.roast||'',ex=S.prof.extra||[];
+    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Welcome</h1><button type="button" class="btn ghost sm" id="wskip">Skip</button></div><p class="hint" style="margin:4px 0 0">Three quick answers and every recipe is set up for you.</p></div></section>
+    <section class="band"><div class="wrap f welcome" style="display:grid;gap:14px">
+     <div><h3>1. How do you brew?</h3><div class="seg" id="pm">${DEVICES.map(k=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(METHODS[k].name)}</button>`).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
+     <div><h3>2. Which grinder?</h3>${grinderPickHTML()}</div>
      <div><h3>3. Your usual roast?</h3><div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${ro===k?'on':''}" aria-pressed="${ro===k}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="" class="${ro?'':'on'}" aria-pressed="${!ro}">Not sure</button></div></div>
      <button type="button" class="btn" id="wdone">Let's brew ›</button>
     </div></section>`;
-    app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
-    app.querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,on=S.prof.grinders.some(x=>norm(x)===norm(g));S.prof.grinders=on?S.prof.grinders.filter(x=>norm(x)!==norm(g)):[...S.prof.grinders,g];saveProf();draw()});
-    app.querySelector('#pga').onchange=e=>{const v=e.target.value;if(v&&!S.prof.grinders.some(x=>norm(x)===norm(v))){S.prof.grinders=[...S.prof.grinders,v];saveProf()}draw()};
+    app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
+    addMethodUI(draw);grinderPickWire(draw);
     app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{S.prof.roast=b.dataset.r;saveProf();draw()});
-    const fin=()=>{S.prof.done=1;saveProf();location.hash='home';if(view==='welcome')route()};
-    app.querySelector('#wdone').onclick=fin;app.querySelector('#wskip').onclick=fin;
+    const fin=skip=>{S.prof.done=1;saveProf();track('setup_done',{skip,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});location.hash='home';if(view==='welcome')route()};
+    app.querySelector('#wdone').onclick=()=>fin(false);app.querySelector('#wskip').onclick=()=>fin(true);
   };draw();
+}
+let acctMode='';
+const AERR=m=>/invalid login/i.test(m)?'Email or password is wrong.':/already registered|already exists/i.test(m)?'That email already has an account. Sign in instead.':/not confirmed/i.test(m)?'Confirm your email first. Check your inbox.':/password/i.test(m)&&/(6|8|short|weak)/i.test(m)?'Choose a longer password (8 characters or more).':/fetch|network/i.test(m)?'No connection. Try again when you are online.':m;
+const RDR=()=>encodeURIComponent(location.origin+location.pathname);
+function renderAccount(){
+  let body='';
+  if(!SB_ON)body=`<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, sweetspot.halderman.eu.</p>`;
+  else if(acctMode==='newpw')body=`<h2>Choose a new password</h2><label class="fl">New password<input id="apw" type="password" autocomplete="new-password" minlength="8"></label><button type="button" class="btn" id="ago">Save password</button>`;
+  else if(SESS)body=`<p>Signed in as <b>${esc(SESS.email||'…')}</b></p><p class="hint">${lastSync?'Brews synced '+ago(lastSync):'Not synced yet'}. Changes sync by themselves.</p><div class="row" style="gap:8px"><button type="button" class="btn sm" id="asy">Sync now</button><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><div id="adm"></div>`;
+  else if(acctMode==='forgot')body=`<h2>Reset your password</h2><label class="fl">Email<input id="aem" type="email" autocomplete="email" inputmode="email"></label><button type="button" class="btn" id="ago">Send reset link</button><button type="button" class="lnk" id="aback">Back to sign in</button>`;
+  else{const up=acctMode==='up';body=`<div class="seg" id="aseg"><button type="button" data-a="" class="${up?'':'on'}">Sign in</button><button type="button" data-a="up" class="${up?'on':''}">Create account</button></div>
+    <label class="fl">Email<input id="aem" type="email" autocomplete="email" inputmode="email"></label>
+    <label class="fl">Password<input id="apw" type="password" autocomplete="${up?'new-password':'current-password'}" minlength="8" placeholder="${up?'8 characters or more':''}"></label>
+    <button type="button" class="btn" id="ago">${up?'Create account':'Sign in'}</button>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Account</h1><p class="hint" style="margin:4px 0 0">Optional. Sign in to keep your brews safe and use them on more devices.</p></div></section>
+   <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
+   <section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
+   ${SB_ON?'<p class="hint" style="margin-top:14px">Sweet Spot counts anonymous use (which recipes are brewed, no names or emails) to improve the app.</p>':''}</div></section>`;
+  bkUI(renderAccount);if(!SB_ON)return;
+  const msg=t=>{app.querySelector('#amsg').textContent=t},q=x=>app.querySelector(x),busy=(on)=>{const b=q('#ago');if(b)b.disabled=on};
+  q('#aseg')&&q('#aseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.a;renderAccount()});
+  q('#aforgot')&&(q('#aforgot').onclick=()=>{acctMode='forgot';renderAccount()});q('#aback')&&(q('#aback').onclick=()=>{acctMode='';renderAccount()});
+  q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
+  q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this phone.')});
+  if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="btn alt sm" href="#stats" style="margin-top:6px">Usage stats ›</a>'}).catch(()=>{});
+  const go=q('#ago');if(!go)return;
+  go.onclick=async()=>{const em=(q('#aem')?.value||'').trim(),pw=q('#apw')?.value||'';busy(true);msg('');
+    try{
+      if(acctMode==='newpw'){if(pw.length<8)throw new Error('Choose a longer password (8 characters or more).');await sbFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pw})});acctMode='';renderAccount();toast('Password changed.');return}
+      if(!/^\S+@\S+\.\S+$/.test(em))throw new Error('Fill in your email address.');
+      if(acctMode==='forgot'){await sbFetch('/auth/v1/recover?redirect_to='+RDR(),{method:'POST',body:JSON.stringify({email:em})},false);msg('If that email has an account, a reset link is on its way.');return}
+      if(pw.length<(acctMode==='up'?8:1))throw new Error(acctMode==='up'?'Choose a longer password (8 characters or more).':'Fill in your password.');
+      if(acctMode==='up'){const j=await sbFetch('/auth/v1/signup?redirect_to='+RDR(),{method:'POST',body:JSON.stringify({email:em,password:pw})},false);track('signup');
+        if(j&&j.access_token){sessFrom(j);acctMode='';await syncNow();renderAccount();toast('Account created. Your brews are backed up.')}else msg('Almost done: open the email we just sent to '+em+' and tap the link.');return}
+      const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);sessFrom(j);track('login');await syncNow();renderAccount();toast('Signed in. Your brews are synced.');
+    }catch(e){msg(AERR(e.message||String(e)))}finally{busy(false)}};
+  app.querySelectorAll('#aem,#apw').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go.click()}});
+}
+let statsDays=30;
+async function renderStats(){
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Usage</h1><div class="seg" id="sdays">${[7,30,90].map(d=>`<button type="button" data-d="${d}" class="${d===statsDays?'on':''}">${d} days</button>`).join('')}</div></div></div></section><section class="band"><div class="wrap" id="stb"><p class="hint">Loading…</p></div></section>`;
+  app.querySelectorAll('#sdays button').forEach(b=>b.onclick=()=>{statsDays=+b.dataset.d;renderStats()});
+  const box=app.querySelector('#stb');
+  if(!SB_ON||!SESS){box.innerHTML='<p>Sign in with the admin account on the website to see usage.</p>';return}
+  let d;try{d=await sbFetch('/rest/v1/rpc/admin_stats',{method:'POST',body:JSON.stringify({days:statsDays})})}catch(e){box.innerHTML='<p>Only the app owner can see this page.</p>';return}
+  if(view!=='stats')return;
+  const E=d.events||{},n=k=>+E[k]||0,rname=k=>RECIPES[k]?(METHODS[RECIPES[k].method]?.name+' · '+RECIPES[k].short):k||'?';
+  const kp=[['Phones using it',d.devices],['Accounts',d.accounts],['Brews started',n('recipe_start')],['Brews finished',n('recipe_done')],['Brews saved',n('brew_saved')],['Brew again',n('brew_again')],['Setups done',n('setup_done')],['Suggestions',(d.suggestions||[]).filter(x=>x.status==='new').length+' new']];
+  const days=d.by_day||[],mx=Math.max(1,...days.map(x=>x.devices));
+  const bars=o=>{const e=Object.entries(o||{}).sort((a,b)=>b[1]-a[1]),m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
+  box.innerHTML=`<div class="kpis">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
+   <h3>Phones per day</h3><div class="spark">${days.map(x=>`<i title="${esc(x.d)}: ${x.devices}" style="height:${Math.max(4,Math.round(x.devices/mx*100))}%"></i>`).join('')||'<p class="hint">No visits yet.</p>'}</div>
+   <h3>Recipes: started · finished</h3>${(d.recipes||[]).length?`<table class="stbl">${d.recipes.map(r=>`<tr><td>${esc(rname(r.k))}</td><td>${r.starts}</td><td>${r.done}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
+   <h3>Saved brews by method</h3>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
+   <h3>Grinders (phones)</h3>${bars(d.grinders)}
+   <h3>Suggestions from users</h3>${(d.suggestions||[]).length?`<table class="stbl">${d.suggestions.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.text)}${x.extra&&x.extra.roaster?' <span class="hint">('+esc(x.extra.roaster)+')</span>':''}${x.note?'<br><span class="hint">'+esc(x.note)+'</span>':''}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>`:'<p class="hint">None yet.</p>'}`;
 }
 function renderHome(){
   const nr=Object.keys(RECIPES).length;
@@ -1237,11 +1356,15 @@ function renderHome(){
 }
 function renderSuggestions(){
   const mm=myMethods(),devs=mm.length?[...DEVICES.filter(d=>mm.includes(d)),...DEVICES.filter(d=>!mm.includes(d))]:DEVICES;
-  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipes</h1></div></section>
+  setTimeout(askWire,0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipes</h1></div></section>
   <section class="band"><div class="wrap"><div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
    return `<a class="item dev" href="${ks.length>1?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${ks.length>1?ks.length+' ways to brew':esc(RECIPES[ks[0]].desc)}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>`}).join('')}</div>
-   </div></section>`;
+   </div>${ASK}</section>`;
 }
+const ASK=`<div class="ask" id="ask"><button type="button" class="btn ghost" id="askb">Searching for something else? Let us know</button></div>`;
+function askWire(){const b=app.querySelector('#askb');if(!b)return;b.onclick=()=>{const w=app.querySelector('#ask');w.innerHTML='<label class="fl">What are you looking for?<textarea id="askt" rows="3" placeholder="A recipe, a device, a drink…"></textarea></label><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="asks">Send</button><button type="button" class="btn ghost sm" id="askc">Cancel</button></div>';
+  const t=w.querySelector('#askt');t.focus();w.querySelector('#askc').onclick=()=>{w.outerHTML=ASK;askWire()};
+  w.querySelector('#asks').onclick=async()=>{const v=t.value.trim();if(!v)return t.focus();const ok=await suggest('recipe',v,{from:view});if(ok){w.innerHTML='<p class="hint" style="padding:10px 0">Thanks! We read every request.</p>'}else toast(SB_ON?'Could not send. Try again when you are online.':'Requests are sent from the website version.')}}}
 function renderMethod(d){
   const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${icon(d)}</span><h1>${esc(m.name)}</h1></div></section>
@@ -1250,7 +1373,7 @@ function renderMethod(d){
 const BK='mygrind.bk';const bkAt=()=>+localStorage.getItem(BK)||0;
 function bkSince(){const t=bkAt();return S.brews.filter(b=>(b.ts||0)>t).length}
 function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.claude){app.querySelector('#bks').parentNode.hidden=true;h.textContent=(S.brews.length?S.brews.length+' brews · ':'')+'saved to your Claude account';return}
-  h.textContent=(S.brews.length?S.brews.length+' brews · ':'')+(t?'last backup '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'not backed up yet');
+  h.textContent=(S.brews.length?S.brews.length+(S.brews.length>1?' brews · ':' brew · '):'')+(t?'last backup '+new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'not backed up yet');
   app.querySelector('#bks').onclick=async()=>{const d=new Date(),name='sweet-spot-backup-'+d.toISOString().slice(0,10)+'.json';
     const txt=JSON.stringify({app:'sweet-spot',v:1,at:d.toISOString(),brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof},null,1);
     const file=new File([txt],name,{type:'application/json'});let ok=false;
@@ -1274,17 +1397,13 @@ function renderProfile(){
     <section class="band"><div class="wrap f welcome" style="display:grid;gap:10px">
      <div><h3>How I brew</h3>
       <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>k!=='other').map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}</div></div>
-     <div><h3>My grinders</h3>
-      <div class="seg" id="pg">${(()=>{const all=allGrinders(),show=all.filter(g=>g.top||g.custom||mg.some(x=>norm(x)===norm(g.name)));return show.map(g=>{const on=mg.some(x=>norm(x)===norm(g.name));return `<button type="button" data-g="${esc(g.name)}" class="${on?'on':''}" aria-pressed="${on}">${on?'✓ ':''}${esc(g.name)}</button>`}).join('')})()}</div>
-      <select id="pga" aria-label="Another grinder" style="margin-top:8px;width:100%">${grinderOptions('',false).replace('Choose your grinder','Not listed? Pick another…')}</select></div>
+     <div><h3>My grinders</h3>${grinderPickHTML()}</div>
      <div><h3>Usual roast</h3><div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${S.prof.roast===k?'on':''}" aria-pressed="${S.prof.roast===k}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="" class="${S.prof.roast?'':'on'}">Not sure</button></div></div>
-     <div><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>My data</h3><div class="row" style="gap:6px"><button type="button" class="btn sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p></div>
+     <a class="acct" href="#account"><span><b>${SESS?'Account':'My data'}</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):S.brews.length+(S.brews.length===1?' brew':' brews')+' on this phone · sign in to back them up'):'Saved to your Claude account'}</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
     </div></section>`;
     app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
-    app.querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g,on=S.prof.grinders.some(x=>norm(x)===norm(g));S.prof.grinders=on?S.prof.grinders.filter(x=>norm(x)!==norm(g)):[...S.prof.grinders,g];saveProf();draw()});
-    app.querySelector('#pga').onchange=e=>{const v=e.target.value;if(v&&!S.prof.grinders.some(x=>norm(x)===norm(v))){S.prof.grinders=[...S.prof.grinders,v];saveProf()}draw()};
+    grinderPickWire(draw);
     app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{S.prof.roast=b.dataset.r;saveProf();draw()});
-    bkUI(draw);
   };draw();
 }
 function renderRecipe(key){
@@ -1377,7 +1496,7 @@ function renderRecipe(key){
     const pour=st&&st.toF!=null&&st.type==='pour';
     q('#tgt').innerHTML=!done&&pour&&(running||t>0)?`<span>Scale should read</span> <b>${Math.round(M.pour(t)*water)} g</b>`:'';
     q('#pb').style.width=(st&&!done?clamp((t-st.at)/(st.end-st.at))*100:done?100:0)+'%';
-    if(done&&running){running=false;q('#go').textContent='Brew again';q('#sk').hidden=true;beep();try{wl?.release()}catch(e){}
+    if(done&&running){track('recipe_done',{rk:key});running=false;q('#go').textContent='Brew again';q('#sk').hidden=true;beep();try{wl?.release()}catch(e){}
       setTimeout(()=>setStage(rc.mix?'prep':'result'),1200)}
     if(running)timer=requestAnimationFrame(()=>tick());
   }
@@ -1386,7 +1505,7 @@ function renderRecipe(key){
     try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
     if(t>=M.T){t=0;base=0}
     if(running){running=false;base=t;cancelAnimationFrame(timer);q('#go').textContent='Resume';return}
-    running=true;start=performance.now();q('#go').textContent='Pause';q('#rs').hidden=false;q('#sk').hidden=false;
+    if(!base&&!t)track('recipe_start',{rk:key});running=true;start=performance.now();q('#go').textContent='Pause';q('#rs').hidden=false;q('#sk').hidden=false;
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(myClk)){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
     tick(true)};
@@ -1515,8 +1634,8 @@ function renderLog(edit){
   app.querySelectorAll('#mseg button[data-m]').forEach(b=>b.onclick=()=>{method=b.dataset.m;app.querySelectorAll('#mseg button[data-m]').forEach(x=>x.classList.toggle('on',x===b));dial();touched?wheels():preset();roastUI();hints();adv()});
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
   const rnote=()=>{const r=findR(q('#f-roaster').value);q('#rhint2').textContent=r?[r.city,r.coffees.size?r.coffees.size+' coffees listed'+(r.checked?' ('+r.checked+')':''):''].filter(Boolean).join(' · '):''};
-  combo(q('#f-roaster'),()=>allRoasters().map(r=>({v:r.name,sub:[r.city,r.coffees.size?r.coffees.size+' coffees':''].filter(Boolean).join(' · ')})),(v,isNew)=>{if(isNew){addGear('roaster',v);toast('Roaster added.')}rnote();q('#f-coffee').focus()},'roaster');
-  combo(q('#f-coffee'),()=>{const r=findR(q('#f-roaster').value);if(r)return [...r.coffees].map(([v,o])=>({v,sub:o}));return allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name})))},(v,isNew,item)=>{if(item?.r&&!q('#f-roaster').value.trim()){q('#f-roaster').value=item.r;rnote()}if(isNew){addGear('coffee',v,{roaster:q('#f-roaster').value.trim()});toast('Coffee added.')}},'coffee');
+  combo(q('#f-roaster'),()=>allRoasters().map(r=>({v:r.name,sub:[r.city,r.coffees.size?r.coffees.size+' coffees':''].filter(Boolean).join(' · ')})),(v,isNew)=>{if(isNew){addGear('roaster',v);suggest('roaster',v);toast('Roaster added.')}rnote();q('#f-coffee').focus()},'roaster');
+  combo(q('#f-coffee'),()=>{const r=findR(q('#f-roaster').value);if(r)return [...r.coffees].map(([v,o])=>({v,sub:o}));return allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name})))},(v,isNew,item)=>{if(item?.r&&!q('#f-roaster').value.trim()){q('#f-roaster').value=item.r;rnote()}if(isNew){addGear('coffee',v,{roaster:q('#f-roaster').value.trim()});suggest('coffee',v,{roaster:q('#f-roaster').value.trim()});toast('Coffee added.')}},'coffee');
   q('#f-roaster').addEventListener('input',rnote);rnote();
   function roastUI(fromCoffee){
     const ri=roastInfo(q('#f-roaster').value.trim(),q('#f-coffee').value.trim());
@@ -1581,7 +1700,7 @@ function renderLog(edit){
     await putBrew(b);
     if(v.roaster)addGear('roaster',v.roaster);
     if(v.coffee)addGear('coffee',v.coffee,{roaster:v.roaster,...(v.roast?{roast:v.roast}:{})});
-    location.hash='brew-'+b.id;if(!DB&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Back up',()=>location.hash='profile');else toast(b.useNext?'Brew saved. Its suggestions will be used next time.':'Brew saved.');
+    track('brew_saved',{m:b.method,g:b.grinder||'',rated:!!b.rated,rk:b.rk||''});location.hash='brew-'+b.id;if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Back up',()=>location.hash='profile');else toast(b.useNext?'Brew saved. Its suggestions will be used next time.':'Brew saved.');
   }
   q('#fm').onsubmit=e=>{e.preventDefault();save(false)};
   q('#svf').onclick=()=>{isFav=!isFav;const f=q('#svf');f.textContent=isFav?'★ Favourite':'☆ Favourite';f.setAttribute('aria-pressed',isFav)};
@@ -1612,7 +1731,15 @@ function renderBrew(b){
 {let sx=null,sy=0;
  addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY},{passive:true});
  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)history.length>1?history.back():(location.hash='home');sx=null},{passive:true});}
+(function(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));
+  if(p.get('access_token')){sessFrom({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),expires_at:+p.get('expires_at')||0});acctMode=p.get('type')==='recovery'?'newpw':'';
+    sbFetch('/auth/v1/user').then(u=>{if(SESS&&u){SESS.email=u.email;SESS.uid=u.id;setSess(SESS)}syncNow();if(view==='account')renderAccount()}).catch(()=>{});
+    setTimeout(()=>toast(acctMode==='newpw'?'Choose a new password.':'Email confirmed. You are signed in.'),300)}
+  else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
+  history.replaceState(null,'',location.pathname+location.search+'#account')})();
 route();
+track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
 </script>
 <script>if('serviceWorker' in navigator&&/(github\.io|halderman\.eu|localhost)$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
