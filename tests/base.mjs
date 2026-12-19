@@ -1,0 +1,18 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('mygrind.v1',JSON.stringify({brews:[],prof:{methods:['phin','espresso'],grinders:['Comandante C40 MK4'],done:1,ts:Date.now()}}))}});
+const U=(process.env.U||new URL('../index.html',import.meta.url).href)+'#';
+const shot=async n=>{await p.waitForTimeout(500);await p.screenshot({path:`/tmp/t/base-${n}.png`})};
+await p.goto(U+'method-phin');await shot('1-method');
+await p.goto(U+'recipe-phinegg');await shot('2-egg-setup');
+await p.click('#mkshot');await p.waitForTimeout(400);console.log('hash',await p.evaluate(()=>location.hash),await p.textContent('#rtitle'));
+await shot('3-shot-setup');
+await p.click('.stages button[data-p="brew"]');await p.click('#go');await p.waitForTimeout(300);
+await p.evaluate(()=>{for(let i=0;i<8;i++)document.querySelector('#sk').click()});await p.waitForTimeout(800);await shot('4-shot-done');
+console.log('back visible',await p.isVisible('#backd'));
+await p.click('#backd');await p.waitForTimeout(600);console.log('hash',await p.evaluate(()=>location.hash),await p.evaluate(()=>document.querySelector('.stages [aria-pressed="true"]').textContent));await shot('5-egg-prep');
+await p.goto(U+'recipe-flatwhite');await shot('6-flatwhite');await p.click('#mkshot');await p.waitForTimeout(400);await shot('7-double-for-fw');
+await p.click('.stages button[data-p="shot"]');await p.click('#ownt');await shot('8-taste-milk');
+console.log('errs',JSON.stringify(errs));await b.close();
