@@ -610,6 +610,16 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .fbs textarea{width:100%;border:2px solid #111;padding:8px 10px;font-size:16px;border-radius:0}
 .fbsh{display:grid;grid-template-columns:auto 72px 1fr;align-items:center;gap:10px;font-weight:600}.fbsh img{width:72px;border:1px solid #111}
 .fbi{border:2px solid #111;padding:10px;margin-bottom:8px}.fbi.done{opacity:.55}.fbh{display:flex;justify-content:space-between;gap:8px;font-size:14px}.fbi p{margin:6px 0}.fbimg{width:100%;border:1px solid #111;margin-top:6px}
+main#app:has(.intro){background:#1f4d3a}
+.intro{background:#1f4d3a;color:#fff;min-height:100%;padding:28px 0 32px}.intro .wrap{display:grid;gap:18px;padding:0 20px}body:has(.intro) #fbk{display:none}
+.intro .ib svg{width:40px;height:52px}.intro h1{font:900 46px/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:0;color:#fff}
+.intro .il{font-size:18px;line-height:1.4;margin:0;color:#e8efe9}
+.ip{list-style:none;margin:4px 0 0;padding:0;counter-reset:ip;border-top:2px solid rgba(255,255,255,.35)}
+.ip li{counter-increment:ip;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.ip li::before{content:"0" counter(ip);grid-row:span 2;font:900 22px "Inter Tight",sans-serif;color:#cf5a12}
+.ip b{font:900 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}.ip span{font-size:15px;line-height:1.4;color:#dfe8e2;margin-top:2px}
+.intro .ig{background:#cf5a12;border-color:#cf5a12;color:#fff;width:100%;min-height:54px;font-size:18px;margin-top:6px}
+.intro .in{font-size:14px;color:#cfdcd3;margin:0;text-align:center}.intro .lnk{color:#fff;font-size:14px}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -1470,9 +1480,26 @@ function grinderPickWire(redraw){
 function addMethodUI(redraw){const b=app.querySelector('#pmadd');if(!b)return;b.onclick=()=>{const w=document.createElement('span');w.className='madd';w.innerHTML='<input id="pmi" placeholder="What do you brew with?" aria-label="Other brew method"><button type="button" class="btn sm" id="pmok">Add</button>';b.replaceWith(w);const i=w.querySelector('#pmi');i.focus();
   const go=async()=>{const v=i.value.trim();if(!v)return;S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!');redraw()};
   w.querySelector('#pmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
+let wStep=0;
+const BEAN='<svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="4" stroke-linecap="round"/></g></svg>';
 function renderWelcome(){
+  if(wStep===0){app.innerHTML=`<section class="intro"><div class="wrap">
+    <div class="ib">${BEAN}</div>
+    <h1>Welcome to<br>Sweet Spot</h1>
+    <p class="il">Find the sweet spot for every coffee you brew, and make each cup a little better than the last.</p>
+    <ol class="ip">
+     <li><b>Brew with guidance</b><span>Step-by-step recipes with a timer, for V60, AeroPress, phin and more.</span></li>
+     <li><b>Remember what worked</b><span>Save your coffee, grind setting and recipe in seconds.</span></li>
+     <li><b>Get tips for the next cup</b><span>Say how it tasted and Sweet Spot tells you what to change.</span></li>
+    </ol>
+    <button type="button" class="btn ig" id="wgo">Let's set you up ›</button>
+    <p class="in">Three quick questions, about 20 seconds. No account needed. <button type="button" class="lnk" id="wskip0">Skip for now</button></p>
+   </div></section>`;
+    app.querySelector('#wgo').onclick=()=>{wStep=1;renderWelcome();app.scrollTop=0};
+    app.querySelector('#wskip0').onclick=()=>{S.prof.done=1;saveProf();track('setup_done',{skip:true,intro:true,m:0,g:0,x:0});location.hash='home';if(view==='welcome')route()};
+    return}
   const draw=()=>{const mm=myMethods(),ro=S.prof.roast||'',ex=S.prof.extra||[];
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Welcome</h1><button type="button" class="btn ghost sm" id="wskip">Skip</button></div><p class="hint" style="margin:4px 0 0">Three quick answers and every recipe is set up for you.</p></div></section>
+    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Quick setup</h1><button type="button" class="btn ghost sm" id="wskip">Skip</button></div><p class="hint" style="margin:4px 0 0">Your answers set up every recipe for you. You can change them later in Profile.</p></div></section>
     <section class="band"><div class="wrap f welcome" style="display:grid;gap:14px">
      <div><h3>1. How do you brew?</h3><div class="seg" id="pm">${DEVICES.map(k=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(METHODS[k].name)}</button>`).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
      <div><h3>2. Which grinder?</h3>${grinderPickHTML()}</div>
