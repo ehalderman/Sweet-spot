@@ -1779,12 +1779,11 @@ function renderRecipe(key){
   const ag=againCtx&&againCtx.key===key?againCtx:null;againCtx=null;
   const sv=(S.rs[key]||{}).rev===rc.rev?S.rs[key]||{}:{};
   const saved=ag?{dose:ag.dose,water:ag.water,temp:ag.temp,grinder:ag.grinder||sv.grinder,roast:ag.roast,ex:sv.ex}:sv;
-  let dose=saved.dose||rc.dose,water=saved.water||rc.water,temp=rc.cold?null:saved.temp??(m.temp!=null?m.temp:null),grinder=saved.grinder||defGrinder(S.brews.find(b=>b.method===rc.method)?.grinder||S.brews[0]?.grinder),roast=saved.roast||usualRoast(rc.method),doseTouched=false;
+  let dose=saved.dose||rc.dose,water=saved.water||rc.water,temp=rc.cold?null:saved.temp??(m.temp!=null?m.temp:null),grinder=saved.grinder||defGrinder(S.brews.find(b=>b.method===rc.method)?.grinder||S.brews[0]?.grinder),roast=ag?(ag.roast||''):'',doseTouched=false;
   const ex=(rc.extras||[]).map((e,i)=>+(saved.ex||[])[i]||1);
   if(roast&&saved.temp==null&&m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast);
   const last=ag?{...ag.b,grind:ag.grind,dose:ag.dose,water:ag.water}:S.brews.find(b=>b.method===rc.method);
   let cfName=last?.coffee||'',cfRoaster=last?.roaster||'',lastMix=null;
-  if(cfName&&!saved.roast){const ri=roastInfo(cfRoaster,cfName);if(ri.def&&ROAST[ri.def]){roast=ri.def;if(saved.temp==null&&m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast)}}
   const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>b.method===rc.method&&b.grind&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
   let myGrind=grindFor(grinder);
   const STG=rc.mix?['setup','brew','prep','result']:['setup','brew','result'],STL={setup:'Setup',brew:'Brew',prep:'Prepare',result:'Result'};
