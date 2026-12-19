@@ -663,8 +663,11 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .gbox{margin:4px 0 10px}.gbox .gauge,.gbox{color:#111}
 .rcf .cw{position:relative;display:block}.rcf input{width:100%;min-height:44px;border:2px solid #111;border-radius:0;padding:0 34px 0 10px;font-size:16px;font-weight:700;background:#fff;color:#111}.rcf input::placeholder{font-weight:500;color:#777}body.wel header.top .wrap{visibility:hidden;height:8px;overflow:hidden}
 .has-again .top{flex:none}.home .hb{flex:1 1 auto}
-.ezcard-b{padding-bottom:0}.ezcard{display:grid;grid-template-columns:1fr 22px;gap:2px 10px;background:var(--acc);color:#fff;text-decoration:none;padding:16px 16px 18px}
-.ezcard .chev{grid-column:2;grid-row:1/4;align-self:center;width:16px;height:26px}.ezl{font-size:13px;font-weight:700;opacity:.92}.ezt2{font:900 28px/1.05 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em}.ezd{font-size:15px;opacity:.95}
+.ezcard-b{padding-bottom:0}.ezitem{border-radius:0!important;border:0!important;border-top:2px solid var(--ink)!important;background:#fdf0e6;padding-left:12px!important;padding-right:4px!important}
+.ezitem .t.ezbadge{display:inline-block;background:var(--acc);color:#fff;padding:2px 10px 4px;margin:0 0 6px}.ezitem .s{display:block}
+.ezl2{list-style:none;margin:4px 0 0;padding:0}.ezl2 li{font:700 19px/1.3 'Inter Tight',sans-serif;padding:10px 0 10px 26px;border-top:1px solid var(--soft);position:relative}.ezl2 li:before{content:'';position:absolute;left:4px;top:18px;width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}
+.ezl2 li.on{font-weight:900;font-size:22px}.ezl2 li.on:before{background:var(--acc);border-color:var(--acc)}.ezl2 li.dn{color:#9a9a9a}.ezl2 li.dn:before{background:#9a9a9a;border-color:#9a9a9a}
+.ezdone{font:800 18px/1.3 'Inter Tight',sans-serif;color:var(--bean);margin:4px 0 2px}
 .ezmore{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:6px 0 0}
 .ezk{color:var(--acc);font-weight:800;font-size:14px;margin:2px 0 0}
 .ez .wrap{padding-top:0}.ez .lab{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
@@ -1805,7 +1808,7 @@ function milkHTML(){const CAP=300,col={e:'#5a3420',m:'#efe2cc',f:'#f6f1e8'};
 function renderMethod(d){
   const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];const ek=easyKey(d);
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${icon(d)}</span><h1>${esc(m.name)}</h1></div></section>
-  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="ezcard" id="ezcard" href="#easy-${ek}"><span class="ezl">New to ${esc(m.name)}? Start here</span><span class="ezt2">Beginner’s guide</span><span class="ezd">Simple amounts, one step at a time, with a timer</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square"/></svg></a></div></section>`:''}
+  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to the ${esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a></div></section>`:''}
   <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(r.desc)}</span></span>${r.tmin?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>`}).join('')}</div>${d==='espresso'?`<div class="esnote"><b>Espresso works differently.</b> You weigh the coffee going in and the drink coming out, and time the shot. Then change one thing at a time until it tastes right. That is called dialling in, and you can spread it over a few days.</div>`:''}</div></section>${d==='espresso'?milkHTML():''}`;
 }
 /* Beginner's guide: one simple screen per step for the method's main hot recipe. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
@@ -1825,7 +1828,10 @@ function renderEasy(key){
   const box=q('#ez');
   const fillT=s=>s.replace('{W}',Math.round(water)+' g').replace('{B}',Math.round(Math.min(0.35*water,dose*2.5))+' g').replace(/\{P(\d+)\}/g,(_,n)=>Math.round(water*n/100)+' g').replace(/\{A\}/g,rc.add?Math.round(water*rc.add.f/5)*5+' g':'').replace(/\{E\d\}/g,'');
   let M=model(rc,dose,water);
-  const list=()=>[...(rc.prep||[]).map(p=>({text:p})),...M.steps.map(s=>({text:s.text,sec:s.end-s.at})),{text:rc.finish,last:true}];
+  // Screens: all prep on one "Get ready" screen, then timed steps grouped until a screen lasts at least 40 s. The finish line shows on the result.
+  const list=()=>{const L=[];if((rc.prep||[]).length)L.push({prep:rc.prep.slice()});let g=null;
+    for(const st of M.steps){if(!g){g={lines:[],at:st.at,sec:0};L.push(g)}g.lines.push({text:st.text,off:st.at-g.at});g.sec=st.end-g.at;if(g.sec>=40)g=null}
+    return L};
   function setup(){M=model(rc,dose,water);const mins=Math.round(M.T/60);
     box.innerHTML=`<div class="wrap">
      ${batch?`<div class="ezt"><span class="lab">How many cups?</span><div class="ezc"><button type="button" id="ez-m" aria-label="Fewer cups">−</button><b id="ez-n">${r1(water/m.serving)}</b><button type="button" id="ez-p" aria-label="More cups">+</button><span class="mut">mugs of ${m.serving} ml</span></div></div>`:''}
@@ -1838,26 +1844,29 @@ function renderEasy(key){
     if(batch){const c=v=>{const n=Math.max(1,Math.min(6,Math.round(water/m.serving)+v));water=n*m.serving;dose=r1(water/ratio);setup()};q('#ez-m').onclick=()=>c(-1);q('#ez-p').onclick=()=>c(1)}
     q('#ez-go').onclick=()=>{stage='brew';i=0;track('easy_start',{rk:key});brew()}}
   function beep(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
-  function brew(){const L=list(),s=L[i],n=L[i+1],timed=s.sec!=null;
+  function brew(){const L=list(),s=L[i],timed=!s.prep;
     if(!timed)running=false;
+    const lineAt=e=>{let k=0;if(s.lines)s.lines.forEach((l,j)=>{if(e>=l.off)k=j});return k};
+    const el=running||left?s.sec-left:0,cur=lineAt(el);
     box.innerHTML=`<div class="wrap ezb"><span class="lab">Step ${i+1} of ${L.length}</span>
-     ${timed?`<div class="ezclk" id="ez-clk">${mmss(running?left:s.sec)}</div>`:''}
-     <p class="ezs1">${esc(fillT(s.text))}</p>
-     ${timed?`<div class="pbar"><i id="ez-pb"></i></div>`:''}
-     ${n?`<span class="lab">Next</span><p class="ezs2">${esc(fillT(n.text))}</p>`:''}
-     <div class="row ezr">${s.last?`<button type="button" class="btn ezgo" id="ez-nx">How was it? ›</button>`:timed&&!running?`<button type="button" class="btn ezgo" id="ez-st">${left?'Resume':'Start timer'}</button>`:timed?`<button type="button" class="btn ghost" id="ez-ps">Pause</button><button type="button" class="btn ezgo" id="ez-nx">Next ›</button>`:`<button type="button" class="btn ezgo" id="ez-nx">Done ›</button>`}</div></div>`;
-    const go=()=>{cancelAnimationFrame(raf);if(i<L.length-1){i++;const t=L[i];if(t.sec!=null&&L[i-1].sec!=null&&running){left=t.sec;endAt=performance.now()+left*1000;beep()}else{running=false;left=0}brew()}else{stage='result';try{wl?.release()}catch(e){}track('easy_done',{rk:key});result()}};
+     ${timed?`<div class="ezclk" id="ez-clk">${mmss(running||left?Math.ceil(left):s.sec)}</div><div class="pbar"><i id="ez-pb"></i></div>`:'<h2 class="ezs1">Get ready</h2>'}
+     <ul class="ezl2" id="ez-ln">${(timed?s.lines.map(l=>l.text):s.prep.map(t=>t.replace(/\bthe coffee\b/,r1(dose)+' g of coffee ('+spoons(dose)+')'))).map((t,j)=>`<li class="${timed&&(running||left)?(j<cur?'dn':j===cur?'on':''):''}">${esc(fillT(t))}</li>`).join('')}</ul>
+     <div class="row ezr">${!timed?`<button type="button" class="btn ezgo" id="ez-nx">I’m ready ›</button>`:!running?`<button type="button" class="btn ezgo" id="ez-st">${left?'Resume':'Start timer'}</button>`:`<button type="button" class="btn ghost" id="ez-ps">Pause</button><button type="button" class="btn ezgo" id="ez-nx">${i<L.length-1?'Next ›':'Done ›'}</button>`}</div></div>`;
+    const go=()=>{cancelAnimationFrame(raf);if(i<L.length-1){i++;const t=L[i];if(!t.prep&&L[i-1].sec!=null&&running){left=t.sec;endAt=performance.now()+left*1000;beep()}else{running=false;left=0}brew()}else{running=false;stage='result';try{wl?.release()}catch(e){}beep();track('easy_done',{rk:key});result()}};
     const nx=q('#ez-nx');if(nx)nx.onclick=go;
     const st=q('#ez-st');if(st)st.onclick=async()=>{if(!left)left=s.sec;endAt=performance.now()+left*1000;running=true;brew();try{wl=await navigator.wakeLock?.request('screen')}catch(e){}};
-    const ps=q('#ez-ps');if(ps)ps.onclick=()=>{running=false;left=Math.max(0,(endAt-performance.now())/1000);cancelAnimationFrame(raf);brew()};
-    if(timed&&running){const clk=q('#ez-clk'),pb=q('#ez-pb');const tk=()=>{if(!app.contains(clk))return;left=Math.max(0,(endAt-performance.now())/1000);clk.textContent=mmss(Math.ceil(left));pb.style.width=(100-left/s.sec*100)+'%';if(left<=0){go();return}raf=requestAnimationFrame(tk)};tk()}}
+    const ps=q('#ez-ps');if(ps)ps.onclick=()=>{running=false;left=Math.max(0.01,(endAt-performance.now())/1000);cancelAnimationFrame(raf);brew()};
+    if(timed&&running){const clk=q('#ez-clk'),pb=q('#ez-pb'),lis=[...app.querySelectorAll('#ez-ln li')];let lc=cur;
+      const tk=()=>{if(!app.contains(clk))return;left=Math.max(0,(endAt-performance.now())/1000);clk.textContent=mmss(Math.ceil(left));pb.style.width=(100-left/s.sec*100)+'%';
+        const c=lineAt(s.sec-left);if(c!==lc){lc=c;beep();lis.forEach((li,j)=>li.className=j<c?'dn':j===c?'on':'')}
+        if(left<=0){go();return}raf=requestAnimationFrame(tk)};tk()}}
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(raf);try{wl?.release()}catch(e){}};
   const tasteOf=k=>({strength:k==='weak'?-1:0,flavor:k==='bitter'?1:0,finish:0});
   const advOf=k=>advise({method:rc.method,cold:false,dose,water,temp:m.temp,roast:'',grind:'',grinder:gname||''},tasteOf(k));
   const tipOf=k=>{if(k==='good')return 'Great. We’ll start from the same recipe next time.';const a=advOf(k),d=r1(a.next.dose),dd=Math.abs(d-dose);
     const amt=dd?`use ${d} g of coffee next time (${dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd)} ${d>dose?'more':'less'})`:'';
     return k==='weak'?'A bit weak? '+(amt?amt[0].toUpperCase()+amt.slice(1)+'.':'Grind a little finer next time.'):'Too bitter? Grind a little coarser next time'+(amt?', and '+amt:'')+'.'};
-  function result(){box.innerHTML=`<div class="wrap"><h2 class="ezh">How was it?</h2>
+  function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
      <div class="ezf">${[['weak','💧','Too weak'],['good','👌','Just right'],['bitter','😖','Too bitter']].map(([k,e,l])=>`<button type="button" data-k="${k}" class="${pick===k?'on '+k:''}"><em>${e}</em>${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
      <button type="button" class="btn ezgo" id="ez-sv" ${pick?'':'disabled'}>Save brew</button></div>`;
