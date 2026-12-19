@@ -606,7 +606,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl td{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top}.stbl td:not(:nth-child(2)){white-space:nowrap}
 #sdays button{min-height:32px;padding:0 8px;font-size:13px}
 .af{display:grid;gap:12px}
-.prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a{color:#cf5a12}
+.prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a,.hint a,.band p a{color:#cf5a12}.aswap{margin:0;font-size:15px}.aswap .lnk{padding:0;font-size:15px}
 #fbk{color:#fff;background:none;border:0;width:34px;height:56px;display:grid;place-items:center;opacity:.72;flex:none;margin-left:auto;padding:0}#fbk:hover{opacity:1}#fbk+a.prof{margin-left:0}body:not(.is-home) #fbk{margin-left:0}
 #fbk:disabled{opacity:.5}body.fbopen #fbk{opacity:.4}
 .fbo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end}
@@ -1200,7 +1200,7 @@ function advise(b,t){
   const s=+t.strength||0,f=+t.flavor||0,a=+t.finish||0;
   const out=[],next={dose:+b.dose||0,water:+b.water||0,temp:b.temp===''||b.temp==null?null:+b.temp,grind:b.grind||''};
   const e=f+(a*0.6);
-  if(!s&&!f&&!a){return{out:[{k:'Keep it',x:'That sounds like a great cup. Mark it as a favourite so you can find it again.'}],next,good:true}}
+  if(!s&&!f&&!a){return{out:[{k:'Keep it',x:'That sounds like a great cup. Brew it the same way next time.'}],next,good:true}}
   // channeling / uneven
   if(f<=-1&&a>=1)out.push({k:'Technique',x:'Sour and dry together means uneven extraction. Pour gentler and swirl to level the bed.'});
   // grind
@@ -1501,7 +1501,7 @@ let tt;function toast(msg,act,fn){const t=$('#toast');t.innerHTML=`<span>${esc(m
 /* ---------- views ---------- */
 function brewRow(b){
   const m=METHODS[b.method]||METHODS.other;
-  return `<a class="item" href="#brew-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span><span class="t">${esc(brewTitle(b))}</span> ${b.fav?'<span class="chip acc">★</span>':''}<br><span class="s">${esc(b.roaster||'')}${b.roaster?' · ':''}${esc(m.name)} · ${esc(b.dose)} g / ${esc(b.water)} ml${b.grind?' · grind '+esc(b.grind):''}</span></span><span class="r">${b.stars?`<b>${esc(b.stars)}/5</b><br>`:''}<span class="mut">${esc(fmtShort(b.ts))}</span></span></a>`;
+  return `<a class="item" href="#brew-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span><span class="t">${esc(brewTitle(b))}</span><br><span class="s">${esc(b.roaster||'')}${b.roaster?' · ':''}${esc(m.name)} · ${esc(b.dose)} g / ${esc(b.water)} ml${b.grind?' · grind '+esc(b.grind):''}</span></span><span class="r">${b.stars?`<b>${esc(b.stars)}/5</b><br>`:''}<span class="mut">${esc(fmtShort(b.ts))}</span></span></a>`;
 }
 const needsSetup=()=>!S.prof.done&&!S.brews.length&&!S.prof.methods.length&&!S.prof.grinders.length&&!(navigator.webdriver&&!/welcome/.test(location.search));
 function startHref(){for(const m of myMethods()){const ks=ORDER.filter(k=>RECIPES[k].method===m);if(ks.length>1&&DEVICES.some(d=>d.k===m||d.key===m||d.id===m||d===m))return {h:'#method-'+m,m};if(ks.length)return {h:'#recipe-'+ks[0],m}}return null}
@@ -1589,17 +1589,16 @@ function renderAccount(){
   else if(acctMode==='newpw')body=`<form id="af" class="af" action="#" method="post"><h2>Choose a new password</h2><input type="email" name="email" autocomplete="username" value="${esc(SESS?.email||'')}" hidden><label class="fl">New password<input id="apw" name="password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit" class="btn" id="ago">Save password</button></form>`;
   else if(SESS)body=`<p>Signed in as <b>${esc(SESS.email||'…')}</b></p><p class="hint">${lastSync?'Brews synced '+ago(lastSync):'Not synced yet'}. Changes sync by themselves.</p><div class="row" style="gap:8px"><button type="button" class="btn sm" id="asy">Sync now</button><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><div id="adm"></div><button type="button" class="lnk" id="adel" style="margin-top:6px">Delete my account</button>`;
   else if(acctMode==='forgot')body=`<form id="af" class="af" action="#" method="post"><h2>Reset your password</h2><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" required></label><button type="submit" class="btn" id="ago">Send reset link</button></form><button type="button" class="lnk" id="aback">Back to sign in</button>`;
-  else{const up=acctMode==='up';body=`<div class="seg" id="aseg"><button type="button" data-a="" class="${up?'':'on'}">Sign in</button><button type="button" data-a="up" class="${up?'on':''}">Create account</button></div>
-    <form id="af" class="af" action="#" method="post"><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+  else{const up=acctMode==='up';body=`<form id="af" class="af" action="#" method="post"><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
     <label class="fl">Password<input id="apw" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="8" passwordrules="minlength: 8;"':''} placeholder="${up?'8 characters or more':''}" required></label>
-    <button type="submit" class="btn" id="ago">${up?'Create account':'Sign in'}</button></form>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Account</h1><p class="hint" style="margin:4px 0 0">Optional. Sign in to keep your brews safe and use them on your other phones and tablets.</p></div></section>
+    <button type="submit" class="btn" id="ago">${up?'Create account':'Sign in'}</button></form><p class="aswap">${up?'Have an account? <button type="button" class="lnk" id="aswap" data-a="">Sign in</button>':'New here? <button type="button" class="lnk" id="aswap" data-a="up">Create an account</button>'}</p>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Backup &amp; sync</h1><p class="hint" style="margin:4px 0 0">Optional. Sign in to keep your brews safe and use them on your other phones and tablets.</p></div></section>
    <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
    <section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
    ${SB_ON?'<p class="hint" style="margin-top:14px">Sweet Spot counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p>':''}</div></section>`;
   bkUI(renderAccount);if(!SB_ON)return;
   const msg=t=>{app.querySelector('#amsg').textContent=t},q=x=>app.querySelector(x),busy=(on)=>{const b=q('#ago');if(b)b.disabled=on};
-  q('#aseg')&&q('#aseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{acctMode=b.dataset.a;renderAccount()});
+  q('#aswap')&&(q('#aswap').onclick=()=>{acctMode=q('#aswap').dataset.a;renderAccount();setTimeout(()=>q('#aem')&&q('#aem').focus(),0)});
   q('#aforgot')&&(q('#aforgot').onclick=()=>{acctMode='forgot';renderAccount()});q('#aback')&&(q('#aback').onclick=()=>{acctMode='';renderAccount()});
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
   q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this phone.')});
@@ -1648,12 +1647,12 @@ const APPV='v32';
 try{const lk=curLogo();if(lk!=='sbean')applyLogo(lk)}catch(e){}
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
-<h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › My data).</p>
+<h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › Backup &amp; sync).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
 <h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. No names, emails, coffees or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
-<h3>Your rights</h3><p>You can save all your data as a file (Profile › My data › Save backup), delete your account and its online data (Profile › My data › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
+<h3>Your rights</h3><p>You can save all your data as a file (Profile › Backup &amp; sync › Save backup), delete your account and its online data (Profile › Backup &amp; sync › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
 <h3>Legal basis</h3><p>Accounts: to provide the service you asked for. Anonymous usage, suggestions and feedback: our legitimate interest in improving the app, kept as small as we can.</p>
 </div></section>`}
 const TRAILK='mygrind.trail';
@@ -1742,12 +1741,12 @@ function renderProfile(){
     const mm=myMethods(),mg=myGrinders();
     app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My profile</h1></div></section>
     <section class="band"><div class="wrap f welcome" style="display:grid;gap:10px">
-     <div><h3>How I brew</h3>
+     <div><h3>My methods</h3>
       <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>DEVICES.includes(k)||mm.includes(k)).map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}</div></div>
      <div><h3>My grinders</h3>${grinderPickHTML()}</div>
-     <div><h3>Roasts I drink</h3>${roastPickHTML()}</div>
+     <div><h3>My roasts</h3>${roastPickHTML()}</div>
+     <a class="acct" href="#account"><span><b>Backup &amp; sync</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):S.brews.length+(S.brews.length===1?' brew':' brews')+' on this phone · sign in to back them up'):'Saved to your Claude account'}</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
      <div><h3>App icon</h3><div class="logos" id="logos">${LOGOS.map(([k,n])=>`<button type="button" data-l="${k}" class="${curLogo()===k?'on':''}" aria-pressed="${curLogo()===k}" aria-label="${esc(n)}"><img src="icons/logo-${k}-180.png" alt=""></button>`).join('')}</div><p class="hint" style="margin-top:4px">Already on your home screen? Remove Sweet Spot and add it again to see the new icon.</p></div>
-     <a class="acct" href="#account"><span><b>${SESS?'Account':'My data'}</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):S.brews.length+(S.brews.length===1?' brew':' brews')+' on this phone · sign in to back them up'):'Saved to your Claude account'}</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
     </div></section>`;
     app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     grinderPickWire(draw);
@@ -1889,7 +1888,7 @@ function renderRecipe(key){
     if(b.roaster)addGear('roaster',b.roaster);
     if(b.coffee)addGear('coffee',b.coffee,{roaster:b.roaster,...(b.roast?{roast:b.roast}:{})});
     track('brew_saved',{m:b.method,g:b.grinder||'',rated:!!b.rated,rk:key,src:'recipe'});location.hash='brew-'+b.id;
-    if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Back up',()=>location.hash='profile');else toast(msg||'Brew saved.')}
+    if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Backup & sync',()=>location.hash='account');else toast(msg||'Brew saved.')}
   // taste
   function cur(){return{method:rc.method,cold:!!rc.cold,dose,water,temp,roast,grind:myGrind||'',grinder}}
   let applied=true;
@@ -1959,10 +1958,10 @@ function renderMy(){
   let f='all',qs='';
   const methods=[...new Set(S.brews.map(b=>b.method))];
   app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Log a brew</a></div></div></section>
-   <section class="band"><div class="wrap">${S.brews.length?`<input class="search" id="sq" type="search" placeholder="Search coffee, roaster, grinder" aria-label="Search brews"><div class="seg" id="sf" style="margin:12px 0">${['all','fav',...methods].map(m=>`<button type="button" data-m="${esc(m)}">${m==='all'?'All':m==='fav'?'★ Favourites':esc((METHODS[m]||METHODS.other).name)}</button>`).join('')}</div><div class="list" id="bl"></div>`
+   <section class="band"><div class="wrap">${S.brews.length?`<input class="search" id="sq" type="search" placeholder="Search coffee, roaster, grinder" aria-label="Search brews"><div class="seg" id="sf" style="margin:12px 0">${['all',...methods].map(m=>`<button type="button" data-m="${esc(m)}">${m==='all'?'All':esc((METHODS[m]||METHODS.other).name)}</button>`).join('')}</div><div class="list" id="bl"></div>`
    :`<div class="empty">${ICON.other.replace('viewBox','width="120" height="120" viewBox')}<h3>No brews yet</h3><p class="mut" style="margin:8px 0 16px">Log what you brewed: coffee, grinder, setting, grams and water. Rate it and get tips for the next cup.</p><a class="btn" href="#log">Log your first brew</a><p style="margin-top:14px"><a class="lnk" href="#suggestions">or follow a recipe ›</a></p></div>`}</div></section>`;
   if(!S.brews.length)return;
-  const draw2=()=>{const ql=qs.toLowerCase();const rows=S.brews.filter(b=>(f==='all'||(f==='fav'?b.fav:b.method===f))&&(!ql||[b.coffee,b.roaster,b.grinder,b.notes].join(' ').toLowerCase().includes(ql)));
+  const draw2=()=>{const ql=qs.toLowerCase();const rows=S.brews.filter(b=>(f==='all'||b.method===f)&&(!ql||[b.coffee,b.roaster,b.grinder,b.notes].join(' ').toLowerCase().includes(ql)));
     $('#bl').innerHTML=rows.length?rows.map(brewRow).join(''):'<p class="mut">No brews match.</p>';
     app.querySelectorAll('#sf button').forEach(b=>b.classList.toggle('on',b.dataset.m===f))};
   $('#sq').oninput=e=>{qs=e.target.value;draw2()};
@@ -2003,7 +2002,7 @@ function renderLog(edit){
     <div id="tbox"><div id="tq"></div><div id="adv"></div></div></div>
    <button type="button" class="lnk" id="addn" ${(d.notes||d.note)?'hidden':''}>+ Add a note (optional)</button>
    <label class="fl" id="nbox" ${(d.notes||d.note)?'':'hidden'}><textarea id="f-notes" aria-label="Note" placeholder="Brew time, filter, anything to remember">${esc(d.notes||d.note||'')}</textarea></label>
-   <div class="row"><button class="btn" type="submit" id="sv">Save brew</button><button class="btn alt" type="button" id="svf" aria-pressed="${!!d.fav}">${d.fav?'★ Favourite':'☆ Favourite'}</button></div></div>
+   <div class="row"><button class="btn" type="submit" id="sv">Save brew</button></div></div>
   </form></div></section>
   <nav class="stages s4" aria-label="Brew log steps"><button type="button" data-p="coffee" aria-pressed="true">Coffee</button><button type="button" data-p="grind">Grind</button><button type="button" data-p="recipe">Recipe</button><button type="button" data-p="taste">Taste</button></nav>`;
   const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='coffee'?!!(v('#f-roaster')||v('#f-coffee')):k==='grind'?!!grindVal:k==='recipe'?!!(v('#f-dose')&&v('#f-water')):true};
@@ -2059,7 +2058,7 @@ function renderLog(edit){
   function preset(){
     const m=METHODS[method],coffee=q('#f-coffee').value.trim().toLowerCase();
     const mine=S.brews.filter(b=>b.method===method&&(!edit||b.id!==edit.id));
-    const best=mine.find(b=>coffee&&String(b.coffee).toLowerCase()===coffee)||mine.find(b=>b.fav)||mine[0];
+    const best=mine.find(b=>coffee&&String(b.coffee).toLowerCase()===coffee)||mine[0];
     const rc=Object.values(RECIPES).find(r=>r.method===method);
     let v,src;
     if(best){const n=best.rated&&best.next&&best.useNext?best.next:best;v={dose:+n.dose||+best.dose,water:+n.water||+best.water,temp:n.temp??best.temp};src=`From your ${String(best.coffee).toLowerCase()===coffee&&coffee?'last brew of this coffee':'last '+m.name}${best.rated&&best.next&&best.useNext?', with the suggested changes':''} (${fmtDate(best.ts)})`}
@@ -2092,10 +2091,10 @@ function renderLog(edit){
     await putBrew(b);
     if(v.roaster)addGear('roaster',v.roaster);
     if(v.coffee)addGear('coffee',v.coffee,{roaster:v.roaster,...(v.roast?{roast:v.roast}:{})});
-    track('brew_saved',{m:b.method,g:b.grinder||'',rated:!!b.rated,rk:b.rk||''});location.hash='brew-'+b.id;if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Back up',()=>location.hash='profile');else toast(b.useNext?'Brew saved. Its suggestions will be used next time.':'Brew saved.');
+    track('brew_saved',{m:b.method,g:b.grinder||'',rated:!!b.rated,rk:b.rk||''});location.hash='brew-'+b.id;if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','Backup & sync',()=>location.hash='account');else toast(b.useNext?'Brew saved. Its suggestions will be used next time.':'Brew saved.');
   }
   q('#fm').onsubmit=e=>{e.preventDefault();save(false)};
-  q('#svf').onclick=()=>{isFav=!isFav;const f=q('#svf');f.textContent=isFav?'★ Favourite':'☆ Favourite';f.setAttribute('aria-pressed',isFav)};
+;
 }
 
 function renderBrew(b){
@@ -2113,12 +2112,12 @@ function renderBrew(b){
    <div class="dl"><div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Ratio</span><b>1:${esc(r1(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(SL_).map(meter).join('')}</div>${advHTML(a,b.method,3,unxHTML(!!b.useNext),b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
-   <div class="row" style="margin-top:18px"><button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button><button class="btn alt" type="button" id="fav" aria-pressed="${!!b.fav}">${b.fav?'★ Favourite':'☆ Favourite'}</button><a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a><button class="btn ghost" type="button" id="del">Delete</button></div>
+   <div class="row" style="margin-top:18px"><button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button><a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a><button class="btn ghost" type="button" id="del">Delete</button></div>
    <div id="cf"></div>
   </div></section>`;
   $('#usenext')&&($('#usenext').onchange=async e=>{await putBrew({...b,useNext:e.target.checked});renderBrew(S.brews.find(x=>x.id===b.id))});
   $('#again').onclick=()=>brewAgain(b);
-  $('#fav').onclick=async()=>{await putBrew({...b,fav:!b.fav});renderBrew(S.brews.find(x=>x.id===b.id))};
+
   $('#del').onclick=()=>{$('#cf').innerHTML=`<div class="confirm"><p>Delete this brew?</p><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="dy">Delete</button><button class="btn alt sm" type="button" id="dn">Keep it</button></div></div>`;
     $('#dn').onclick=()=>$('#cf').innerHTML='';
     $('#dy').onclick=async()=>{const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})}};
