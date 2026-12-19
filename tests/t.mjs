@@ -11,7 +11,7 @@ await p.click('#go');await p.waitForTimeout(300);await p.click('#sk');await p.cl
 await p.screenshot({path:'press.png'});
 await p.evaluate(()=>{const e=document.querySelector('#sl-flavor');e.value=-2;e.dispatchEvent(new Event('input'));const s=document.querySelector('#sl-strength');s.value=-1;s.dispatchEvent(new Event('input'))});
 console.log(await p.textContent('#adv'));
-await p.click('.stages button[data-p=result]');await p.click('#tolog');await p.waitForTimeout(200);
+await p.click('.stages button[data-p=result]');await p.click('#todraft');await p.waitForTimeout(200);
 await p.fill('#f-roaster','Onyx Coffee Lab');await p.fill('#f-coffee','Monarch');await p.selectOption('#f-grinder','Comandante C40 MK4');await p.waitForTimeout(100);await p.click('#gs .pm[data-i="20"]');
 await p.click('#sv');await p.waitForTimeout(300);
 console.log(await p.evaluate(()=>location.hash), await p.textContent('.taste'));

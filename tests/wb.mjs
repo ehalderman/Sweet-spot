@@ -1,0 +1,24 @@
+import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+const {chromium}=require('playwright');const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await ctx.newPage();
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+const B=process.env.U||'http://localhost:8765/index.html';const O=process.env.O||'/tmp/t/wb-';
+const calls=[];await p.route('**/*supabase.co/**',r=>{const u=r.request().url();calls.push(r.request().method()+' '+u.replace(/^https:\/\/[^/]+/,'').split('?')[0]);
+  if(/signup/.test(u))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({access_token:'t',refresh_token:'r',expires_in:3600,user:{id:'u1',email:'a@b.c'}})});
+  return r.fulfill({status:200,contentType:'application/json',body:'[]'})});
+const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
+await p.goto(B+'?welcome');await p.waitForTimeout(400);await p.click('#wgo');await p.waitForTimeout(200);
+console.log('methods shown',await p.evaluate(()=>[...document.querySelectorAll('#pm button:not([hidden])')].map(b=>b.textContent).join(',')));
+await p.screenshot({path:O+'1.png'});
+await p.click('#pm [data-m=v60]');await p.fill('#pgs','Wilfa Svart');await p.waitForTimeout(150);await p.click('.cbx button[data-k="0"]');await p.waitForTimeout(150);
+console.log('grinder row',await p.evaluate(()=>document.querySelector('#pg').innerText.replace(/\n/g,' | ')),'input hidden',await p.evaluate(()=>document.querySelector('.gpick').hidden));
+await p.click('#pr [data-r=light]');console.log('H not now',await H());await p.screenshot({path:O+'2.png'});
+await p.click('#wbk [data-v="1"]');await p.waitForTimeout(150);console.log('H yes',await H(),'btn',await p.textContent('#wdone'));await p.screenshot({path:O+'3.png'});
+await p.click('#wdone');await p.waitForTimeout(150);console.log('empty msg',await p.textContent('#wam'));
+await p.fill('#wem','a@b.c');await p.fill('#wpw','longpassword');await p.click('#wdone');await p.waitForTimeout(800);
+console.log('after',await p.evaluate(()=>location.hash),calls.filter(c=>/auth/.test(c)));
+await p.click('#pgadd').catch(()=>{});
+// + Add reveals hidden methods
+await p.evaluate(()=>localStorage.clear());await p.goto(B+'?welcome');await p.waitForTimeout(300);await p.click('#wgo');await p.click('#pmadd');await p.waitForTimeout(150);console.log('after +Add',await p.evaluate(()=>[[...document.querySelectorAll('#pm button:not([hidden])')].length,!!document.querySelector('#pmi')]));
+await p.click('#pm [data-m=phin]');await p.waitForTimeout(100);console.log('phin on',await p.evaluate(()=>document.querySelector('#pm [data-m=phin]').classList.contains('on')));
+console.log('errs',errs);await b.close();
