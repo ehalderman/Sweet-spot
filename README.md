@@ -35,5 +35,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | Backup & sync | My data, Account, Back up | The page with the account and the backup file. |
 | My methods, My grinders, My roasts | How I brew, Roasts I drink | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
+| Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
+| shot, Pull another shot | brew (for one espresso) | One espresso; the button that saves it and sets up the next one. |
+| Dialling in, Sweet spot | Calibrating | Changing one thing per shot until a coffee tastes right; the shot where it does. |
 
 There are no favourites: Brew again and Use next time cover repeating a brew.
