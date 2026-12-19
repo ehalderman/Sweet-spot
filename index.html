@@ -625,6 +625,7 @@ main#app:has(.intro){background:#1f4d3a}
 .setup .seg button.on{background:#cf5a12;border-color:#cf5a12;color:#fff}.setup .seg button.add{border-style:dashed;border-color:#f0a36f;color:#f0a36f}
 .setup .gpick input,.setup .madd input{background:#fff;color:#111;border-color:#fff}.setup .cbx{color:#111}
 .setup .ig{background:#fff;border-color:#fff;color:#1f4d3a}.setup .lnk{color:#fff}
+.setup .wfl{color:#fff}.setup .wfl input{background:#fff;color:#111;border-color:#fff}.wmsg{color:#ffd2b8!important}.wmsg:empty{display:none}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -1476,6 +1477,9 @@ const needsSetup=()=>!S.prof.done&&!S.brews.length&&!S.prof.methods.length&&!S.p
 function startHref(){for(const m of myMethods()){const ks=ORDER.filter(k=>RECIPES[k].method===m);if(ks.length>1&&DEVICES.some(d=>d.k===m||d.key===m||d.id===m||d===m))return {h:'#method-'+m,m};if(ks.length)return {h:'#recipe-'+ks[0],m}}return null}
 function grinderPickHTML(){const mg=myGrinders();return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}</div>
   <span class="cw gpick"><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
+function grinderCommitTyped(){const inp=app.querySelector('#pgs');if(!inp)return;const v=inp.value.trim();if(!v)return;
+  const all=allGrinders(),ex=all.find(g=>norm(g.name)===norm(v)),hits=all.filter(g=>norm(g.name).includes(norm(v))),name=ex?ex.name:hits.length===1?hits[0].name:v;
+  if(!S.prof.grinders.some(x=>norm(x)===norm(name)))S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
 function grinderPickWire(redraw){
   app.querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
   const inp=app.querySelector('#pgs');combo(inp,()=>allGrinders().filter(g=>!myGrinders().some(x=>norm(x)===norm(g.name))).map(g=>({v:g.name,sub:g.custom?'Added by you':''})),(v,isNew)=>{v=String(v||'').trim();if(!v)return;
@@ -1508,6 +1512,27 @@ function renderWelcome(){
     app.querySelector('#wgo').onclick=()=>{wStep=1;renderWelcome();app.scrollTop=0};
     app.querySelector('#wskip0').onclick=()=>{S.prof.done=1;saveProf();track('setup_done',{skip:true,intro:true,m:0,g:0,x:0});location.hash='home';if(view==='welcome')route()};
     return}
+  if(wStep===2){let up=true;const home=()=>{wStep=0;location.hash='home';if(view==='welcome')route()};
+    const drawA=()=>{app.innerHTML=`<section class="intro setup"><div class="wrap">
+     <div class="ib">${BEAN}</div><h1>Keep your brews safe</h1>
+     <p class="il">With a free account, your brews and settings are backed up and on all your phones and tablets. You can also do this later in Profile.</p>
+     <form id="waf" class="af" action="#" method="post">
+      <label class="fl wfl">Email<input id="wem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+      <label class="fl wfl">Password<input id="wpw" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="8" passwordrules="minlength: 8;" placeholder="8 characters or more"':''} required></label>
+      <button type="submit" class="btn ig" id="wago">${up?'Create account':'Sign in'}</button></form>
+     <p class="amsg wmsg" id="wam" role="status"></p>
+     <p class="in"><button type="button" class="lnk" id="wsw">${up?'I already have an account':'Create a new account instead'}</button> · <button type="button" class="lnk" id="wnot">Not now</button></p>
+    </div></section>`;
+     const q=x=>app.querySelector(x),msg=t=>q('#wam').textContent=t;
+     q('#wsw').onclick=()=>{up=!up;drawA()};q('#wnot').onclick=()=>{track('setup_account',{choice:'later'});home()};
+     q('#waf').onsubmit=async e=>{e.preventDefault();const em=q('#wem').value.trim(),pw=q('#wpw').value;msg('');
+      if(up&&pw.length<8)return msg('Choose a longer password (8 characters or more).');q('#wago').disabled=true;
+      try{if(up){const j=await sbFetch('/auth/v1/signup?redirect_to='+RDR(),{method:'POST',body:JSON.stringify({email:em,password:pw})},false);track('signup',{from:'welcome'});
+          if(j&&j.access_token){sessFrom(j);await syncNow();toast('Account created. Your brews are backed up.');home()}
+          else{q('#waf').outerHTML=`<p class="il">Almost done: open the email we sent to <b>${esc(em)}</b> and tap the link. You can start brewing now.</p><button type="button" class="btn ig" id="wok">Start brewing ›</button>`;q('#wok').onclick=home;q('#wsw').parentNode.remove()}}
+        else{const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:em,password:pw})},false);sessFrom(j);track('login',{from:'welcome'});await syncNow();toast('Signed in. Your brews are synced.');home()}
+      }catch(err){msg(AERR(err.message||String(err)));const b=q('#wago');if(b)b.disabled=false}}};
+    drawA();return}
   const draw=()=>{const mm=myMethods(),ro=S.prof.roast||'',ex=S.prof.extra||[];
     app.innerHTML=`<section class="intro setup"><div class="wrap">
     <div class="row" style="justify-content:space-between;align-items:center"><h1>Quick setup</h1><button type="button" class="lnk" id="wskip">Skip</button></div>
@@ -1520,7 +1545,7 @@ function renderWelcome(){
     app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     addMethodUI(draw);grinderPickWire(draw);
     roastPickWire(draw);
-    const fin=skip=>{S.prof.done=1;saveProf();track('setup_done',{skip,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});location.hash='home';if(view==='welcome')route()};
+    const fin=skip=>{if(!skip)grinderCommitTyped();S.prof.done=1;saveProf();track('setup_done',{skip,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});if(!skip&&SB_ON&&!SESS){wStep=2;renderWelcome();app.scrollTop=0;return}location.hash='home';if(view==='welcome')route()};
     app.querySelector('#wdone').onclick=()=>fin(false);app.querySelector('#wskip').onclick=()=>fin(true);
   };draw();
 }
