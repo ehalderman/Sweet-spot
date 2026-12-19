@@ -13,6 +13,6 @@ await p.click('.stages button[data-p="brew"]');await p.click('#go');await p.wait
 await p.evaluate(()=>{for(let i=0;i<8;i++)document.querySelector('#sk').click()});await p.waitForTimeout(800);await shot('4-shot-done');
 console.log('back visible',await p.isVisible('#backd'));
 await p.click('#backd');await p.waitForTimeout(600);console.log('hash',await p.evaluate(()=>location.hash),await p.evaluate(()=>document.querySelector('.stages [aria-pressed="true"]').textContent));await shot('5-egg-prep');
-await p.goto(U+'recipe-flatwhite');await shot('6-flatwhite');await p.click('#mkshot');await p.waitForTimeout(400);await shot('7-double-for-fw');
-await p.click('.stages button[data-p="shot"]');await p.click('#ownt');await shot('8-taste-milk');
+await p.goto(U+'home');await p.goto(U+'recipe-phinegg');await p.click('[data-c="1"]');await p.waitForTimeout(200);console.log('2 cups',await p.textContent('#need'));await shot('6-egg-2cups');
+await p.goto(U+'method-espresso');await p.waitForTimeout(300);await p.evaluate(()=>document.querySelector('.milkd').scrollIntoView());await shot('7-milk');
 console.log('errs',JSON.stringify(errs));await b.close();

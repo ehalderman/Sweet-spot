@@ -31,5 +31,5 @@ await p.click('.stages button[data-p="taste"]');await shot('14-log-taste');
 await p.goto(U+'recipe-espresso');await p.selectOption('#in-g','Wilfa Svart');await shot('15-svart');
 console.log(JSON.stringify(errs));
 console.log(await p.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('mygrind.v1')).brews.map(b=>({c:b.coffee,g:b.grind,d:b.dose,w:b.water,t:b.target,s:b.shot,f:b.taste.flavor,n:b.next,u:b.useNext,sw:b.sweet})))));
-await p.setViewportSize({width:375,height:667});await p.goto(U+'recipe-flatwhite');await p.click('#mkshot');await p.waitForTimeout(300);await shot('16-se-setup');await p.click('.stages button[data-p="shot"]');await shot('17-se-shot');await p.click('#ownt');await shot('18-se-taste');
+await p.setViewportSize({width:375,height:667});await p.goto(U+'recipe-espresso');await shot('16-se-setup');await p.click('.stages button[data-p="shot"]');await shot('17-se-shot');await p.click('#ownt');await shot('18-se-taste');
 await b.close();
