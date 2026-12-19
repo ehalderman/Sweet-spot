@@ -593,6 +593,8 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
 #pg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}
 .seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logos button{padding:0;border:3px solid transparent;background:none;border-radius:16px;overflow:hidden;line-height:0;cursor:pointer}.logos button.on{border-color:var(--accent,#cf5a12)}.logos img{width:100%;aspect-ratio:1;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #ddd;outline:1px solid #ddd;outline-offset:-1px}
+#splash.lw{background:#fff}#splash.lw .sp-s{color:#1f4d3a}#splash.lb .sp-s{display:none}#splash.lb .sp-d{width:.62em;height:.8em;margin:0}
 .acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #111;padding:10px 12px;text-decoration:none;color:inherit}.acct>span{display:grid;gap:2px}.acct .chev{width:14px;height:22px;flex:none}
 .lnk{background:none;border:0;padding:4px 0;text-align:left;color:#cf5a12;font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}
 .ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
@@ -639,7 +641,7 @@ header.top{padding-top:env(safe-area-inset-top)}body.wel header.top .wrap{visibi
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><path d="M22 2 C34 2 42 14 42 28 C42 42 34 54 22 54 C10 54 2 42 2 28 C2 14 10 2 22 2Z" fill="#cf5a12"/><path d="M18.50 4.69L18.15 5.10L17.80 5.52L17.46 5.94L17.14 6.37L16.84 6.81L16.55 7.24L16.27 7.68L16.00 8.13L15.75 8.58L15.52 9.03L15.29 9.49L15.09 9.95L14.89 10.42L14.72 10.89L14.56 11.36L14.41 11.84L14.28 12.32L14.16 12.80L14.07 13.28L13.98 13.77L13.92 14.26L13.87 14.76L13.83 15.25L13.81 15.75L13.81 16.24L13.83 16.74L13.86 17.24L13.92 17.74L13.98 18.24L14.07 18.74L14.17 19.24L14.29 19.74L14.42 20.24L14.57 20.73L14.74 21.23L14.93 21.72L15.13 22.21L15.34 22.70L15.58 23.18L15.83 23.66L16.09 24.14L16.38 24.62L16.67 25.09L16.99 25.56L17.32 26.03L17.66 26.49L18.02 26.94L18.39 27.40L18.78 27.85L19.19 28.29L19.61 28.73L20.04 29.17L20.48 29.59L20.88 29.97L21.25 30.34L21.61 30.71L21.96 31.09L22.29 31.46L22.61 31.83L22.92 32.20L23.21 32.57L23.49 32.94L23.76 33.31L24.01 33.68L24.25 34.05L24.48 34.42L24.70 34.79L24.91 35.16L25.10 35.53L25.28 35.90L25.45 36.27L25.61 36.64L25.75 37.01L25.89 37.38L26.01 37.76L26.12 38.13L26.22 38.50L26.31 38.87L26.39 39.24L26.45 39.62L26.51 39.99L26.55 40.37L26.58 40.75L26.60 41.13L26.61 41.51L26.60 41.90L26.59 42.28L26.56 42.67L26.52 43.06L26.47 43.45L26.40 43.85L26.32 44.24L26.23 44.64L26.12 45.04L26.00 45.44L25.87 45.85L25.72 46.25L25.56 46.66L25.39 47.07L25.20 47.48L25.00 47.89L24.78 48.31L24.55 48.72L24.30 49.13L24.04 49.55L23.75 49.97L25.50 51.31L25.85 50.90L26.20 50.48L26.54 50.06L26.86 49.63L27.16 49.19L27.45 48.76L27.73 48.32L28.00 47.87L28.25 47.42L28.48 46.97L28.71 46.51L28.91 46.05L29.11 45.58L29.28 45.11L29.44 44.64L29.59 44.16L29.72 43.68L29.84 43.20L29.93 42.72L30.02 42.23L30.08 41.74L30.13 41.24L30.17 40.75L30.19 40.25L30.19 39.76L30.17 39.26L30.14 38.76L30.08 38.26L30.02 37.76L29.93 37.26L29.83 36.76L29.71 36.26L29.58 35.76L29.43 35.27L29.26 34.77L29.07 34.28L28.87 33.79L28.66 33.30L28.42 32.82L28.17 32.34L27.91 31.86L27.62 31.38L27.33 30.91L27.01 30.44L26.68 29.97L26.34 29.51L25.98 29.06L25.61 28.60L25.22 28.15L24.81 27.71L24.39 27.27L23.96 26.83L23.52 26.41L23.12 26.03L22.75 25.66L22.39 25.29L22.04 24.91L21.71 24.54L21.39 24.17L21.08 23.80L20.79 23.43L20.51 23.06L20.24 22.69L19.99 22.32L19.75 21.95L19.52 21.58L19.30 21.21L19.09 20.84L18.90 20.47L18.72 20.10L18.55 19.73L18.39 19.36L18.25 18.99L18.11 18.62L17.99 18.24L17.88 17.87L17.78 17.50L17.69 17.13L17.61 16.76L17.55 16.38L17.49 16.01L17.45 15.63L17.42 15.25L17.40 14.87L17.39 14.49L17.40 14.10L17.41 13.72L17.44 13.33L17.48 12.94L17.53 12.55L17.60 12.15L17.68 11.76L17.77 11.36L17.88 10.96L18.00 10.56L18.13 10.15L18.28 9.75L18.44 9.34L18.61 8.93L18.80 8.52L19.00 8.11L19.22 7.69L19.45 7.28L19.70 6.87L19.96 6.45L20.25 6.03ZM18.27 5.36a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0ZM23.53 50.64a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0Z" fill="#1f4d3a"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
 <script>(function(){var sp=document.getElementById('splash');var seen=false;try{seen=sessionStorage.getItem('ss.splash')==='1';sessionStorage.setItem('ss.splash','1')}catch(e){}
- if(seen||(navigator.webdriver&&!/splash/.test(location.search))){sp.remove();return}var g=document.getElementById('spg');for(var k=0;k<9;k++){var e=document.createElement('i'),an=Math.PI*(1.05+0.9*Math.random());e.style.cssText='--x:'+Math.round(Math.cos(an)*(25+Math.random()*55))+'px;--y:'+Math.round(Math.sin(an)*(20+Math.random()*45))+'px;--r:'+Math.round(Math.random()*180)+'deg;--z:'+(4+Math.round(Math.random()*5))+'px;--d:'+(0.72+Math.random()*0.1).toFixed(2)+'s';g.appendChild(e)}
+ if(seen||(navigator.webdriver&&!/splash/.test(location.search))){sp.remove();return}try{var lk=localStorage.getItem('ss.logo')||'';if(/w$/.test(lk)){sp.classList.add('lw');var cr=sp.querySelectorAll('.sp-d path')[1];if(cr)cr.setAttribute('fill','#fff');if(lk==='beanw'){var bp=sp.querySelectorAll('.sp-d path')[0];if(bp)bp.setAttribute('fill','#1f4d3a')}}if(/^bean/.test(lk))sp.classList.add('lb')}catch(e){}var g=document.getElementById('spg');for(var k=0;k<9;k++){var e=document.createElement('i'),an=Math.PI*(1.05+0.9*Math.random());e.style.cssText='--x:'+Math.round(Math.cos(an)*(25+Math.random()*55))+'px;--y:'+Math.round(Math.sin(an)*(20+Math.random()*45))+'px;--r:'+Math.round(Math.random()*180)+'deg;--z:'+(4+Math.round(Math.random()*5))+'px;--d:'+(0.72+Math.random()*0.1).toFixed(2)+'s';g.appendChild(e)}
  var done=function(){if(!sp.isConnected)return;sp.classList.add('out');setTimeout(function(){sp.remove()},320)};
  sp.addEventListener('click',done);setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?500:1650)})();</script>
 <header class="top"><div class="wrap">
@@ -956,7 +958,7 @@ function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.tem
 /* ---------- storage ---------- */
 const LS='mygrind.v1';
 let S={brews:[],gear:[],catalog:[],rs:{},prof:{methods:[],grinders:[]}};
-try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',roasts:j.prof.roasts||(j.prof.roast?[j.prof.roast]:[]),rvar:j.prof.rvar||0,done:j.prof.done||0,extra:j.prof.extra||[],ts:j.prof.ts||0}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',roasts:j.prof.roasts||(j.prof.roast?[j.prof.roast]:[]),rvar:j.prof.rvar||0,done:j.prof.done||0,extra:j.prof.extra||[],logo:j.prof.logo||"",ts:j.prof.ts||0}}catch(e){}
 const saveLocalOnly=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}}))}catch(e){}};
 const saveLocal=()=>{saveLocalOnly();sbQueue()};
 /* ---------- Sweet Spot backend (website only): accounts, sync, suggestions, anonymous usage ---------- */
@@ -1041,7 +1043,7 @@ async function addGear(kind,name,extra){
     gearCol().onSnapshot(s=>{
       const rows=s.docs.map(d=>({...d.data(),id:d.id}));
       if(!s.metadata.fromCache){const have=new Set(rows.map(r=>r.id));(async()=>{for(const g of lgear)if(!have.has(g.id)){try{await gearCol().doc(g.id).set(g)}catch(e){}}})();for(const g of lgear)if(!have.has(g.id))rows.push(g)}
-      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',roasts:pr.roasts||(pr.roast?[pr.roast]:[]),rvar:pr.rvar||0,done:pr.done||S.prof.done||0,extra:S.prof.extra||[],ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
+      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',roasts:pr.roasts||(pr.roast?[pr.roast]:[]),rvar:pr.rvar||0,done:pr.done||S.prof.done||0,extra:S.prof.extra||[],logo:pr.logo||S.prof.logo||"",ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
       if(rows.length||!s.metadata.fromCache){S.gear=rows;saveLocal()}
     },()=>{});
   }catch(e){}
@@ -1618,11 +1620,13 @@ async function renderStats(){
    <h3>Recipes: started · finished</h3>${(d.recipes||[]).length?`<table class="stbl">${d.recipes.map(r=>`<tr><td>${esc(rname(r.k))}</td><td>${r.starts}</td><td>${r.done}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
    <h3>Saved brews by method</h3>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
    <h3>Grinders (phones)</h3>${bars(d.grinders)}
+   <h3>App icon picks</h3>${bars(Object.fromEntries(LOGOS.map(([k,nm])=>[nm,n('logo_'+k)]).filter(x=>x[1])))}
    <h3>Suggestions from users</h3>${(d.suggestions||[]).length?`<table class="stbl">${d.suggestions.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.text)}${x.extra&&x.extra.roaster?' <span class="hint">('+esc(x.extra.roaster)+')</span>':''}${x.note?'<br><span class="hint">'+esc(x.note)+'</span>':''}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>`:'<p class="hint">None yet.</p>'}`;
   box.querySelectorAll('[data-shot]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi');b.disabled=true;try{const d=await sbFetch('/rest/v1/rpc/admin_feedback_shot',{method:'POST',body:JSON.stringify({fid:+it.dataset.id})});if(d){const im=document.createElement('img');im.src=d;im.className='fbimg';im.alt='Screenshot';b.replaceWith(im)}}catch(e){b.disabled=false;toast('Could not load the screenshot.')}});
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 const APPV='v32';
+try{const lk=curLogo();if(lk!=='sbean')applyLogo(lk)}catch(e){}
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › My data).</p>
@@ -1704,6 +1708,16 @@ function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.c
     if(j.prof){const P=j.prof;S.prof.methods=[...new Set([...S.prof.methods,...(P.methods||[])])];S.prof.grinders=[...new Set([...S.prof.grinders,...(P.grinders||[])])];if(!S.prof.roast&&P.roast)S.prof.roast=P.roast;S.prof.done=1}
     await saveProf();toast(add.length?'Restored '+add.length+' brew'+(add.length>1?'s':'')+'.':'Nothing new: all brews were already here.');f.value='';redraw()};
 }
+const LOGOS=[['sbean','S + bean'],['sbeanw','S + bean, white'],['bean','Bean'],['beanw','Bean, white']];
+function curLogo(){let k='';try{k=localStorage.getItem('ss.logo')||''}catch(e){}k=k||S.prof.logo||'sbean';return LOGOS.some(x=>x[0]===k)?k:'sbean'}
+function applyLogo(k){
+  const u=n=>new URL('icons/logo-'+k+'-'+n+'.png',location.href).href;
+  const ic=document.querySelector('link[rel="icon"]'),at=document.querySelector('link[rel="apple-touch-icon"]');
+  if(ic)ic.href=u(64);if(at)at.href=u(180);
+  const mf=document.querySelector('link[rel="manifest"]');
+  if(mf&&!window.claude){const w=/w$/.test(k);try{const j={name:'Sweet Spot',short_name:'Sweet Spot',description:'Dial in and get guided through your favourite coffee recipes.',start_url:new URL('./',location.href).href,scope:new URL('./',location.href).href,display:'standalone',background_color:w?'#ffffff':'#1f4d3a',theme_color:'#1f4d3a',icons:[{src:u(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:u(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};mf.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/manifest+json'}))}catch(e){}}
+}
+function setLogo(k){try{localStorage.setItem('ss.logo',k)}catch(e){}S.prof.logo=k;saveProf();applyLogo(k);track('logo_'+k)}
 function renderProfile(){
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
@@ -1713,11 +1727,13 @@ function renderProfile(){
       <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>k!=='other').map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}</div></div>
      <div><h3>My grinders</h3>${grinderPickHTML()}</div>
      <div><h3>Roasts I drink</h3>${roastPickHTML()}</div>
+     <div><h3>App icon</h3><div class="logos" id="logos">${LOGOS.map(([k,n])=>`<button type="button" data-l="${k}" class="${curLogo()===k?'on':''}" aria-pressed="${curLogo()===k}" aria-label="${esc(n)}"><img src="icons/logo-${k}-180.png" alt=""></button>`).join('')}</div><p class="hint" style="margin-top:4px">Already on your home screen? Remove Sweet Spot and add it again to see the new icon.</p></div>
      <a class="acct" href="#account"><span><b>${SESS?'Account':'My data'}</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):S.brews.length+(S.brews.length===1?' brew':' brews')+' on this phone · sign in to back them up'):'Saved to your Claude account'}</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
     </div></section>`;
     app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     grinderPickWire(draw);
     roastPickWire(draw);
+    app.querySelectorAll('#logos button').forEach(b=>b.onclick=()=>{setLogo(b.dataset.l);app.querySelectorAll('#logos button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})});
   };draw();
 }
 function renderRecipe(key){
