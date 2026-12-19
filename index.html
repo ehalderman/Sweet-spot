@@ -207,6 +207,12 @@
   src: url(fonts/InterTight-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* review 40-43 */
+@media (max-width:359px){body:not(.is-home) header.top .logo{font-size:0!important}body:not(.is-home) header.top .logo::after{width:16px;height:20px;margin:0}header.top nav.tabs a{padding-inline:6px;font-size:15px}}
+.bys summary{font-weight:800;font-size:16px;min-height:36px;display:flex;align-items:center;gap:6px}.bys summary .mut{font-weight:500;font-size:14px}
+@media (max-height:700px){#setfull .rg select,#setfull .rcf input{min-height:36px}#setfull .ratio{margin-top:4px}#facts .ft i{display:none}#facts>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}.band.rhead.mini{padding-block:6px 8px}}
+#facts .ft>div,#facts .ft .gt{border:0;border-top:2px solid #111;padding:8px 0 4px;background:none}#facts .ft .gt[aria-expanded=true]{border-top-color:#cf5a12}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -272,7 +278,7 @@ nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);opacity:1}
 /* recipe */
 .rhead{background:var(--bean);color:var(--onbean)}
 .band.rhead{padding-block:14px 18px}
-.band.rhead.mini{padding-block:8px 10px}.rhead.mini h1{font-size:20px}.rhead.mini .by{display:none}.rhead h1{font-size:clamp(26px,6vw,36px)}
+.band.rhead.mini{padding-block:8px 10px}.rhead.mini h1{font-size:20px}.rhead.mini .by{display:none}.rhead.mini .by.ag{display:block;font-size:13px;margin-top:2px}.rhead h1{font-size:clamp(26px,6vw,36px)}
 .rhead .by{opacity:.75;font-size:13px;margin-top:4px}
 .rhead a.back{color:var(--onbean);opacity:.8;text-decoration:none;font-size:14px;display:inline-flex;min-height:44px;align-items:center}
 .scaler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1771,8 +1777,8 @@ function renderRecipe(key){
   const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>b.method===rc.method&&b.grind&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
   let myGrind=grindFor(grinder);
   const STG=rc.mix?['setup','brew','prep','result']:['setup','brew','result'],STL={setup:'Setup',brew:'Brew',prep:'Prepare',result:'Result'};
-  app.innerHTML=`<section class="band rhead" id="rtitle"><div class="wrap">
-   <h1>${esc(rc.title)}</h1><p class="by">${ag?'Brewing again: '+esc([ag.b.coffee,ag.b.roaster].filter(Boolean).join(', ')||'your last brew'):esc(rc.by)}</p></div></section>
+  app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap">
+   <h1>${esc(rc.title)}</h1><p class="by${ag?' ag':''}">${ag?'Brewing again: '+esc([ag.b.coffee,ag.b.roaster].filter(Boolean).join(', ')||'your last brew'):esc(rc.by)}</p></div></section>
   <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn" id="agstart">Start brewing ›</button><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
    <div class="scaler${BATCH.includes(rc.method)?'':' two'}">
     <div class="num wn"><span class="lb">Coffee</span><div class="wheel sm" id="wh-d"></div><input id="in-d" type="hidden"></div>
@@ -1783,7 +1789,7 @@ function renderRecipe(key){
    <div class="rgs"><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div></div>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
-  <section class="band" style="padding-top:16px" id="setprep" ${ag?"hidden":""}><div class="wrap"><h3>Before you start</h3><ul class="prep" id="prep" style="margin-top:6px"></ul></div></section></div>
+  <section class="band" style="padding-top:10px;padding-bottom:10px" id="setprep" ${ag?"hidden":""}><div class="wrap"><details class="bys"><summary>Before you start <span class="mut">(${(rc.prep||[]).length} steps)</span></summary><ul class="prep" id="prep" style="margin-top:6px"></ul><p class="hint" style="margin-top:6px">${esc(rc.by||'')}</p></details></div></section></div>
   <div id="p-brew" class="panel" hidden><section class="band"><div class="wrap">
    <div class="stage"><div class="anim" id="anim">${SVG[rc.method]()}</div>
     <div><div class="btemp" id="btemp"></div><div class="clock" id="clk">0:00</div><div class="now" id="now">${esc(readyTxt(rc))}</div><div class="target" id="tgt"></div>
@@ -1797,7 +1803,7 @@ function renderRecipe(key){
     <div class="row" style="margin-top:12px;align-items:center"><button type="button" class="btn sm" id="tolog">Save brew</button><button type="button" class="lnk" id="todraft">Add a note first</button></div></div>
   </div></section></div>
   <nav class="stages${rc.mix?' s4':''}" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
-  const setStage=n=>{STG.forEach(k=>{app.querySelector('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.querySelector('#rtitle').classList.toggle('mini',n!=='setup');app.scrollTop=0;setSteps(STG,STL,n,setStage)};
+  const setStage=n=>{STG.forEach(k=>{app.querySelector('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
 
   const q=s=>app.querySelector(s);
@@ -1899,16 +1905,16 @@ function renderRecipe(key){
     q('#torate').onclick=()=>setStage('result');
     const madv=()=>{const a=mixAdvise(rc,taste,dose,water,ex);
       q('#adv').innerHTML=`${a.good?`<div class="adv">${a.out.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`:''}${a.good?'':nextHTML([{l:'Coffee',was:r1(dose)+' g',now:r1(a.next.dose)+' g'},{l:'Water',was:Math.round(water)+' ml',now:Math.round(a.next.water)+' ml'},...(rc.extras||[]).map((e,i)=>e.n?null:{l:e.k,was:extraAmt(rc,i,water,ex[i]),now:extraAmt(rc,i,a.next.water,a.next.ex[i])}).filter(Boolean)],a.good?'':unxHTML(applied))+(a.good?'':(a.out.length&&a.out.some(o=>!/^(More|Less) coffee$|^(Less sweet|Sweeter|Softer)$/.test(o.k))?`<div class="adv tips">${a.out.filter(o=>!/^(More|Less) coffee$|^(Less sweet|Sweeter|Softer)$/.test(o.k)).map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`:''))}`;
-      lastMix=a;const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked}};
-    tasteUI(q('#tq'),taste,()=>madv(),mixSL(rc));madv();
+      lastMix=a;if(!mT)q('#adv').innerHTML='';const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked}};
+    let mT=false;tasteUI(q('#tq'),taste,()=>{mT=true;madv()},mixSL(rc));madv();
     const mixNote=()=>{const SLm=mixSL(rc);return rc.short+' coffee ('+rc.title+'). '+Object.keys(SLm).map(k=>SLm[k].q.replace(/^How /,'').replace(/\?$/,'')+': '+SLm[k].l[taste[k]+2].toLowerCase()).join('; ')+'.'};
     q('#tolog').onclick=()=>{const a=lastMix,nx=applied&&a&&!a.good;if(nx){S.rs[key]={dose:a.next.dose,water:a.next.water,temp,grinder,roast,ex:a.next.ex,rev:rc.rev};saveLocal()}
       saveGuided({rated:true,taste:{strength:0,flavor:0,finish:0},mtaste:{...taste},ex:ex.slice(),next:a?{dose:a.next.dose,water:a.next.water,ex:a.next.ex}:null,useNext:nx},nx?'Brew saved. The recipe starts with the new amounts next time.':'')};
     q('#todraft').onclick=()=>{pendingDraft={...draftBase(),taste:{strength:0,flavor:0,finish:0},rated:false,note:mixNote()};location.hash='log'};
     sync();return}
-  const radv=()=>{q('#adv').innerHTML=advHTML(advise(cur(),taste),rc.method,1,unxHTML(applied),cur());
+  let rT=false;const radv=()=>{if(!rT){q('#adv').innerHTML='';return}q('#adv').innerHTML=advHTML(advise(cur(),taste),rc.method,1,unxHTML(applied),cur());
     const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked}};
-  tasteUI(q('#tq'),taste,()=>radv());radv();
+  tasteUI(q('#tq'),taste,()=>{rT=true;radv()});radv();
   q('#tolog').onclick=()=>{const a=advise(cur(),taste),nx=applied&&!a.good;
     if(nx){S.rs[key]={dose:a.next.dose,water,temp:a.next.temp!=null?a.next.temp:temp,grinder,roast,rev:rc.rev};saveLocal()}
     saveGuided({rated:true,taste:{...taste},next:a.next,advice:a.out,useNext:nx},nx?'Brew saved. Its suggestions will be used next time.':'')};
@@ -2019,10 +2025,10 @@ function renderLog(edit){
     const prev=S.brews.find(b=>b.method===method&&b.grinder&&b.grinder.toLowerCase()===v.grinder.toLowerCase()&&b.grind&&(!edit||b.id!==edit.id));
     q('#ghint').textContent=prev?`Last ${METHODS[method].name} on this grinder: ${prev.grind}${prev.stars?' ('+prev.stars+'/5)':''}`:'';
   }
-  function adv(){q('#adv').innerHTML=advHTML(advise(val(),d.taste),method,3,unxHTML(useNext),val());
+  function adv(){if(!tasted){q('#adv').innerHTML='';return}q('#adv').innerHTML=advHTML(advise(val(),d.taste),method,3,unxHTML(useNext),val());
     const u=q('#usenext');if(u)u.onchange=()=>{useNext=u.checked};
 }
-  tasteUI(q('#tq'),d.taste,()=>{q('#f-rated').checked=true;adv()});
+  let tasted=!!d.rated;tasteUI(q('#tq'),d.taste,()=>{q('#f-rated').checked=true;tasted=true;adv()});
   q('#mmore')&&(q('#mmore').onclick=()=>{app.querySelectorAll('#mseg .xm').forEach(b=>b.hidden=false);q('#mmore').remove()});
   app.querySelectorAll('#mseg button[data-m]').forEach(b=>b.onclick=()=>{method=b.dataset.m;app.querySelectorAll('#mseg button[data-m]').forEach(x=>x.classList.toggle('on',x===b));dial();touched?wheels():preset();roastUI();hints();adv()});
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
