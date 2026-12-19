@@ -25,6 +25,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | Save brew | Log, store, keep | The button that adds a brew to My Brews. |
 | Add a brew | Log a brew | Adding a brew by hand, without a guided recipe. |
 | Use next time | Apply, go-to | Start the next brew of this coffee from the suggested changes. |
+| Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
+| More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
 | How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
