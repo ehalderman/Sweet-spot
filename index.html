@@ -620,6 +620,11 @@ main#app:has(.intro){background:#1f4d3a}
 .ip b{font:900 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}.ip span{font-size:15px;line-height:1.4;color:#dfe8e2;margin-top:2px}
 .intro .ig{background:#cf5a12;border-color:#cf5a12;color:#fff;width:100%;min-height:54px;font-size:18px;margin-top:6px}
 .intro .in{font-size:14px;color:#cfdcd3;margin:0;text-align:center}.intro .lnk{color:#fff;font-size:14px}
+.intro.setup{padding:16px 0 20px}.setup .wrap{gap:14px}.setup h1{font-size:34px}.setup .il{font-size:16px}.setup h3{font:900 22px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 8px}.setup .gpick{margin-top:6px}
+.setup .seg{gap:7px}.setup .seg button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);min-height:38px;padding:0 12px;font-size:15px;font-weight:700}
+.setup .seg button.on{background:#cf5a12;border-color:#cf5a12;color:#fff}.setup .seg button.add{border-style:dashed;border-color:#f0a36f;color:#f0a36f}
+.setup .gpick input,.setup .madd input{background:#fff;color:#111;border-color:#fff}.setup .cbx{color:#111}
+.setup .ig{background:#fff;border-color:#fff;color:#1f4d3a}.setup .lnk{color:#fff}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -941,7 +946,7 @@ function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.tem
 /* ---------- storage ---------- */
 const LS='mygrind.v1';
 let S={brews:[],gear:[],catalog:[],rs:{},prof:{methods:[],grinders:[]}};
-try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',done:j.prof.done||0,extra:j.prof.extra||[],ts:j.prof.ts||0}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',roasts:j.prof.roasts||(j.prof.roast?[j.prof.roast]:[]),rvar:j.prof.rvar||0,done:j.prof.done||0,extra:j.prof.extra||[],ts:j.prof.ts||0}}catch(e){}
 const saveLocalOnly=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}}))}catch(e){}};
 const saveLocal=()=>{saveLocalOnly();sbQueue()};
 /* ---------- Sweet Spot backend (website only): accounts, sync, suggestions, anonymous usage ---------- */
@@ -1026,13 +1031,13 @@ async function addGear(kind,name,extra){
     gearCol().onSnapshot(s=>{
       const rows=s.docs.map(d=>({...d.data(),id:d.id}));
       if(!s.metadata.fromCache){const have=new Set(rows.map(r=>r.id));(async()=>{for(const g of lgear)if(!have.has(g.id)){try{await gearCol().doc(g.id).set(g)}catch(e){}}})();for(const g of lgear)if(!have.has(g.id))rows.push(g)}
-      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',done:pr.done||S.prof.done||0,extra:S.prof.extra||[],ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
+      const pr=rows.find(r=>r.id==='profile-settings');if(pr&&(pr.ts||0)>=(S.prof.ts||0))S.prof={methods:pr.methods||[],grinders:pr.grinders||[],roast:pr.roast||'',roasts:pr.roasts||(pr.roast?[pr.roast]:[]),rvar:pr.rvar||0,done:pr.done||S.prof.done||0,extra:S.prof.extra||[],ts:pr.ts||0};else if(!s.metadata.fromCache&&(S.prof.ts||0)>(pr?.ts||0))saveProf();
       if(rows.length||!s.metadata.fromCache){S.gear=rows;saveLocal()}
     },()=>{});
   }catch(e){}
 })();
 
-async function saveProf(){S.prof.ts=Date.now();saveLocal();if(DB&&UID){try{await gearCol().doc('profile-settings').set({id:'profile-settings',kind:'profile',methods:S.prof.methods.slice(),grinders:S.prof.grinders.slice(),roast:S.prof.roast||'',done:S.prof.done||0,ts:S.prof.ts})}catch(e){}}}
+async function saveProf(){S.prof.ts=Date.now();saveLocal();if(DB&&UID){try{await gearCol().doc('profile-settings').set({id:'profile-settings',kind:'profile',methods:S.prof.methods.slice(),grinders:S.prof.grinders.slice(),roast:S.prof.roast||'',roasts:S.prof.roasts||[],rvar:S.prof.rvar||0,done:S.prof.done||0,ts:S.prof.ts})}catch(e){}}}
 const myMethods=()=>S.prof.methods.filter(k=>METHODS[k]);
 const myGrinders=()=>S.prof.grinders.filter(Boolean);
 function defGrinder(fallback){const g=myGrinders();if(g.length===1)return g[0];
@@ -1481,6 +1486,11 @@ function addMethodUI(redraw){const b=app.querySelector('#pmadd');if(!b)return;b.
   const go=async()=>{const v=i.value.trim();if(!v)return;S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!');redraw()};
   w.querySelector('#pmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
 let wStep=0;
+const myRoasts=()=>(S.prof.roasts&&S.prof.roasts.length?S.prof.roasts:(S.prof.roast?[S.prof.roast]:[])).filter(k=>ROAST[k]);
+function roastPickHTML(){const rs=myRoasts(),v=!!S.prof.rvar;return `<div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${rs.includes(k)?'on':''}" aria-pressed="${rs.includes(k)}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="*" class="${v?'on':''}" aria-pressed="${v}">Varies a lot</button></div>`}
+function roastPickWire(redraw){app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{const k=b.dataset.r;let rs=myRoasts();
+  if(k==='*'){S.prof.rvar=S.prof.rvar?0:1;if(S.prof.rvar)rs=[]}else{S.prof.rvar=0;rs=rs.includes(k)?rs.filter(x=>x!==k):[...rs,k];rs=RKEYS.filter(x=>rs.includes(x))}
+  S.prof.roasts=rs;S.prof.roast=rs.length===1?rs[0]:(rs.length?rs[Math.floor((rs.length-1)/2)]:'');saveProf();redraw()})}
 const BEAN='<svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="4" stroke-linecap="round"/></g></svg>';
 function renderWelcome(){
   if(wStep===0){app.innerHTML=`<section class="intro"><div class="wrap">
@@ -1499,16 +1509,17 @@ function renderWelcome(){
     app.querySelector('#wskip0').onclick=()=>{S.prof.done=1;saveProf();track('setup_done',{skip:true,intro:true,m:0,g:0,x:0});location.hash='home';if(view==='welcome')route()};
     return}
   const draw=()=>{const mm=myMethods(),ro=S.prof.roast||'',ex=S.prof.extra||[];
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Quick setup</h1><button type="button" class="btn ghost sm" id="wskip">Skip</button></div><p class="hint" style="margin:4px 0 0">Your answers set up every recipe for you. You can change them later in Profile.</p></div></section>
-    <section class="band"><div class="wrap f welcome" style="display:grid;gap:14px">
+    app.innerHTML=`<section class="intro setup"><div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:center"><h1>Quick setup</h1><button type="button" class="lnk" id="wskip">Skip</button></div>
+    <p class="il">Tap all that apply. Your answers set up every recipe for you.</p>
      <div><h3>1. How do you brew?</h3><div class="seg" id="pm">${DEVICES.map(k=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(METHODS[k].name)}</button>`).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
      <div><h3>2. Which grinder?</h3>${grinderPickHTML()}</div>
-     <div><h3>3. Your usual roast?</h3><div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${ro===k?'on':''}" aria-pressed="${ro===k}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="" class="${ro?'':'on'}" aria-pressed="${!ro}">Not sure</button></div></div>
-     <button type="button" class="btn" id="wdone">Let's brew ›</button>
+     <div><h3>3. Which roasts do you drink?</h3>${roastPickHTML()}</div>
+     <button type="button" class="btn ig" id="wdone">Let's brew ›</button>
     </div></section>`;
     app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     addMethodUI(draw);grinderPickWire(draw);
-    app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{S.prof.roast=b.dataset.r;saveProf();draw()});
+    roastPickWire(draw);
     const fin=skip=>{S.prof.done=1;saveProf();track('setup_done',{skip,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});location.hash='home';if(view==='welcome')route()};
     app.querySelector('#wdone').onclick=()=>fin(false);app.querySelector('#wskip').onclick=()=>fin(true);
   };draw();
@@ -1666,12 +1677,12 @@ function renderProfile(){
      <div><h3>How I brew</h3>
       <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>k!=='other').map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}</div></div>
      <div><h3>My grinders</h3>${grinderPickHTML()}</div>
-     <div><h3>Usual roast</h3><div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${S.prof.roast===k?'on':''}" aria-pressed="${S.prof.roast===k}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="" class="${S.prof.roast?'':'on'}">Not sure</button></div></div>
+     <div><h3>Roasts I drink</h3>${roastPickHTML()}</div>
      <a class="acct" href="#account"><span><b>${SESS?'Account':'My data'}</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):S.brews.length+(S.brews.length===1?' brew':' brews')+' on this phone · sign in to back them up'):'Saved to your Claude account'}</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
     </div></section>`;
     app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     grinderPickWire(draw);
-    app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{S.prof.roast=b.dataset.r;saveProf();draw()});
+    roastPickWire(draw);
   };draw();
 }
 function renderRecipe(key){
