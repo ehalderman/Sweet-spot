@@ -1,10 +1,10 @@
 # Sweet Spot
 
-A mobile web app that helps coffee lovers dial in and get guided through their favourite recipes for every kind of coffee.
+A mobile web app that helps coffee lovers dial in and get guided through great recipes for every kind of coffee.
 
-- **My Brews**: log a coffee, grinder setting, recipe and taste, and get advice for next time.
+- **My Brews**: add a coffee, grinder setting, recipe and taste, and get advice for next time.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
-- **Profile**: your brew methods and grinders, so choices are pre-selected.
+- **Profile**: your methods, grinders and roasts, so choices are pre-selected.
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
@@ -15,3 +15,23 @@ Playwright scripts in `tests/` open the app at a 390×844 phone size and check t
 ## Grinder data
 
 Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-grinder charts. The sources are listed in `GSRC` in `index.html` and linked in the app.
+
+## Words we use
+
+Use these words in every screen, button and message, so the app says one thing one way.
+
+| Say | Not | Meaning |
+|---|---|---|
+| Save brew | Log, store, keep | The button that adds a brew to My Brews. |
+| Add a brew | Log a brew | Adding a brew by hand, without a guided recipe. |
+| Use next time | Apply, go-to | Start the next brew of this coffee from the suggested changes. |
+| Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
+| How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
+| method | device, brewer | V60, AeroPress, phin and so on. |
+| brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
+| recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
+| Backup & sync | My data, Account, Back up | The page with the account and the backup file. |
+| My methods, My grinders, My roasts | How I brew, Roasts I drink | Profile headings. |
+| Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
+
+There are no favourites: Brew again and Use next time cover repeating a brew.
