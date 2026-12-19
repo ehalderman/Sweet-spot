@@ -626,6 +626,13 @@ main#app:has(.intro){background:#1f4d3a}
 .setup .gpick input,.setup .madd input{background:#fff;color:#111;border-color:#fff}.setup .cbx{color:#111}
 .setup .ig{background:#fff;border-color:#fff;color:#1f4d3a}.setup .lnk{color:#fff}
 .setup .wfl{color:#fff}.setup .wfl input{background:#fff;color:#111;border-color:#fff}.wmsg{color:#ffd2b8!important}.wmsg:empty{display:none}
+.facts .ft{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.ft>div{border:2px solid #111;padding:8px 10px;display:grid;gap:2px;align-content:start}.ft span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.ft b{font:900 24px/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:normal}.ft i{font-style:normal;font-size:12.5px;line-height:1.3;color:#444}
+.btemp{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:2px}.btemp b{font:900 18px "Inter Tight",sans-serif;white-space:nowrap}
+.nextbox .nh{font:900 16px "Inter Tight",sans-serif;margin-bottom:2px}.nt{width:100%;border-collapse:collapse}.nt th{text-align:left;font-weight:700;font-size:14px;padding:2px 6px 2px 0;white-space:nowrap}
+.nt td{padding:2px 0}.nt .was,.nt .to{white-space:nowrap}.nt .was{text-decoration:line-through;opacity:.7;font-size:14px}.nt .to{padding:0 6px;opacity:.8}.nt .now{font:900 19px "Inter Tight",sans-serif;color:#ffb27a}
+.nt .sm td{white-space:normal;font-size:13px;opacity:.85;padding-top:4px}.nt .sm b{font-size:13px;font-family:inherit}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -1652,7 +1659,7 @@ function renderHome(){
     const bits=[o('dose',r1(v.dose)+' g'),o('water',Math.round(v.water)+' ml'),v.grind?o('grind','grind '+esc(v.grind)):'',v.temp!=null&&v.temp!==''?o('temp',esc(v.temp)+' °C'):''].filter(Boolean);
     const imp=Object.values(v.ch).some(Boolean);
     card=`<button type="button" class="again" id="again-h"><span class="al">Brew again${imp?' <i>· improved</i>':''}</span><span class="an">${esc(lb.coffee||(mm?mm.name:lb.method))}</span><span class="am">${esc([lb.roaster,mm?mm.name:lb.method,lb.grinder].filter(Boolean).join(' · '))}</span><span class="ad">${bits.join(' · ')}</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></button>`}
-  const st=!lb&&startHref();if(st){const mm=METHODS[st.m];card=`<a class="again start" id="start-h" href="${st.h}"><span class="al">Start here</span><span class="an">Your first ${esc(mm.name)}</span><span class="ad">A guided recipe, step by step</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
+  const st=!lb&&startHref();if(st){const mm=METHODS[st.m];card=`<a class="again start" id="start-h" href="${st.h}"><span class="al">Suggested for you</span><span class="an">${esc(mm.name)}</span><span class="ad">A guided recipe to start with, based on your setup</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
   app.innerHTML=`<section class="home${lb||st?' has-again':''}"><div class="top"><h1>What are<br>we brewing?</h1>${card}</div>
    <a class="hb g" href="#suggestions"><span class="tp"><span>01</span><span>${nr} recipes · ${DEVICES.length} methods</span></span><span class="bt"><span>Suggested<br>recipes</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>
    <a class="hb" href="#my-brews"><span class="tp"><span>02</span><span>${S.brews.length?S.brews.length+' saved':'Your journal'}</span></span><span class="bt"><span>My<br>Brews</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a></section>`;
@@ -1735,7 +1742,7 @@ function renderRecipe(key){
   <section class="band" style="padding-top:16px" id="setprep" ${ag?"hidden":""}><div class="wrap"><h3>Before you start</h3><ul class="prep" id="prep" style="margin-top:6px"></ul></div></section></div>
   <div id="p-brew" class="panel" hidden><section class="band"><div class="wrap">
    <div class="stage"><div class="anim" id="anim">${SVG[rc.method]()}</div>
-    <div><div class="clock" id="clk">0:00</div><div class="now" id="now">Ready when you are. Press Start as you begin to pour.</div><div class="target" id="tgt"></div>
+    <div><div class="btemp" id="btemp"></div><div class="clock" id="clk">0:00</div><div class="now" id="now">Ready when you are. Press Start as you begin to pour.</div><div class="target" id="tgt"></div>
      <div class="pbar"><i id="pb"></i></div><div class="next" id="nx" hidden></div>
      <div class="row" style="margin-top:16px"><button type="button" class="btn" id="go">Start brewing</button><button type="button" class="btn alt" id="rs" hidden>Reset</button><button type="button" class="btn ghost" id="sk" hidden aria-label="Next step">Next ›</button></div></div></div>
    <ol class="steps" id="steps" style="margin-top:16px"></ol>
@@ -1757,8 +1764,11 @@ function renderRecipe(key){
     if(from!=='d')q('#in-d').value=r1(dose);if(from!=='w')q('#in-w').value=Math.round(water);if(from!=='c')q('#in-c').value=r1(water/m.serving);
     q('#in-r').value=Math.round(water/dose*2)/2;q('#rt').textContent='1:'+r1(water/dose);
     const g=grinderBy(grinder),gs=startText(g,rc.method);
-    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<span><b>Water temp</b> ${rc.tempText?esc(rc.tempText):rc.cold?'cold':temp!=null?esc(temp)+' °C':'set by machine'}${ROAST[roast]&&temp!=null&&!rc.cold?` (${ROAST[roast].t[0]} to ${ROAST[roast].t[1]} for ${ROAST[roast].l})`:''}</span><span><b>Grind</b> ${ag&&ag.grind?`${esc(ag.grind)} on your ${esc(g?g.name:'grinder')} (${esc((rc.grind||m.grind).toLowerCase())})`:esc(rc.grind||m.grind)}${gs&&!ag?` (on your ${esc(g.name)}: ${esc(gs)} to start)`:''}</span>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ml, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}</span>`:''}`;
-    q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('')+`<li>${esc(rc.tempNote)}</li><li>${esc(rc.grindNote)}</li>`;
+    const TB=rc.tempText?esc(rc.tempText):rc.cold?'Cold':temp!=null?esc(temp)+'&nbsp;°C':'Machine',TS=ROAST[roast]&&temp!=null&&!rc.cold?`${ROAST[roast].t[0]}–${ROAST[roast].t[1]}&nbsp;°C for ${esc(ROAST[roast].l)}`:rc.cold?'Cold water from the tap or fridge':'',
+      GB=ag&&ag.grind?esc(ag.grind):gs?esc(gs.replace(/ \([^)]*\)/g,'')):esc(rc.grind||m.grind),GS=(ag&&ag.grind)||gs?`${esc(rc.grind||m.grind)}, on your ${esc(g?g.name:'grinder')}`:'Pick your grinder for an exact setting';
+    {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Water <b>${TB}</b></span><span>Grind <b>${GB}</b></span>`}
+    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Water</span><b>${TB}</b><i>${TS}</i></div><div><span>Grind</span><b>${GB}</b><i>${GS}</i></div></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ml, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}</span>`:''}`;
+    q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('');
     M=model(rc,dose,water);
     q('#steps').innerHTML=M.steps.map((s,i)=>`<li data-i="${i}"><span class="tm">${mmss(s.at)}</span><span>${fill(esc(s.text))}</span></li>`).join('')+`<li><span class="tm">${mmss(M.T)}</span><span>${fill(esc(rc.finish))}</span></li>`;
     if(ag&&q('#agl')){const ob=ag.b,g=grinderBy(grinder),was=(a,b,u)=>a!==b&&b!==''&&b!=null?` <small>was ${esc(b)}${u}</small>`:'';
@@ -1823,12 +1833,12 @@ function renderRecipe(key){
     q('#mixl').onclick=e=>{const li=e.target.closest('li');if(!li)return;li.classList.toggle('ok');li.querySelector('.mk').textContent=li.classList.contains('ok')?'✓':+li.dataset.i+1};
     q('#torate').onclick=()=>setStage('result');
     const madv=()=>{const a=mixAdvise(rc,taste,dose,water,ex);
-      q('#adv').innerHTML=`<div class="adv">${a.out.map((o,i)=>`<div class="${i===0&&!a.good?'first':''}"><b>${i===0&&!a.good?'Try first: ':''}${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>${a.good?'':`<div class="nextbox">Next time: <b>${r1(a.next.dose)} g</b> coffee · <b>${Math.round(a.next.water)} ml</b> water${(rc.extras||[]).map((e,i)=>e.n?'':` · ${esc(e.k.toLowerCase())} <b>${extraAmt(rc,i,a.next.water,a.next.ex[i])}</b>`).join('')}<button type="button" class="nb${applied?' on':''}" id="usenext">${applied?'✓ Set for next time':'Use next time'}</button></div>`}`;
+      q('#adv').innerHTML=`<div class="adv">${a.out.map((o,i)=>`<div class="${i===0&&!a.good?'first':''}"><b>${i===0&&!a.good?'Try first: ':''}${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>${a.good?'':nextHTML([{l:'Coffee',was:r1(dose)+' g',now:r1(a.next.dose)+' g'},{l:'Water',was:Math.round(water)+' ml',now:Math.round(a.next.water)+' ml'},...(rc.extras||[]).map((e,i)=>e.n?null:{l:e.k,was:extraAmt(rc,i,water,ex[i]),now:extraAmt(rc,i,a.next.water,a.next.ex[i])}).filter(Boolean)],`<button type="button" class="nb${applied?' on':''}" id="usenext">${applied?'✓ Set for next time':'Use next time'}</button>`)}`;
       const u=q('#usenext');if(u)u.onclick=()=>{if(applied)return;applied=true;S.rs[key]={dose:a.next.dose,water:a.next.water,temp,grinder,roast,ex:a.next.ex,rev:rc.rev};saveLocal();madv();toast('This recipe will start with these amounts next time.')}};
     tasteUI(q('#tq'),taste,()=>{applied=false;madv()},mixSL(rc));madv();
     q('#tolog').onclick=()=>{const SLm=mixSL(rc);pendingDraft={method:rc.method,dose,water,temp:temp??'',roast,grinder,grind:last?.grind||'',roaster:last?.roaster||'',coffee:last?.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false,note:rc.short+' coffee ('+rc.title+'). '+Object.keys(SLm).map(k=>SLm[k].q.replace(/^How /,'').replace(/\?$/,'')+': '+SLm[k].l[taste[k]+2].toLowerCase()).join('; ')+'.',rk:key};location.hash='log'};
     sync();return}
-  const radv=()=>{q('#adv').innerHTML=advHTML(advise(cur(),taste),rc.method,2,`<button type="button" class="nb${applied?' on':''}" id="usenext">${applied?'✓ Set for next time':'Use next time'}</button>`);
+  const radv=()=>{q('#adv').innerHTML=advHTML(advise(cur(),taste),rc.method,1,`<button type="button" class="nb${applied?' on':''}" id="usenext">${applied?'✓ Set for next time':'Use next time'}</button>`,cur());
     const u=q('#usenext');if(u)u.onclick=()=>{if(applied)return;const a=advise(cur(),taste);applied=true;const d0=dose,t0=temp;dose=a.next.dose;if(a.next.temp!=null)temp=a.next.temp;S.rs[key]={dose,water,temp,grinder,roast};saveLocal();dose=d0;temp=t0;radv();toast('This recipe will start with these settings next time.')}};
   tasteUI(q('#tq'),taste,()=>{applied=false;radv()});radv();
   q('#tolog').onclick=()=>{pendingDraft={method:rc.method,dose,water,temp:temp??'',roast,grinder,grind:last?.grind||'',roaster:last?.roaster||'',coffee:last?.coffee||'',taste:{...taste},rated:true,useNext:applied,note:'Brewed with the '+rc.title+' recipe.',rk:key};location.hash='log'};
@@ -1861,8 +1871,15 @@ function tasteUI(box,taste,onch,SL=window.SL_){
   box.innerHTML=Object.entries(SL).map(([k,s])=>`<div class="sl"><div class="h"><b><label for="sl-${k}">${esc(s.q)}</label></b><span id="lb-${k}"></span></div><input type="range" id="sl-${k}" min="-2" max="2" step="1" value="${+taste[k]||0}"><div class="ends"><span>${s.e[0]}</span><span>${s.e[1]}</span><span>${s.e[2]}</span></div></div>`).join('');
   Object.keys(SL).forEach(k=>{const el=box.querySelector('#sl-'+k),lb=box.querySelector('#lb-'+k);const up=()=>{lb.textContent=SL[k].l[+el.value+2];lb.className=+el.value===0?'ok':'bad'};up();el.oninput=()=>{taste[k]=+el.value;up();onch()}});
 }
-function advHTML(a,method,max=3,btn=''){
+function nextHTML(rows,btn){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));
+  return `<div class="nextbox"><div class="nh">Next time${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${btn}</div>`}
+function advHTML(a,method,max=3,btn='',cur=null){
   const n=a.next,m=METHODS[method]||METHODS.other;
+  if(!a.good){const rows=[{l:'Coffee',was:cur?r1(+cur.dose)+' g':null,now:r1(+n.dose)+' g'},{l:'Water',was:cur?Math.round(+cur.water)+' ml':null,now:Math.round(+n.water)+' ml'}];
+    if(n.grind||cur?.grind)rows.push({l:'Grind',was:cur&&cur.grind?String(cur.grind):null,now:String(n.grind||cur.grind)});
+    if(n.temp!=null&&n.temp!==''&&m.temp!=null)rows.push({l:'Water temp',was:cur&&cur.temp!=null&&cur.temp!==''?cur.temp+' °C':null,now:n.temp+' °C'});
+    if(cur&&!cur.grind&&!n.grind&&a.out.some(o=>/grind/i.test(o.k))){const gx=a.out.find(o=>/grind/i.test(o.k)).x;rows.push({l:'Grind',was:'',now:/finer/i.test(gx)?'a bit finer':/coarser/i.test(gx)?'a bit coarser':'adjust'})}
+    return `<div class="adv">${a.out.slice(0,max).map((o,i)=>`<div class="${i===0?'first':''}"><b>${i===0?'Try first: ':''}${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>${nextHTML(rows,btn)}`}
   return `<div class="adv">${a.out.slice(0,max).map((o,i)=>`<div class="${i===0&&!a.good?'first':''}"><b>${i===0&&!a.good?'Try first: ':''}${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>
   ${a.good?'':`<div class="nextbox">Next time: <b>${esc(n.dose)} g</b> coffee · <b>${esc(n.water)} ml</b> water${n.grind?` · grind <b>${esc(n.grind)}</b>`:''}${n.temp!=null&&m.temp!=null?` · <b>${esc(n.temp)} °C</b>`:''}${btn}</div>`}`;
 }
@@ -1929,7 +1946,7 @@ function renderLog(edit){
     const prev=S.brews.find(b=>b.method===method&&b.grinder&&b.grinder.toLowerCase()===v.grinder.toLowerCase()&&b.grind&&(!edit||b.id!==edit.id));
     q('#ghint').textContent=prev?`Last ${METHODS[method].name} on this grinder: ${prev.grind}${prev.stars?' ('+prev.stars+'/5)':''}`:'';
   }
-  function adv(){q('#adv').innerHTML=advHTML(advise(val(),d.taste),method,3,`<button type="button" class="nb${useNext?' on':''}" id="usenext">${useNext?'✓ Will be used next time':'Use next time'}</button>`);
+  function adv(){q('#adv').innerHTML=advHTML(advise(val(),d.taste),method,3,`<button type="button" class="nb${useNext?' on':''}" id="usenext">${useNext?'✓ Will be used next time':'Use next time'}</button>`,val());
     const u=q('#usenext');if(u)u.onclick=()=>{useNext=!useNext;adv()};
     q('#stl').textContent=stars?stars+' out of 5':'';app.querySelectorAll('#stars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=stars))}
   tasteUI(q('#tq'),d.taste,()=>{q('#f-rated').checked=true;adv()});
@@ -2019,7 +2036,7 @@ function renderBrew(b){
   <section class="band"><div class="wrap">
    <div class="dl"><div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Ratio</span><b>1:${esc(r1(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
-   <div class="sec taste">${b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(SL_).map(meter).join('')}</div>${advHTML(a,b.method,3,`<button type="button" class="nb${b.useNext?' on':''}" id="usenext">${b.useNext?'✓ Will be used next time':'Use next time'}</button>`)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
+   <div class="sec taste">${b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(SL_).map(meter).join('')}</div>${advHTML(a,b.method,3,`<button type="button" class="nb${b.useNext?' on':''}" id="usenext">${b.useNext?'✓ Will be used next time':'Use next time'}</button>`,b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
    <div class="row" style="margin-top:18px"><button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button><button class="btn alt" type="button" id="fav" aria-pressed="${!!b.fav}">${b.fav?'★ Favourite':'☆ Favourite'}</button><a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a><button class="btn ghost" type="button" id="del">Delete</button></div>
    <div id="cf"></div>
   </div></section>`;
