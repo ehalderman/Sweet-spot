@@ -589,7 +589,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .rgs{display:grid!important;grid-template-columns:1fr;gap:8px}
 .rg{display:grid!important;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-top:0}
 .rg select{width:100%}
-.again.start{text-decoration:none;color:inherit;display:block}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
+.again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
 .gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
 #pg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}
 .seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
@@ -633,6 +633,8 @@ main#app:has(.intro){background:#1f4d3a}
 .nextbox .nh{font:900 16px "Inter Tight",sans-serif;margin-bottom:2px}.nt{width:100%;border-collapse:collapse}.nt th{text-align:left;font-weight:700;font-size:14px;padding:2px 6px 2px 0;white-space:nowrap}
 .nt td{padding:2px 0}.nt .was,.nt .to{white-space:nowrap}.nt .was{text-decoration:line-through;opacity:.7;font-size:14px}.nt .to{padding:0 6px;opacity:.8}.nt .now{font:900 19px "Inter Tight",sans-serif;color:#ffb27a}
 .nt .sm td{white-space:normal;font-size:13px;opacity:.85;padding-top:4px}.nt .sm b{font-size:13px;font-family:inherit}
+header.top{padding-top:env(safe-area-inset-top)}body.wel header.top .wrap{visibility:hidden;height:8px;overflow:hidden}
+.has-again .top{flex:none}.home .hb{flex:1 1 auto}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="6" stroke-linecap="round"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -1441,7 +1443,7 @@ function paintPull(){
 }
 
 function route(){
-  stopTimer(true);flow=null;trailPush();
+  stopTimer(true);flow=null;trailPush();document.body.classList.remove('wel');
   const h=(location.hash||'#home').slice(1);
   const sec=/^(recipe-|suggestions|method-)/.test(h)?'s':/^(my-brews|log|brew-|edit-)/.test(h)?'m':/^(profile|account|stats|privacy)$/.test(h)?'p':'';
   document.body.classList.toggle('is-home',!sec);
@@ -1498,23 +1500,25 @@ function addMethodUI(redraw){const b=app.querySelector('#pmadd');if(!b)return;b.
   w.querySelector('#pmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
 let wStep=0;
 const myRoasts=()=>(S.prof.roasts&&S.prof.roasts.length?S.prof.roasts:(S.prof.roast?[S.prof.roast]:[])).filter(k=>ROAST[k]);
-function roastPickHTML(){const rs=myRoasts(),v=!!S.prof.rvar;return `<div class="seg" id="pr">${RKEYS.map(k=>`<button type="button" data-r="${k}" class="${rs.includes(k)?'on':''}" aria-pressed="${rs.includes(k)}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="*" class="${v?'on':''}" aria-pressed="${v}">Varies a lot</button></div>`}
+const ROAST_PICK=['light','medium','dark','omni','espresso'].filter(k=>ROAST[k]);
+function roastPickHTML(){const rs=myRoasts(),v=!!S.prof.rvar;return `<div class="seg" id="pr">${ROAST_PICK.map(k=>`<button type="button" data-r="${k}" class="${rs.includes(k)?'on':''}" aria-pressed="${rs.includes(k)}">${esc(ROAST[k].n)}</button>`).join('')}<button type="button" data-r="*" class="${v?'on':''}" aria-pressed="${v}">Varies a lot</button></div>`}
 function roastPickWire(redraw){app.querySelectorAll('#pr button').forEach(b=>b.onclick=()=>{const k=b.dataset.r;let rs=myRoasts();
   if(k==='*'){S.prof.rvar=S.prof.rvar?0:1;if(S.prof.rvar)rs=[]}else{S.prof.rvar=0;rs=rs.includes(k)?rs.filter(x=>x!==k):[...rs,k];rs=RKEYS.filter(x=>rs.includes(x))}
   S.prof.roasts=rs;S.prof.roast=rs.length===1?rs[0]:(rs.length?rs[Math.floor((rs.length-1)/2)]:'');saveProf();redraw()})}
 const BEAN='<svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><ellipse cx="22" cy="28" rx="19" ry="26" fill="#cf5a12"/><path d="M22 4 C12 16 32 38 22 52" fill="none" stroke="#1f4d3a" stroke-width="4" stroke-linecap="round"/></g></svg>';
 function renderWelcome(){
+  document.body.classList.add('wel');
   if(wStep===0){app.innerHTML=`<section class="intro"><div class="wrap">
     <div class="ib">${BEAN}</div>
     <h1>Welcome to<br>Sweet Spot</h1>
-    <p class="il">Find the sweet spot for every coffee you brew, and make each cup a little better than the last.</p>
+    <p class="il">Better coffee, cup after cup.</p>
     <ol class="ip">
-     <li><b>Brew with guidance</b><span>Step-by-step recipes with a timer, for V60, AeroPress, phin and more.</span></li>
-     <li><b>Remember what worked</b><span>Save your coffee, grind setting and recipe in seconds.</span></li>
-     <li><b>Get tips for the next cup</b><span>Say how it tasted and Sweet Spot tells you what to change.</span></li>
+     <li><b>Brew with guidance</b><span>Step-by-step recipes with a timer.</span></li>
+     <li><b>Remember what worked</b><span>Save every brew in seconds.</span></li>
+     <li><b>Improve the next cup</b><span>Say how it tasted, get a clear tip.</span></li>
     </ol>
     <button type="button" class="btn ig" id="wgo">Let's set you up ›</button>
-    <p class="in">Three quick questions, about 20 seconds. No account needed. <button type="button" class="lnk" id="wskip0">Skip for now</button></p>
+    <p class="in">3 quick questions. No account needed.<br><button type="button" class="lnk" id="wskip0">Skip for now</button></p>
    </div></section>`;
     app.querySelector('#wgo').onclick=()=>{wStep=1;renderWelcome();app.scrollTop=0};
     app.querySelector('#wskip0').onclick=()=>{S.prof.done=1;saveProf();track('setup_done',{skip:true,intro:true,m:0,g:0,x:0});location.hash='home';if(view==='welcome')route()};
@@ -1522,7 +1526,7 @@ function renderWelcome(){
   if(wStep===2){let up=true;const home=()=>{wStep=0;location.hash='home';if(view==='welcome')route()};
     const drawA=()=>{app.innerHTML=`<section class="intro setup"><div class="wrap">
      <div class="ib">${BEAN}</div><h1>Keep your brews safe</h1>
-     <p class="il">With a free account, your brews and settings are backed up and on all your phones and tablets. You can also do this later in Profile.</p>
+     <p class="il">Back up your brews and use them on any phone. Free and optional.</p>
      <form id="waf" class="af" action="#" method="post">
       <label class="fl wfl">Email<input id="wem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
       <label class="fl wfl">Password<input id="wpw" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="8" passwordrules="minlength: 8;" placeholder="8 characters or more"':''} required></label>
@@ -1543,8 +1547,7 @@ function renderWelcome(){
   const draw=()=>{const mm=myMethods(),ro=S.prof.roast||'',ex=S.prof.extra||[];
     app.innerHTML=`<section class="intro setup"><div class="wrap">
     <div class="row" style="justify-content:space-between;align-items:center"><h1>Quick setup</h1><button type="button" class="lnk" id="wskip">Skip</button></div>
-    <p class="il">Tap all that apply. Your answers set up every recipe for you.</p>
-     <div><h3>1. How do you brew?</h3><div class="seg" id="pm">${DEVICES.map(k=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(METHODS[k].name)}</button>`).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
+     <div><h3>1. What methods do you use?</h3><div class="seg" id="pm">${DEVICES.map(k=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(METHODS[k].name)}</button>`).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
      <div><h3>2. Which grinder?</h3>${grinderPickHTML()}</div>
      <div><h3>3. Which roasts do you drink?</h3>${roastPickHTML()}</div>
      <button type="button" class="btn ig" id="wdone">Let's brew ›</button>
@@ -1659,7 +1662,7 @@ function renderHome(){
     const bits=[o('dose',r1(v.dose)+' g'),o('water',Math.round(v.water)+' ml'),v.grind?o('grind','grind '+esc(v.grind)):'',v.temp!=null&&v.temp!==''?o('temp',esc(v.temp)+' °C'):''].filter(Boolean);
     const imp=Object.values(v.ch).some(Boolean);
     card=`<button type="button" class="again" id="again-h"><span class="al">Brew again${imp?' <i>· improved</i>':''}</span><span class="an">${esc(lb.coffee||(mm?mm.name:lb.method))}</span><span class="am">${esc([lb.roaster,mm?mm.name:lb.method,lb.grinder].filter(Boolean).join(' · '))}</span><span class="ad">${bits.join(' · ')}</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></button>`}
-  const st=!lb&&startHref();if(st){const mm=METHODS[st.m];card=`<a class="again start" id="start-h" href="${st.h}"><span class="al">Suggested for you</span><span class="an">${esc(mm.name)}</span><span class="ad">A guided recipe to start with, based on your setup</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
+  const st=!lb&&startHref();if(st){const mm=METHODS[st.m];card=`<a class="again start" id="start-h" href="${st.h}"><span class="al">Suggested for you</span><span class="an">${esc(mm.name)}</span><span class="ad">A guided recipe to get you started</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
   app.innerHTML=`<section class="home${lb||st?' has-again':''}"><div class="top"><h1>What are<br>we brewing?</h1>${card}</div>
    <a class="hb g" href="#suggestions"><span class="tp"><span>01</span><span>${nr} recipes · ${DEVICES.length} methods</span></span><span class="bt"><span>Suggested<br>recipes</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>
    <a class="hb" href="#my-brews"><span class="tp"><span>02</span><span>${S.brews.length?S.brews.length+' saved':'Your journal'}</span></span><span class="bt"><span>My<br>Brews</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a></section>`;
