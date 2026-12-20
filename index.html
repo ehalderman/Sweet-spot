@@ -1592,7 +1592,7 @@ function route(){
   if(h==='account'){view='account';return renderAccount()}
   if(h==='privacy'){view='privacy';return renderPrivacy()}
   if(h==='stats'){view='stats';return renderStats()}
-  if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
+  if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';track('recipe_view',{rk:h.slice(7)});return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
   if(h.startsWith('dial-')){const b=S.brews.find(x=>x.id===h.slice(5));view='dial';if(b)return renderDial(b);return renderMy()}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
   if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';return renderMethod(h.slice(7))}
@@ -1756,6 +1756,7 @@ async function renderStats(){
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const funnelHTML=f=>{f=f||[];const top=Math.max(1,f[0]?.n||0);return f.length?f.map((x,i)=>`<div class="sbar fun"><span>${esc(x.k)}${i?' <small>'+pct(x.n,f[i-1].n)+'</small>':''}</span><i style="width:${Math.round(x.n/top*100)}%"></i><b>${x.n}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
   const tasteHTML=t=>{t=t||{};const all=(t.good||0)+(t.off||0);return all?`<div class="kpis"><div><b>${pct(t.good||0,all)}</b><span>Just right (${t.good||0} of ${all} rated brews)</span></div><div><b>${t.after_off?pct(t.fixed||0,t.after_off):'–'}</b><span>Next brew was just right after one that wasn't (${t.fixed||0} of ${t.after_off||0})</span></div></div>`:'<p class="hint">No rated brews yet.</p>'};
+  const bysHTML=d=>{const V=d.recipe_view||{},B=d.bys||{},ks=Object.keys(V).sort((a,b)=>V[b]-V[a]);return ks.length?`<table class="stbl">${ks.map(k=>`<tr><td>${esc(rname(k))}</td><td>${B[k]||0} of ${V[k]}</td><td>${pct(B[k]||0,V[k])}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'};
   const guideHTML=d=>{const G=d.guide||{},ks=Object.keys(G);return ks.length?ks.map(k=>{const st=G[k],n=Math.max(...Object.keys(st).map(Number));return `<div class="gst"><b>${esc(rname(k))}</b><span class="hint">${(d.guide_open||{})[k]||0} opened · ${(d.guide_done||{})[k]||0} finished</span>${bars(Object.fromEntries(Array.from({length:n},(_,i)=>['Step '+(i+1),st[i+1]||0])),1)}</div>`}).join(''):'<p class="hint">No guide use yet.</p>'};
   box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl">${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div><p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
    <div class="kpis" style="margin-top:18px">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
@@ -1764,6 +1765,7 @@ async function renderStats(){
    <h3>Coming back</h3><p class="hint sx">The best sign the app is useful: people who return on another day.</p><div class="kpis">${[['Opened on 2+ days',d.returning?.days2??0],['Saved brews on 2+ days',d.returning?.brew2??0],['Used Brew again',d.returning?.again??0]].map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <h3>How the coffee tasted</h3><p class="hint sx">Rated brews that were just right, and how often the advice fixed a brew that wasn't.</p>${tasteHTML(d.taste)}
    <h3>Beginner's guides</h3><p class="hint sx">Phones that reached each step. Where the number falls, the step may be unclear.</p>${guideHTML(d)}
+   <h3>“Before you start” opened</h3><p class="hint sx">Per recipe: phones that unfolded it, out of phones that opened the recipe.</p>${bysHTML(d)}
    <h3>Phones per day</h3><p class="hint sx">Each bar is one day: how many different phones opened the app. Tap a bar for the date.</p><div class="spark">${days.map(x=>`<i title="${esc(x.d)}: ${x.devices}" style="height:${Math.max(4,Math.round(x.devices/mx*100))}%"></i>`).join('')||'<p class="hint">No visits yet.</p>'}</div>
    <h3>Recipes: started · finished</h3><p class="hint sx">Advanced recipes only (not the guides): times started and times the timer ran to the end.</p>${(d.recipes||[]).length?`<table class="stbl">${d.recipes.map(r=>`<tr><td>${esc(rname(r.k))}</td><td>${r.starts}</td><td>${r.done}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
    <h3>Saved brews by method</h3><p class="hint sx">All saved brews, guided or added by hand.</p>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
@@ -2598,6 +2600,7 @@ function renderBrew(b){
   else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
   history.replaceState(null,'',location.pathname+location.search+'#account')})();
 route();fbButton();betaWelcome();
+/* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
 track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }

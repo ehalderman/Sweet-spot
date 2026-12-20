@@ -44,6 +44,8 @@ begin
       'brew2', (select count(*) from (select device from ev where name='brew_saved' group by device having count(distinct ts::date) >= 2) s),
       'again', (select count(distinct device) from ev where name='brew_again')),
     'guide', coalesce((select jsonb_object_agg(rk, steps) from (select rk, jsonb_object_agg(i, d) steps from (select props->>'rk' rk, props->>'i' i, count(distinct device) d from ev where name='easy_step' group by 1,2) a group by rk) b), '{}'::jsonb),
+    'recipe_view', coalesce((select jsonb_object_agg(rk, d) from (select props->>'rk' rk, count(distinct device) d from ev where name='recipe_view' group by 1) a), '{}'::jsonb),
+    'bys', coalesce((select jsonb_object_agg(rk, d) from (select props->>'rk' rk, count(distinct device) d from ev where name='bys_open' group by 1) a), '{}'::jsonb),
     'guide_open', coalesce((select jsonb_object_agg(rk, d) from (select props->>'rk' rk, count(distinct device) d from ev where name='easy_open' group by 1) a), '{}'::jsonb),
     'guide_done', coalesce((select jsonb_object_agg(rk, d) from (select props->>'rk' rk, count(distinct device) d from ev where name='easy_done' group by 1) a), '{}'::jsonb),
     'taste', jsonb_build_object(
