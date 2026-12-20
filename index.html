@@ -2209,8 +2209,8 @@ function renderEspresso(key){
    <div class="scaler two"><div class="num wn"><span class="lb">Shot time</span><div class="wheel sm" id="wh-t"></div></div><div class="num wn"><span class="lb">Out on the scale</span><div class="wheel sm" id="wh-o"></div></div></div>
    <p class="hint" id="thint" style="margin:6px 0 10px"></p>
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Pull another shot ›</button><button type="button" class="btn ghost sm" id="tolog">Save brew</button><button type="button" class="lnk" id="todraft">Add a note first</button></div>
-    <p class="hint" style="margin-top:8px">Not now? Save brew, and pick up here another day. We remember where you were.</p></div>
+    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Save &amp; pull next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Save &amp; stop for now</button><button type="button" class="lnk" id="todraft">Add a note first</button></div>
+    <p class="hint" id="savehint" style="margin-top:8px">Both save this shot to My Brews. Stop for now and we pick up from here next time.</p></div>
   </div></section></div>
   <nav class="stages" aria-label="Shot stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{q('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage);if(n==='result')resWheels()};
@@ -2275,7 +2275,7 @@ function renderEspresso(key){
   const adv=()=>{if(!tasted){q('#adv').innerHTML='';return}const a=espAdvise(cur(),taste),n=a.next;
     q('#adv').innerHTML=a.good?`<div class="adv"><div class="first"><b>${esc(a.out[0].k)}</b><span>${esc(a.out[0].x)}</span></div></div>`:
       nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),unxHTML(applied))+`<div class="adv tips">${a.out.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
-    const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked}};
+    const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked};const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost sm';q('#tolog').innerHTML=sw?'Save, sweet spot found ›':'Save &amp; stop for now';q('#savehint').textContent=sw?'Saves this shot to My Brews, so next time starts from here.':'Both save this shot to My Brews. Stop for now and we pick up from here next time.'};
   tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
   async function save(go){
