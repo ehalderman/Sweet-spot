@@ -667,12 +667,12 @@ main#app:has(.intro){background:#1f4d3a}
 .welp .mbox{position:relative;background:#1f4d3a;color:#fff;border:0;max-width:420px;max-height:calc(100dvh - 28px);overflow:auto;display:grid;gap:16px;padding:22px 18px 18px}
 .welp .ib{display:flex;align-items:center;gap:10px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#cfdcd3}.welp .ib svg{width:26px;height:33px}
 .welp h2{font:900 34px/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0;color:#fff;padding-right:28px}.welp h2 i{font-style:normal;color:#f0a36f}
-.welp .il{font-size:16px;line-height:1.45;margin:0;color:#e8efe9}
+.welp .mbox p.il{font-size:17px;font-weight:600;line-height:1.45;margin:0;color:#e8efe9}
 .welp h3{font-size:19px!important}
 .welp .wx{position:absolute;top:8px;right:8px;width:40px;height:40px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .welp .wbt{display:grid;gap:10px;margin-top:4px}.welp .wbt .btn{min-height:52px;font-size:16px;margin:0}
 .welp .wbt .alt{background:transparent;color:#fff;border:2px solid #fff}.welp .wbt .btn:not(.alt){background:#cf5a12;border-color:#cf5a12;color:#fff}
-.welp .in{font-size:13px;color:#cfdcd3;margin:0;text-align:center}
+.welp .mbox p.in{font-size:12px;font-weight:500;color:#cfdcd3;margin:0;text-align:center}
 .welp .cbx{max-height:180px;overflow:auto}
 .setup .wfl{color:#fff}.setup .wfl input{background:#fff;color:#111;border-color:#fff}.wmsg{color:#ffd2b8!important}.wmsg:empty{display:none}
 .facts .ft{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
@@ -1668,10 +1668,10 @@ function showWelcome(force){
     o.innerHTML=`<div class="mbox setup"><button type="button" class="wx" id="wskip" aria-label="Skip for now">×</button>
      <div class="ib">${BEAN}<span>Welcome to Sweet Spot</span></div>
      <h2 id="welh">Let’s find <i>your</i> sweet spot</h2>
-     <p class="il">Tell us how you brew. We tailor the recipes and grind settings to your gear, and help you make your next cup better.</p>
+     <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
      <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
-     <div class="wbt"><button type="button" class="btn" id="wbrew">Brew now ›</button><button type="button" class="btn alt" id="wsave">Save to my profile</button></div>
+     <div class="wbt"><button type="button" class="btn" id="wsave">Save to my profile</button></div>
      <p class="in">You can change this any time in your profile.</p></div>`;
     o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     addMethodUI(draw);grinderPickWire(draw);
@@ -1680,7 +1680,7 @@ function showWelcome(force){
       track('setup_done',{skip:how==='skip',how,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});
       if(how==='brew'){const st=startHref();location.hash=st?st.h.slice(1):'suggestions'}
       else{if(how==='save')toast('Saved in your profile.');if(view==='home')route()}};
-    o.querySelector('#wsave').onclick=()=>fin('save');o.querySelector('#wbrew').onclick=()=>fin('brew');o.querySelector('#wskip').onclick=()=>fin('skip');
+    o.querySelector('#wsave').onclick=()=>fin('save');o.querySelector('#wskip').onclick=()=>fin('skip');
   };draw();
 }
 /* sign-in nudge (Erwin, 20 Dec): from the 3rd visit, once, if not signed in */
