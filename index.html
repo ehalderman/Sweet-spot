@@ -624,6 +624,21 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a,.hint a,.band p a{color:#cf5a12}.aswap{margin:0;font-size:15px}.aswap .lnk{padding:0;font-size:15px}
 #fbk{color:#fff;background:none;border:0;width:34px;height:56px;display:grid;place-items:center;opacity:.72;flex:none;margin-left:auto;padding:0}#fbk:hover{opacity:1}#fbk+a.prof{margin-left:0}body:not(.is-home) #fbk{margin-left:0}
 #fbk:disabled{opacity:.5}body.fbopen #fbk{opacity:.4}
+#fbk{background:#cf5a12;opacity:1;width:36px;height:36px;align-self:center;margin-right:4px}#fbk:hover{background:#b54d0f}
+/* beta welcome (Erwin, 20 Dec): once per phone, points at the feedback button */
+.beta{position:fixed;inset:0;top:var(--bt,56px);z-index:95;background:rgba(17,17,17,.55);display:flex;align-items:flex-start;justify-content:center;padding:22px 18px 24px;overflow:auto}
+.beta .bx{position:relative;background:#fff;border:2px solid #111;width:100%;max-width:380px;padding:22px 20px 20px}
+.beta .ar{position:fixed;width:0;height:0;border:12px solid transparent;border-bottom-color:#fff;border-top:0;transform:translateX(-50%)}
+.beta .tag{display:inline-block;background:#cf5a12;color:#fff;font:900 13px/1 "Inter Tight",sans-serif;letter-spacing:.12em;padding:6px 8px}
+.beta h2{font:900 30px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:12px 0 10px}
+.beta p{margin:0 0 10px;font-size:16px;line-height:1.45}
+.beta .fb{display:flex;gap:12px;align-items:center;background:#f3f6f4;border-left:5px solid #cf5a12;padding:12px;margin:14px 0}
+.beta .fb i{flex:none;width:36px;height:36px;background:#cf5a12;color:#fff;display:grid;place-items:center}
+.beta .fb span{font-size:15px;line-height:1.4}
+.beta .sig{font-weight:800;margin:4px 0 16px}
+.beta .btn{width:100%;min-height:52px;font-size:18px}
+body.betaon #fbk{box-shadow:0 0 0 3px #fff;animation:fbp 1.4s ease-in-out infinite}
+@keyframes fbp{50%{box-shadow:0 0 0 7px rgba(255,255,255,.3)}}
 .fbo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end}
 .fbs{background:#fff;width:100%;max-height:92dvh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;border-top:3px solid #111}
 .fbs textarea{width:100%;border:2px solid #111;padding:8px 10px;font-size:16px;border-radius:0}
@@ -1754,6 +1769,19 @@ let h2cP=null;const loadH2C=()=>h2cP||(h2cP=new Promise((ok,no)=>{if(window.html
 async function snap(){try{await loadH2C();const c=await html2canvas(document.body,{scale:Math.min(2,devicePixelRatio||1),width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,scrollX:0,scrollY:0,logging:false,backgroundColor:'#ffffff',ignoreElements:el=>el.id==='fbk'||el.id==='toast'});
   const w=Math.min(c.width,780),k=w/c.width,o=document.createElement('canvas');o.width=w;o.height=Math.round(c.height*k);o.getContext('2d').drawImage(c,0,0,o.width,o.height);let d=o.toDataURL('image/jpeg',0.6);if(d.length>880000)d=o.toDataURL('image/jpeg',0.35);return d}catch(e){return null}}
 function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.title='Feedback';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';b.setAttribute('aria-label','Send feedback');const pr=document.getElementById('nav-p');pr.before(b);b.onclick=openFeedback}
+function betaWelcome(){const force=/[?&]beta\b/.test(location.search);
+  if(!force&&(!SB_ON||navigator.webdriver))return;try{if(!force&&localStorage.getItem('ss.beta'))return}catch(e){}
+  const fb=document.getElementById('fbk');if(!fb)return;
+  const ico=fb.querySelector('svg').outerHTML;
+  const o=document.createElement('div');o.className='beta';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','beta-h');
+  o.innerHTML=`<i class="ar" aria-hidden="true"></i><div class="bx"><span class="tag">BETA</span><h2 id="beta-h">Thanks for testing Sweet Spot!</h2>
+   <p>This is an early version, so some things may be rough or change. What you tell me shapes what comes next.</p>
+   <div class="fb"><i aria-hidden="true">${ico}</i><span>Spot a bug or have an idea? Tap the <b>orange button</b> at the top, any time. It sends a screenshot of where you are, so a few words is enough.</span></div>
+   <p class="sig">Erwin</p><button type="button" class="btn" id="beta-ok">Let’s brew ›</button></div>`;
+  document.body.append(o);document.body.classList.add('betaon');
+  const place=()=>{const r=fb.getBoundingClientRect(),a=o.querySelector('.ar');o.style.setProperty('--bt',document.querySelector('header.top').getBoundingClientRect().bottom+'px');a.style.left=(r.left+r.width/2)+'px';a.style.top=(o.querySelector('.bx').getBoundingClientRect().top-11)+'px'};place();addEventListener('resize',place);
+  const close=()=>{try{localStorage.setItem('ss.beta','1')}catch(e){}o.remove();document.body.classList.remove('betaon');removeEventListener('resize',place);track('beta_seen')};
+  o.querySelector('#beta-ok').onclick=close;o.onclick=e=>{if(e.target===o)close()}}
 async function openFeedback(){const b=document.getElementById('fbk');b.disabled=true;const page=pageInfo(),shot=await snap();b.disabled=false;
   const ov=document.createElement('div');ov.className='fbo';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Send feedback');
   ov.innerHTML=`<form class="fbs" id="fbf"><div class="row" style="justify-content:space-between;align-items:center"><h2>Feedback</h2><button type="button" class="btn ghost sm" id="fbx">Close</button></div>
@@ -2546,7 +2574,7 @@ function renderBrew(b){
     setTimeout(()=>toast(acctMode==='newpw'?'Choose a new password.':'Email confirmed. You are signed in.'),300)}
   else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
   history.replaceState(null,'',location.pathname+location.search+'#account')})();
-route();fbButton();
+route();fbButton();betaWelcome();
 track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
