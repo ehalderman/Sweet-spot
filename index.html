@@ -674,7 +674,9 @@ header.top{padding-top:env(safe-area-inset-top)}
 .toast,body:has(.stages) .toast{top:calc(env(safe-area-inset-top) + 56px);bottom:auto;left:0;right:0;transform:none;max-width:none;justify-content:center;padding:10px 16px;font-size:14px;background:#cf5a12;color:#fff}.toast button{color:#fff;text-decoration:underline}
 .seg .brk{display:none}.setup .seg .brk{display:block;flex-basis:100%;height:0;margin-top:-6px}.setup h3 small{font:600 14px Inter,sans-serif;color:#cfdcd3;letter-spacing:0}
 .af.wq{display:grid;gap:8px;margin-top:10px}.af.wq input{min-height:44px;border:0;padding:0 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.setup .wmsg{color:#ffd2b8;margin:6px 0 0}
-.scaler.two{grid-template-columns:1fr 1fr}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.scaler.two{grid-template-columns:1fr 1fr}
+/* ratio + reset beside the wheels (Erwin, 20 Dec): ratio is shown, not set */
+.sclr{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}.sclr .scaler:not(.two){grid-template-columns:1fr 1fr}.sclr .scaler:not(.two)>.num:nth-child(3){grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:6px 8px}.sclr .scaler:not(.two)>.num:nth-child(3) label{flex:1;margin:0}.sclr .scaler:not(.two)>.num:nth-child(3) .in{width:56px}.sclr .scaler:not(.two)>.num:nth-child(3) .st{margin:0;display:flex;gap:6px}.sclr .scaler{flex:1;min-width:0}.rside{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid #111;padding:6px 4px}.rside .lb{font-size:13px;color:var(--mut);font-weight:600}.rside b{font:900 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}.rside .btn{min-height:34px;padding:0 10px;font-size:14px}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .wheel.sm{height:90px;margin-top:2px;background:var(--card)}.wheel.sm .wsp{height:30px}.wheel.sm .wsel{top:30px;height:30px}.wheel.sm .wi{height:30px;line-height:30px}.wheel.sm .wi.on{line-height:30px}
 #setfull .rgs{gap:6px}#setfull .rg select,#setfull .rcf input{min-height:40px}#setfull .ft b{font-size:22px}#setfull .ft b.sm{font-size:17px;line-height:1.15}
 header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}header.top nav.tabs{flex:none}a.prof{width:38px}
@@ -1064,7 +1066,7 @@ function unlockMethod(text){const k=Object.keys(UNLOCK).find(k=>UNLOCK[k].test(S
   if(!S.prof.methods.includes(k)){S.prof.methods=[...S.prof.methods,k];S.prof.ts=Date.now();saveProf()}track('unlock_'+k);return k}
 
 /* ---------- roast levels ---------- */
-const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:97},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:87}};
+const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:99},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:88}};
 const RORD=Object.keys(ROAST),RKEYS=['light','medium','dark','omni','espresso'].filter(k=>ROAST[k]).concat(RORD.filter(k=>!['light','medium','dark','omni','espresso'].includes(k)));
 // how each roaster usually roasts (our estimate; one level = their default, several = sold in each)
 const RSTYLE={'Friedhats':['light','espresso'],'Manhattan Coffee Roasters':['omni'],'Bocca':['medium','espresso'],'Lot61':['medium'],'Rum Baba':['omni'],'White Label Coffee':['light','espresso'],'DAK Coffee Roasters':['light','espresso'],'Badeta Coffee Roasters':['light'],'Giraffe Coffee Roasters':['medium'],'Keen Coffee':['light','espresso'],'Screaming Beans':['medium'],'Espressofabriek':['espresso'],'Schot Coffee Roasters':['omni'],'Monks Coffee Roasters':['medium'],'Single Estate Coffee Roasters':['medium'],'30ml Coffee Roasters':['espresso'],'Ripsnorter':['omni'],'TUKA Coffee Roasters':['medium'],'Mellow Coffee Roasters':['light'],'Morning Glory Coffee Roasters':['omni'],'Kolibri Coffee Roasters':['omni'],'Koffiestation':['omni'],'Roast Factory':['medium'],'A Matter of Concrete':['omni'],'Stooker Specialty Coffee':['medium'],'TAS Specialty Coffee':['medium']};
@@ -1082,7 +1084,7 @@ function roastInfo(roaster,coffee,note){
   const pick=(mine&&mine.roast)||(g&&g.roast)||'';
   return{opts:opts||[],def:pick||(opts&&opts[0])||'',mine:!!pick,guess};
 }
-function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.temp==null)return null;const r=ROAST[roast];if(!r)return m.temp;return r.d}
+function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.temp==null)return null;const r=ROAST[roast];if(!r)return m.temp;return roast==='light'?Math.max(r.t[0],Math.min(r.t[1],m.temp)):r.d} // light: as hot as the method allows (Hoffmann; Erwin kept this 20 Dec)
 
 /* ---------- storage ---------- */
 const LS='mygrind.v1';
@@ -1998,12 +2000,12 @@ function renderRecipe(key){
    <h1>${esc(rc.title)}</h1><p class="by${ag||br?' ag':''}">${br?'For your '+esc(RECIPES[br.key].title):ag?'Brewing again: '+esc([ag.b.coffee,ag.b.roaster].filter(Boolean).join(', ')||'your last brew'):esc(rc.by)}</p></div></section>
   <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn" id="agstart">Start brewing ›</button><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
    ${rc.base?'<div class="need" id="need"></div>':''}
-   <div class="scaler${BATCH.includes(rc.method)?'':' two'}">
+   <div class="sclr"><div class="scaler${BATCH.includes(rc.method)?'':' two'}">
     <div class="num wn"><span class="lb">Coffee</span><div class="wheel sm" id="wh-d"></div><input id="in-d" type="hidden"></div>
     <div class="num wn"><span class="lb">Water</span><div class="wheel sm" id="wh-w"></div><input id="in-w" type="hidden"></div>
     <div class="num"${BATCH.includes(rc.method)?'':' hidden'}><label for="in-c">Cups (${m.serving} ml)</label><div class="in"><input id="in-c" type="number" inputmode="decimal" step="0.5" min="0.5"></div><div class="st"><button type="button" data-k="c" data-v="-0.5" aria-label="Fewer cups">−</button><button type="button" data-k="c" data-v="0.5" aria-label="More cups">+</button></div></div>
    </div>
-   <div class="ratio"><label for="in-r">Ratio</label><input id="in-r" type="range" min="${Math.max(1,Math.round(rc.water/rc.dose*0.6*2)/2)}" max="${Math.round(rc.water/rc.dose*1.5*2)/2}" step="0.5"><b id="rt"></b><button type="button" class="btn ghost sm" id="reset" style="color:var(--onbean);border-color:rgba(255,255,255,.3)">Reset</button></div>
+   <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
    <div class="rgs"><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label></div>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
@@ -2225,8 +2227,8 @@ function renderEspresso(key){
   app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap"><h1>${esc(rc.title)}</h1><p class="by${br?' ag':''}">${br?'For your '+esc(MK.title):esc(rc.by)}</p></div></section>
   <div id="p-setup" class="panel"><section class="band rhead" style="padding-top:4px" id="setfull"><div class="wrap">
    <div class="esdial" id="esdial" hidden></div>
-   <div class="scaler two"><div class="num wn"><span class="lb">Dose in</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">Yield out</span><div class="wheel sm" id="wh-y"></div></div></div>
-   <div class="ratio"><label for="in-r">Ratio</label><input id="in-r" type="range" min="1" max="4" step="0.25"><b id="rt"></b><button type="button" class="btn ghost sm" id="reset">Reset</button></div>
+   <div class="sclr"><div class="scaler two"><div class="num wn"><span class="lb">Dose in</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">Yield out</span><div class="wheel sm" id="wh-y"></div></div></div>
+   <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
    <div class="rgs"><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label></div>
    <p class="eswarn" id="eswarn" hidden></p>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
