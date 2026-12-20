@@ -486,6 +486,11 @@ body:has(.stages){padding-bottom:64px}body:has(.stages) .toast{bottom:76px}
 .dl div{border-radius:0;background:#fff;border-top:2px solid #111;padding:8px 0}.dl b{font:900 22px "Inter Tight",sans-serif;letter-spacing:-.03em}
 .empty{border-radius:0;border:2px solid #111;background:#fff}
 .toast{border-radius:0}.confirm{border-radius:0}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(17,17,17,.5);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal .mbox{background:#fff;border:2px solid #111;padding:20px;width:100%;max-width:340px}
+.modal .mbox p{margin:0 0 4px;font-weight:800;font-size:20px}
+.modal .mbox small{display:block;color:var(--mut);margin-bottom:14px}
+.modal .row{gap:10px}.modal .row .btn{flex:1}
 .meter .tr{border-radius:0}
 /* home */
 .home{min-height:auto;display:flex;flex-direction:column;align-items:stretch;padding:0!important;background:#fff;color:#111}
@@ -1915,6 +1920,11 @@ function applyLogo(k){
   if(mf&&!window.claude){const w=/w$/.test(k);try{const j={name:'Sweet Spot',short_name:'Sweet Spot',description:'Dial in and get guided through great coffee recipes.',start_url:new URL('./',location.href).href,scope:new URL('./',location.href).href,display:'standalone',background_color:w?'#ffffff':'#1f4d3a',theme_color:'#1f4d3a',icons:[{src:u(192),sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:u(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};mf.href=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/manifest+json'}))}catch(e){}}
 }
 function setLogo(k){try{localStorage.setItem('ss.logo',k)}catch(e){}S.prof.logo=k;saveProf();applyLogo(k);track('logo_'+k)}
+function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="mbox"><p>${esc(q)}</p>${sub?`<small>${esc(sub)}</small>`:''}<div class="row"><button class="btn alt" type="button" data-a="0">${esc(no)}</button><button class="btn" type="button" data-a="1">${esc(yes)}</button></div></div>`;
+  const done=v=>{m.remove();document.removeEventListener('keydown',key);res(v)};const key=e=>{if(e.key==='Escape')done(false)};
+  m.addEventListener('click',e=>{if(e.target===m)return done(false);const b=e.target.closest('button[data-a]');if(b)done(b.dataset.a==='1')});
+  document.addEventListener('keydown',key);document.body.appendChild(m);m.querySelector('[data-a="0"]').focus()})}
 function renderProfile(){
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
@@ -2508,14 +2518,13 @@ function renderBrew(b){
    <div class="sec taste">${mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,unxHTML(!!b.useNext),b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
    <div class="row" style="margin-top:18px"><button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button><a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a><button class="btn ghost" type="button" id="del">Delete</button></div>
    ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Sweet spot found':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`:''}
-   <div id="cf"></div>
+
   </div></section>`;
   $('#usenext')&&($('#usenext').onchange=async e=>{await putBrew({...b,useNext:e.target.checked});renderBrew(S.brews.find(x=>x.id===b.id))});
   $('#again').onclick=()=>brewAgain(b);
 
-  $('#del').onclick=()=>{$('#cf').innerHTML=`<div class="confirm"><p>Delete this brew?</p><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="dy">Delete</button><button class="btn alt sm" type="button" id="dn">Keep it</button></div></div>`;
-    $('#dn').onclick=()=>$('#cf').innerHTML='';
-    $('#dy').onclick=async()=>{const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})}};
+  $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it'))return;
+    const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
 /* swipe in from the left edge to go back */
