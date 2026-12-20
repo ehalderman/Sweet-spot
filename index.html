@@ -1064,7 +1064,7 @@ function unlockMethod(text){const k=Object.keys(UNLOCK).find(k=>UNLOCK[k].test(S
   if(!S.prof.methods.includes(k)){S.prof.methods=[...S.prof.methods,k];S.prof.ts=Date.now();saveProf()}track('unlock_'+k);return k}
 
 /* ---------- roast levels ---------- */
-const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:99},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:88}};
+const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:97},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:87}};
 const RORD=Object.keys(ROAST),RKEYS=['light','medium','dark','omni','espresso'].filter(k=>ROAST[k]).concat(RORD.filter(k=>!['light','medium','dark','omni','espresso'].includes(k)));
 // how each roaster usually roasts (our estimate; one level = their default, several = sold in each)
 const RSTYLE={'Friedhats':['light','espresso'],'Manhattan Coffee Roasters':['omni'],'Bocca':['medium','espresso'],'Lot61':['medium'],'Rum Baba':['omni'],'White Label Coffee':['light','espresso'],'DAK Coffee Roasters':['light','espresso'],'Badeta Coffee Roasters':['light'],'Giraffe Coffee Roasters':['medium'],'Keen Coffee':['light','espresso'],'Screaming Beans':['medium'],'Espressofabriek':['espresso'],'Schot Coffee Roasters':['omni'],'Monks Coffee Roasters':['medium'],'Single Estate Coffee Roasters':['medium'],'30ml Coffee Roasters':['espresso'],'Ripsnorter':['omni'],'TUKA Coffee Roasters':['medium'],'Mellow Coffee Roasters':['light'],'Morning Glory Coffee Roasters':['omni'],'Kolibri Coffee Roasters':['omni'],'Koffiestation':['omni'],'Roast Factory':['medium'],'A Matter of Concrete':['omni'],'Stooker Specialty Coffee':['medium'],'TAS Specialty Coffee':['medium']};
@@ -1082,7 +1082,7 @@ function roastInfo(roaster,coffee,note){
   const pick=(mine&&mine.roast)||(g&&g.roast)||'';
   return{opts:opts||[],def:pick||(opts&&opts[0])||'',mine:!!pick,guess};
 }
-function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.temp==null)return null;const r=ROAST[roast];if(!r)return m.temp;return roast==='light'?Math.max(r.t[0],Math.min(r.t[1],m.temp)):r.d}
+function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.temp==null)return null;const r=ROAST[roast];if(!r)return m.temp;return r.d}
 
 /* ---------- storage ---------- */
 const LS='mygrind.v1';
@@ -2039,8 +2039,10 @@ function renderRecipe(key){
     const g=grinderBy(grinder),gs=startText(g,rc.method);
     const TB=rc.tempText?esc(rc.tempText):rc.cold?'Cold':temp!=null?esc(temp)+'&nbsp;°C':'Set by machine',TS=ROAST[roast]&&temp!=null&&!rc.cold?`${ROAST[roast].t[0]}–${ROAST[roast].t[1]}&nbsp;°C for ${esc(ROAST[roast].l)}`:rc.cold?'Cold water from the tap or fridge':'',
       GB=ag&&ag.grind?esc(ag.grind):gs?esc(gs.replace(/ \([^)]*\)/g,'')):esc(rc.grind||m.grind),GS=(ag&&ag.grind)||gs?`${esc(rc.grind||m.grind)}, on your ${esc(g?g.name:'grinder')}`:'Pick your grinder for an exact setting';
+    // No roast picked: show the whole range on the Setup tile (Erwin, 20 Dec); the brew screen keeps one number.
+    const anyR=!ROAST[roast]&&!rc.tempText&&!rc.cold&&temp!=null&&m.temp!=null,TBf=anyR?'84–100&nbsp;°C':TB,TSf=anyR?'Depends on the roast. Pick yours above.':TS;
     {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Temp <b>${TB}</b></span><span>Grind <b>${myGrind?esc(myGrind):GB}</b></span>`}
-    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TB.length>10?' class="sm"':''}>${TB}</b><i>${TS}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ml, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}</span>`:''}`;
+    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ml, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}</span>`:''}`;
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('');
     if(rc.base){const B=RECIPES[rc.base],ing=[...(rc.extras||[]).map((e,k)=>[e.k,e.n?extraAmt(rc,k,water,ex[k]).split(' ')[0]:extraAmt(rc,k,water,ex[k])]),...(rc.add?[[rc.add.k,Math.round(water*rc.add.f/5)*5+(rc.add.k.includes('ce')?' g':' ml')]]:[])];
       q('#need').innerHTML=`<div class="cups"><span>How many cups?</span><div class="st"><button type="button" data-c="-1" aria-label="Fewer cups"${cups<=1?' disabled':''}>−</button><b>${cups}</b><button type="button" data-c="1" aria-label="More cups"${cups>=6?' disabled':''}>+</button></div></div>
