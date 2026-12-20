@@ -1872,9 +1872,13 @@ function renderEasy(key){
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(raf);try{wl?.release()}catch(e){}};
   const tasteOf=k=>({strength:k==='weak'?-1:0,flavor:k==='bitter'?1:0,finish:0});
   const advOf=k=>advise({method:rc.method,cold:false,dose,water,temp:m.temp,roast:'',grind:'',grinder:gname||''},tasteOf(k));
-  const tipOf=k=>{if(k==='good')return 'Great. We’ll start from the same recipe next time.';const a=advOf(k),d=r1(a.next.dose),dd=Math.abs(d-dose);
-    const amt=dd?`use ${d} g of coffee next time (${dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd)} ${d>dose?'more':'less'})`:'';
-    return k==='weak'?'A bit weak? '+(amt?amt[0].toUpperCase()+amt.slice(1)+'.':'Grind a little finer next time.'):'Too bitter? Grind a little coarser next time'+(amt?', and '+amt:'')+'.'};
+  // Beginners change the amount of coffee first (easier than the grind): about 8% per brew, at least 1 g. Grind is the second tip.
+  const step=Math.max(1,Math.round(dose*0.08*2)/2);
+  const nextDose=k=>k==='weak'?r1(dose+step):k==='bitter'?r1(Math.max(1,dose-step)):dose;
+  const howMuch=dd=>dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd);
+  const tipOf=k=>{if(k==='good')return 'Great. We’ll start from the same recipe next time.';const d=nextDose(k),dd=Math.abs(d-dose);
+    return k==='weak'?`A bit weak? Use ${d} g of coffee next time (${howMuch(dd)} more). Still weak after that? Grind a little finer.`
+      :`Too bitter? Use ${d} g of coffee next time (${howMuch(dd)} less). Still bitter after that? Grind a little coarser.`};
   function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
      <div class="ezf">${[['weak','💧','Too weak'],['good','👌','Just right'],['bitter','😖','Too bitter']].map(([k,e,l])=>`<button type="button" data-k="${k}" class="${pick===k?'on '+k:''}"><em>${e}</em>${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
@@ -1882,7 +1886,7 @@ function renderEasy(key){
     box.querySelectorAll('.ezf button').forEach(b=>b.onclick=()=>{pick=b.dataset.k;result()});
     q('#ez-rb').onclick=()=>{stage='brew';const L=list();i=L.length-1;running=false;left=0;brew()};
     q('#ez-sv').onclick=async()=>{if(!pick)return;
-      const taste=tasteOf(pick),a=advOf(pick),ndose=r1(a.next.dose);
+      const taste=tasteOf(pick),a=advOf(pick),ndose=nextDose(pick);a.next={...a.next,dose:ndose,temp:m.temp??null,grind:''};if(pick!=='good')a.out=[{k:pick==='weak'?'More coffee':'Less coffee',x:tipOf(pick)}];
       easySet(key,{dose:ndose,water});
       const b={method:rc.method,dose,water,temp:m.temp??'',roast:'',grinder:gname||'',grind:'',coffee:'',roaster:'',rk:key,easy:true,id:uid(),ts:Date.now(),notes:'',stars:0,rated:true,taste,next:a.next,advice:a.out,useNext:pick!=='good'};
       await putBrew(b);track('brew_saved',{m:b.method,g:b.grinder,rated:true,rk:key,src:'easy'});location.hash='brew-'+b.id;toast('Brew saved.')}}
@@ -2489,7 +2493,7 @@ function renderBrew(b){
   const m=METHODS[b.method]||METHODS.other;
   const mrc=b.mtaste&&RECIPES[b.rk]?.mix?RECIPES[b.rk]:null,mSL=mrc?mixSL(mrc):null;
   const mex=mrc?(mrc.extras||[]).map((e,i)=>+(b.ex||[])[i]||1):null,ma=mrc?mixAdvise(mrc,b.mtaste,+b.dose,+b.water,mex):null;
-  const a=ma?{good:ma.good}:b.rated?advise(b,b.taste||{}):null;
+  const a=ma?{good:ma.good}:b.easy&&b.next&&b.rated?{out:b.advice||[],next:b.next,good:!(+b.taste?.strength||+b.taste?.flavor||+b.taste?.finish)}:b.rated?advise(b,b.taste||{}):null;
   const mixSec=()=>{const MXL={sweet:'Sweetness',coffee:'Coffee',tex:({foam:'Foam',cream:'Cream',coconut:'Coconut mix'})[mrc.tex]||'Texture'};const mm=k=>{const v=+(b.mtaste[k])||0;return `<div class="meter"><span><small>${MXL[k]}</small>${esc(mSL[k].l[v+2])}</span><span class="tr"><i style="left:${(v+2)*25}%"></i></span></div>`};
     const tips=ma.out.filter(o=>ma.good||!/^(More|Less) coffee$|^(Less sweet|Sweeter|Softer)$/.test(o.k));
     return `<div style="margin-top:8px">${Object.keys(mSL).map(mm).join('')}</div>${ma.good?'':nextHTML([{l:'Coffee',was:r1(+b.dose)+' g',now:r1(ma.next.dose)+' g'},{l:'Water',was:Math.round(+b.water)+' ml',now:Math.round(ma.next.water)+' ml'},...(mrc.extras||[]).map((e,i)=>e.n?null:{l:e.k,was:extraAmt(mrc,i,+b.water,mex[i]),now:extraAmt(mrc,i,ma.next.water,ma.next.ex[i])}).filter(Boolean)],unxHTML(!!b.useNext))}${tips.length?`<div class="adv${ma.good?'':' tips'}">${tips.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`:''}`};
