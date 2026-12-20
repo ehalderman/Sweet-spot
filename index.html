@@ -2529,10 +2529,14 @@ function renderBrew(b){
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
-/* swipe in from the left edge to go back */
-{let sx=null,sy=0;
- addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY},{passive:true});
- addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)history.length>1?history.back():(location.hash='home');sx=null},{passive:true});}
+/* swipe in from the left edge to go back.
+   Safari in a normal browser tab has its own back swipe; doing ours too went back two pages (Erwin, 20 Dec).
+   So ours only runs where the browser has none: added to the home screen, or inside Claude. */
+{let sx=null,sy=0,href='';
+ const iosTab=/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&window.top===window;
+ if(!iosTab){
+ addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY;href=location.href},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(location.href===href&&t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)history.length>1?history.back():(location.hash='home');sx=null},{passive:true});}}
 (function(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));
   if(p.get('access_token')){sessFrom({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),expires_at:+p.get('expires_at')||0});acctMode=p.get('type')==='recovery'?'newpw':'';
     sbFetch('/auth/v1/user').then(u=>{if(SESS&&u){SESS.email=u.email;SESS.uid=u.id;setSess(SESS)}syncNow();if(view==='account')renderAccount()}).catch(()=>{});
