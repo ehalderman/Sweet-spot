@@ -2240,8 +2240,8 @@ function renderEspresso(key){
    <div class="scaler two"><div class="num wn"><span class="lb">Shot time</span><div class="wheel sm" id="wh-t"></div></div><div class="num wn"><span class="lb">Out on the scale</span><div class="wheel sm" id="wh-o"></div></div></div>
    <p class="hint" id="thint" style="margin:6px 0 10px"></p>
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Finish</button><button type="button" class="lnk" id="todraft">Add a note first</button></div>
-    <p class="hint" id="savehint" style="margin-top:8px">Both save this shot. Finish now and next time starts with these changes.</p></div>
+    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Finish</button></div>
+    <p class="hint" id="savehint" style="margin-top:6px">Both save this shot. Finish now and next time starts with these changes.</p></div>
   </div></section></div>
   <nav class="stages" aria-label="Shot stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{q('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage);if(n==='result')resWheels()};
@@ -2321,7 +2321,7 @@ function renderEspresso(key){
     location.hash='brew-'+b.id;toast(b.sweet?'Saved. Sweet spot found!':nx?'Saved. Next time starts with the changes.':'Shot saved.')}
   q('#again2').onclick=()=>save(true);
   q('#tolog').onclick=()=>save(false);
-  q('#todraft').onclick=()=>{pendingDraft={...cur(),...coffeeNow(),taste:{...taste},rated:tasted,useNext:applied};location.hash='log'};
+  // 'Add a note first' left out for now (Erwin, 20 Dec)
   sync();
 }
 function renderDial(b){
