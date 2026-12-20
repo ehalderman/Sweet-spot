@@ -965,10 +965,10 @@ const RECIPES={
   prep:['Warm the phin and your cup with hot water.','Add the coffee to the phin and shake it level.'],
   steps:[
    {at:0,end:10,type:'pour',to:0.15,text:'Bloom: pour {P15} of water over the coffee.'},
-   {at:10,end:40,type:'wait',text:'Cover with the lid and let it bloom for 30 seconds.'},
+   {at:10,end:40,type:'wait',text:'Cover with the lid and let it bloom.'},
    {at:40,end:50,type:'tamp',text:'Lift the lid and press the plate down gently to tighten the grounds.'},
    {at:50,end:60,type:'pour',to:0.5,text:'First stage: pour up to {P50}.'},
-   {at:60,end:120,type:'drip',text:'Let it drip for 1 minute.'},
+   {at:60,end:120,type:'drip',text:'Let it drip.'},
    {at:120,end:130,type:'pour',to:1,text:'Second stage: pour up to {W} and put the lid on.'},
    {at:130,end:330,type:'drip',text:'Let it drip through completely: drops, not a stream.'}],
   finish:'Done. Lift the phin off and enjoy it black, or over ice for cà phê đá.'},
@@ -1830,10 +1830,12 @@ function renderEasy(key){
   // Screens: all prep on one "Get ready" screen, then steps grouped until a screen lasts at least 40 s. A screen with only hands-on steps (stir, press...) has no timer.
   // Timed screens start by themselves; waits say how long. The finish line shows on the result.
   const TIMED=['wait','drain','drip','machine','brew','heat','cool','pour'],WAITS=['wait','drain','drip','machine','brew','heat','cool'];
-  const howLong=(st)=>{const d=st.end-st.at;if(!WAITS.includes(st.type)||d<25||/\d:\d\d|minute|second/.test(st.text))return st.text;const n=d>=60?Math.round(d/60):0;return st.text+(n?` About ${n===1?'a minute':n+' minutes'}.`:` About ${Math.round(d/5)*5} seconds.`)};
+  const howLong=(st,from)=>{const d=st.end-(from??st.at);if(!WAITS.includes(st.type)||d<25||/\d:\d\d|minute|second/.test(st.text))return st.text;const h=Math.round(d/30)/2,n=d%60===0||d>=90?h:0,ms=String(n).replace('.5','½');return st.text+(n?` About ${n===1?'a minute':ms+' minutes'}.`:` About ${Math.round(d/5)*5} seconds.`)};
   const list=()=>{const L=[];if((rc.prep||[]).length)L.push({prep:rc.prep.slice()});let g=null;
-    for(const st of M.steps){if(!g){g={lines:[],at:st.at,sec:0,timed:false};L.push(g)}g.lines.push({text:st.free?st.text:howLong(st),off:st.at-g.at});if(TIMED.includes(st.type)&&!st.free)g.timed=true;g.sec=st.end-g.at;if(g.sec>=40)g=null}
+    for(const st of M.steps){if(!g){g={lines:[],at:st.at,sec:0,timed:false};L.push(g)}g.lines.push({st,off:st.at-g.at});if(TIMED.includes(st.type)&&!st.free)g.timed=true;g.sec=st.end-g.at;if(g.sec>=40)g=null}
     for(let j=L.length-1;j>0;j--){const a=L[j-1],b=L[j];if(a.lines&&!a.timed&&!b.timed){a.lines.push(...b.lines);L.splice(j,1)}}
+    // A wait that ends a screen gives the whole screen's time, so it matches the timer (e.g. swirl 10 s + settle 30 s = about 40 seconds).
+    for(const x of L)if(x.lines)x.lines.forEach((ln,k)=>{const st=ln.st;ln.text=st.free?st.text:howLong(st,k===x.lines.length-1&&x.timed?x.at:undefined)});
     return L};
   const adjusted=!!(sv.dose&&Math.abs(ratio-rc.water/rc.dose)>0.05);
   function setup(){M=model(rc,dose,water);const mins=Math.round(M.T/60);
