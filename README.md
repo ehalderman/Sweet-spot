@@ -4,7 +4,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 
 - **My Brews**: add a coffee, grinder setting, recipe and taste, and get advice for next time.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
-- **Profile**: your methods, grinders and roasts, so choices are pre-selected.
+- **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to my profile).
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
@@ -34,7 +34,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
 | My account | Backup & sync, My data, Back up | The Profile card and page with sign-in, sync and the backup file. Signed out, the card says so and shows a Sign in button. |
-| My methods, My grinders, My roasts | How I brew, Roasts I drink | Profile headings. |
+| My methods, My grinders | How I brew | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
 | shot, Next shot, Finish | Pull another shot, brew (for one espresso) | One espresso; Next shot saves it and sets up the next one, Finish saves and stops. |
