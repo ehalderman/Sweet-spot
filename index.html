@@ -271,7 +271,7 @@ nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);opacity:1}
 .list{display:grid;gap:10px}
 .item{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);border:1px solid transparent;width:100%;text-align:start}
 .item:hover{border-color:var(--line)}
-.item .ic{width:54px;height:54px;flex:none;border-radius:14px;background:var(--bean);display:grid;place-items:center}
+.item .ic{width:54px;height:54px;flex:none;border-radius:14px;background:#eef3ef;display:grid;place-items:center}
 .item .ic svg{width:40px;height:40px}
 .item .t{font-weight:600}.item .s{font-size:14px;color:var(--mut)}
 .item .r{margin-inline-start:auto;text-align:end;flex:none;font-size:14px}
@@ -517,7 +517,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 /* recipes: methods, then options */
 .item .chev{width:16px;height:26px;display:block}.item.dev .r,.item.opt .r{align-self:center}
 .item.opt{padding:16px 0}.item.opt .t{font-size:24px;font-weight:900;letter-spacing:-.035em}.item.opt .s{font-size:15px}
-.mic{width:52px;height:52px;background:var(--bean);display:grid;place-items:center;flex:none}.mic svg{width:40px;height:40px}
+.mic{width:52px;height:52px;background:#eef3ef;display:grid;place-items:center;flex:none}.mic svg{width:40px;height:40px}
 /* home: room under the last band */
 .hb:last-child{height:auto;min-height:260px;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* wheels: same size while scrolling, centred */
@@ -1327,152 +1327,144 @@ function advise(b,t){
   return{out,next,good:false};
 }
 
-/* ---------- drawings ---------- */
-const LIQ='url(#lq)';
-const defs=`<defs><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a22"/><stop offset="1" stop-color="#3a1c0c"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#ffffff" stop-opacity=".25"/></linearGradient></defs>`;
+/* ---------- drawings (style B: flat green and orange, no outlines) ---------- */
+const DG='#1f4d3a',DGD='#123327',DGL='#d9e6dd',DO='#cf5a12',DC='#5a3420',DCD='#3d2214',DW='#a9d3e6',DK_='#f1e3cc',DDK='#2b2b2b';
+const LIQ=DC;
+const defs='';
 const fx=`<g id="fx" opacity="0"><circle cx="170" cy="30" r="18" fill="var(--acc)"/><g class="spin"><path d="M160 30a10 10 0 1 1 10 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 36l4 4-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`;
-const kettle=`<g id="kt" opacity="0"><path d="M100 0 Q 96 6 100 12" fill="none"/><rect id="strm" x="98" y="0" width="4" height="40" rx="2" fill="#c6dbe6" opacity=".9"/></g>`;
+const kettle=`<g id="kt" opacity="0"><rect id="strm" x="98" y="0" width="4" height="40" rx="2" fill="${DW}"/></g>`;
+const nokettle=`<g id="kt" opacity="0" style="display:none"><rect id="strm" x="0" y="0" width="0" height="0"/></g>`;
+const drp=(x,y)=>`<circle id="dp" class="drip" cx="${x}" cy="${y}" r="3.5" fill="${DC}" opacity="0"/>`;
+const srvB=(top)=>`<clipPath id="srv"><path d="M58 ${top} Q54 230 100 232 Q146 230 142 ${top} Z"/></clipPath>
+<path d="M144 ${top+12} q22 2 20 22 q-2 14 -22 14" fill="none" stroke="${DG}" stroke-width="8" stroke-linecap="round"/>
+<path d="M58 ${top} Q54 230 100 232 Q146 230 142 ${top} Z" fill="${DGL}"/>
+<rect id="cup" x="40" y="230" width="120" height="0" fill="${DC}" clip-path="url(#srv)"/>
+<rect x="74" y="${top+10}" width="6" height="30" rx="3" fill="#fff" opacity=".5"/>`;
+const hid=`<rect id="lv" x="0" y="0" width="0" height="0" fill="none"/><rect id="bed" x="0" y="0" width="0" height="0" fill="none"/>`;
 const SVG={
- v60:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="V60 dripper on a glass server">${defs}
-  <clipPath id="cone"><path d="M44 52 L156 52 L110 138 L90 138 Z"/></clipPath>
-  <clipPath id="srv"><path d="M58 168 Q56 228 100 230 Q144 228 142 168 Z"/></clipPath>
-  <ellipse cx="100" cy="232" rx="70" ry="6" fill="#000" opacity=".12"/>
-  <path d="M54 160 Q50 232 100 234 Q150 232 146 160 Z" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
-  <rect id="cup" x="40" y="230" width="120" height="0" fill="${LIQ}" clip-path="url(#srv)"/>
-  <path d="M54 160 Q50 232 100 234 Q150 232 146 160 Z" fill="url(#gl)"/>
-  <rect x="62" y="150" width="76" height="10" rx="3" fill="#e9e2da" stroke="#cbbfb2"/>
-  <path d="M40 46 L160 46 L112 142 L88 142 Z" fill="#f4f1ee" stroke="#cbbfb2" stroke-width="2"/>
-  <path d="M44 52 L156 52 L110 138 L90 138 Z" fill="#fbf7f1"/>
-  <rect id="bed" x="40" y="112" width="120" height="30" fill="#6b4126" clip-path="url(#cone)"/>
-  <rect id="lv" x="40" y="138" width="120" height="0" fill="${LIQ}" opacity=".92" clip-path="url(#cone)"/>
-  <path d="M40 46 L160 46 L112 142 L88 142 Z" fill="none" stroke="#bcae9f" stroke-width="2"/>
-  <path d="M136 70 Q170 74 160 100 Q150 110 128 104" fill="none" stroke="#cbbfb2" stroke-width="7" stroke-linecap="round"/>
-  <circle id="dp" class="drip" cx="100" cy="146" r="3" fill="#5a2f17" opacity="0"/>
+ v60:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="V60 dripper on a glass server">${srvB(166)}${hid}
+  <rect x="58" y="146" width="84" height="12" rx="6" fill="${DG}"/>
+  <path d="M40 54 h120 l-42 86 q-2 4 -6 4 h-24 q-4 0 -6 -4z" fill="${DG}"/>
+  <path d="M58 62 l28 66 M142 62 l-28 66 M100 62 v70" stroke="${DGD}" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <path d="M46 46 h108 l-4 10 h-100z" fill="${DK_}"/>
+  <rect x="34" y="50" width="132" height="8" rx="4" fill="${DG}"/>
+  ${drp(100,162)}${nokettle}${fx}</svg>`,
+ chemex:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Chemex with a paper filter">
+  <clipPath id="srv"><path d="M90 128 Q42 168 52 212 Q58 232 100 232 Q142 232 148 212 Q158 168 110 128Z"/></clipPath>
+  <clipPath id="cone"><path d="M48 30 h104 l-40 86 h-24z"/></clipPath>
+  <path d="M90 128 Q42 168 52 212 Q58 232 100 232 Q142 232 148 212 Q158 168 110 128Z" fill="${DGL}"/>
+  <rect id="cup" x="40" y="230" width="120" height="0" fill="${DC}" clip-path="url(#srv)"/>
+  <path d="M44 36 h112 l-46 92 h-20z" fill="${DGL}"/>
+  <path d="M48 30 h104 l-40 86 h-24z" fill="${DK_}"/>
+  <rect id="bed" x="40" y="112" width="120" height="30" fill="${DCD}" clip-path="url(#cone)"/>
+  <rect id="lv" x="40" y="138" width="120" height="0" fill="${DC}" clip-path="url(#cone)"/>
+  <path d="M82 112 h36 l6 26 h-48z" fill="${DO}"/>
+  <circle cx="100" cy="125" r="5" fill="${DGD}"/><path d="M100 130 l-6 16 M100 130 l6 16" stroke="${DGD}" stroke-width="3" stroke-linecap="round"/>
+  <rect x="66" y="150" width="6" height="40" rx="3" fill="#fff" opacity=".5"/>
+  ${drp(100,150)}${nokettle}${fx}</svg>`,
+ kalita:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Kalita Wave dripper on a glass server">${srvB(172)}${hid}
+  <rect x="54" y="150" width="92" height="12" rx="6" fill="${DG}"/>
+  <path d="M44 62 h112 l-16 82 q-1 6 -7 6 h-66 q-6 0 -7 -6z" fill="${DG}"/>
+  <clipPath id="kb"><path d="M44 62 h112 l-16 82 h-80z"/></clipPath><g clip-path="url(#kb)" stroke="${DGD}" stroke-width="3" opacity=".5" fill="none">${[1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${44+i*11.2} 66 L${60+i*8} 144"/>`).join('')}</g>
+  <path d="M48 54 h104 l-2 10 h-100z" fill="${DK_}"/>
+  <rect x="38" y="58" width="124" height="8" rx="4" fill="${DG}"/>
+  ${drp(100,166)}${nokettle}${fx}</svg>`,
+ phin:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Vietnamese phin filter on a glass">
+  <clipPath id="gls"><path d="M62 134 h76 l-6 92 q-1 6 -7 6 h-50 q-6 0 -7 -6z"/></clipPath>
+  <clipPath id="chb"><rect x="78" y="70" width="44" height="50"/></clipPath>
+  <path d="M62 134 h76 l-6 92 q-1 6 -7 6 h-50 q-6 0 -7 -6z" fill="${DGL}"/>
+  <rect id="cm" x="50" y="218" width="100" height="16" fill="#f3e3c3" clip-path="url(#gls)" opacity="0"/>
+  <rect id="cup" x="50" y="228" width="100" height="0" fill="${DC}" clip-path="url(#gls)"/>
+  <rect x="70" y="140" width="6" height="40" rx="3" fill="#fff" opacity=".5"/>
+  <rect x="48" y="122" width="104" height="10" rx="5" fill="${DG}"/>
+  <path d="M70 66 h60 l-4 56 h-52z" fill="${DG}"/>
+  <rect x="78" y="70" width="44" height="50" fill="${DGL}"/>
+  <rect id="bed" x="78" y="110" width="44" height="10" fill="${DCD}" clip-path="url(#chb)"/>
+  <rect id="lv" x="78" y="120" width="44" height="0" fill="${DC}" clip-path="url(#chb)"/>
+  ${drp(100,140)}
+  <g id="lid"><rect x="66" y="50" width="68" height="12" rx="6" fill="${DO}"/><rect x="92" y="40" width="16" height="12" rx="4" fill="${DO}"/></g>
   ${kettle}${fx}</svg>`,
- chemex:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Chemex with a paper filter">${defs}
-  <clipPath id="cone"><path d="M50 50 L150 50 L108 136 L92 136 Z"/></clipPath>
-  <clipPath id="srv"><path d="M58 180 Q56 226 100 228 Q144 226 142 180 Q140 160 110 150 L90 150 Q60 160 58 180 Z"/></clipPath>
-  <ellipse cx="100" cy="232" rx="62" ry="6" fill="#000" opacity=".12"/>
-  <path d="M42 40 L158 40 L108 140 Q150 156 150 196 Q150 232 100 232 Q50 232 50 196 Q50 156 92 140 Z" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
-  <rect id="cup" x="40" y="230" width="120" height="0" fill="${LIQ}" clip-path="url(#srv)"/>
-  <path d="M46 44 L154 44 L110 138 L90 138 Z" fill="#fbf7f1" stroke="#e5ddd2"/>
-  <rect id="bed" x="40" y="112" width="120" height="30" fill="#6b4126" clip-path="url(#cone)"/>
-  <rect id="lv" x="40" y="138" width="120" height="0" fill="${LIQ}" opacity=".92" clip-path="url(#cone)"/>
-  <path d="M42 40 L158 40 L108 140 Q150 156 150 196 Q150 232 100 232 Q50 232 50 196 Q50 156 92 140 Z" fill="url(#gl)"/>
-  <path d="M84 128 L116 128 L120 150 L80 150 Z" fill="#a8743f"/><path d="M80 139 h40" stroke="#6e4422" stroke-width="2"/><circle cx="122" cy="146" r="4" fill="#6e4422"/>
-  <circle id="dp" class="drip" cx="100" cy="154" r="3" fill="#5a2f17" opacity="0"/>
-  ${kettle}${fx}</svg>`,
- kalita:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Kalita Wave dripper on a glass server">${defs}
-  <clipPath id="cone"><path d="M48 56 L152 56 L130 136 L70 136 Z"/></clipPath>
-  <clipPath id="srv"><path d="M58 168 Q56 228 100 230 Q144 228 142 168 Z"/></clipPath>
-  <ellipse cx="100" cy="232" rx="70" ry="6" fill="#000" opacity=".12"/>
-  <path d="M54 160 Q50 232 100 234 Q150 232 146 160 Z" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
-  <rect id="cup" x="40" y="230" width="120" height="0" fill="${LIQ}" clip-path="url(#srv)"/>
-  <path d="M54 160 Q50 232 100 234 Q150 232 146 160 Z" fill="url(#gl)"/>
-  <rect x="58" y="140" width="84" height="14" rx="4" fill="#cfd5d9" stroke="#aab2b8"/>
-  <path d="M40 50 L160 50 L134 142 L66 142 Z" fill="#dfe3e6" stroke="#aab2b8" stroke-width="2"/>
-  <path d="M48 56 L152 56 L130 136 L70 136 Z" fill="#fbf7f1"/>
-  <rect id="bed" x="40" y="112" width="120" height="30" fill="#6b4126" clip-path="url(#cone)"/>
-  <rect id="lv" x="40" y="138" width="120" height="0" fill="${LIQ}" opacity=".92" clip-path="url(#cone)"/>
-  <g stroke="#e5ddd2" stroke-width="2" clip-path="url(#cone)" opacity=".8"><path d="M62 56 L80 136"/><path d="M78 56 L90 136"/><path d="M94 56 L98 136"/><path d="M106 56 L102 136"/><path d="M122 56 L110 136"/><path d="M138 56 L120 136"/></g>
-  <circle id="dp" class="drip" cx="100" cy="158" r="3" fill="#5a2f17" opacity="0"/>
-  ${kettle}${fx}</svg>`,
- phin:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Vietnamese phin filter on a glass">${defs}
-  <clipPath id="gls"><path d="M62 152 L138 152 L134 228 L66 228 Z"/></clipPath>
-  <clipPath id="chb"><rect x="76" y="66" width="48" height="72"/></clipPath>
-  <ellipse cx="100" cy="232" rx="56" ry="5" fill="#000" opacity=".12"/>
-  <path d="M60 150 L140 150 L135 230 L65 230 Z" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
-  <rect id="cm" x="60" y="218" width="80" height="12" fill="#f3e3bf" clip-path="url(#gls)" opacity="0"/>
-  <rect id="cup" x="60" y="228" width="80" height="0" fill="${LIQ}" clip-path="url(#gls)"/>
-  <path d="M60 150 L140 150 L135 230 L65 230 Z" fill="url(#gl)"/>
-  <rect x="50" y="138" width="100" height="7" rx="2" fill="#b8bfc4" stroke="#9aa1a6"/>
-  <rect x="70" y="60" width="60" height="80" rx="2" fill="#dfe3e6" stroke="#aab2b8" stroke-width="2"/>
-  <rect x="76" y="66" width="48" height="72" fill="#f7f4ef"/>
-  <rect id="bed" x="76" y="124" width="48" height="14" fill="#6b4126" clip-path="url(#chb)"/>
-  <rect id="lv" x="76" y="120" width="48" height="0" fill="${LIQ}" opacity=".92" clip-path="url(#chb)"/>
-  <rect x="79" y="119" width="42" height="5" rx="1" fill="#aab2b8"/><rect x="98" y="104" width="4" height="16" fill="#aab2b8"/>
-  <circle id="dp" class="drip" cx="100" cy="156" r="3" fill="#5a2f17" opacity="0"/>
-  <g id="lid"><rect x="66" y="50" width="68" height="9" rx="2" fill="#c9ced2" stroke="#9aa1a6" stroke-width="2"/><rect x="94" y="42" width="12" height="9" rx="3" fill="#9aa1a6"/></g>
-  ${kettle}${fx}</svg>`,
- moka:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Moka pot on a stove">${defs}
-  <clipPath id="ch"><path d="M72 66 L128 66 L125 134 L75 134 Z"/></clipPath>
-  <clipPath id="bo"><path d="M64 156 L136 156 L143 222 L57 222 Z"/></clipPath>
-  <g id="fl" opacity="0"><path d="M70 238 Q78 222 86 238 Z M92 238 Q100 218 108 238 Z M114 238 Q122 222 130 238 Z" fill="#4c8ee8"/><path d="M95 238 Q100 228 105 238 Z" fill="#f7c78f"/></g>
-  <path d="M60 150 L140 150 L148 226 L52 226 Z" fill="#c9ced2" stroke="#9aa1a6" stroke-width="2"/>
-  <path d="M64 156 L136 156 L143 222 L57 222 Z" fill="#eef1f3"/>
-  <rect id="tk" x="50" y="222" width="100" height="0" fill="#c6dbe6" clip-path="url(#bo)"/>
-  <rect x="68" y="136" width="64" height="16" rx="2" fill="#9aa1a6"/>
-  <path d="M64 58 L136 58 L131 138 L69 138 Z" fill="#c9ced2" stroke="#9aa1a6" stroke-width="2"/>
-  <path d="M72 66 L128 66 L125 134 L75 134 Z" fill="#eef1f3"/>
-  <rect id="cup" x="60" y="134" width="80" height="0" fill="${LIQ}" clip-path="url(#ch)"/>
-  <rect x="96" y="90" width="8" height="44" fill="#9aa1a6"/>
-  <circle id="dp" class="drip" cx="100" cy="84" r="5" fill="#5a2f17" opacity="0"/>
-  <path d="M60 58 L140 58 L132 44 L68 44 Z" fill="#c9ced2" stroke="#9aa1a6" stroke-width="2"/><rect x="94" y="36" width="12" height="9" rx="3" fill="#2b2b2b"/>
-  <path d="M136 62 L154 52 L136 76 Z" fill="#c9ced2" stroke="#9aa1a6" stroke-width="2"/>
-  <path d="M66 72 Q34 80 38 124" fill="none" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round"/>
+ moka:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Moka pot">
+  <clipPath id="ch"><path d="M84 148 l-4 -52 h40 l-4 52z"/></clipPath>
+  <clipPath id="bo"><path d="M84 158 h32 l6 75 h-44z"/></clipPath>
+  <g id="fl" opacity="0"></g>
+  <path d="M52 230 L68 158 h64 l16 72 q0 3 -3 3 h-90 q-3 0 -3 -3z" fill="${DG}"/>
+  <path d="M84 158 h32 l6 75 h-44z" fill="#2a6049"/>
+  <rect id="tk" x="70" y="233" width="60" height="0" fill="${DW}" opacity=".55" clip-path="url(#bo)"/>
+  <rect x="62" y="148" width="76" height="12" rx="3" fill="${DGD}"/>
+  <path d="M68 148 L56 96 h88 l-12 52z" fill="${DG}"/>
+  <path d="M84 148 l-4 -52 h40 l-4 52z" fill="#2a6049"/>
+  <rect id="cup" x="70" y="148" width="60" height="0" fill="${DC}" clip-path="url(#ch)"/>
+  <path d="M56 96 L38 88 l20 -2z" fill="${DG}"/>
+  <path d="M50 92 q4 -10 14 -12 h72 q10 2 14 12z" fill="${DG}"/>
+  <rect x="92" y="70" width="16" height="12" rx="5" fill="${DGD}"/>
+  <path d="M144 100 h14 q10 0 8 12 l-6 30 q-2 6 -8 6 h-6" fill="none" stroke="${DDK}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <g id="dp" opacity="0" fill="none" stroke="${DG}" stroke-width="3" stroke-linecap="round"><path d="M36 80 q-8 -10 0 -18 t0 -14" opacity=".4"/><path d="M48 76 q-8 -10 0 -16" opacity=".4"/></g>
   ${fx}</svg>`,
- aeropress:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="AeroPress on a mug">${defs}
-  <clipPath id="ch"><rect x="72" y="40" width="56" height="112" rx="3"/></clipPath>
-  <clipPath id="mug"><path d="M52 176 L148 176 L142 228 Q100 236 58 228 Z"/></clipPath>
-  <ellipse cx="100" cy="232" rx="66" ry="6" fill="#000" opacity=".12"/>
-  <path d="M146 186 Q172 188 168 206 Q164 220 142 218" fill="none" stroke="var(--crema)" stroke-width="8"/>
-  <path d="M50 172 L150 172 L144 230 Q100 238 56 230 Z" fill="var(--crema)"/>
-  <rect id="cup" x="40" y="230" width="120" height="0" fill="${LIQ}" clip-path="url(#mug)"/>
-  <rect x="56" y="160" width="88" height="10" rx="4" fill="#9aa3a8"/>
-  <rect x="70" y="38" width="60" height="122" rx="5" fill="var(--glass)" stroke="#9aa3a8" stroke-width="2"/>
-  <rect id="bed" x="72" y="138" width="56" height="14" fill="#6b4126" clip-path="url(#ch)"/>
-  <rect id="lv" x="72" y="152" width="56" height="0" fill="${LIQ}" opacity=".9" clip-path="url(#ch)"/>
-  <g id="plg" transform="translate(0,-120)"><rect x="74" y="-80" width="52" height="118" rx="3" fill="#b9c1c6" opacity=".9"/><rect x="72" y="30" width="56" height="10" rx="3" fill="#3b3f42"/><rect x="64" y="-84" width="72" height="8" rx="3" fill="#7d868c"/></g>
-  <rect x="70" y="38" width="60" height="122" rx="5" fill="url(#gl)"/>
+ aeropress:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="AeroPress on a mug">
+  <clipPath id="ch"><rect x="72" y="40" width="56" height="112"/></clipPath>
+  <clipPath id="mug"><path d="M56 178 h88 l-5 46 q-2 4 -6 4 h-66 q-4 0 -6 -4z"/></clipPath>
+  <path d="M146 184 q26 0 26 18 t-28 18" fill="none" stroke="${DO}" stroke-width="10" stroke-linecap="round"/>
+  <path d="M50 172 h100 l-6 54 q-2 6 -8 6 h-72 q-6 0 -8 -6z" fill="${DO}"/>
+  <rect id="cup" x="40" y="230" width="120" height="0" fill="${DC}" clip-path="url(#mug)"/>
+  <rect x="68" y="38" width="64" height="122" rx="10" fill="${DGL}"/>
+  <rect id="bed" x="72" y="138" width="56" height="14" fill="${DCD}" clip-path="url(#ch)"/>
+  <rect id="lv" x="72" y="152" width="56" height="0" fill="${DC}" clip-path="url(#ch)"/>
+  <g id="plg" transform="translate(0,-120)"><rect x="76" y="-80" width="48" height="112" rx="8" fill="${DG}"/><rect x="60" y="-88" width="80" height="12" rx="6" fill="${DG}"/><rect x="72" y="30" width="56" height="10" rx="5" fill="${DGD}"/></g>
+  <rect x="82" y="44" width="6" height="50" rx="3" fill="#fff" opacity=".35"/>
+  <rect x="54" y="156" width="92" height="12" rx="6" fill="${DG}"/>
   ${kettle}${fx}</svg>`,
- moccamaster:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Moccamaster coffee machine">${defs}
-  <clipPath id="tank"><rect x="22" y="30" width="44" height="120" rx="4"/></clipPath>
-  <clipPath id="bk"><path d="M96 66 L176 66 L150 112 L122 112 Z"/></clipPath>
-  <clipPath id="jug"><path d="M104 160 L170 160 L174 226 L100 226 Z"/></clipPath>
-  <ellipse cx="110" cy="232" rx="90" ry="6" fill="#000" opacity=".12"/>
-  <rect x="14" y="200" width="176" height="30" rx="6" fill="#2b2b2b"/><rect x="26" y="210" width="14" height="8" rx="3" fill="var(--acc)"/>
-  <rect x="34" y="150" width="20" height="54" fill="#2b2b2b"/>
-  <rect x="20" y="28" width="48" height="124" rx="5" fill="var(--glass)" stroke="#9aa3a8" stroke-width="2"/>
-  <rect id="tk" x="22" y="30" width="44" height="120" fill="#a9d3e6" clip-path="url(#tank)"/>
-  <rect x="20" y="28" width="48" height="124" rx="5" fill="url(#gl)"/>
-  <path d="M44 28 L44 16 L136 16 L136 52" fill="none" stroke="#2b2b2b" stroke-width="8"/>
-  <rect x="116" y="50" width="40" height="8" rx="2" fill="#2b2b2b"/>
-  <path d="M92 60 L180 60 L152 116 L120 116 Z" fill="#2b2b2b"/>
-  <path d="M96 66 L176 66 L150 112 L122 112 Z" fill="#f4efe8"/>
-  <rect id="bed" x="90" y="96" width="90" height="16" fill="#6b4126" clip-path="url(#bk)"/>
-  <rect id="lv" x="90" y="112" width="90" height="0" fill="${LIQ}" opacity=".9" clip-path="url(#bk)"/>
-  <circle id="dp" class="drip" cx="136" cy="122" r="3" fill="#5a2f17" opacity="0"/>
-  <path d="M100 156 L174 156 L178 228 L96 228 Z" fill="var(--glass)" stroke="#9aa3a8" stroke-width="2"/>
-  <rect id="cup" x="96" y="226" width="84" height="0" fill="${LIQ}" clip-path="url(#jug)"/>
-  <path d="M174 170 Q192 172 190 192 Q188 208 176 206" fill="none" stroke="#2b2b2b" stroke-width="6"/>
-  <rect x="98" y="150" width="78" height="8" rx="3" fill="#2b2b2b"/>
+ moccamaster:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="Moccamaster coffee machine">
+  <clipPath id="tank"><rect x="20" y="66" width="56" height="52" rx="4"/></clipPath>
+  <clipPath id="jug"><path d="M106 152 h64 l6 42 q1 4 -4 4 h-68 q-5 0 -4 -4z"/></clipPath>
+  <rect x="12" y="204" width="176" height="26" rx="8" fill="${DG}"/>
+  <rect x="22" y="212" width="14" height="9" rx="4.5" fill="${DO}"/><rect x="40" y="212" width="14" height="9" rx="4.5" fill="#fff" opacity=".7"/>
+  <rect x="16" y="120" width="64" height="86" rx="4" fill="${DG}"/>
+  <rect x="26" y="126" width="8" height="74" rx="4" fill="#fff" opacity=".18"/>
+  <rect x="16" y="62" width="64" height="60" rx="6" fill="${DGL}"/>
+  <rect id="tk" x="20" y="118" width="56" height="0" fill="${DW}" clip-path="url(#tank)"/>
+  <rect x="22" y="66" width="6" height="30" rx="3" fill="#fff" opacity=".6"/>
+  <rect x="14" y="54" width="68" height="10" rx="5" fill="${DGD}"/>
+  <path d="M78 58 h64 v10" fill="none" stroke="${DG}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="78" y="100" width="24" height="7" fill="${DG}"/>
+  <rect id="lv" x="0" y="0" width="0" height="0" fill="none"/>
+  <path d="M94 74 h92 l-28 46 q-2 3 -6 3 h-24 q-4 0 -6 -3z" fill="${DG}"/>
+  <rect x="90" y="70" width="100" height="8" rx="4" fill="${DG}"/>
+  ${drp(140,128)}
+  <rect x="98" y="198" width="80" height="8" rx="4" fill="${DGD}"/>
+  <path d="M106 152 h64 l6 42 q1 4 -4 4 h-68 q-5 0 -4 -4z" fill="${DGL}"/>
+  <rect id="cup" x="98" y="198" width="84" height="0" fill="${DC}" clip-path="url(#jug)"/>
+  <rect x="102" y="142" width="72" height="12" rx="6" fill="${DGD}"/>
+  <path d="M174 160 q16 2 14 16 q-2 10 -12 10" fill="none" stroke="${DGD}" stroke-width="7" stroke-linecap="round"/>
   ${fx}</svg>`,
- frenchpress:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="French press and a cup">${defs}
-  <clipPath id="fp"><rect x="52" y="52" width="76" height="168" rx="4"/></clipPath>
-  <clipPath id="mug"><path d="M146 196 L188 196 L184 228 L150 228 Z"/></clipPath>
-  <ellipse cx="110" cy="232" rx="86" ry="6" fill="#000" opacity=".12"/>
-  <path d="M128 90 Q150 92 148 130 Q146 170 128 172" fill="none" stroke="#2b2b2b" stroke-width="7"/>
-  <rect x="50" y="50" width="80" height="172" rx="6" fill="var(--glass)" stroke="#9aa3a8" stroke-width="2"/>
-  <rect id="lv" x="52" y="220" width="76" height="0" fill="${LIQ}" opacity=".88" clip-path="url(#fp)"/>
-  <rect id="bed" x="52" y="200" width="76" height="16" fill="#6b4126" clip-path="url(#fp)"/>
-  <g id="plg"><rect x="88" y="10" width="4" height="40" fill="#7d868c" id="rod"/><rect x="54" y="46" width="72" height="6" rx="2" fill="#7d868c"/></g>
-  <rect x="46" y="40" width="88" height="12" rx="4" fill="#2b2b2b"/><circle cx="90" cy="30" r="8" fill="#2b2b2b"/>
-  <rect x="50" y="50" width="80" height="172" rx="6" fill="url(#gl)"/>
-  <rect x="44" y="220" width="92" height="10" rx="3" fill="#2b2b2b"/>
-  <path d="M144 192 L190 192 L186 230 L148 230 Z" fill="var(--crema)"/>
-  <rect id="cup" x="140" y="228" width="52" height="0" fill="${LIQ}" clip-path="url(#mug)"/>
+ frenchpress:()=>`<svg viewBox="0 0 200 240" role="img" aria-label="French press and a cup">
+  <clipPath id="fp"><rect x="66" y="80" width="68" height="140" rx="8"/></clipPath>
+  <clipPath id="mug"><path d="M152 200 h32 l-3 26 h-26z"/></clipPath>
+  <path d="M136 92 q28 2 26 34 q-2 26 -26 28" fill="none" stroke="${DG}" stroke-width="10" stroke-linecap="round"/>
+  <rect x="66" y="80" width="68" height="140" rx="8" fill="${DGL}"/>
+  <rect id="lv" x="60" y="220" width="80" height="0" fill="${DC}" clip-path="url(#fp)"/>
+  <rect id="bed" x="60" y="204" width="80" height="16" fill="${DCD}" clip-path="url(#fp)"/>
+  <rect x="70" y="86" width="6" height="40" rx="3" fill="#fff" opacity=".5"/>
+  <g id="plg"><rect id="rod" x="97" y="30" width="6" height="56" rx="3" fill="${DGD}"/><circle cx="100" cy="26" r="10" fill="${DO}"/><rect x="68" y="84" width="64" height="8" rx="4" fill="${DGD}"/></g>
+  <rect x="62" y="68" width="76" height="14" rx="7" fill="${DG}"/>
+  <rect x="60" y="214" width="80" height="14" rx="7" fill="${DG}"/>
+  <path d="M184 206 q12 0 12 9 t-12 9" fill="none" stroke="${DO}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M148 196 h40 l-4 32 q-1 4 -5 4 h-26 q-4 0 -5 -4z" fill="${DO}"/>
+  <rect id="cup" x="140" y="228" width="52" height="0" fill="${DC}" clip-path="url(#mug)"/>
   ${kettle}${fx}</svg>`
 };
+/* method list icons: the same drawings, static, mid-brew */
+const ICS=(body)=>`<svg viewBox="0 0 200 240">${body}</svg>`;
 const ICON={
- v60:`<svg viewBox="0 0 40 40"><path d="M6 8h28l-11 18h-6z" fill="#f4f1ee"/><path d="M10 30q0 6 10 6t10-6z" fill="#e8c9a0"/></svg>`,
- aeropress:`<svg viewBox="0 0 40 40"><rect x="13" y="4" width="14" height="24" rx="2" fill="#cfd6da"/><path d="M8 30h24l-2 7H10z" fill="#e8c9a0"/></svg>`,
- moccamaster:`<svg viewBox="0 0 40 40"><rect x="5" y="6" width="9" height="22" rx="2" fill="#a9d3e6"/><path d="M17 10h18l-6 9h-6z" fill="#f4efe8"/><path d="M19 23h14l1 13H18z" fill="#e8c9a0"/></svg>`,
- frenchpress:`<svg viewBox="0 0 40 40"><rect x="11" y="8" width="16" height="28" rx="2" fill="#cfd6da"/><rect x="11" y="20" width="16" height="16" fill="#e8c9a0"/><rect x="18" y="2" width="2" height="8" fill="#f4efe8"/></svg>`,
- chemex:`<svg viewBox="0 0 40 40"><path d="M8 4h24l-10 16q10 4 10 10q0 6-12 6t-12-6q0-6 10-10z" fill="#cfe3ec"/><path d="M17 17h6l1 5h-8z" fill="#a8743f"/><path d="M11 28q0 6 9 6t9-6z" fill="#e8c9a0"/></svg>`,
- kalita:`<svg viewBox="0 0 40 40"><path d="M5 8h30l-6 16H11z" fill="#cfd6da"/><path d="M10 28q0 7 10 7t10-7z" fill="#e8c9a0"/></svg>`,
- moka:`<svg viewBox="0 0 40 40"><path d="M12 6h16l-2 14H14z" fill="#cfd6da"/><path d="M13 22h14l2 14H11z" fill="#b8bfc4"/><path d="M28 8l5-3-5 6z" fill="#cfd6da"/><path d="M12 10q-6 2-5 9" stroke="#e8c9a0" stroke-width="3" fill="none"/></svg>`,
- phin:`<svg viewBox="0 0 40 40"><rect x="11" y="3" width="18" height="3" rx="1" fill="#b8bfc4"/><rect x="13" y="6" width="14" height="12" fill="#cfd6da"/><rect x="7" y="18" width="26" height="2" fill="#b8bfc4"/><path d="M11 21h18l-1 15H12z" fill="#e8c9a0"/><path d="M12 31h16l-.3 5H12.3z" fill="#f6ead0"/></svg>`,
- other:`<svg viewBox="0 0 40 40"><path d="M8 12h22v12a11 11 0 0 1-22 0z" fill="#e8c9a0"/><path d="M30 15q7 0 6 6t-6 5" stroke="#e8c9a0" stroke-width="3" fill="none"/></svg>`
+ v60:ICS(`<clipPath id="iv"><path d="M58 166 Q54 230 100 232 Q146 230 142 166 Z"/></clipPath><path d="M144 178 q22 2 20 22 q-2 14 -22 14" fill="none" stroke="${DG}" stroke-width="10" stroke-linecap="round"/><path d="M58 166 Q54 230 100 232 Q146 230 142 166 Z" fill="${DGL}"/><rect x="50" y="204" width="100" height="40" fill="${DC}" clip-path="url(#iv)"/><rect x="58" y="146" width="84" height="12" rx="6" fill="${DG}"/><path d="M40 54 h120 l-42 86 q-2 4 -6 4 h-24 q-4 0 -6 -4z" fill="${DG}"/><path d="M46 46 h108 l-4 10 h-100z" fill="${DK_}"/><rect x="34" y="50" width="132" height="8" rx="4" fill="${DG}"/>`),
+ aeropress:ICS(`<path d="M146 184 q26 0 26 18 t-28 18" fill="none" stroke="${DO}" stroke-width="12" stroke-linecap="round"/><path d="M50 172 h100 l-6 54 q-2 6 -8 6 h-72 q-6 0 -8 -6z" fill="${DO}"/><rect x="68" y="38" width="64" height="122" rx="10" fill="${DGL}"/><rect x="72" y="108" width="56" height="48" rx="6" fill="${DC}"/><rect x="76" y="14" width="48" height="90" rx="8" fill="${DG}"/><rect x="60" y="6" width="80" height="12" rx="6" fill="${DG}"/><rect x="72" y="98" width="56" height="10" rx="5" fill="${DGD}"/><rect x="54" y="156" width="92" height="12" rx="6" fill="${DG}"/>`),
+ moccamaster:ICS(`<rect x="12" y="204" width="176" height="26" rx="8" fill="${DG}"/><rect x="16" y="120" width="64" height="86" rx="4" fill="${DG}"/><rect x="16" y="62" width="64" height="60" rx="6" fill="${DGL}"/><rect x="20" y="84" width="56" height="34" rx="4" fill="${DW}"/><rect x="14" y="54" width="68" height="10" rx="5" fill="${DGD}"/><path d="M78 58 h64 v10" fill="none" stroke="${DG}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 74 h92 l-28 46 q-2 3 -6 3 h-24 q-4 0 -6 -3z" fill="${DG}"/><rect x="90" y="70" width="100" height="8" rx="4" fill="${DG}"/><clipPath id="im"><path d="M106 152 h64 l6 42 q1 4 -4 4 h-68 q-5 0 -4 -4z"/></clipPath><path d="M106 152 h64 l6 42 q1 4 -4 4 h-68 q-5 0 -4 -4z" fill="${DGL}"/><rect x="98" y="174" width="84" height="30" fill="${DC}" clip-path="url(#im)"/><rect x="102" y="142" width="72" height="12" rx="6" fill="${DGD}"/>`),
+ frenchpress:ICS(`<path d="M136 92 q28 2 26 34 q-2 26 -26 28" fill="none" stroke="${DG}" stroke-width="12" stroke-linecap="round"/><rect x="66" y="80" width="68" height="140" rx="8" fill="${DGL}"/><rect x="66" y="124" width="68" height="92" fill="${DC}"/><rect x="68" y="118" width="64" height="8" rx="4" fill="${DGD}"/><rect x="97" y="34" width="6" height="84" rx="3" fill="${DGD}"/><rect x="62" y="68" width="76" height="14" rx="7" fill="${DG}"/><circle cx="100" cy="30" r="12" fill="${DO}"/><rect x="60" y="214" width="80" height="14" rx="7" fill="${DG}"/>`),
+ chemex:ICS(`<clipPath id="ic"><path d="M90 128 Q42 168 52 212 Q58 232 100 232 Q142 232 148 212 Q158 168 110 128Z"/></clipPath><path d="M90 128 Q42 168 52 212 Q58 232 100 232 Q142 232 148 212 Q158 168 110 128Z" fill="${DGL}"/><rect x="40" y="196" width="120" height="40" fill="${DC}" clip-path="url(#ic)"/><path d="M44 36 h112 l-46 92 h-20z" fill="${DGL}"/><path d="M48 30 h104 l-40 86 h-24z" fill="${DK_}"/><path d="M60 42 h80 l-6 12 h-68z" fill="${DC}"/><path d="M82 112 h36 l6 26 h-48z" fill="${DO}"/>`),
+ kalita:ICS(`<clipPath id="ik"><path d="M58 172 Q54 230 100 232 Q146 230 142 172 Z"/></clipPath><path d="M144 184 q22 2 20 22 q-2 14 -22 14" fill="none" stroke="${DG}" stroke-width="10" stroke-linecap="round"/><path d="M58 172 Q54 230 100 232 Q146 230 142 172 Z" fill="${DGL}"/><rect x="50" y="208" width="100" height="40" fill="${DC}" clip-path="url(#ik)"/><rect x="54" y="150" width="92" height="12" rx="6" fill="${DG}"/><path d="M44 62 h112 l-16 82 q-1 6 -7 6 h-66 q-6 0 -7 -6z" fill="${DG}"/><path d="M48 54 h104 l-2 10 h-100z" fill="${DK_}"/><rect x="38" y="58" width="124" height="8" rx="4" fill="${DG}"/>`),
+ moka:ICS(`<path d="M52 230 L68 158 h64 l16 72 q0 3 -3 3 h-90 q-3 0 -3 -3z" fill="${DG}"/><path d="M84 158 h32 l6 75 h-44z" fill="#2a6049"/><rect x="62" y="148" width="76" height="12" rx="3" fill="${DGD}"/><path d="M68 148 L56 96 h88 l-12 52z" fill="${DG}"/><path d="M84 148 l-4 -52 h40 l-4 52z" fill="#2a6049"/><path d="M56 96 L38 88 l20 -2z" fill="${DG}"/><path d="M50 92 q4 -10 14 -12 h72 q10 2 14 12z" fill="${DG}"/><rect x="92" y="70" width="16" height="12" rx="5" fill="${DGD}"/><path d="M144 100 h14 q10 0 8 12 l-6 30 q-2 6 -8 6 h-6" fill="none" stroke="${DDK}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`),
+ phin:ICS(`<clipPath id="ip"><path d="M62 134 h76 l-6 92 q-1 6 -7 6 h-50 q-6 0 -7 -6z"/></clipPath><path d="M62 134 h76 l-6 92 q-1 6 -7 6 h-50 q-6 0 -7 -6z" fill="${DGL}"/><g clip-path="url(#ip)"><rect x="50" y="200" width="100" height="40" fill="#f3e3c3"/><rect x="50" y="176" width="100" height="24" fill="${DC}"/></g><rect x="48" y="122" width="104" height="10" rx="5" fill="${DG}"/><path d="M70 66 h60 l-4 56 h-52z" fill="${DG}"/><rect x="66" y="50" width="68" height="12" rx="6" fill="${DO}"/><rect x="92" y="40" width="16" height="12" rx="4" fill="${DO}"/>`),
+ other:ICS(`<g fill="none" stroke="${DG}" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M86 100 q-10 -14 0 -28 t0 -26"/><path d="M110 100 q-10 -14 0 -28 t0 -24"/></g><path d="M146 136 q30 0 30 24 t-32 24" fill="none" stroke="${DO}" stroke-width="14" stroke-linecap="round"/><path d="M46 116 h104 v50 q0 50 -52 50 q-52 0 -52 -50z" fill="${DO}"/><rect x="56" y="122" width="84" height="12" rx="6" fill="${DC}"/>`)
 };
 const icon=m=>ICON[m]||ICON.other;
 
@@ -1502,7 +1494,7 @@ function draw(box,rc,M,t){
     q('#cm').setAttribute('opacity',cm?1:0);setRect(q('#cup'),cm?218:228,c*(cm?58:68));
     q('#dp').setAttribute('opacity',(c>0.01&&L>0.01)?1:0);q('#lid').setAttribute('opacity',p<0.99||pouring?0:1);
     q('#kt').setAttribute('opacity',pouring?1:0);q('#strm').setAttribute('height',Math.max(0,top-6))}
-  if(m==='moka'){setRect(q('#cup'),134,c*64);setRect(q('#tk'),222,(1-c)*66);
+  if(m==='moka'){setRect(q('#cup'),148,c*52);setRect(q('#tk'),233,(1-c)*70);
     q('#fl').setAttribute('opacity',st&&['heat','brew'].includes(st.type)?1:0);q('#dp').setAttribute('opacity',st&&st.type==='brew'?1:0)}
   if(m==='v60'){const top=138-clamp(L/0.55)*86;setRect(q('#lv'),138,138-top);setRect(q('#cup'),230,c*58);
     q('#bed').setAttribute('y',p>0?112-Math.min(6,p*20):112);
@@ -1513,12 +1505,12 @@ function draw(box,rc,M,t){
     if(t>=10)py=40-30; if(pressing||c>0)py=Math.min(top-40,138-40);
     q('#plg').setAttribute('transform',`translate(0,${py})`);q('#bed').setAttribute('height',c>0.95?8:14);q('#bed').setAttribute('y',c>0.95?144:138);
     q('#kt').setAttribute('opacity',pouring?1:0);q('#strm').setAttribute('height',Math.max(0,top-6))}
-  if(m==='moccamaster'){setRect(q('#tk'),150,(1-p)*112);setRect(q('#lv'),112,clamp(L*3)*30);setRect(q('#cup'),226,c*62);
+  if(m==='moccamaster'){setRect(q('#tk'),118,(1-p)*50);setRect(q('#lv'),112,clamp(L*3)*30);setRect(q('#cup'),198,c*44);
     q('#dp').setAttribute('opacity',(c>0.01&&t<M.T-30)?1:0)}
   if(m==='frenchpress'){const fill=clamp(p-c)*150;const top=220-fill;setRect(q('#lv'),220,fill);setRect(q('#cup'),228,c*30/0.92);
     const stirred=t>=240;q('#bed').setAttribute('y',stirred||p<0.05?204:top);
-    const pr=steps(M,'press');let mesh=46;if(t>=pr.at){mesh=46+(top+2-46)*clamp((t-pr.at)/(pr.end-pr.at))}
-    q('#plg').setAttribute('transform',`translate(0,${mesh-46})`);
+    const pr=steps(M,'press');let mesh=84;if(t>=pr.at){mesh=84+(Math.max(84,top-6)-84)*clamp((t-pr.at)/(pr.end-pr.at))}
+    q('#plg').setAttribute('transform',`translate(0,${mesh-84})`);
     q('#kt').setAttribute('opacity',pouring?1:0);q('#strm').setAttribute('height',Math.max(0,top-6))}
 }
 const steps=(M,type)=>M.steps.find(s=>s.type===type);
@@ -1802,7 +1794,7 @@ function milkHTML(){const CAP=300,col={e:'#5a3420',m:'#efe2cc',f:'#f6f1e8'};
   const glass=(L,id)=>{const W=90,H=100,t=H*0.1,b=H*0.86,x0=W*0.1,x1=W*0.78,mid=(x0+x1)/2,r=(x1-x0)/2;
     const body=`M${x0} ${t} L${x0+W*0.02} ${b-r*0.55} Q${x0+W*0.04} ${b} ${mid} ${b} Q${x1-W*0.04} ${b} ${x1-W*0.02} ${b-r*0.55} L${x1} ${t} Z`;
     let y=b;const parts=L.map(([v,k])=>{const hh=v/CAP*(b-t);y-=hh;return{y,hh,k}});
-    return `<svg viewBox="${-W*0.06} 0 ${W*0.96} ${H}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="#fff"/><g clip-path="url(#${id})">${parts.map(p=>`<rect x="0" y="${p.y}" width="${W}" height="${p.hh+0.5}" fill="${col[p.k]}"/>${p.k==='f'?`<g fill="#d8cbb8">${[0,1,2,3,4,5].map(i=>`<circle cx="${x0+6+i*(x1-x0-12)/5}" cy="${p.y+p.hh/2}" r="1.5"/>`).join('')}</g>`:''}`).join('')}</g><path d="${body}" fill="none" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>`};
+    return `<svg viewBox="${-W*0.06} 0 ${W*0.96} ${H}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="#d9e6dd"/><g clip-path="url(#${id})">${parts.map(p=>`<rect x="0" y="${p.y}" width="${W}" height="${p.hh+0.5}" fill="${col[p.k]}"/>${p.k==='f'?`<g fill="#d8cbb8">${[0,1,2,3,4,5].map(i=>`<circle cx="${x0+6+i*(x1-x0-12)/5}" cy="${p.y+p.hh/2}" r="1.5"/>`).join('')}</g>`:''}`).join('')}</g></svg>`};
   return `<section class="band milkd"><div class="wrap"><h2>Milk drinks at a glance</h2><p class="hint">Same 300 ml cup for every drink, filled to scale. Sizes are typical; cafés vary.</p>
   <div class="mgrid">${MILKD.map(([n,d,ml,L],i)=>`<div>${glass(L,'mkc'+i)}<b>${esc(n)}</b><small>${esc(d)}</small><span>${ml}</span></div>`).join('')}</div>
   <p class="mkey"><i class="ke"></i>Espresso <i class="km"></i>Steamed milk <i class="kf"></i>Milk foam</p>
@@ -2141,12 +2133,21 @@ function espAdvise(b,t){
   if(fast&&f>0)out.push({k:'Even it out',x:'Fast and bitter can mean the water found a channel. Break up clumps and tamp level.'});
   return{out,next,good:false}}
 const shotsOf=b=>S.brews.filter(x=>isEsp(x)&&norm(x.coffee||'')===norm(b.coffee||'')&&norm(x.roaster||'')===norm(b.roaster||'')&&norm(x.grinder||'')===norm(b.grinder||'')).sort((a,c)=>a.ts-c.ts);
-const ESPIC=`<svg viewBox="0 0 40 40"><rect x="6" y="5" width="28" height="9" fill="#cfd6da"/><rect x="15" y="14" width="10" height="4" fill="#b8bfc4"/><rect x="25" y="15" width="11" height="3" fill="#b8bfc4"/><rect x="18.5" y="18" width="1.5" height="8" fill="#8a4a22"/><rect x="21" y="18" width="1.5" height="8" fill="#8a4a22"/><path d="M13 26h14v6a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4z" fill="#e8c9a0"/></svg>`;
-const espSVG=()=>`<svg viewBox="0 0 120 144" aria-hidden="true"><rect x="12" y="10" width="96" height="16" fill="#2b2b2b"/><rect x="36" y="26" width="48" height="12" fill="#555"/><rect x="84" y="28" width="30" height="7" fill="#555"/>
-<g id="es-st" opacity="0"><rect x="55" y="38" width="3" height="58" fill="#7a4220"/><rect x="62" y="38" width="3" height="58" fill="#7a4220"/></g>
-<path d="M36 92h48v22a12 12 0 0 1-12 12H48a12 12 0 0 1-12-12z" fill="#fff" stroke="#111" stroke-width="2.5"/><clipPath id="es-cp"><path d="M38 94h44v20a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10z"/></clipPath>
-<g clip-path="url(#es-cp)"><rect id="es-lq" x="36" y="124" width="48" height="0" fill="#7a4220"/><rect id="es-cr" x="36" y="124" width="48" height="0" fill="#d8a15c"/></g><rect x="24" y="128" width="72" height="7" fill="#111"/></svg>`;
-function espFill(box,p,on){const h=Math.max(0,Math.min(1,p))*28;const lq=box.querySelector('#es-lq'),cr=box.querySelector('#es-cr');if(!lq)return;setRect(lq,124,h);setRect(cr,124-h,h?3:0);box.querySelector('#es-st').setAttribute('opacity',on?1:0)}
+const ESPIC=`<svg viewBox="0 0 200 240"><g transform="translate(0,22)"><rect x="26" y="18" width="148" height="60" rx="14" fill="${DG}"/><circle cx="146" cy="48" r="12" fill="#fff"/><rect x="44" y="40" width="44" height="12" rx="6" fill="${DO}"/><rect x="78" y="76" width="44" height="14" rx="4" fill="${DGD}"/><path d="M72 88 h56 v8 q0 12 -12 12 h-32 q-12 0 -12 -12z" fill="${DDK}"/><rect x="124" y="91" width="62" height="10" rx="5" fill="${DDK}"/><rect x="92" y="108" width="5" height="30" rx="2.5" fill="${DC}"/><rect x="103" y="108" width="5" height="30" rx="2.5" fill="${DC}"/><path d="M130 146 q16 0 16 10 t-16 10" fill="none" stroke="${DO}" stroke-width="10" stroke-linecap="round"/><path d="M68 134 h64 v26 q0 18 -18 18 h-28 q-18 0 -18 -18z" fill="${DO}"/><rect x="26" y="182" width="148" height="10" rx="5" fill="${DG}"/></g></svg>`;
+const espSVG=()=>`<svg viewBox="0 0 200 240" aria-hidden="true"><g transform="translate(0,22)">
+<rect x="26" y="18" width="148" height="60" rx="14" fill="${DG}"/>
+<circle cx="146" cy="48" r="12" fill="#fff"/><path d="M146 48 l7 -6" stroke="${DO}" stroke-width="4" stroke-linecap="round"/>
+<rect x="44" y="40" width="44" height="12" rx="6" fill="${DO}"/>
+<rect x="78" y="76" width="44" height="14" rx="4" fill="${DGD}"/>
+<path d="M72 88 h56 v8 q0 12 -12 12 h-32 q-12 0 -12 -12z" fill="${DDK}"/>
+<rect x="124" y="91" width="62" height="10" rx="5" fill="${DDK}"/>
+<g id="es-st" opacity="0"><rect x="92" y="108" width="5" height="30" rx="2.5" fill="${DC}"/><rect x="103" y="108" width="5" height="30" rx="2.5" fill="${DC}"/></g>
+<path d="M130 146 q16 0 16 10 t-16 10" fill="none" stroke="${DO}" stroke-width="8" stroke-linecap="round"/>
+<path d="M68 134 h64 v26 q0 18 -18 18 h-28 q-18 0 -18 -18z" fill="${DO}"/>
+<clipPath id="es-cp"><path d="M74 140 h52 v20 q0 12 -12 12 h-28 q-12 0 -12 -12z"/></clipPath>
+<g clip-path="url(#es-cp)"><rect id="es-lq" x="70" y="172" width="60" height="0" fill="${DC}"/><rect id="es-cr" x="70" y="172" width="60" height="0" fill="#d8a15c"/></g>
+<rect x="26" y="182" width="148" height="10" rx="5" fill="${DG}"/></g></svg>`;
+function espFill(box,p,on){const h=Math.max(0,Math.min(1,p))*30;const lq=box.querySelector('#es-lq'),cr=box.querySelector('#es-cr');if(!lq)return;setRect(lq,172,h);setRect(cr,172-h,h?5:0);box.querySelector('#es-st').setAttribute('opacity',on?1:0)}
 
 function renderEspresso(key){
   const rc=RECIPES[key],m=METHODS.espresso,ag=againCtx&&againCtx.key===key?againCtx:null;againCtx=null;
@@ -2500,7 +2501,7 @@ function renderBrew(b){
     return `<div style="margin-top:8px">${Object.keys(mSL).map(mm).join('')}</div>${ma.good?'':nextHTML([{l:'Coffee',was:r1(+b.dose)+' g',now:r1(ma.next.dose)+' g'},{l:'Water',was:Math.round(+b.water)+' ml',now:Math.round(ma.next.water)+' ml'},...(mrc.extras||[]).map((e,i)=>e.n?null:{l:e.k,was:extraAmt(mrc,i,+b.water,mex[i]),now:extraAmt(mrc,i,ma.next.water,ma.next.ex[i])}).filter(Boolean)],unxHTML(!!b.useNext))}${tips.length?`<div class="adv${ma.good?'':' tips'}">${tips.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`:''}`};
   const MLB=isEsp(b)?{flavor:'Taste',strength:'Body'}:{strength:'Strength',flavor:'Taste',finish:'Finish'},BSL=slFor(b.method);const meter=(k)=>{const v=+(b.taste?.[k])||0;return `<div class="meter"><span><small>${MLB[k]||''}</small>${esc(BSL[k].l[v+2])}</span><span class="tr"><i style="left:${(v+2)*25}%"></i></span></div>`};
   app.innerHTML=`<section class="band rhead"><div class="wrap">
-   <div class="row" style="gap:14px;margin-top:4px"><span class="ic" style="width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.1);display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div></div></section>
+   <div class="row" style="gap:14px;margin-top:4px"><span class="ic" style="width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div></div></section>
   <section class="band"><div class="wrap">
    <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div>`}<div><span>Ratio</span><b>1:${esc(r1(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
