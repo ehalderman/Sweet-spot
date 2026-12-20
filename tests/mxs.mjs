@@ -1,7 +1,7 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
 const {chromium}=require('playwright');const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'#';
-await p.goto(U+'recipe-phinegg');await p.waitForTimeout(300);
+await p.goto(U+'recipe-phin');await p.waitForTimeout(300);
 console.log('ready:',await p.textContent('#now'));
 await p.click('.stages button[data-p="brew"]');await p.click('#go');await p.waitForTimeout(300);console.log('skip btn:',await p.textContent('#sk'));
 for(let i=0;i<4;i++)await p.click('#sk');await p.waitForTimeout(200);console.log('last btn:',await p.textContent('#sk'));await p.screenshot({path:'/tmp/t/mxs-brew.png'});

@@ -2,7 +2,7 @@ import {createRequire} from 'module';const require=createRequire('/opt/node22/li
 const {chromium}=require('playwright');const b=await chromium.launch();
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
-const B=process.env.U||'http://localhost:8765/index.html';const O=process.env.O||'/tmp/t/wb-';
+const B=process.env.U||'http://localhost:8766/index.html';const O=process.env.O||'/tmp/t/wb-';
 const calls=[];await p.route('**/*supabase.co/**',r=>{const u=r.request().url();calls.push(r.request().method()+' '+u.replace(/^https:\/\/[^/]+/,'').split('?')[0]);
   if(/signup/.test(u))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({access_token:'t',refresh_token:'r',expires_in:3600,user:{id:'u1',email:'a@b.c'}})});
   return r.fulfill({status:200,contentType:'application/json',body:'[]'})});
