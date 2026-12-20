@@ -2139,7 +2139,10 @@ function espAdvise(b,t){
     else out.push({k:'Keep it',x:'That is your sweet spot. Pull it the same way next time.'});return{out,next,good:true}}
   if(f<0){if(fast||!sh)grind('finer',fast?`: it ran fast${tx}`:'');else{const ny=Math.round(tg*(f<=-2?1.15:1.1));next.water=ny;out.push({k:'Longer shot',x:`The time${tx} is fine, so let it run longer: stop at ${ny} g instead of ${tg} g.`})}}
   else if(f>0){if(slow||!sh)grind('coarser',slow?`: it ran slow${tx}`:'');else{const ny=Math.round(tg*(f>=2?0.85:0.9));next.water=ny;out.push({k:'Shorter shot',x:`The time${tx} is fine, so stop sooner: at ${ny} g instead of ${tg} g.`})}}
-  if(s<0&&!out.some(o=>o.k==='Shorter shot')){const ny=Math.round(next.water*0.9);out.push({k:'More body',x:`Stop a little sooner, at ${ny} g, for a thicker shot.`});next.water=ny}
+  // Taste and body asking for opposite yields (bitter + heavy, sour + thin): one grind change fixes both, keep the yield.
+  const yk=out.find(o=>o.k==='Longer shot'||o.k==='Shorter shot');
+  if(yk&&((s<0&&yk.k==='Longer shot')||(s>0&&yk.k==='Shorter shot'))){out.splice(out.indexOf(yk),1);next.water=tg;grind(f<0?'finer':'coarser',f<0?' for a sweeter, fuller shot':' for a smoother, lighter shot')}
+  else if(s<0&&!out.some(o=>o.k==='Shorter shot')){const ny=Math.round(next.water*0.9);out.push({k:'More body',x:`Stop a little sooner, at ${ny} g, for a thicker shot.`});next.water=ny}
   else if(s>0&&!out.some(o=>o.k==='Longer shot')){const ny=Math.round(next.water*1.1);out.push({k:'Lighter',x:`Let it run a little longer, to ${ny} g, for a lighter shot.`});next.water=ny}
   const act=+b.water;if(tg&&act&&Math.abs(act-tg)>=3)out.push({k:'Weigh it',x:`You got ${act} g out. Stop the shot when the scale reads ${next.water} g.`});
   if(fast&&f>0)out.push({k:'Even it out',x:'Fast and bitter can mean the water found a channel. Break up clumps and tamp level.'});
@@ -2209,8 +2212,8 @@ function renderEspresso(key){
    <div class="scaler two"><div class="num wn"><span class="lb">Shot time</span><div class="wheel sm" id="wh-t"></div></div><div class="num wn"><span class="lb">Out on the scale</span><div class="wheel sm" id="wh-o"></div></div></div>
    <p class="hint" id="thint" style="margin:6px 0 10px"></p>
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Save &amp; pull next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Save &amp; stop for now</button><button type="button" class="lnk" id="todraft">Add a note first</button></div>
-    <p class="hint" id="savehint" style="margin-top:8px">Both save this shot to My Brews. Stop for now and we pick up from here next time.</p></div>
+    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Finish</button><button type="button" class="lnk" id="todraft">Add a note first</button></div>
+    <p class="hint" id="savehint" style="margin-top:8px">Both save this shot. Finish now and next time starts with these changes.</p></div>
   </div></section></div>
   <nav class="stages" aria-label="Shot stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{q('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage);if(n==='result')resWheels()};
@@ -2274,8 +2277,8 @@ function renderEspresso(key){
   const cur=()=>({method:'espresso',rk:key,dose,water:out||Math.round(target),target:Math.round(target),shot,grind,grinder,roast,temp:''});
   const adv=()=>{if(!tasted){q('#adv').innerHTML='';return}const a=espAdvise(cur(),taste),n=a.next;
     q('#adv').innerHTML=a.good?`<div class="adv"><div class="first"><b>${esc(a.out[0].k)}</b><span>${esc(a.out[0].x)}</span></div></div>`:
-      nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),unxHTML(applied))+`<div class="adv tips">${a.out.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
-    const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked};const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost sm';q('#tolog').innerHTML=sw?'Save, sweet spot found ›':'Save &amp; stop for now';q('#savehint').textContent=sw?'Saves this shot to My Brews, so next time starts from here.':'Both save this shot to My Brews. Stop for now and we pick up from here next time.'};
+      nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),'','Next shot')+`<div class="adv tips">${a.out.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
+    const u=q('#usenext');if(u)u.onchange=()=>{applied=u.checked};const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost sm';q('#tolog').innerHTML=sw?'Save ›':'Finish';q('#savehint').textContent=sw?'Saved to My Brews. Next time starts from this shot.':'Both save this shot. Finish now and next time starts with these changes.'};
   tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
   async function save(go){
@@ -2341,8 +2344,8 @@ function tasteUI(box,taste,onch,SL=window.SL_){
   Object.keys(SL).forEach(k=>{const el=box.querySelector('#sl-'+k),lb=box.querySelector('#lb-'+k);const up=()=>{lb.textContent=SL[k].l[+el.value+2];lb.className=+el.value===0?'ok':'bad'};up();el.oninput=()=>{taste[k]=+el.value;up();onch()}});
 }
 const unxHTML=on=>`<label class="unx"><input type="checkbox" id="usenext" ${on?'checked':''}><span>Use next time</span></label>`;
-function nextHTML(rows,btn){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));if(!ch.length&&rows.every(r=>r.was!=null))return '';
-  return `<div class="nextbox"><div class="nh">Next time${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${btn}</div>`}
+function nextHTML(rows,btn,title='Next time'){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));if(!ch.length&&rows.every(r=>r.was!=null))return '';
+  return `<div class="nextbox"><div class="nh">${title}${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${btn}</div>`}
 function advHTML(a,method,max=3,btn='',cur=null){
   const n=a.next,m=METHODS[method]||METHODS.other;
   if(!a.good){const E=method==='espresso';const rows=[{l:E?'Dose in':'Coffee',was:cur?r1(+cur.dose)+' g':null,now:r1(+n.dose)+' g'},{l:E?'Yield out':'Water',was:cur?Math.round(E?espTarget(cur):+cur.water)+(E?' g':' ml'):null,now:Math.round(+n.water)+(E?' g':' ml')}];
