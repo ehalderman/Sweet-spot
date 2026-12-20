@@ -10,7 +10,7 @@ The whole app is one file, `index.html`. Outside Claude, brews are saved in the 
 
 ## Tests
 
-Playwright scripts in `tests/` open the app at a 390×844 phone size and check that each screen fits and works. Run one with `node tests/fit.mjs` (they expect Playwright to be installed; adjust the `createRequire` path at the top of each script to your setup).
+Playwright scripts in `tests/` open the app at a 390×844 phone size and check that each screen fits and works. Start with `node tests/smoke.mjs` (main flows, exits 1 on a failure), or run one with `node tests/fit.mjs`. Some scripts open `http://localhost:8766/`, so run `python3 -m http.server 8766` in the repo first. Screenshots go to `/tmp/t/`, never into the repo (they expect Playwright to be installed; adjust the `createRequire` path at the top of each script to your setup).
 
 ## Grinder data
 
@@ -24,7 +24,8 @@ Use these words in every screen, button and message, so the app says one thing o
 |---|---|---|
 | Save brew | Log, store, keep | The button that adds a brew to My Brews. |
 | Add a brew | Log a brew | Adding a brew by hand, without a guided recipe. |
-| Use next time | Apply, go-to | Start the next brew of this coffee from the suggested changes. |
+| Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
+| g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
 | More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
@@ -36,7 +37,9 @@ Use these words in every screen, button and message, so the app says one thing o
 | My methods, My grinders, My roasts | How I brew, Roasts I drink | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
-| shot, Pull another shot | brew (for one espresso) | One espresso; the button that saves it and sets up the next one. |
+| shot, Next shot, Finish | Pull another shot, brew (for one espresso) | One espresso; Next shot saves it and sets up the next one, Finish saves and stops. |
 | Dialling in, Sweet spot | Calibrating | Changing one thing per shot until a coffee tastes right; the shot where it does. |
 
-There are no favourites: Brew again and Use next time cover repeating a brew.
+There are no favourites: Brew again and the Next time changes cover repeating a brew.
+
+Buttons: the one main action on a screen is orange, everything else is a black outline.

@@ -22,7 +22,7 @@ await p.screenshot({path:'/tmp/t/ac-signed.png'});
 await p.click('#adm a');await p.waitForTimeout(500);await p.screenshot({path:'/tmp/t/ac-stats.png',fullPage:true});console.log('stats:',(await p.evaluate(()=>document.querySelector('#stb').innerText)).replace(/\n+/g,' | ').slice(0,300));
 await p.goto(U+'my-brews');await p.waitForTimeout(200);await p.evaluate(async()=>{});
 // delete a brew -> tombstone synced
-await p.goto(U+'brew-r1');await p.waitForTimeout(200);await p.click('#del');await p.click('#dy');await p.waitForTimeout(3200);console.log('remote after delete:',remote.brews.map(b=>b.coffee).join(),'del:',Object.keys(remote.del||{}).join());
+await p.goto(U+'brew-r1');await p.waitForTimeout(200);await p.click('#del');await p.click('.modal [data-a="1"]');await p.waitForTimeout(3200);console.log('remote after delete:',remote.brews.map(b=>b.coffee).join(),'del:',Object.keys(remote.del||{}).join());
 await p.goto(U+'suggestions');await p.waitForTimeout(200);const H=await p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);console.log('sugg H',H);
 await p.click('#askb');await p.fill('#askt','Turkish coffee');await p.click('#asks');await p.waitForTimeout(300);console.log('ask:',await p.evaluate(()=>document.querySelector('#ask').innerText));await p.screenshot({path:'/tmp/t/ac-ask.png'});
 await p.goto(U+'account');await p.click('#aout');await p.waitForTimeout(200);console.log('signed out:',await p.evaluate(()=>[!!localStorage.getItem('mygrind.sess'),JSON.parse(localStorage.getItem('mygrind.v1')).brews.length]));
