@@ -33,7 +33,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | method | device, brewer | V60, AeroPress, phin and so on. |
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
-| Backup & sync | My data, Account, Back up | The page with the account and the backup file. |
+| My account | Backup & sync, My data, Back up | The Profile card and page with sign-in, sync and the backup file. Signed out, the card says so and shows a Sign in button. |
 | My methods, My grinders, My roasts | How I brew, Roasts I drink | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
