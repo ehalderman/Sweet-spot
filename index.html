@@ -1847,7 +1847,7 @@ function renderEasy(key){
      <p class="ezn">Takes about ${mins} minute${mins===1?'':'s'}. We tell you each step.</p>
      <button type="button" class="btn ezgo" id="ez-go">Let’s brew ›</button>
      ${adjusted?`<p class="ezn ezadj">Adjusted after your last brew (the recipe uses ${r1(water*rc.dose/rc.water)} g). <button type="button" class="lnk" id="ez-orig">Back to the original recipe</button></p>`:''}
-     <p class="ezn"><a href="#method-${rc.method}">More recipes and settings</a></p></div>`;
+     </div>`;
     if(batch){const c=v=>{const n=Math.max(1,Math.min(6,Math.round(water/m.serving)+v));water=n*m.serving;dose=r1(water/ratio);setup()};q('#ez-m').onclick=()=>c(-1);q('#ez-p').onclick=()=>c(1)}
     const og=q('#ez-orig');if(og)og.onclick=()=>{easySet(key,null);track('easy_original',{rk:key});renderEasy(key)};
     q('#ez-go').onclick=()=>{stage='brew';enter(0);track('easy_start',{rk:key})}}
@@ -1973,7 +1973,7 @@ function renderRecipe(key){
    <div class="stage"><div class="anim" id="anim">${SVG[rc.method]()}</div>
     <div><div class="btemp" id="btemp"></div><div class="clock" id="clk">0:00</div><div class="now" id="now">${esc(readyTxt(rc))}</div><div class="target" id="tgt"></div>
      <div class="pbar"><i id="pb"></i></div><div class="next" id="nx" hidden></div>
-     <div class="row" style="margin-top:16px"><button type="button" class="btn" id="go">Start brewing</button><button type="button" class="btn alt" id="rs" hidden>Reset</button><button type="button" class="btn ghost" id="sk" hidden aria-label="Next step">Next step ›</button></div>${br?`<button type="button" class="btn org back" id="backd" hidden>Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›</button>`:''}</div></div>
+     <div class="row" style="margin-top:16px"><button type="button" class="btn" id="go">Start brewing</button><button type="button" class="btn alt" id="rs" hidden>Reset</button><button type="button" class="btn ghost" id="bk" hidden aria-label="Previous step">‹ Back</button><button type="button" class="btn ghost" id="sk" hidden aria-label="Next step">Next ›</button></div>${br?`<button type="button" class="btn org back" id="backd" hidden>Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›</button>`:''}</div></div>
    <ol class="steps" id="steps" style="margin-top:16px"></ol>
   </div></section></div>
   ${rc.mix?`<div id="p-prep" class="panel" hidden><section class="band"><div class="wrap"><h2>Prepare your drink</h2><ol class="mixl" id="mixl"></ol><div class="row" style="margin-top:16px"><button type="button" class="btn" id="torate">How was it? ›</button></div></div></section></div>`:''}
@@ -2056,9 +2056,9 @@ function renderRecipe(key){
     }
     const pour=st&&st.toF!=null&&st.type==='pour';
     q('#tgt').innerHTML=!done&&pour&&(running||t>0)?`<span>Scale should read</span> <b>${Math.round(M.pour(t)*water)} g</b>`:'';
-    {const sk=q('#sk');if(sk)sk.textContent=i>=M.steps.length-1?'Done ›':'Next step ›'}
+    {const sk=q('#sk');if(sk)sk.textContent=i>=M.steps.length-1?'Done ›':'Next ›'}
     q('#pb').style.width=(st&&!done?clamp((t-st.at)/(st.end-st.at))*100:done?100:0)+'%';
-    if(done&&running){track('recipe_done',{rk:key});running=false;q('#go').textContent='Brew again';q('#sk').hidden=true;beep();try{wl?.release()}catch(e){}
+    if(done&&running){track('recipe_done',{rk:key});running=false;q('#go').textContent='Brew again';q('#sk').hidden=true;q('#bk').hidden=true;beep();try{wl?.release()}catch(e){}
       if(br){q('#backd').hidden=false;q('#now').textContent='Shot ready. Back to your drink.'}else setTimeout(()=>setStage(rc.mix?'prep':'result'),1200)}
     if(running)timer=requestAnimationFrame(()=>tick());
   }
@@ -2066,13 +2066,14 @@ function renderRecipe(key){
   q('#go').onclick=async()=>{
     try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
     if(t>=M.T){t=0;base=0}
-    if(running){running=false;base=t;cancelAnimationFrame(timer);q('#go').textContent='Resume';return}
-    if(!base&&!t)track('recipe_start',{rk:key});running=true;start=performance.now();q('#go').textContent='Pause';q('#rs').hidden=false;q('#sk').hidden=false;
+    if(running){running=false;base=t;cancelAnimationFrame(timer);q('#go').textContent='Resume';q('#rs').hidden=false;return}
+    if(!base&&!t)track('recipe_start',{rk:key});running=true;start=performance.now();q('#go').textContent='Pause';q('#rs').hidden=true;q('#sk').hidden=false;q('#bk').hidden=false;
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(myClk)){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
     tick(true)};
-  q('#rs').onclick=()=>{running=false;cancelAnimationFrame(timer);t=0;base=0;q('#go').textContent='Start brewing';q('#rs').hidden=true;q('#sk').hidden=true;lastStep=-1;tick(true)};
+  q('#rs').onclick=()=>{running=false;cancelAnimationFrame(timer);t=0;base=0;q('#go').textContent='Start brewing';q('#rs').hidden=true;q('#sk').hidden=true;q('#bk').hidden=true;lastStep=-1;tick(true)};
   q('#sk').onclick=()=>{const st=M.stepAt(t);if(!st)return;t=st.end;base=t;start=performance.now();tick(true)};
+  q('#bk').onclick=()=>{const st=M.stepAt(t),i=st?M.steps.indexOf(st):M.steps.length,pv=M.steps[Math.max(0,i-1)];t=i>0?pv.at:0;base=t;start=performance.now();lastStep=-1;tick(true)};
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(timer);try{wl?.release()}catch(e){}};
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
   const draftBase=()=>({method:rc.method,dose,water,temp:temp??'',roast,grinder,grind:myGrind||'',...coffeeNow(),rk:key});
