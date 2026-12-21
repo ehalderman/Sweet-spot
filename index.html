@@ -1774,7 +1774,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.4';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.5';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2065,7 +2065,7 @@ function renderRecipe(key){
     // No roast picked: show the whole range on the Setup tile (Erwin, 20 Dec); the brew screen keeps one number.
     const anyR=!ROAST[roast]&&!rc.tempText&&!rc.cold&&temp!=null&&m.temp!=null,TBf=anyR?'84–100&nbsp;°C':TB,TSf=anyR?'Depends on the roast. Pick yours above.':TS;
     {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Temp <b>${TB}</b></span><span>Grind <b>${myGrind?esc(myGrind):GB}</b></span>`}
-    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ${WU(last.method)}, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}</span>`:''}`;
+    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ${WU(last.method)}, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}${+last.dose===+dose&&+last.water===+water&&String(last.grind)===String(myGrind)&&norm(last.grinder||'')===norm(grinder||'')?'':' <button type="button" class="lnk" id="uselast">Use this</button>'}</span>`:''}`;
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('');
     if(rc.base){const B=RECIPES[rc.base],ing=[...(rc.extras||[]).map((e,k)=>[e.k,e.n?extraAmt(rc,k,water,ex[k]).split(' ')[0]:extraAmt(rc,k,water,ex[k])]),...(rc.add?[[rc.add.k,Math.round(water*rc.add.f/5)*5+(rc.add.k.includes('ce')?' g':' ml')]]:[])];
       q('#need').innerHTML=`<div class="cups"><span>How many cups?</span><div class="st"><button type="button" data-c="-1" aria-label="Fewer cups"${cups<=1?' disabled':''}>−</button><b>${cups}</b><button type="button" data-c="1" aria-label="More cups"${cups>=6?' disabled':''}>+</button></div></div>
@@ -2093,7 +2093,11 @@ function renderRecipe(key){
   q('#in-r').oninput=e=>{const r=+e.target.value;if(doseTouched)water=Math.round(dose*r);else dose=r1(water/r);sync()};
   q('#in-g').onchange=e=>{grinder=e.target.value;myGrind=grindFor(grinder);if(!q('#gbox').hidden)openGauge();sync()};
   function openGauge(){const gb=q('#gbox');gb.hidden=false;gauge(gb,grinderBy(grinder),rc.method,myGrind,l=>{myGrind=l||'';sync()})}
-  q('#facts').addEventListener('click',e=>{if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
+  q('#facts').addEventListener('click',e=>{if(e.target.closest('#uselast')){/* Erwin 21 Dec: one tap to take the last brew's amounts and grind */
+      dose=+last.dose||dose;water=+last.water||water;doseTouched=true;const gs=q('#in-g');
+      if(last.grinder&&gs&&[...gs.options].some(o=>o.value===last.grinder)){grinder=last.grinder;gs.value=grinder}
+      myGrind=String(last.grind||'');if(!q('#gbox').hidden)openGauge();sync();track('use_last',{rk:key});toast('Using your last '+m.name+'.');return}
+    if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
   {const ci=q('#in-cf');ci.value=cfName;
    combo(ci,()=>allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name}))),(v,isNew,item)=>{v=String(v||'').trim();cfName=v;cfRoaster=item?.r||(v&&norm(v)===norm(last?.coffee||'')?last?.roaster||'':'');
      if(v&&!item?.r&&!isNew){const hit=allRoasters().find(r=>[...r.coffees.keys()].some(k=>norm(k)===norm(v)));if(hit)cfRoaster=hit.name}
