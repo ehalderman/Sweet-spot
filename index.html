@@ -791,6 +791,9 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .gdone{background:var(--bean);color:#fff;text-align:center;padding:20px 16px;margin:16px 0 18px;display:flex;flex-direction:column;align-items:center}.gdone>span{font:800 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}.gdone>b{font:900 84px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;margin-top:6px}.gdone em{font:800 15px 'Inter Tight',sans-serif;font-style:normal;margin-top:8px}
 .gfix{margin-top:12px;border:2px solid #fff;background:none;color:#fff;padding:8px 14px;font:800 14px 'Inter Tight',sans-serif;cursor:pointer;min-height:40px}.gfw{margin-top:10px;background:#fff;color:#111;width:160px}
 .ezb.gd .pbar i{background:var(--acc)}
+/* Start and the running clock take the same space, so the step list never moves (Erwin, 21 Dec) */
+.ezhd{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:center}.ezhd .ezclk{margin:0}.ezb .ezhd .pbar{margin:8px 0 0}
+.gst,.gclk{height:150px;margin:14px 0 0!important;box-sizing:border-box}.gst{justify-content:center}.gclk{grid-template-columns:96px minmax(0,1fr)}.ganim{width:96px;height:116px;aspect-ratio:auto}
 .gr{margin-top:24px!important;gap:10px;flex-wrap:nowrap}.gr .btn{flex:1;min-height:56px;font-size:18px}.gr #gbk{flex:0 0 110px}
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
 .stages button,.stages button[aria-pressed=true],.stages button.done{background:#fff;border-left:0}
@@ -1832,7 +1835,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.17';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.18';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -1974,7 +1977,7 @@ function renderEasy(key){
     box.innerHTML=`<div class="wrap ezb gd"><div class="gtop"><span></span><span>Step ${i+1} of ${L.length}</span></div><div class="gseg">${L.map((_,k)=>`<i class="${k<i?'dn':k===i?'on':''}"></i>`).join('')}</div>
      ${s.prep?`<p class="gk">Get ready</p><h2 class="gh">Before you start</h2><ul class="gck">${items.map((t,k)=>`<li><button type="button" data-k="${k}" aria-pressed="${ticks.has(k)}"><i aria-hidden="true">${ticks.has(k)?'✓':''}</i><span>${esc(fillT(t))}</span></button></li>`).join('')}</ul><p class="hint">Tap a line to tick it off.</p>`
       :`${pre?`<div class="gst"><button type="button" class="gstart" id="ez-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">Tap Start and begin straight away.</p></div>`
-        :timed?`<div class="ezclk" id="ez-clk">${mmss(Math.ceil(left))}</div><div class="pbar"><i id="ez-pb"></i></div>`:''}
+        :timed?`<div class="ezhd"><div class="ezclk" id="ez-clk">${mmss(Math.ceil(left))}</div><div class="pbar"><i id="ez-pb"></i></div></div>`:''}
      <ul class="ezl2${timed?'':' big'}" id="ez-ln">${pre?'<li class="on">Start the timer</li>':''}${s.lines.map(l=>l.text).map((t,j)=>`<li class="${pre?'':timed?(j<cur?'dn':j===cur?'on':''):/^Optional:/.test(t)?'op':''}">${esc(fillT(t))}</li>`).join('')}</ul>`}
      <div class="row ezr gr"><button type="button" class="btn ghost ezbk" id="ez-bk">‹ Back</button><button type="button" class="btn ezgo" id="ez-nx" ${pre?'hidden':''}>${s.prep?'Next ›':i<L.length-1?'Next ›':'Done ›'}</button></div></div>`;
     box.querySelectorAll('.gck button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ticks.has(k)?ticks.delete(k):ticks.add(k);brew()});
