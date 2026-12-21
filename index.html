@@ -920,7 +920,7 @@ const ROASTERS=[
 
 /* Recipes. Pour targets are fractions of total water, so they scale. Written in our own words, inspired by James Hoffmann's techniques. */
 const RECIPES={
- aeropress:{method:'aeropress',desc:'A quick, simple 3-minute steep',short:'Hot',title:'Simple AeroPress',by:'Inspired by James Hoffmann’s AeroPress technique',dose:14,water:255,
+ aeropress:{method:'aeropress',desc:'A quick, simple 3-minute steep',short:'Hot',title:'Simple AeroPress',by:'Inspired by James Hoffmann’s AeroPress technique',dose:13,water:235,
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine. Go coarser (and use a bit more coffee) as roasts get darker.',
   prep:['Put a paper filter in the cap. No need to rinse it.','Lock the cap on, stand the AeroPress on a mug, and put both on your scale.','Add the coffee and give it a little shake so the bed is level.'],
   steps:[
@@ -1857,7 +1857,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.22';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.23';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
