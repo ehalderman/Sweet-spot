@@ -793,6 +793,7 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .ezb.gd .pbar i{background:var(--acc)}
 /* Start and the running clock take the same space, so the step list never moves (Erwin, 21 Dec) */
 .ezhd{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:center}.ezhd .ezclk{margin:0}.ezb .ezhd .pbar{margin:8px 0 0}
+.gtb{height:206px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:space-between}.gtb .gst,.gtb .gclk{height:auto!important;margin:0!important}.gtb .gr.in{margin:0!important}.gtb .gr.in .btn{min-height:50px;font-size:17px}
 .gst,.gclk{height:150px;margin:14px 0 0!important;box-sizing:border-box}.gst{justify-content:center}.gclk{grid-template-columns:96px minmax(0,1fr)}.ganim{width:96px;height:116px;aspect-ratio:auto}
 .gr{margin-top:24px!important;gap:10px;flex-wrap:nowrap}.gr .btn{flex:1;min-height:56px;font-size:18px}.gr #gbk{flex:0 0 110px}
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
@@ -1835,7 +1836,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.18';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.19';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2190,7 +2191,9 @@ function renderRecipe(key){
   /* Brew tab (Erwin, 21 Dec): "Brew with guidance" on top, instructions below. Guided = one screen per step inside the Brew tab:
      Get ready (ticks), then the steps; the first step has a big Start in place of the clock, then one clock runs through the whole brew.
      The last step waits for Done; the done screen shows the total time, which can be corrected, and it is saved with the brew. */
-  let gi=-1,tEnd=0,ticks=new Set(),gEditing=false;
+  let gi=-1,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
+  /* the total time only means something where the drawdown sets it (Erwin 21 Dec): pour-overs and phin */
+  const TIMEM=['v60','chemex','kalita','phin'].includes(rc.method);
   const fillTxt=s=>fill(esc(s));
   const NS=()=>M.steps.length;
   const gStep=()=>{if(!running&&t===0)return 0;const st=M.stepAt(t);return st?M.steps.indexOf(st):NS()-1};
@@ -2198,7 +2201,7 @@ function renderRecipe(key){
   function gOpen(n){q('#bw-ov').hidden=true;q('#bw-g').hidden=false;gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
   function gClose(){q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0}
   function gSeg(cur,all){q('#gseg').innerHTML=Array.from({length:all},(_,k)=>`<i class="${k<cur?'dn':k===cur?'on':''}"></i>`).join('')}
-  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx');bk.hidden=false;nx.hidden=false;nx.className='btn';
+  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx'),row=bk.parentNode;q('#bw-g').appendChild(row);row.classList.remove('in');bk.hidden=false;nx.hidden=false;nx.className='btn';
     if(gi===0){q('#gn').textContent=`Step 1 of ${all}`;gSeg(0,all);const g=grinderBy(grinder);
       const hot=temp!=null&&!rc.cold&&METHODS[rc.method].temp!=null,known=hot&&ROAST[roast]&&!rc.tempText,gs=startText(g,rc.method),gw=myGrind||(gs?gs.replace(/ \([^)]*\)/g,''):'');
       const tiles=[[r1(dose)+' g','coffee'],[Math.round(water)+' '+WU(rc.method),'water'],...(known?[[temp+' °C','kettle']]:rc.cold?[['Cold','water']]:[])];
@@ -2208,11 +2211,11 @@ function renderRecipe(key){
       gb.querySelectorAll('.gck button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ticks.has(k)?ticks.delete(k):ticks.add(k);gRender()});
       nx.innerHTML='Next ›';return}
     if(gi>N){q('#gn').textContent='Done';gSeg(all,all);const tg=M.T,dif=tEnd-tg,ok=Math.abs(dif)<=Math.max(20,tg*0.12);
-      gb.innerHTML=`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em>
-        <button type="button" class="gfix" id="gfix" aria-expanded="${gEditing}">✎ Forgot to stop? Change the time</button><div class="gfw" id="gfw" ${gEditing?'':'hidden'}><div class="wheel sm" id="wh-t"></div></div></div>
-       <h2 class="gh">Done. Enjoy!</h2>${rc.finish?`<p class="gp">${fillTxt(rc.finish.replace(/^Done[.!]\s*/,''))}</p>`:''}
-       <p class="gnote">The time is saved with your brew. If the taste is off, it helps the advice: a fast brew that tastes sour usually wants a finer grind, a slow one that tastes bitter a coarser grind.</p>`;
-      q('#gfix').onclick=()=>{gEditing=!gEditing;gRender()};
+      gb.innerHTML=`${TIMEM?`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em>
+        <button type="button" class="gfix" id="gfix" aria-expanded="${gEditing}">✎ Forgot to stop? Change the time</button><div class="gfw" id="gfw" ${gEditing?'':'hidden'}><div class="wheel sm" id="wh-t"></div></div></div>`:''}
+       <h2 class="gh"${TIMEM?'':' style="margin-top:22px"'}>Done. Enjoy!</h2>${rc.finish?`<p class="gp">${fillTxt(rc.finish.replace(/^Done[.!]\s*/,''))}</p>`:''}
+       ${TIMEM?'<p class="gnote">The time is saved with your brew. If the taste is off, it helps the advice: a fast brew that tastes sour usually wants a finer grind, a slow one that tastes bitter a coarser grind.</p>':''}`;
+      if(TIMEM)q('#gfix').onclick=()=>{gEditing=!gEditing;gRender()};
       if(gEditing){const vals=[];for(let s=5;s<=Math.max(tg*3,tEnd+60);s+=5)vals.push(s);const cur=Math.max(5,Math.round(tEnd/5)*5);wheel(q('#wh-t'),vals,cur,v=>mmss(v),v=>{tEnd=v;const b=q('#gtt');if(b)b.textContent=mmss(v)})}
       nx.innerHTML=br?`Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›`:rc.mix?'Prepare your drink ›':'How did it taste? ›';return}
     const i=gi-1,st=M.steps[i],pre=!running&&t===0,last=i===N-1,amt=tAmt(st);
@@ -2220,13 +2223,14 @@ function renderRecipe(key){
     /* Erwin 21 Dec: no big step text and no 'Up next': the whole list, 'Start the timer' first, the current step in orange */
     const li=(cls,mk,tm,tx)=>`<li class="${cls}"><i>${mk}</i><span class="tm">${tm}</span><span>${tx}</span></li>`;
     const rows=li(pre?'on':'dn',pre?'●':'✓','0:00','Start the timer')+M.steps.map((s,k)=>!pre&&k<i?li('dn','✓',mmss(s.at),fillTxt(s.text)):!pre&&k===i?li('on','●',mmss(s.at),fillTxt(s.text)):li('','',mmss(s.at),fillTxt(s.text))).join('')+(rc.finish?li('','',mmss(M.T),fillTxt(rc.finish)):'');
-    gb.innerHTML=`${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brewing','Tap Start'))}</p></div>`
-       :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}
+    gb.innerHTML=`<div class="gtb" id="gtb">${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brewing','Tap Start'))}</p></div>`
+       :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}</div>
       <ol class="gls">${rows}</ol>`;
+    q('#gtb').appendChild(row);row.classList.add('in');/* Erwin 21 Dec: Back/Next sit with the timer, always in view */
     if(pre){q('#gstart').onclick=gStart;nx.hidden=true}else nx.innerHTML=last?'Done ›':'Next ›';
     tick(true)}
   async function gStart(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-    track('recipe_start',{rk:key});running=true;start=performance.now();base=0;t=0;lastStep=0;
+    track('recipe_start',{rk:key});running=true;start=performance.now();base=0;t=0;lastStep=0;cs=0;
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(q('#gbody'))){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
     gRender();cancelAnimationFrame(timer);timer=requestAnimationFrame(()=>tick())}
@@ -2236,7 +2240,8 @@ function renderRecipe(key){
     if(running)t=base+(performance.now()-start)/1000;
     if(running&&t>M.T+900){gFinish();return}
     if(gi>=1&&gi<=NS()){const i=gStep();
-      if(running&&i+1!==gi){if(i>lastStep)beep();lastStep=i;gi=i+1;gRender();app.scrollTop=0;return}
+      /* the clock only ever moves the highlight forward; Next/Back move it by hand and never change the clock (Erwin 21 Dec) */
+      if(running&&i!==cs){cs=i;beep();if(i+1>gi){gi=i+1;gRender();app.scrollTop=0;return}}
       const st=M.steps[gi-1],clk=q('#clk');
       if(clk){clk.textContent=mmss(t);q('#pb').style.width=(t>=M.T?100:clamp((t-st.at)/(st.end-st.at))*100)+'%';const a=q('#anim');if(a)draw(a,rc,M,Math.min(t,M.T));
         const un=q('#gun');if(un&&t>=M.T&&gi===NS())un.textContent='Past the planned time. Tap Done when it has finished.'}
@@ -2251,15 +2256,15 @@ function renderRecipe(key){
     if(gi>N){if(br){goBack();return}setStage(rc.mix?'prep':'result');return}
     if(!running&&t===0){gStart();return}
     if(gi===N){gFinish();return}
-    const st=M.steps[gi-1];t=st.end;base=t;start=performance.now();if(!running){running=true;timer=requestAnimationFrame(()=>tick())}lastStep=gi;gi=gi+1;gRender();app.scrollTop=0};
+    gi=gi+1;gRender();app.scrollTop=0};
   q('#gbk').onclick=()=>{const N=NS();
     if(gi===0){gClose();return}
     if(gi>N){gi=N;base=tEnd;t=tEnd;start=performance.now();running=true;gRender();timer=requestAnimationFrame(()=>tick());return}
-    if(gi===1){if(running||t>0){running=false;cancelAnimationFrame(timer);t=0;base=0;lastStep=0;try{wl?.release()}catch(e){}gRender();return}gi=0;gRender();return}
-    const pv=M.steps[gi-2];t=pv.at;base=t;start=performance.now();lastStep=gi-2;gi=gi-1;gRender()};
+    if(gi===1){if(running||t>0){running=false;cancelAnimationFrame(timer);t=0;base=0;lastStep=0;cs=0;try{wl?.release()}catch(e){}gRender();return}gi=0;gRender();return}
+    gi=gi-1;gRender()};
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(timer);try{wl?.release()}catch(e){}};
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
-  const draftBase=()=>({method:rc.method,dose,water,temp:temp??'',roast,grinder,grind:myGrind||'',...coffeeNow(),rk:key,...(tEnd?{btime:tEnd,bplan:M.T}:{})});
+  const draftBase=()=>({method:rc.method,dose,water,temp:temp??'',roast,grinder,grind:myGrind||'',...coffeeNow(),rk:key,...(tEnd&&TIMEM?{btime:tEnd,bplan:M.T}:{})});
   async function saveGuided(extra,msg){
     const b={...draftBase(),id:uid(),ts:Date.now(),notes:'',stars:0,...extra};
     await putBrew(b);
