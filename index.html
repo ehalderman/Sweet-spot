@@ -1832,7 +1832,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.13';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.14';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2153,21 +2153,23 @@ function renderRecipe(key){
     q('#reset').hidden=r1(dose)===r1(rc.dose)&&Math.round(water)===Math.round(rc.water);/* Erwin 21 Dec: Reset only once something changed */
     S.rs[key]={dose,water,temp,grinder,roast,ex,rev:rc.rev,cups};saveLocal();if(gi===0)gRender();
   }
-  app.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v,ratio=water/dose;
-    if(k==='d'){dose=Math.max(1,r5(dose+v*0.5*2/2));water=Math.round(dose*ratio);doseTouched=true}
+  /* the full ratio lives in RR; water shown on the wheel is snapped to the wheel's step, so the brew steps say the same number (Erwin, 21 Dec) */
+  let RR=null;const rat=()=>RR??(water/dose),WS=m.ratio>=150?1:5,snap=x=>Math.max(WS,Math.round(x/WS)*WS);
+  app.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v,ratio=rat();RR=ratio;
+    if(k==='d'){dose=Math.max(1,r5(dose+v*0.5*2/2));water=snap(dose*ratio);doseTouched=true}
     if(k==='w'){water=Math.max(10,water+v);dose=r1(water/ratio)}
     if(k==='c'){const c=Math.min(m.maxCups||99,Math.max(0.5,r5(water/m.serving+v)));water=Math.round(c*m.serving);dose=r1(water/ratio)}
     sync()});
   const wr=(a,b,st)=>{const o=[];for(let x=a;x<=b+1e-9;x+=st)o.push(Math.round(x*10)/10);return o};
   const smallW=m.ratio>=150;
-  WD=wheel(q('#wh-d'),wr(3,80,0.5),r1(dose),v=>v+' g',v=>{const ratio=water/dose;dose=v;doseTouched=true;water=Math.round(v*ratio);sync('d')});
-  WW=wheel(q('#wh-w'),smallW?wr(10,300,1):wr(30,1500,5),Math.round(water),v=>v+' '+WU(rc.method),v=>{const ratio=water/dose;water=v;dose=r1(v/ratio);sync('w')});
-  q('#in-c').oninput=e=>{let v=parseFloat(e.target.value);if(m.maxCups&&v>m.maxCups)v=m.maxCups;if(v>0){const ratio=water/dose;water=Math.round(v*m.serving);dose=r1(water/ratio);sync('c')}};
-  q('#in-r').oninput=e=>{const r=+e.target.value;if(doseTouched)water=Math.round(dose*r);else dose=r1(water/r);sync()};
+  WD=wheel(q('#wh-d'),wr(3,80,0.5),r1(dose),v=>v+' g',v=>{const ratio=rat();RR=ratio;dose=v;doseTouched=true;water=snap(v*ratio);sync('d')});
+  WW=wheel(q('#wh-w'),smallW?wr(10,300,1):wr(30,1500,5),Math.round(water),v=>v+' '+WU(rc.method),v=>{const ratio=rat();RR=ratio;water=v;dose=r1(v/ratio);sync('w')});
+  q('#in-c').oninput=e=>{let v=parseFloat(e.target.value);if(m.maxCups&&v>m.maxCups)v=m.maxCups;if(v>0){const ratio=rat();RR=ratio;water=Math.round(v*m.serving);dose=r1(water/ratio);sync('c')}};
+  q('#in-r').oninput=e=>{const r=+e.target.value;RR=r;if(doseTouched)water=snap(dose*r);else dose=r1(water/r);sync()};
   q('#in-g').onchange=e=>{grinder=e.target.value;myGrind=grindFor(grinder);if(!q('#gbox').hidden)openGauge();sync()};
   function openGauge(){const gb=q('#gbox');gb.hidden=false;gauge(gb,grinderBy(grinder),rc.method,myGrind,l=>{myGrind=l||'';sync()})}
   q('#facts').addEventListener('click',e=>{if(e.target.closest('#uselast')){/* Erwin 21 Dec: one tap to take the last brew's amounts and grind */
-      dose=+last.dose||dose;water=+last.water||water;doseTouched=true;const gs=q('#in-g');
+      RR=null;dose=+last.dose||dose;water=+last.water||water;doseTouched=true;const gs=q('#in-g');
       if(last.grinder&&gs&&[...gs.options].some(o=>o.value===last.grinder)){grinder=last.grinder;gs.value=grinder}
       myGrind=String(last.grind||'');if(!q('#gbox').hidden)openGauge();sync();track('use_last',{rk:key});toast('Using your last '+m.name+'.');return}
     if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
@@ -2180,7 +2182,7 @@ function renderRecipe(key){
    ci.addEventListener('change',()=>{const v=ci.value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}})}
   q('#in-ro').onchange=e=>{roast=e.target.value;if(m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast);sync()};
   if(ag){q('#agstart').onclick=()=>{setStage('brew');gOpen(0)};q('#agedit').onclick=()=>{q('#agsum').hidden=true;q('#setfull').hidden=false}}
-  q('#reset').onclick=()=>{dose=rc.dose;water=rc.water;doseTouched=false;ex.fill(1);temp=m.temp!=null&&!rc.cold?roastTemp(rc.method,roast):null;sync()};
+  q('#reset').onclick=()=>{RR=null;dose=rc.dose;water=rc.water;doseTouched=false;ex.fill(1);temp=m.temp!=null&&!rc.cold?roastTemp(rc.method,roast):null;sync()};
   function beep(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}try{if(!beepCtx)return;const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+0.15)}catch(e){}}
   /* Brew tab (Erwin, 21 Dec): "Brew with guidance" on top, instructions below. Guided = one screen per step inside the Brew tab:
      Get ready (ticks), then the steps; the first step has a big Start in place of the clock, then one clock runs through the whole brew.
