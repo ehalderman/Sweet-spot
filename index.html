@@ -1798,7 +1798,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.7';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.8';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2453,6 +2453,8 @@ function renderMy(){
 }
 
 function refreshLists(){}
+/* Add a brew lists methods in the Suggested recipes order (Erwin 21 Dec; re-rank later from usage stats) */
+const LOGM=()=>[...DEVICES,...Object.keys(METHODS).filter(k=>!DEVICES.includes(k))].filter(k=>METHODS[k]).map(k=>[k,METHODS[k]]);
 function renderLog(edit){
   const last=S.brews[0]||{};
   const mm=myMethods(),dm=mm.length===1?mm[0]:mm.length?(mm.includes(last.method)?last.method:mm[0]):(last.method||'v60');
@@ -2464,7 +2466,7 @@ function renderLog(edit){
    <div class="lp f" data-p="coffee">
     <label class="fl">Coffee<span class="cw"><input id="f-coffee" value="${esc(d.coffee)}" placeholder="Search coffee or roaster"></span><span class="hint" id="rhint2"></span></label><input type="hidden" id="f-roaster" value="${esc(d.roaster)}">
     <div><span class="lh">Roast</span><div class="seg rseg" id="rseg">${RKEYS.map(k=>`<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}</div><span class="hint" id="roh"></span></div>
-    <span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${Object.entries(METHODS).filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&(mm.length?!mm.includes(k):!DEVICES.includes(k));return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&(mm.length?!mm.includes(k):!DEVICES.includes(k)))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
+    <span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${LOGM().filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&(mm.length?!mm.includes(k):!DEVICES.slice(0,4).includes(k));return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&(mm.length?!mm.includes(k):!DEVICES.slice(0,4).includes(k)))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
 </div>
    <div class="lp f" data-p="grind" hidden>
    ${myGrinders().length>1?`<div><span class="lh">My grinders</span><div class="seg" id="gseg">${myGrinders().map(n=>`<button type="button" data-g="${esc(n)}" class="${norm(n)===norm(d.grinder)?'on':''}">${esc(n)}</button>`).join('')}</div></div>`:''}
