@@ -1425,7 +1425,7 @@ function advise(b,t){
   if(s!==0&&next.dose&&next.water){
     const pct=s<0?(s<=-2?0.12:0.06):-(s>=2?0.12:0.06);
     const nd=r5(next.dose*(1+pct));
-    out.push({k:s<0?'More coffee':'Less coffee',x:`${nd} g instead of ${next.dose} g (ratio 1:${r1(next.water/nd)}).`});
+    out.push({k:s<0?'More coffee':'Less coffee',x:`${nd} g instead of ${next.dose} g (ratio 1:${RT(next.water/nd)}).`});
     next.dose=nd;
     if(s>0)out.push({k:'Water',x:`Or keep ${b.dose} g and add ${Math.round(next.water*Math.abs(pct)/(1+pct)/5)*5||5} ${WU(b.method)} more water.`});
   }
@@ -1832,7 +1832,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.12';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.13';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2129,7 +2129,7 @@ function renderRecipe(key){
   const fill=s=>s.replace('{W}',`<b>${Math.round(water)} ${WU(rc.method)}</b>`).replace('{B}',`<b>${Math.round(Math.min(0.35*water,dose*2.5))} g</b>`).replace(/\{P(\d+)\}/g,(_,n)=>`<b>${Math.round(water*n/100)} g</b>`).replace(/\{E(\d)\}/g,(_,i)=>`<b>${extraAmt(rc,+i,water,ex[i])}</b>`).replace('{P40}',`<b>${Math.round(water*0.4)} g</b>`).replace('{P70}',`<b>${Math.round(water*0.7)} g</b>`).replace(/\{A\}/g,rc.add?`<b>${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</b>`:'');
   function sync(from){
     q('#in-d').value=r1(dose);q('#in-w').value=Math.round(water);if(from!=='d')WD&&WD.set(r1(dose));if(from!=='w')WW&&WW.set(Math.round(water));if(from!=='c')q('#in-c').value=r1(water/m.serving);
-    q('#in-r').value=Math.round(water/dose*2)/2;q('#rt').textContent='1:'+r1(water/dose);
+    q('#in-r').value=Math.round(water/dose*2)/2;q('#rt').textContent='1:'+RT(water/dose);
     const g=grinderBy(grinder),gs=startText(g,rc.method);
     const TB=rc.tempText?esc(rc.tempText):rc.cold?'Cold':temp!=null?esc(temp)+'&nbsp;°C':'Set by machine',TS=ROAST[roast]&&temp!=null&&!rc.cold?`${ROAST[roast].t[0]}–${ROAST[roast].t[1]}&nbsp;°C for ${esc(ROAST[roast].l)}`:rc.cold?'Cold water from the tap or fridge':'',
       GB=ag&&ag.grind?esc(ag.grind):gs?esc(gs.replace(/ \([^)]*\)/g,'')):esc(rc.grind||m.grind),GS=(ag&&ag.grind)||gs?`${esc(rc.grind||m.grind)}, on your ${esc(g?g.name:'grinder')}`:'Pick your grinder for an exact setting';
@@ -2283,6 +2283,8 @@ function renderRecipe(key){
     saveGuided({rated:true,taste:{...taste},next:a.next,advice:a.out,useNext:nx},nx?'Brew saved. Its suggestions will be used next time.':'')};
   sync();
 }
+/* ratios the way baristas say them (Erwin, 21 Dec): halves below 1:10 (espresso 1:2.5, concentrates), whole numbers from 1:10 up (filter 1:16) */
+const RT=x=>x<10?Math.round(x*2)/2:Math.round(x);
 function stopTimer(){stopTimer.fn?.();stopTimer.fn=null}
 /* the guided brew's total time backs up the taste advice (Erwin, 21 Dec) */
 function timeNote(t,s,plan){if(!s||!plan)return '';const f=+t.flavor||0,fast=s<plan*0.85,slow=s>plan*1.15;
@@ -2394,7 +2396,7 @@ function renderEspresso(key){
   const [lo,hi]=[rc.tmin,rc.tmax],TMAX=Math.max(45,hi+15);
   function sync(from){
     if(from!=='d')WD&&WD.set(r1(dose));if(from!=='y')WY&&WY.set(Math.round(target));
-    q('#in-r').value=Math.round(target/dose*4)/4;q('#rt').textContent='1:'+r1(target/dose);
+    q('#in-r').value=Math.round(target/dose*4)/4;q('#rt').textContent='1:'+RT(target/dose);
     const g=grinderBy(grinder),gs=startText(g,'espresso').replace(/ \([^)]*\)/g,''),can=espCan(g);
     const w=q('#eswarn');w.hidden=!g||can;
     if(g&&!can)w.innerHTML=g.custom?`We don’t know your ${esc(g.name)}. Start near its finest setting and go from there.`:`Your ${esc(g.name)} is made for filter and won’t grind fine enough for good espresso. Pick an espresso grinder, or try the <a href="#recipe-apconc">AeroPress concentrate</a> for a strong small cup.`;
@@ -2590,7 +2592,7 @@ function renderLog(edit){
   refreshLists();
   const val=()=>({method,roaster:q('#f-roaster').value.trim(),coffee:q('#f-coffee').value.trim(),grinder:q('#f-grinder').value==='__add'?'':q('#f-grinder').value,grind:grindVal,dose:parseFloat(q('#f-dose').value)||'',water:parseFloat(q('#f-water').value)||'',temp:method==='espresso'||q('#f-temp').value===''?'':+q('#f-temp').value,roast,notes:q('#f-notes').value,...(method==='espresso'?{shot:+q('#f-shot').value||'',target:d.target&&d.method==='espresso'?d.target:parseFloat(q('#f-water').value)||''}:{})});
   function hints(){const v=val(),m=METHODS[method],g=grinderBy(v.grinder);
-    q('#rhint').innerHTML=(v.dose&&v.water?`<span class="rtn">Ratio 1:${r1(v.water/v.dose)}</span>`:'')+esc(method==='espresso'?'typical espresso 1:2 in 25 to 30 s':`typical for ${m.name} 1:${r1(1000/m.ratio)}`);
+    q('#rhint').innerHTML=(v.dose&&v.water?`<span class="rtn">Ratio 1:${RT(v.water/v.dose)}</span>`:'')+esc(method==='espresso'?'typical espresso 1:2 in 25 to 30 s':`typical for ${m.name} 1:${r1(1000/m.ratio)}`);
     const prev=S.brews.find(b=>b.method===method&&b.grinder&&b.grinder.toLowerCase()===v.grinder.toLowerCase()&&b.grind&&(!edit||b.id!==edit.id));
     q('#ghint').textContent=prev?`Last ${METHODS[method].name} on this grinder: ${prev.grind}${prev.stars?' ('+prev.stars+'/5)':''}`:'';
   }
@@ -2705,7 +2707,7 @@ function renderBrew(b){
   app.innerHTML=`<section class="band rhead"><div class="wrap">${just?'<p class="savedok">✓ Saved in My Brews</p>':''}
    <div class="row" style="gap:14px;margin-top:4px"><span class="ic" style="width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div></div></section>
   <section class="band"><div class="wrap">
-   <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(r1(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
+   <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${b.easy&&b.rated&&!mrc?easySaid():mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,'',b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
    <div id="ezx"></div><div class="bacts">${just?'<a class="btn" href="#home" id="bdone">Done</a>':`<button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button>`}${ez?`<button class="btn ghost" type="button" id="eznote">${b.notes?'Edit note':'Add a note'}</button><button class="btn ghost" type="button" id="ezans">Change answer</button>`:`<a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a>`}</div>
