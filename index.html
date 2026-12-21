@@ -1832,7 +1832,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.15';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.16';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2219,7 +2219,6 @@ function renderRecipe(key){
     const rows=li(pre?'on':'dn',pre?'●':'✓','0:00','Start the timer')+M.steps.map((s,k)=>!pre&&k<i?li('dn','✓',mmss(s.at),fillTxt(s.text)):!pre&&k===i?li('on','●',mmss(s.at),fillTxt(s.text)):li('','',mmss(s.at),fillTxt(s.text))).join('')+(rc.finish?li('','',mmss(M.T),fillTxt(rc.finish)):'');
     gb.innerHTML=`${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brewing','Tap Start'))}</p></div>`
        :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}
-      <p class="gtg" id="tgt"></p>
       <ol class="gls">${rows}</ol>`;
     if(pre){q('#gstart').onclick=gStart;nx.hidden=true}else nx.innerHTML=last?'Done ›':'Next ›';
     tick(true)}
@@ -2238,7 +2237,7 @@ function renderRecipe(key){
       const st=M.steps[gi-1],clk=q('#clk');
       if(clk){clk.textContent=mmss(t);q('#pb').style.width=(t>=M.T?100:clamp((t-st.at)/(st.end-st.at))*100)+'%';const a=q('#anim');if(a)draw(a,rc,M,Math.min(t,M.T));
         const un=q('#gun');if(un&&t>=M.T&&gi===NS())un.textContent='Past the planned time. Tap Done when it has finished.'}
-      const pour=st&&st.toF!=null&&st.type==='pour'&&running;q('#tgt').innerHTML=pour?`Scale should read <b>${Math.round(M.pour(t)*water)} g</b>`:''}
+      }/* Erwin 21 Dec: no live 'Scale should read' line, it made the screen jump */
     if(running)timer=requestAnimationFrame(()=>tick());
   }
   let wl=null;
