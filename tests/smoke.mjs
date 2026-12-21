@@ -15,7 +15,7 @@ await p.goto(U + 'home'); await seed({ brews: [], gear: [], rs: {}, prof }); awa
 
 // 1. Recipes list uses the current words
 await p.goto(U + 'suggestions'); await p.waitForTimeout(250);
-ok(/Recipes/.test(await p.textContent('main')) && !/Brew suggestions/.test(await p.textContent('body')), 'Recipes page uses "Recipes"');
+ok(/Suggested recipes/.test(await p.textContent('main')) && !/Brew suggestions/.test(await p.textContent('body')), 'Recipes page title is "Suggested recipes"');
 
 // 2. Every grinder has a readable start range (was g.mjs)
 await p.goto(U + 'log'); await p.waitForTimeout(250);
