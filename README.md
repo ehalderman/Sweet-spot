@@ -31,6 +31,10 @@ Use these words in every screen, button and message, so the app says one thing o
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
 | How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
+| Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list (the home band still says Suggested recipes). |
+| My equipment | Profile, My profile | Your methods and grinders. |
+| Find coffee | Coffees, Shop | Searching coffees and roasters, with roaster and coffee pages. |
+| ☰ menu | Tabs | Every page is in the menu; the top bar only has the logo, Feedback and ☰. |
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
 | My account | Backup & sync, My data, Back up | The Profile card and page with sign-in, sync and the backup file. Signed out, the card says so and shows a Sign in button. |
