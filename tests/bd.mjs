@@ -5,7 +5,7 @@ const p=await (await br.newContext({viewport:{width:390,height:844},deviceScaleF
 let fail=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)fail=1};
 const B=process.env.U||'http://localhost:8766/index.html';
 await p.goto(B+'#easy-aeropress');await p.waitForTimeout(400);
-for(let k=0;k<14&&!(await p.$('.ezf'));k++){await p.click('#ez-nx, .ezgo');await p.waitForTimeout(120)}
+for(let k=0;k<14&&!(await p.$('.ezf'));k++){await p.locator('#ez-st, #ez-go, #ez-nx:visible').first().click();await p.waitForTimeout(120)}
 await p.click('.ezf [data-k=weak]');await p.click('#ez-sv');await p.waitForTimeout(500);
 await p.screenshot({path:'/tmp/t/bd1.png',fullPage:true});
 ok(await p.isVisible('.savedok'),'saved line');ok(await p.isVisible('#bdone'),'Done button');ok(!(await p.$('#again')),'no Brew again right after saving');
