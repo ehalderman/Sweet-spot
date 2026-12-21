@@ -550,6 +550,10 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .again .ad{font:700 15px "Inter Tight";margin-top:4px}
 .again .ad b{color:#1f7a45;font-weight:900}
 .again .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:32px}
+.again.sm{margin-top:14px;padding:12px 104px 12px 14px;border-width:2px}.again.sm .an{font-size:20px}.again.sm .ad{font-size:14px}
+.again .ab{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--acc);color:#fff;font:800 15px 'Inter Tight',sans-serif;padding:10px 12px;white-space:nowrap}
+.again.used{border-color:#cfcfcf;cursor:default;padding-right:14px}.again.used .al{color:#1f7a45}
+#facts .again{flex:1 1 100%;font-size:inherit}#facts .again .ad b{font-weight:900}
 .home.has-again .hb{height:180px}
 .home.has-again .hb:last-child{height:auto;min-height:220px}
 /* brew screen for the counter */
@@ -787,8 +791,8 @@ ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;l
 .gclk{display:grid;grid-template-columns:24% minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 0}.ganim{background:var(--card);aspect-ratio:5/6}.ganim svg{width:100%;height:100%;display:block}
 .gclk .clock{font-size:clamp(64px,21vw,92px);text-align:center}.gclk .pbar{margin-top:8px}.gclk .pbar i{background:var(--acc)}.gclk .gsm{text-align:center}
 .gcur{margin:16px 0 0;padding-top:12px;border-top:2px solid #111}.gtg{margin:10px 0 0;padding-top:8px;border-top:2px solid #111;font:700 16px 'Inter Tight',sans-serif}.gtg:empty{display:none}.gtg b{font-size:28px;font-weight:900;color:var(--acc)}
-ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-template-columns:20px 42px minmax(0,1fr);padding:4px 0;border-bottom:1px solid #e2e2e2;font-size:14px;line-height:1.28}.gls li:last-child{border-bottom:0}.gls i{font-style:normal;font-weight:900}.gls .tm{font-weight:800}
-.gls li.dn i{color:var(--bean)}.gls li.on{color:var(--acc);font-weight:900}.gls li.nx{color:#767676}
+ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-template-columns:46px minmax(0,1fr);padding:6px 0;border-bottom:1px solid #e2e2e2;font-size:16px;line-height:1.3}.gls li:last-child{border-bottom:0}.gls i{font-style:normal;font-weight:900}.gls .tm{font-weight:800}
+.gls li.dn .tm{color:#1f7a45}.gls li.on{color:var(--acc);font-weight:900}.gls li.nx{color:#767676}
 .gdone{background:var(--bean);color:#fff;text-align:center;padding:20px 16px;margin:16px 0 18px;display:flex;flex-direction:column;align-items:center}.gdone>span{font:800 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}.gdone>b{font:900 84px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;margin-top:6px}.gdone em{font:800 15px 'Inter Tight',sans-serif;font-style:normal;margin-top:8px}
 .gfix{margin-top:12px;border:2px solid #fff;background:none;color:#fff;padding:8px 14px;font:800 14px 'Inter Tight',sans-serif;cursor:pointer;min-height:40px}.gfw{margin-top:10px;background:#fff;color:#111;width:160px}
 .ezb.gd .pbar i{background:var(--acc)}
@@ -796,6 +800,11 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .ezhd{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:center}.ezhd .ezclk{margin:0}.ezb .ezhd .pbar{margin:8px 0 0}
 .gtb{height:206px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:space-between}.gtb .gst,.gtb .gclk{height:auto!important;margin:0!important}.gtb .gr.in{margin:0!important}.gtb .gr.in .btn{min-height:50px;font-size:17px}
 .gst,.gclk{height:150px;margin:14px 0 0!important;box-sizing:border-box}.gst{justify-content:center}.gclk{grid-template-columns:96px minmax(0,1fr)}.ganim{width:96px;height:116px;aspect-ratio:auto}
+/* Erwin 21 Dec: timer and Back/Next take less height and stay on top while the step list scrolls under them */
+.gtb{height:178px;margin:10px 0 0;position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:8px;box-sizing:content-box}
+.gtb .gst,.gtb .gclk{height:118px!important}.gtb .gclk{grid-template-columns:80px minmax(0,1fr)}.gtb .ganim{width:80px;height:96px}
+.gtb .gclk .clock{font-size:clamp(56px,18vw,80px)}.gtb .gstart{height:80px;font-size:34px}.gtb .gr.in .btn{min-height:46px}
+.gh1{margin-top:16px}.gprep{margin-top:16px!important}.gprep .tm{color:#555}
 .gr{margin-top:24px!important;gap:10px;flex-wrap:nowrap}.gr .btn{flex:1;min-height:56px;font-size:18px}.gr #gbk{flex:0 0 110px}
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
 .stages button,.stages button[aria-pressed=true],.stages button.done{background:#fff;border-left:0}
@@ -1010,7 +1019,7 @@ const ROASTERS=[
 
 /* Recipes. Pour targets are fractions of total water, so they scale. Written in our own words, inspired by James Hoffmann's techniques. */
 const RECIPES={
- aeropress:{method:'aeropress',desc:'A quick, simple 3-minute steep',short:'Hot',title:'Simple AeroPress',by:'Inspired by James Hoffmann’s AeroPress technique',dose:13,water:235,
+ aeropress:{method:'aeropress',desc:'A quick, simple 3-minute steep',short:'Standard',title:'Standard AeroPress',by:'Inspired by James Hoffmann’s AeroPress technique',dose:13,water:235,
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine. Go coarser (and use a bit more coffee) as roasts get darker.',
   prep:['Put a paper filter in the cap. No need to rinse it.','Lock the cap on, stand the AeroPress on a mug, and put both on your scale.','Add the coffee and give it a little shake so the bed is level.'],
   steps:[
@@ -1021,7 +1030,7 @@ const RECIPES={
    {at:130,end:160,type:'wait',text:'Let the grounds settle.'},
    {at:160,end:190,type:'press',text:'Press gently all the way down in 30 sec.'}],
   finish:'Done. Add hot water if you like a longer cup.'},
- v60:{method:'v60',desc:'Classic one-cup pour-over',short:'Hot',title:'One-cup V60',by:'Inspired by James Hoffmann’s V60 technique',dose:15,water:250,
+ v60:{method:'v60',desc:'Classic one-cup pour-over',short:'Standard',title:'Standard V60',by:'Inspired by James Hoffmann’s V60 technique',dose:15,water:250,
   tempNote:'As hot as you can for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, a little finer than sea salt.',
   prep:['Rinse the paper filter with hot water, then tip that water away.','Add the coffee, shake it level and poke a small well in the middle.'],
   steps:[
@@ -1035,7 +1044,7 @@ const RECIPES={
    {at:125,end:130,type:'swirl',text:'One gentle swirl to flatten the bed.'},
    {at:130,end:200,type:'drain',text:'Let it drain, done by 3:00 to 3:30.'}],
   finish:'Done. A flat bed means an even brew.'},
- moccamaster:{method:'moccamaster',desc:'A better batch for 2 to 4 cups',short:'Batch',title:'Better Moccamaster batch',by:'Inspired by James Hoffmann’s batch brew tips',dose:30,water:500,
+ moccamaster:{method:'moccamaster',desc:'A better batch for 2 to 4 cups',short:'Standard',title:'Standard Moccamaster',by:'Inspired by James Hoffmann’s batch brew tips',dose:30,water:500,
   tempNote:'The machine heats the water for you (about 92 to 96 °C).',grindNote:'Medium. Slightly coarser than for a V60.',
   prep:['Fill the tank with {W} of fresh cold water.','Fold a coffee filter (#4) along its seams and put it in the basket. Rinse it if you like.','Add the coffee and shake the basket level.','Optional: some models have a drip-stop switch on the basket. If yours does and you brew under 750 ml, set it to half open. No switch? Skip this.'],
   steps:[
@@ -1044,7 +1053,7 @@ const RECIPES={
    {at:60,end:270,type:'machine',to:1,free:1,text:'Let the machine do its thing.'},
    {at:270,end:300,type:'swirl',text:'When it stops dripping, swirl and pour.'}],
   finish:'Done. Serve soon, before it goes flat.'},
- frenchpress:{method:'frenchpress',desc:'Clean and sludge-free, no rush',short:'Hot',title:'Clean French press',by:'Inspired by James Hoffmann’s French press technique',dose:30,water:500,
+ frenchpress:{method:'frenchpress',desc:'Clean and sludge-free, no rush',short:'Standard',title:'Standard French press',by:'Inspired by James Hoffmann’s French press technique',dose:30,water:500,
   tempNote:'Just off the boil.',grindNote:'Medium, about the same as for a V60. No need to go coarse.',
   prep:['Boil the kettle.','Put the coffee in the empty press.'],
   steps:[
@@ -1068,7 +1077,7 @@ const RECIPES={
    {at:85,end:150,type:'drain',text:'Drain onto the ice, done around 2:30.'}],
   finish:'Done. Swirl to melt the ice, pour on ice.'},
  apiced:{method:'aeropress',desc:'Strong and hot, pressed onto ice',short:'Iced',title:'Iced AeroPress',by:'Our take on a classic iced AeroPress',dose:15,water:120,add:{k:'Ice',f:0.85},
-  tempNote:'Just off the boil. You brew strong and hot, then press onto ice.',grindNote:'Medium-fine, the same as the Simple AeroPress.',
+  tempNote:'Just off the boil. You brew strong and hot, then press onto ice.',grindNote:'Medium-fine, the same as the Standard AeroPress.',
   prep:['Put {A} of ice in a sturdy glass.','Put a paper filter in the cap and lock it on.','Stand the AeroPress on the glass and add the coffee.'],
   steps:[
    {at:0,end:10,type:'pour',to:1,text:'Pour all {W} of hot water, wet it all.'},
@@ -1078,7 +1087,7 @@ const RECIPES={
    {at:115,end:135,type:'wait',text:'Let the grounds settle.'},
    {at:135,end:165,type:'press',text:'Press slowly onto the ice in 30 sec.'}],
   finish:'Done. Stir, and add more ice if you like.'},
- apconc:{method:'aeropress',grind:'Fine',desc:'A strong shot topped up with hot water',short:'Diluted',title:'AeroPress concentrate, diluted',by:'A strong shot, topped up with hot water',dose:18,water:90,add:{k:'Top up',f:1.5},
+ apconc:{method:'aeropress',grind:'Fine',desc:'A strong shot topped up with hot water',short:'Diluted',title:'Diluted AeroPress',by:'A strong shot, topped up with hot water',dose:18,water:90,add:{k:'Top up',f:1.5},
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Fine. Finer than for a V60, so the short brew still extracts well.',
   prep:['Put a paper filter in the cap and lock it on.','Stand the AeroPress on a large mug and add the coffee.','Keep {A} of hot water ready for topping up.'],
   steps:[
@@ -1108,7 +1117,7 @@ const RECIPES={
    {at:60,end:75,type:'press',text:'After 12 to 16 hours, lower the mesh.'},
    {at:75,end:100,type:'serve',text:'Pour it all off the grounds into a bottle or jug.'}],
   finish:'Mix 1:1 with {A} of water or milk.'},
- chemex:{method:'chemex',desc:'Bright and clean, for two',short:'For two',title:'Chemex for two',by:'Inspired by James Hoffmann’s Chemex technique',dose:30,water:500,
+ chemex:{method:'chemex',desc:'Bright and clean, for two',short:'Standard',title:'Standard Chemex',by:'Inspired by James Hoffmann’s Chemex technique',dose:30,water:500,
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-coarse. The thick paper slows the flow, so go coarser than for a V60.',
   prep:['Open the thick filter with three layers on the spout side.','Rinse it well with hot water, then pour that water out through the spout.','Add the coffee, shake it level and make a small well in the middle.'],
   steps:[
@@ -1120,7 +1129,7 @@ const RECIPES={
    {at:135,end:140,type:'swirl',text:'One gentle swirl to flatten the bed.'},
    {at:140,end:270,type:'drain',text:'Let it drain. Aim to finish around 4:00 to 4:30.'}],
   finish:'Done. Remove the filter, swirl and pour.'},
- kalita:{method:'kalita',desc:'Three gentle pours, very forgiving',short:'Pulse pour',title:'Kalita Wave pulse pour',by:'Our take on the classic pulse pour',dose:15,water:250,
+ kalita:{method:'kalita',desc:'Three gentle pours, very forgiving',short:'Standard',title:'Standard Kalita Wave',by:'Our take on the classic pulse pour',dose:15,water:250,
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, about the same as for a V60.',
   prep:['Rinse the wave filter with hot water without flattening its folds, then tip the water away.','Add the coffee and shake it level.'],
   steps:[
@@ -1134,7 +1143,7 @@ const RECIPES={
    {at:115,end:120,type:'swirl',text:'One gentle swirl.'},
    {at:120,end:200,type:'drain',text:'Let it drain. Aim to finish around 3:00 to 3:20.'}],
   finish:'Done. A flat bed means an even brew.'},
- moka:{method:'moka',desc:'Strong stovetop coffee, done gently',short:'Stovetop',title:'Gentle moka pot',by:'Inspired by James Hoffmann’s moka pot tips',dose:15,water:150,tempText:'just boiled, in the base',
+ moka:{method:'moka',desc:'Strong stovetop coffee, done gently',short:'Standard',title:'Standard moka pot',by:'Inspired by James Hoffmann’s moka pot tips',dose:15,water:150,tempText:'just boiled, in the base',
   tempNote:'Start with just-boiled water in the base, so the coffee does not cook while the pot heats up.',grindNote:'Fine, but a little coarser than for espresso.',
   prep:['Fill the base with {W} of just-boiled water, up to just under the valve.','Fill the basket with the coffee and level it. Do not press it down.','Screw the top on using a tea towel, as the base is hot.'],
   steps:[
@@ -1143,7 +1152,7 @@ const RECIPES={
    {at:120,end:130,type:'cool',text:'Sputtering? Cool the base under a cold tap.'},
    {at:130,end:140,type:'serve',text:'Stir the coffee in the pot, then pour.'}],
   finish:'Done. Too strong? Add a splash of hot water.'},
- phin:{method:'phin',rev:2,desc:'Strong and bold, drop by drop',short:'Black',title:'Phin coffee (cà phê phin)',by:'After Sử Quán Roastery, Hanoi',dose:20,water:120,
+ phin:{method:'phin',rev:2,desc:'Strong and bold, drop by drop',short:'Black',title:'Black phin coffee (cà phê đen)',by:'After Sử Quán Roastery, Hanoi',dose:20,water:120,
   tempNote:'90 to 96 °C, just off the boil. For very dark robusta, stay at the low end.',grindNote:'Medium-fine: too fine and the phin stalls.',
   prep:['Warm the phin and your cup with hot water.','Add the coffee to the phin and shake it level.'],
   steps:[
@@ -1155,7 +1164,7 @@ const RECIPES={
    {at:120,end:130,type:'pour',to:1,text:'Pour up to {W} and put the lid on.'},
    {at:130,end:330,type:'drip',text:'Let it drip: drops, not a stream.'}],
   finish:'Done. Enjoy black, or on ice (cà phê đá).'},
- phinshot:{method:'phin',rev:2,desc:'Small and strong: the base for brown, egg, coconut and salt coffee',short:'Shot',title:'Phin shot',by:'After Sử Quán Roastery, Hanoi',dose:10,water:40,
+ phinshot:{method:'phin',rev:2,desc:'Small and strong: the base for brown, egg, coconut and salt coffee',short:'Phin shot',title:'Phin shot',by:'After Sử Quán Roastery, Hanoi',dose:10,water:40,
   tempNote:'90 to 96 °C, just off the boil. For very dark robusta, stay at the low end.',grindNote:'Medium-fine: too fine and the phin stalls.',
   prep:['Warm the phin and your cup with hot water.','Add the coffee to the phin and shake it level.'],
   steps:[
@@ -1165,7 +1174,7 @@ const RECIPES={
    {at:40,end:50,type:'pour',to:1,text:'Pour the rest, up to {W}, and put the lid on.'},
    {at:50,end:200,type:'drip',text:'Let it drip through. You get a small, strong shot.'}],
   finish:'Done: a small, strong shot for your drink.'},
- phinsua:{method:'phin',rev:2,base:'phinshot',desc:'Iced, shaken with condensed milk',short:'Brown',title:'Iced milk coffee (cà phê sữa đá)',by:'After Sử Quán Roastery, Hanoi',dose:10,water:40,add:{k:'Ice',f:2.5},extras:[{k:'Condensed milk',q:15,u:'ml'}],
+ phinsua:{method:'phin',rev:2,base:'phinshot',desc:'Iced, shaken with condensed milk',short:'Milk',title:'Milk coffee (cà phê sữa đá)',by:'After Sử Quán Roastery, Hanoi',dose:10,water:40,add:{k:'Ice',f:2.5},extras:[{k:'Condensed milk',q:15,u:'ml'}],
   tempNote:'90 to 96 °C, just off the boil. For very dark robusta, stay at the low end.',grindNote:'Medium-fine: too fine and the phin stalls.',
   prep:['Warm the phin and your cup with hot water.','Add the coffee to the phin and shake it level.'],
   steps:[
@@ -1209,7 +1218,7 @@ const RECIPES={
    {at:50,end:200,type:'drip',text:'Let it drip through: about 25 ml.'}],
   mix:[{t:'Whip the salted cream',x:'Whip {E1} of cream with a pinch of salt until just thick, like melted ice cream.'},{t:'Assemble',x:'Stir the coffee into {E0} of condensed milk and add {A} of ice.'},{t:'Top',x:'Spoon the salted cream on top. Don’t stir: sip through the cream.'}],
   finish:'The shot is ready. Go to Prepare.'},
- espresso:{method:'espresso',short:'Classic double',desc:'18 g in, 36 g out, 25 to 30 s. Start here.',title:'Classic double',by:'The 1:2 starting point most baristas use',dose:18,water:36,tmin:25,tmax:30,grind:'Fine',
+ espresso:{method:'espresso',short:'Double',desc:'18 g in, 36 g out, 25 to 30 s. Start here.',title:'Double espresso',by:'The 1:2 starting point most baristas use',dose:18,water:36,tmin:25,tmax:30,grind:'Fine',
   prep:['Let the machine heat up fully: about 20 minutes for most home machines.','Grind {D} into the basket.','Break up any clumps and level the bed.','Tamp flat and firm. No need to push hard.','Lock in, put your cup on the scale and tare it to 0.'],note:'Change one thing at a time, then pull another shot. Taste matters more than the clock.'},
  ristretto:{method:'espresso',short:'Ristretto',desc:'Shorter and sweeter, more syrupy.',title:'Ristretto',by:'A short 1:1.5 shot',dose:18,water:27,tmin:20,tmax:25,grind:'Fine',
   prep:['Let the machine heat up fully.','Grind {D} into the basket, a little finer than for a double.','Break up any clumps and level the bed.','Tamp flat and firm.','Lock in, put your cup on the scale and tare it to 0.'],note:'A ristretto stops early, so it is thicker and sweeter, with less bitterness.'},
@@ -1996,6 +2005,11 @@ async function openFeedback(){const b=document.getElementById('fbk');b.disabled=
     const ctx={v:APPV,trail,ua:navigator.userAgent.slice(0,160),w:innerWidth,h:innerHeight,pwa:matchMedia('(display-mode: standalone)').matches,brews:S.brews.length,acct:!!SESS};
     try{await sbFetch('/rest/v1/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name:name||null,note:note.slice(0,2000),page,context:ctx,shot:shot&&q('#fbi')?.checked?shot:null})});track('feedback',{page:page.slice(0,40)});close();toast('Thanks! Your feedback was sent.')}
     catch(err){q('#fbgo').disabled=false;q('#fbm').textContent=/fetch|network/i.test(err.message)?'No connection. Try again when you are online.':'Could not send: '+err.message}}}
+/* one card for a past brew, the same on Add a brew (Brew again) and on a recipe's Setup (Last time) (Erwin 21 Dec) */
+function againCard(b,v,o={}){const mm=METHODS[b.method],mn=mm?mm.name:b.method,hl=(k,t)=>v.ch&&v.ch[k]?`<b>${t}</b>`:t;
+  const ttl=b.coffee||(b.roaster?b.roaster+' '+mn:mn),imp=v.ch&&Object.values(v.ch).some(Boolean);
+  const bits=[ttl.includes(mn)?'':esc(mn),hl('dose',r1(v.dose)+' g'),hl('water',Math.round(v.water)+(b.method==='espresso'?' g out':' '+WU(b.method))),v.grind?hl('grind','grind '+esc(v.grind)+(o.grinder&&b.grinder?' on '+esc(b.grinder):'')):'',v.temp!=null&&v.temp!==''&&!o.noTemp?hl('temp',esc(v.temp)+' °C'):''].filter(Boolean);
+  return `<button type="button" class="again${o.sm?' sm':''}${o.used?' used':''}" id="${o.id}"${o.used?' disabled':''}><span class="al">${esc(o.label||'Brew again')}${imp?' <i>· improved</i>':''}${o.used?' <i>· in use</i>':''}</span><span class="an">${esc(ttl)}</span>${b.coffee&&b.roaster?`<span class="am">${esc(b.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span>${o.used?'':o.btn?`<span class="ab">${esc(o.btn)}</span>`:CHEV}</button>`}
 function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers: Add a brew, Recipe suggestions, My brews */
   const nr=Object.keys(RECIPES).filter(k=>shownDevices().includes(RECIPES[k].method)).length;
   const hb=(cls,href,id,meta,l1,l2)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"><span>${meta}</span></span><span class="bt"><span>${l1}<br>${l2}</span>${CHEV.replace(' class="chev"','')}</span></a>`;
@@ -2084,7 +2098,7 @@ function renderEasy(key){
     const pre=timed&&!running&&left===0&&!started;
     const items=s.prep?s.prep.map(t=>t.replace(/\bthe coffee\b/,r1(dose)+' g of coffee ('+spoons(dose)+')')):[];
     box.innerHTML=`<div class="wrap ezb gd"><div class="gtop"><span></span><span>Step ${i+1} of ${L.length}</span></div><div class="gseg">${L.map((_,k)=>`<i class="${k<i?'dn':k===i?'on':''}"></i>`).join('')}</div>
-     ${s.prep?`<p class="gk">Get ready</p><h2 class="gh">Before you start</h2><ul class="gck">${items.map((t,k)=>`<li><button type="button" data-k="${k}" aria-pressed="${ticks.has(k)}"><i aria-hidden="true">${ticks.has(k)?'✓':''}</i><span>${esc(fillT(t))}</span></button></li>`).join('')}</ul><p class="hint">Tap a line to tick it off.</p>`
+     ${s.prep?`<h2 class="gh gh1">Before you start</h2><ol class="gls gprep">${items.map((t,k)=>`<li><span class="tm">${k+1}</span><span>${esc(fillT(t))}</span></li>`).join('')}</ol>`
       :`${pre?`<div class="gst"><button type="button" class="gstart" id="ez-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">Tap Start and begin straight away.</p></div>`
         :timed?`<div class="ezhd"><div class="ezclk" id="ez-clk">${mmss(Math.ceil(left))}</div><div class="pbar"><i id="ez-pb"></i></div></div>`:''}
      <ul class="ezl2${timed?'':' big'}" id="ez-ln">${pre?'<li class="on">Start the timer</li>':''}${s.lines.map(l=>l.text).map((t,j)=>`<li class="${pre?'':timed?(j<cur?'dn':j===cur?'on':''):/^Optional:/.test(t)?'op':''}">${esc(fillT(t))}</li>`).join('')}</ul>`}
@@ -2250,7 +2264,7 @@ function renderRecipe(key){
     // No roast picked: show the whole range on the Setup tile (Erwin, 20 Dec); the brew screen keeps one number.
     const anyR=!ROAST[roast]&&!rc.tempText&&!rc.cold&&temp!=null&&m.temp!=null,TBf=anyR?'84–100&nbsp;°C':TB,TSf=anyR?'Depends on the roast. Pick yours above.':TS;
     {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Temp <b>${TB}</b></span><span>Grind <b>${myGrind?esc(myGrind):GB}</b></span>`}
-    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?`<span><b>${'Your last '+esc(m.name)}</b> ${esc(last.dose)} g / ${esc(last.water)} ${WU(last.method)}, grind ${esc(last.grind)} on ${esc(last.grinder||'your grinder')}${+last.dose===+dose&&+last.water===+water&&String(last.grind)===String(myGrind)&&norm(last.grinder||'')===norm(grinder||'')?'':' <button type="button" class="lnk" id="uselast">Use this</button>'}</span>`:''}`;
+    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?againCard(last,{dose:+last.dose,water:+last.water,grind:last.grind},{id:'uselast',label:'Your last '+m.name,sm:1,grinder:1,noTemp:1,btn:'Use this',used:+last.dose===+dose&&+last.water===+water&&String(last.grind)===String(myGrind)&&norm(last.grinder||'')===norm(grinder||'')}):''}`;
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('');
     if(rc.base){const B=RECIPES[rc.base],ing=[...(rc.extras||[]).map((e,k)=>[e.k,e.n?extraAmt(rc,k,water,ex[k]).split(' ')[0]:extraAmt(rc,k,water,ex[k])]),...(rc.add?[[rc.add.k,Math.round(water*rc.add.f/5)*5+(rc.add.k.includes('ce')?' g':' ml')]]:[])];
       q('#need').innerHTML=`<div class="cups"><span>How many cups?</span><div class="st"><button type="button" data-c="-1" aria-label="Fewer cups"${cups<=1?' disabled':''}>−</button><b>${cups}</b><button type="button" data-c="1" aria-label="More cups"${cups>=6?' disabled':''}>+</button></div></div>
@@ -2316,9 +2330,9 @@ function renderRecipe(key){
       const hot=temp!=null&&!rc.cold&&METHODS[rc.method].temp!=null,known=hot&&ROAST[roast]&&!rc.tempText,gs=startText(g,rc.method),gw=myGrind||(gs?gs.replace(/ \([^)]*\)/g,''):'');
       const tiles=[[r1(dose)+' g','coffee'],[Math.round(water)+' '+WU(rc.method),'water'],...(known?[[temp+' °C','kettle']]:rc.cold?[['Cold','water']]:[])];
       const items=[...(hot&&!known&&!rc.tempText?['Heat the water to <b>84–100 °C</b>: lighter roasts hotter, darker roasts cooler.']:[]),`Grind ${r1(dose)} g${gw?` at <b>${esc(gw)}</b>${g?' on your '+esc(g.name):''}`:` ${esc((rc.grind||METHODS[rc.method].grind||'').toLowerCase())}`}.`,...(rc.prep||[]).map(fillTxt)];
-      gb.innerHTML=`<p class="gk">Get ready</p><h2 class="gh">Before you start</h2><div class="gtl">${tiles.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
-       <ul class="gck">${items.map((x,k)=>`<li><button type="button" data-k="${k}" aria-pressed="${ticks.has(k)}"><i aria-hidden="true">${ticks.has(k)?'✓':''}</i><span>${x}</span></button></li>`).join('')}</ul>${items.length?'<p class="hint">Tap a line to tick it off.</p>':''}`;
-      gb.querySelectorAll('.gck button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ticks.has(k)?ticks.delete(k):ticks.add(k);gRender()});
+      /* Erwin 21 Dec: no 'Get ready', no tick boxes; the same rows as the step list */
+      gb.innerHTML=`<h2 class="gh gh1">Before you start</h2><div class="gtl">${tiles.map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('')}</div>
+       <ol class="gls gprep">${items.map((x,k)=>`<li><span class="tm">${k+1}</span><span>${x}</span></li>`).join('')}</ol>`;
       nx.innerHTML='Next ›';return}
     if(gi>N){q('#gn').textContent='Done';gSeg(all,all);const tg=M.T,dif=tEnd-tg,ok=Math.abs(dif)<=Math.max(20,tg*0.12);
       gb.innerHTML=`${TIMEM?`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em>
@@ -2331,14 +2345,20 @@ function renderRecipe(key){
     const i=gi-1,st=M.steps[i],pre=!running&&t===0,last=i===N-1,amt=tAmt(st);
     q('#gn').textContent=`Step ${gi+1} of ${all}`;gSeg(gi,all);
     /* Erwin 21 Dec: no big step text and no 'Up next': the whole list, 'Start the timer' first, the current step in orange */
-    const li=(cls,mk,tm,tx)=>`<li class="${cls}"><i>${mk}</i><span class="tm">${tm}</span><span>${tx}</span></li>`;
-    const rows=li(pre?'on':'dn',pre?'●':'✓','0:00','Start the timer')+M.steps.map((s,k)=>!pre&&k<i?li('dn','✓',mmss(s.at),fillTxt(s.text)):!pre&&k===i?li('on','●',mmss(s.at),fillTxt(s.text)):li('','',mmss(s.at),fillTxt(s.text))).join('')+(rc.finish?li('','',mmss(M.T),fillTxt(rc.finish)):'');
+    /* Erwin 21 Dec: no ticks; a done step's time turns green, the current step is orange */
+    const li=(cls,tm,tx)=>`<li class="${cls}"><span class="tm">${tm}</span><span>${tx}</span></li>`;
+    const rows=li(pre?'on':'dn','0:00','Start the timer')+M.steps.map((s,k)=>!pre&&k<i?li('dn',mmss(s.at),fillTxt(s.text)):!pre&&k===i?li('on',mmss(s.at),fillTxt(s.text)):li('',mmss(s.at),fillTxt(s.text))).join('')+(rc.finish?li('',mmss(M.T),fillTxt(rc.finish)):'');
     gb.innerHTML=`<div class="gtb" id="gtb">${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brewing','Tap Start'))}</p></div>`
        :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}</div>
       <ol class="gls">${rows}</ol>`;
     q('#gtb').appendChild(row);row.classList.add('in');/* Erwin 21 Dec: Back/Next sit with the timer, always in view */
     if(pre){q('#gstart').onclick=gStart;nx.hidden=true}else nx.innerHTML=last?'Done ›':'Next ›';
-    tick(true)}
+    tick(true);gFollow()}
+  /* long lists: keep the current and the next step in view, unless the user scrolled in the last few seconds (Erwin 21 Dec) */
+  let gUser=0;['touchstart','wheel'].forEach(ev=>app.addEventListener(ev,()=>{gUser=Date.now()},{passive:true}));
+  function gFollow(){if(Date.now()-gUser<4000)return;const on=q('#gbody .gls li.on');if(!on)return;const nx=on.nextElementSibling||on,top=q('#gtb'),st=document.querySelector('.stages');
+    const vTop=(top?top.getBoundingClientRect().bottom:app.getBoundingClientRect().top),vBot=(st?st.getBoundingClientRect().top:app.getBoundingClientRect().bottom)-8;
+    const a=on.getBoundingClientRect().top,b=nx.getBoundingClientRect().bottom;let d=0;if(b>vBot)d=b-vBot;if(a-d<vTop)d=a-vTop;if(Math.abs(d)>2)app.scrollBy({top:d,behavior:reduced?'auto':'smooth'})}
   async function gStart(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
     track('recipe_start',{rk:key});running=true;start=performance.now();base=0;t=0;lastStep=0;cs=0;
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
@@ -2351,7 +2371,7 @@ function renderRecipe(key){
     if(running&&t>M.T+900){gFinish();return}
     if(gi>=1&&gi<=NS()){const i=gStep();
       /* the clock only ever moves the highlight forward; Next/Back move it by hand and never change the clock (Erwin 21 Dec) */
-      if(running&&i!==cs){cs=i;beep();if(i+1>gi){gi=i+1;gRender();app.scrollTop=0;return}}
+      if(running&&i!==cs){cs=i;beep();if(i+1>gi){gi=i+1;gRender();return}}
       const st=M.steps[gi-1],clk=q('#clk');
       if(clk){clk.textContent=mmss(t);q('#pb').style.width=(t>=M.T?100:clamp((t-st.at)/(st.end-st.at))*100)+'%';const a=q('#anim');if(a)draw(a,rc,M,Math.min(t,M.T));
         const un=q('#gun');if(un&&t>=M.T&&gi===NS())un.textContent='Past the planned time. Tap Done when it has finished.'}
