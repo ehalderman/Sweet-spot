@@ -410,6 +410,8 @@ label.fl textarea{min-height:48px;height:48px}
 .cbx button b{font-weight:600}.cbx button span{font-size:13px;color:var(--mut);text-align:end}
 .cbx button:hover,.cbx button.act{background:var(--card)}
 .cbx button.add{color:var(--acc);font-weight:600}
+html body *{font-variant-numeric:tabular-nums!important}/* every digit the same width, so live numbers (timers, ratios, wheels) never push the text beside them; a font: shorthand on .clock had reset this */
+#rhint .rtn{display:inline-block;min-width:8.2em;font-variant-numeric:tabular-nums}/* ratio can change without moving the text after it (Erwin 21 Dec) */
 .cbx .cgh{margin:10px 10px 2px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.cbx button.cgi{padding-left:14px}.cbx button.cgi b::before{content:'•';color:var(--acc);margin-right:8px}
 .ncm .cbx{max-height:200px}.ncm .mbox{max-width:380px;display:grid;gap:12px;max-height:calc(100dvh - 40px);overflow:auto}.ncm h2{margin:0;font-size:24px}.ncm small{margin:0!important}.ncm .rcf label{font-weight:800;font-size:14px;display:block;margin-bottom:4px}.ncm .seg button{min-height:38px;padding:0 10px;font-size:14px}.ncm .mbox p.amsg{margin:0;color:#b3261e;font-size:14px;font-weight:600}.ncm .mbox p.amsg:empty{display:none}
 .cbx .none{font-size:14px;color:var(--mut);padding:10px;margin:0}
@@ -1798,7 +1800,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.8';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.9';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2499,7 +2501,7 @@ function renderLog(edit){
   refreshLists();
   const val=()=>({method,roaster:q('#f-roaster').value.trim(),coffee:q('#f-coffee').value.trim(),grinder:q('#f-grinder').value==='__add'?'':q('#f-grinder').value,grind:grindVal,dose:parseFloat(q('#f-dose').value)||'',water:parseFloat(q('#f-water').value)||'',temp:method==='espresso'||q('#f-temp').value===''?'':+q('#f-temp').value,roast,notes:q('#f-notes').value,...(method==='espresso'?{shot:+q('#f-shot').value||'',target:d.target&&d.method==='espresso'?d.target:parseFloat(q('#f-water').value)||''}:{})});
   function hints(){const v=val(),m=METHODS[method],g=grinderBy(v.grinder);
-    q('#rhint').textContent=(v.dose&&v.water?`Ratio 1:${r1(v.water/v.dose)} · `:'')+(method==='espresso'?'typical espresso 1:2 in 25 to 30 s':`typical for ${m.name} 1:${r1(1000/m.ratio)}`);
+    q('#rhint').innerHTML=(v.dose&&v.water?`<span class="rtn">Ratio 1:${r1(v.water/v.dose)}</span>`:'')+esc(method==='espresso'?'typical espresso 1:2 in 25 to 30 s':`typical for ${m.name} 1:${r1(1000/m.ratio)}`);
     const prev=S.brews.find(b=>b.method===method&&b.grinder&&b.grinder.toLowerCase()===v.grinder.toLowerCase()&&b.grind&&(!edit||b.id!==edit.id));
     q('#ghint').textContent=prev?`Last ${METHODS[method].name} on this grinder: ${prev.grind}${prev.stars?' ('+prev.stars+'/5)':''}`:'';
   }
