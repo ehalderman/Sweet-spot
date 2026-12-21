@@ -552,6 +552,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .again .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:32px}
 .again.sm{margin-top:14px;padding:12px 104px 12px 14px;border-width:2px}.again.sm .an{font-size:20px}.again.sm .ad{font-size:14px}
 .again .ab{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--acc);color:#fff;font:800 15px 'Inter Tight',sans-serif;padding:10px 12px;white-space:nowrap}
+.lgstart .again{margin-top:6px}.lgor{text-align:center;margin:18px 0 10px;font:800 14px 'Inter Tight',sans-serif;color:#555}.lgnew{width:100%}
 .again.used{border-color:#cfcfcf;cursor:default;padding-right:14px}.again.used .al{color:#1f7a45}
 #facts .again{flex:1 1 100%;font-size:inherit}#facts .again .ad b{font-weight:900}
 .home.has-again .hb{height:180px}
@@ -1957,7 +1958,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.10.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.11.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2386,7 +2387,7 @@ function renderRecipe(key){
     if(gi>N){if(br){goBack();return}setStage(rc.mix?'prep':'result');return}
     if(!running&&t===0){gStart();return}
     if(gi===N){gFinish();return}
-    gi=gi+1;gRender();app.scrollTop=0};
+    gi=gi+1;gRender()};
   q('#gbk').onclick=()=>{const N=NS();
     if(gi===0){gClose();return}
     if(gi>N){gi=N;base=tEnd;t=tEnd;start=performance.now();running=true;gRender();timer=requestAnimationFrame(()=>tick());return}
@@ -2697,8 +2698,16 @@ function renderMy(){
 function refreshLists(){}
 /* Add a brew lists methods in the Suggested recipes order (Erwin 21 Dec; re-rank later from usage stats) */
 const LOGM=()=>[...DEVICES,...Object.keys(METHODS).filter(k=>!DEVICES.includes(k))].filter(k=>METHODS[k]).map(k=>[k,METHODS[k]]);
+let logNew=false;/* set when "Set up a new brew" was tapped on the Add a brew start */
 function renderLog(edit){
   const last=S.brews[0]||{};
+  /* Erwin 21 Dec: Add a brew starts with Brew again (the last brew) or Set up a new brew, then Coffee, Setup, Result like a recipe */
+  if(!edit&&!pendingDraft&&!logNew&&S.brews.length){const lb=S.brews[0];
+    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Add a brew</h1></div></section>
+    <section class="band lgstart"><div class="wrap">${againCard(lb,againOf(lb),{id:'lg-again',label:'Brew again'})}
+     <p class="lgor">or</p><button type="button" class="btn ghost lgnew" id="lg-new">Set up a new brew ›</button></div></section>`;
+    app.querySelector('#lg-again').onclick=()=>brewAgain(lb);
+    app.querySelector('#lg-new').onclick=()=>{logNew=true;renderLog(null);logNew=false;track('log_new',{})};return}
   const mm=myMethods(),dm=mm.length===1?mm[0]:mm.length?(mm.includes(last.method)?last.method:mm[0]):(last.method||'v60');
   const d=edit?JSON.parse(JSON.stringify(edit)):pendingDraft||{method:dm,dose:'',water:'',temp:'',grinder:defGrinder(S.brews.find(b=>b.method===dm)?.grinder||last.grinder),grind:'',roaster:last.roaster||'',coffee:last.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false};
   pendingDraft=null;d.taste=d.taste||{strength:0,flavor:0,finish:0};
@@ -2710,7 +2719,7 @@ function renderLog(edit){
     <div><span class="lh">Roast</span><div class="seg rseg" id="rseg">${RKEYS.map(k=>`<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}</div><span class="hint" id="roh"></span></div>
     <span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${LOGM().filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&!DEVICES.slice(0,4).includes(k)&&!mm.includes(k);return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&!DEVICES.slice(0,4).includes(k)&&!mm.includes(k))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
 </div>
-   <div class="lp f" data-p="grind" hidden>
+   <div class="lp f" data-p="setup" hidden>
    ${myGrinders().length>1?`<div><span class="lh">My grinders</span><div class="seg" id="gseg">${myGrinders().map(n=>`<button type="button" data-g="${esc(n)}" class="${norm(n)===norm(d.grinder)?'on':''}">${esc(n)}</button>`).join('')}</div></div>`:''}
    <label class="fl">${myGrinders().length>1?'Or another grinder':'Grinder'}<select id="f-grinder">${grinderOptions(d.grinder,true,d.method)}</select></label>
    <div id="addg" class="addg" hidden><h3>Add your own grinder</h3>
@@ -2719,23 +2728,25 @@ function renderLog(edit){
     <div class="g2" id="ag-range"><label class="fl">Finest number<input id="ag-min" type="number" inputmode="numeric" value="0"></label><label class="fl">Coarsest number<input id="ag-max" type="number" inputmode="numeric" value="40"></label></div>
     <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
     <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
-   <div class="fl"><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div></div>
-   <div class="lp f" data-p="recipe" hidden>
+   </div>
+   <div class="lp f" data-p="setup" hidden>
    <p class="hint" id="psrc" style="margin:0"></p>
    <div class="wheels"><div><span class="lh" id="lh-d">Coffee</span><div class="wheel" id="w-dose"></div></div><div><span class="lh" id="lh-w">Water</span><div class="wheel" id="w-water"></div></div><div><span class="lh" id="lh-t">Temp</span><div class="wheel" id="w-temp"></div></div></div>
    <input type="hidden" id="f-dose" value="${esc(d.dose)}"><input type="hidden" id="f-water" value="${esc(d.water)}"><input type="hidden" id="f-temp" value="${esc(d.temp??'')}"><input type="hidden" id="f-shot" value="${esc(d.shot||'')}">
    <p class="hint" id="rhint"></p><p class="hint" id="tmh" style="margin-top:-6px"></p></div>
-   <div class="lp f" data-p="taste" hidden>
+   <div class="lp f" data-p="setup" hidden><div class="fl"><span class="lh">Grind</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div></div>
+   <div class="lp f" data-p="result" hidden>
    <div class="taste"><input type="checkbox" id="f-rated" ${d.rated?'checked':''} hidden>
     <div id="tbox"><div id="tq"></div><div id="adv"></div></div></div>
    <button type="button" class="lnk" id="addn" ${(d.notes||d.note)?'hidden':''}>+ Add a note (optional)</button>
    <label class="fl" id="nbox" ${(d.notes||d.note)?'':'hidden'}><textarea id="f-notes" aria-label="Note" placeholder="Brew time, filter, anything to remember">${esc(d.notes||d.note||'')}</textarea></label>
    <div class="row"><button class="btn" type="submit" id="sv">Save brew</button></div></div>
   </form></div></section>
-  <nav class="stages s4" aria-label="Brew log steps"><button type="button" data-p="coffee" aria-pressed="true">Coffee</button><button type="button" data-p="grind">Grind</button><button type="button" data-p="recipe">Recipe</button><button type="button" data-p="taste">Taste</button></nav>`;
-  const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='coffee'?!!(v('#f-roaster')||v('#f-coffee')):k==='grind'?!!grindVal:k==='recipe'?!!(v('#f-dose')&&v('#f-water')):true};
-  const lstep=n=>{if(n==='taste'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(['coffee','grind','recipe','taste'],{coffee:'Coffee',grind:'Grind',recipe:'Recipe',taste:'Taste'},n,lstep,logFilled)};
-  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(['coffee','grind','recipe','taste'],{coffee:'Coffee',grind:'Grind',recipe:'Recipe',taste:'Taste'},'coffee',lstep,logFilled);
+  <nav class="stages" aria-label="Brew log steps"><button type="button" data-p="coffee" aria-pressed="true">Coffee</button><button type="button" data-p="setup">Setup</button><button type="button" data-p="result">Result</button></nav>`;
+  const LST=['coffee','setup','result'],LSL={coffee:'Coffee',setup:'Setup',result:'Result'};
+  const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='coffee'?!!(v('#f-roaster')||v('#f-coffee')):k==='setup'?!!(v('#f-dose')&&v('#f-water')):true};
+  const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled)};
+  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'coffee',lstep,logFilled);
   {const $a=app.querySelector('#addn');$a.onclick=()=>{$a.hidden=true;app.querySelector('#nbox').hidden=false;app.querySelector('#f-notes').focus()}}
   const q=s=>app.querySelector(s);let method=mk,stars=d.stars||0,useNext=edit?!!d.useNext:d.useNext!==false,grindVal=d.grind||'',roast=d.roast||'',roastSet=!!d.roast;
   refreshLists();

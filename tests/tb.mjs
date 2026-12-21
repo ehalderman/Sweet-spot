@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})).newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto(new URL('../index.html',import.meta.url).href+'#log');await p.waitForTimeout(300);
-await p.click('.stages [data-p=recipe]');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/tb-log.png'});
+await p.click('.stages [data-p=setup]');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/tb-log.png'});
 console.log(await p.evaluate(()=>[...document.querySelectorAll('.stages button')].map(b=>b.className+':'+b.textContent).join(' | ')));
 await p.evaluate(()=>{localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'x1',ts:Date.now(),method:'aeropress',roaster:'Friedhats',coffee:'Kii AA',dose:11,water:200,temp:96,grinder:'Wilfa Svart',grind:'18',roast:'light',rated:true,useNext:true,taste:{strength:-1,flavor:-1,finish:0},stars:3}]}))});
 await p.goto(new URL('../index.html',import.meta.url).href+'#home');await p.reload();await p.waitForTimeout(400);await p.click('#again-h');await p.waitForTimeout(300);

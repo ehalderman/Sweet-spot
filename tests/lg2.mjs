@@ -4,7 +4,7 @@ const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../inde
 await p.goto(U+'log');await p.waitForTimeout(300);
 console.log('methods',await p.evaluate(()=>[...document.querySelectorAll('#mseg button:not([hidden])')].map(b=>b.textContent).join(',')));
 console.log('roasts',await p.evaluate(()=>[...document.querySelectorAll('#rseg button')].map(b=>b.textContent).join(',')));
-await p.click('.stages button[data-p="grind"]');await p.waitForTimeout(100);console.log('tab coffee after skip',await p.evaluate(()=>document.querySelector('.stages button[data-p="coffee"]').innerText.replace(/\n/g,' ')));
+await p.click('.stages button[data-p="setup"]');await p.waitForTimeout(100);console.log('tab coffee after skip',await p.evaluate(()=>document.querySelector('.stages button[data-p="coffee"]').innerText.replace(/\n/g,' ')));
 await p.click('.stages button[data-p="taste"]');await p.waitForTimeout(100);console.log('tabs',await p.evaluate(()=>[...document.querySelectorAll('.stages button')].map(b=>b.innerText.replace(/\n/g,' ')).join(' | ')),'overall?',await p.evaluate(()=>!!document.querySelector('#stars')));
 await p.click('#sv');await p.waitForTimeout(400);console.log('title',await p.textContent('main h1'),'|',await p.textContent('main .by'));
 await p.goto(U+'my-brews');await p.waitForTimeout(300);console.log('row',await p.textContent('a.item .t'));

@@ -7,9 +7,9 @@ const H=async n=>{const h=await p.evaluate(()=>(document.querySelector('header.t
 await p.goto(new URL('../index.html',import.meta.url).href+'#log');await p.waitForTimeout(300);
 await p.click('#mseg button[data-m=v60]');await p.click('#f-coffee');await p.fill('#f-coffee','bade');await p.waitForTimeout(150);await H('coffee-open');
 await p.click('#f-coffee ~ .cbx button.cgi >> nth=0');await H('coffee');
-await p.click('.stages button[data-p=grind]');await p.selectOption('#f-grinder','Wilfa Svart');await p.waitForTimeout(400);await H('grind');
+await p.click('.stages button[data-p=setup]');await p.selectOption('#f-grinder','Wilfa Svart');await p.waitForTimeout(400);await H('grind');
 console.log('dial',await p.textContent('#gv'));
-await p.click('.stages button[data-p=recipe]');await H('recipe');
-await p.click('.stages button[data-p=taste]');await H('taste');console.log('rated',await p.isChecked('#f-rated'),'note hidden',await p.isHidden('#nbox'));await p.click('#addn');await p.fill('#f-notes','test note');
+await p.click('.stages button[data-p=setup]');await H('recipe');
+await p.click('.stages button[data-p=result]');await H('taste');console.log('rated',await p.isChecked('#f-rated'),'note hidden',await p.isHidden('#nbox'));await p.click('#addn');await p.fill('#f-notes','test note');
 await p.click('#sv');await p.waitForTimeout(300);console.log(await p.evaluate(()=>location.hash), (await p.textContent('.dl')).slice(0,120));
 console.log('ERR',errs);await b.close();

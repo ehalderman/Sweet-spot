@@ -25,8 +25,8 @@ await p.goto(U+'dial-'+id.slice(6));await shot('9-dial');
 await p.goto(U+'recipe-espresso');await shot('10-setup-next-day');
 await p.goto(U+'my-brews');await shot('11-my');
 await p.goto(U+'home');await shot('12-home');
-await p.goto(U+'log');await p.click('button[data-m="espresso"]');await p.click('.stages button[data-p="recipe"]');await shot('13-log-recipe');
-await p.click('.stages button[data-p="taste"]');await shot('14-log-taste');
+await p.goto(U+'log');await p.click('#lg-new');await p.click('button[data-m="espresso"]');await p.click('.stages button[data-p="setup"]');await shot('13-log-recipe');
+await p.click('.stages button[data-p="result"]');await shot('14-log-taste');
 // svart warning
 await p.goto(U+'recipe-espresso');await p.selectOption('#in-g','Wilfa Svart');await shot('15-svart');
 console.log(JSON.stringify(errs));
