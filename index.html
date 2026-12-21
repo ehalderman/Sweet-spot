@@ -500,6 +500,7 @@ body:has(.stages){padding-bottom:64px}body:has(.stages) .toast{bottom:76px}
 .meter .tr{border-radius:0}
 /* home */
 .home{min-height:auto;display:flex;flex-direction:column;align-items:stretch;padding:0!important;background:#fff;color:#111}
+.home.h3 .hb{height:auto;min-height:0;flex:1 1 0;padding-bottom:22px}.home.h3 .hb:first-child{border-top:0}.home.h3 .hb:last-child{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}.home.h3 .tp{justify-content:flex-start}
 header.top .logo{gap:0}
 .home .wrap{max-width:none}
 .home h1{font-size:clamp(52px,15vw,72px);line-height:.92;letter-spacing:-.055em;padding:28px max(5vw,20px) 0;flex:1}
@@ -803,7 +804,6 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:22px!important;flex:0 1 auto}
-body:not(.is-home) header.top .logo::after{width:auto;height:auto}
 #fbk{margin-left:auto!important}
 .mnb{flex:none;margin-left:auto;width:48px;height:56px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer}
 #fbk+.mnb{margin-left:4px}
@@ -823,8 +823,9 @@ body:not(.is-home) header.top .logo::after{width:auto;height:auto}
 .mnp li a[aria-current]{background:var(--bean);color:#fff;border-bottom-color:var(--bean)}
 .mnp li a[aria-current] small{color:#cfdcd3}
 .mnp li a[aria-current] .chev path{stroke:#fff}
-.mnp li.mnd{height:14px;border-bottom:2px solid #111;margin:0 20px 6px}
-.mnfb{width:18px;height:18px;background:var(--acc);flex:none}
+.mnp li.mnd{height:18px;border-bottom:1px solid #e3e3e3;margin:0 0 0}/* Erwin 21 Dec: a light gap, not a black bar */
+.mnfb{width:22px;height:22px;flex:none;color:var(--acc)}
+#setfull{padding-top:14px!important}/* Erwin 21 Dec: same gap under the recipe name as between the main sections */
 .mnv{margin:0;padding:14px 20px 18px;font-size:12px;color:var(--mut)}
 body.mnon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mnu,.mnp{transition:none}}
@@ -846,9 +847,9 @@ body.mnon{overflow:hidden}
 .fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
 .fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .fcn .lg .dot{margin-left:6px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--bean)}
-.dot.out{background:#b9b9b9}
-.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
+i.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--bean)}/* i.dot only: a plain .dot also hit the grinder dial's dots and turned the start range into circles */
+i.dot.out{background:#b9b9b9}
+i.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
 .fcl .fgh{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:8px 0 6px;border-bottom:2px solid #111;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;text-decoration:none}
 .fcl .fgh span{color:var(--mut);font-weight:700;margin-left:6px;margin-right:auto}
 .fcl .fgh .chev{width:8px;height:13px}
@@ -1965,7 +1966,8 @@ function pageInfo(){const st=app.querySelector('.stages [aria-pressed="true"]');
 let h2cP=null;const loadH2C=()=>h2cP||(h2cP=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='vendor/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
 async function snap(){try{await loadH2C();const c=await html2canvas(document.body,{scale:Math.min(2,devicePixelRatio||1),width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,scrollX:0,scrollY:0,logging:false,backgroundColor:'#ffffff',ignoreElements:el=>el.id==='fbk'||el.id==='toast'});
   const w=Math.min(c.width,780),k=w/c.width,o=document.createElement('canvas');o.width=w;o.height=Math.round(c.height*k);o.getContext('2d').drawImage(c,0,0,o.width,o.height);let d=o.toDataURL('image/jpeg',0.6);if(d.length>880000)d=o.toDataURL('image/jpeg',0.35);return d}catch(e){return null}}
-function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.title='Feedback';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';b.setAttribute('aria-label','Send feedback');document.getElementById('mnb').before(b);b.onclick=openFeedback}
+const FB_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.title='Feedback';b.innerHTML=FB_SVG;b.setAttribute('aria-label','Send feedback');document.getElementById('mnb').before(b);b.onclick=openFeedback}
 function betaWelcome(){const force=/[?&]beta\b/.test(location.search);
   if(!force&&(!SB_ON||navigator.webdriver))return;try{if(!force&&localStorage.getItem('ss.beta'))return}catch(e){}
   const fb=document.getElementById('fbk');if(!fb)return;
@@ -1994,18 +1996,13 @@ async function openFeedback(){const b=document.getElementById('fbk');b.disabled=
     const ctx={v:APPV,trail,ua:navigator.userAgent.slice(0,160),w:innerWidth,h:innerHeight,pwa:matchMedia('(display-mode: standalone)').matches,brews:S.brews.length,acct:!!SESS};
     try{await sbFetch('/rest/v1/feedback',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name:name||null,note:note.slice(0,2000),page,context:ctx,shot:shot&&q('#fbi')?.checked?shot:null})});track('feedback',{page:page.slice(0,40)});close();toast('Thanks! Your feedback was sent.')}
     catch(err){q('#fbgo').disabled=false;q('#fbm').textContent=/fetch|network/i.test(err.message)?'No connection. Try again when you are online.':'Could not send: '+err.message}}}
-function renderHome(){
+function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers: Add a brew, Recipe suggestions, My brews */
   const nr=Object.keys(RECIPES).filter(k=>shownDevices().includes(RECIPES[k].method)).length;
-  const lb=S.brews[0];let card='';
-  if(lb){const v=againOf(lb),mm=METHODS[lb.method],o=(k,t)=>v.ch[k]?`<b>${t}</b>`:t;
-    const mn=mm?mm.name:lb.method,ttl=lb.coffee||(lb.roaster?lb.roaster+' '+mn:mn);const bits=[ttl.includes(mn)?'':esc(mn),o('dose',r1(v.dose)+' g'),o('water',Math.round(v.water)+(lb.method==='espresso'?' g out':' '+WU(lb.method))),v.grind?o('grind','grind '+esc(v.grind)):'',v.temp!=null&&v.temp!==''?o('temp',esc(v.temp)+' °C'):''].filter(Boolean);
-    const imp=Object.values(v.ch).some(Boolean);
-    card=`<button type="button" class="again" id="again-h"><span class="al">Brew again${imp?' <i>· improved</i>':''}</span><span class="an">${esc(ttl)}</span>${lb.coffee&&lb.roaster?`<span class="am">${esc(lb.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></button>`}
-  const st=!lb&&startHref();if(st){const mm=METHODS[st.m];card=`<a class="again start" id="start-h" href="${st.h}"><span class="al">Suggested for you</span><span class="an">${esc(mm.name)}</span><span class="ad">A guided recipe to get you started</span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
-  app.innerHTML=`<section class="home${lb||st?' has-again':''}"><div class="top"><h1>What are<br>we brewing?</h1>${card}</div>
-   <a class="hb g" href="#suggestions"><span class="tp"><span>01</span><span>${nr} recipes · ${shownDevices().length} methods</span></span><span class="bt"><span>Suggested<br>recipes</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>
-   <a class="hb" href="#my-brews"><span class="tp"><span>02</span><span>${S.brews.length?S.brews.length+(S.brews.length===1?' brew':' brews'):'No brews yet'}</span></span><span class="bt"><span>My<br>Brews</span><svg viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a></section>`;
-  const ah=app.querySelector('#again-h');if(ah)ah.onclick=()=>brewAgain(lb);
+  const hb=(cls,href,id,meta,l1,l2)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"><span>${meta}</span></span><span class="bt"><span>${l1}<br>${l2}</span>${CHEV.replace(' class="chev"','')}</span></a>`;
+  app.innerHTML=`<section class="home h3">
+   ${hb('','#log','hb-log',S.brews.length?'Brew again or set up a new one':'Log a coffee you made','Add a','brew')}
+   ${hb(' g','#suggestions','hb-rec',`${nr} recipes · ${shownDevices().length} methods`,'Recipe','suggestions')}
+   ${hb('','#my-brews','hb-my',S.brews.length?S.brews.length+(S.brews.length===1?' brew':' brews'):'No brews yet','My','Brews')}</section>`;
 }
 function renderSuggestions(){
   const devs=shownDevices();
@@ -2878,15 +2875,15 @@ function renderBrew(b){
   history.replaceState(null,'',location.pathname+location.search+'#account')})();
 /* ---------- ☰ menu (Erwin 21 Dec): the top bar is only the logo, Feedback and ☰; every page lives in the menu ---------- */
 let ADM=null;
-const MENU=()=>[
+const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lower part */
  ['home','Home',h=>h==='home'],
+ ['log','Add a brew',h=>h==='log'],
  ['suggestions','Recipe suggestions',(h,s)=>s==='s'],
  ['my-brews','My Brews',(h,s)=>s==='m'&&h!=='log'],
- ['coffees','Find coffee',(h,s)=>s==='c'],
- ['log','Add a brew',h=>h==='log'],
  null,
+ ['coffees','Find coffee',(h,s)=>s==='c'],
  ['profile','My equipment',h=>h==='profile'],
- ...(SB_ON?[['account','My account',h=>h==='account',SESS?'✓ Synced':'Sign in']]:[]),
+ ...(SB_ON?[['account',SESS?'My account':'Log in / Sign up',h=>h==='account']]:[]),
  ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
  ['privacy','Privacy',h=>h==='privacy'],
  ...(ADM?[['stats','Usage stats',h=>h==='stats']]:[])];
@@ -2896,7 +2893,7 @@ function openMenu(){
   const h=(location.hash||'#home').slice(1),s=menuSec(h),b=$('#mnb');
   const m=document.createElement('div');m.id='menu';m.className='mnu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');
   m.innerHTML=`<nav class="mnp"><div class="mnh"><b>Menu</b><button type="button" class="mnx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
-   <ul>${MENU().map(it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?'<i class="mnfb" aria-hidden="true"></i>':CHEV}</a></li>`).join('')}</ul>
+   <ul>${MENU().map(it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?FB_SVG.replace('<svg ','<svg class="mnfb" '):CHEV}</a></li>`).join('')}</ul>
    <p class="mnv">Sweet Spot beta ${APPV} · ${APPD}</p></nav>`;
   document.body.appendChild(m);document.body.classList.add('mnon');b.setAttribute('aria-expanded','true');
   requestAnimationFrame(()=>m.classList.add('in'));
