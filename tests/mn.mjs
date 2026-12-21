@@ -1,0 +1,54 @@
+// ☰ menu, Find coffee, roaster and coffee pages, filter sheets (21 Dec 2026). Run: node tests/mn.mjs
+import { createRequire } from 'module';
+const require = createRequire('/opt/node22/lib/node_modules/');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const W = +(process.env.W || 390), H = +(process.env.H || 844);
+const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+const U = new URL('../index.html', import.meta.url).href + '#';
+let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
+const shot = n => process.env.SHOTS && p.screenshot({ path: '/tmp/t/' + n + '.png' });
+const prof = { methods: ['v60', 'aeropress', 'espresso'], grinders: ['Wilfa Svart'], done: 1, ts: 2 };
+const brews = [{ id: 'b1', method: 'v60', coffee: 'Friedhats Blend', roaster: 'Friedhats', dose: 15, water: 250, ts: Date.now() - 864e5, rated: true, taste: { strength: 0, flavor: 0, finish: 0 } },
+  { id: 'b2', method: 'aeropress', coffee: 'Bombita', roaster: 'Bocca', dose: 13, water: 235, ts: Date.now() - 40 * 864e5, rated: true, taste: { strength: -1, flavor: 0, finish: 0 } }];
+await p.goto(U + 'home'); await p.evaluate(d => { localStorage.clear(); localStorage.setItem('mygrind.v1', JSON.stringify(d)) }, { brews, gear: [], rs: {}, prof }); await p.reload(); await p.waitForTimeout(400);
+
+ok(!(await p.$('#tabs')) && await p.isVisible('#mnb'), 'top bar has the menu button, no tabs');
+const hb = await p.evaluate(() => { const r = document.querySelector('header.top').getBoundingClientRect(), m = document.querySelector('#mnb').getBoundingClientRect(); return { right: m.right <= innerWidth, h: r.height } });
+ok(hb.right && hb.h <= 60, 'menu button fits in the top bar');
+await p.click('#mnb'); await p.waitForTimeout(300); await shot('menu');
+const items = await p.$$eval('#menu li a', a => a.map(x => x.textContent.trim()));
+ok(['Home', 'Recipe suggestions', 'My Brews', 'Find coffee', 'Add a brew', 'My equipment', 'Privacy'].every(t => items.some(i => i.startsWith(t))), 'menu items: ' + items.join(' | '));
+ok(await p.$eval('#menu a[aria-current]', a => a.textContent.trim()) === 'Home', 'Home is marked current');
+await p.click('#menu >> text=Find coffee'); await p.waitForTimeout(400);
+ok(!(await p.$('#menu')) && (await p.evaluate(() => location.hash)) === '#coffees', 'menu closes and opens Find coffee');
+await shot('coffees');
+const n0 = await p.$$eval('.fci', a => a.length); ok(n0 > 300, 'Find coffee lists coffees: ' + n0);
+await p.fill('#fq', 'friedhats'); await p.waitForTimeout(300);
+ok(await p.$('.fcr') && (await p.$$eval('.fci', a => a.length)) >= 5, 'search shows the roaster on top and its coffees');
+await p.fill('#fq', ''); await p.waitForTimeout(250);
+await p.click('#fq-f'); await p.waitForTimeout(200); await shot('filter');
+await p.click('.fsh [data-g=country] [data-v=Kenya]'); await p.waitForTimeout(100);
+const lbl = await p.textContent('#fs-go'); await p.click('#fs-go'); await p.waitForTimeout(250);
+const nk = await p.$$eval('.fci', a => a.length);
+ok(lbl === `Show ${nk} results` && nk > 3 && nk < n0, 'origin filter: ' + lbl);
+ok(await p.textContent('#fq-f .fbn') === '1', 'filter icon shows 1 filter on');
+await p.click('.fgl'); await p.waitForTimeout(300); await shot('roaster');
+ok(/^#roaster-/.test(await p.evaluate(() => location.hash)) && await p.$('.rpg h3'), 'roaster page opens from the list header');
+await p.goto(U + 'roaster-Friedhats'); await p.waitForTimeout(300);
+ok(/In stock/.test(await p.textContent('.fcl')), 'roaster page lists coffees in stock');
+await p.click('.fci'); await p.waitForTimeout(300); await shot('coffee');
+ok(/^#coffee-/.test(await p.evaluate(() => location.hash)) && await p.isVisible('#cb-go'), 'coffee page has Brew this');
+const cname = await p.textContent('.rhead h1');
+await p.click('#cb-go'); await p.waitForTimeout(500);
+ok(/^#recipe-/.test(await p.evaluate(() => location.hash)) && (await p.inputValue('#in-cf')) === cname, 'Brew this fills the coffee in the recipe: ' + cname);
+// My Brews filter
+await p.goto(U + 'my-brews'); await p.waitForTimeout(300);
+ok(!(await p.$('#sf')) && await p.$('#sq-f'), 'My Brews has the filter icon, no chip row');
+await p.click('#sq-f'); await p.waitForTimeout(200); await p.click('.fsh [data-g=t] [data-v=good]'); await p.click('#fs-go'); await p.waitForTimeout(200);
+ok((await p.$$eval('#bl .item', a => a.length)) === 1, 'taste filter leaves 1 brew'); await shot('mybrews');
+await p.goto(U + 'profile'); await p.waitForTimeout(250);
+ok(/My equipment/.test(await p.textContent('main h1')), 'profile page is called My equipment');
+ok(!errs.length, 'no page errors ' + errs.join('; '));
+await b.close(); process.exit(fail ? 1 : 0);

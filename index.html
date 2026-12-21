@@ -801,6 +801,96 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .stages button{color:#555}.stages button.cur,.stages button[aria-pressed=true]{color:#111;font-weight:900;box-shadow:inset 0 4px var(--acc)}
 .stages .sn,.stages button.cur .sn{border:0;width:auto;height:auto;background:none;color:inherit;font:900 15px/1 'Inter Tight',sans-serif}
 .stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
+/* ☰ menu + Find coffee (21 Dec) */
+header.top .logo,body:not(.is-home) header.top .logo{font-size:22px!important;flex:0 1 auto}
+body:not(.is-home) header.top .logo::after{width:auto;height:auto}
+#fbk{margin-left:auto!important}
+.mnb{flex:none;margin-left:auto;width:48px;height:56px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer}
+#fbk+.mnb{margin-left:4px}
+.mnb[aria-expanded=true]{box-shadow:inset 0 -4px var(--acc)}
+.mnu{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,0);transition:background .2s}
+.mnu.in{background:rgba(17,17,17,.5)}
+.mnp{position:absolute;top:0;right:0;bottom:0;width:min(86vw,340px);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease-out;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow:auto}
+.mnu.in .mnp{transform:none}
+.mnh{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 6px 0 20px;background:var(--bean);color:#fff}
+.mnh b{font:900 20px 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.mnx{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0}
+.mnp ul{list-style:none;margin:0;padding:8px 0;flex:1}
+.mnp li a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:0 20px;color:#111;text-decoration:none;font:800 19px 'Inter Tight',sans-serif;letter-spacing:-.02em;border-bottom:1px solid #e3e3e3}
+.mnp li a span{display:grid}
+.mnp li a small{font:600 13px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.mnp li a .chev{width:11px;height:18px;flex:none}
+.mnp li a[aria-current]{background:var(--bean);color:#fff;border-bottom-color:var(--bean)}
+.mnp li a[aria-current] small{color:#cfdcd3}
+.mnp li a[aria-current] .chev path{stroke:#fff}
+.mnp li.mnd{height:14px;border-bottom:2px solid #111;margin:0 20px 6px}
+.mnfb{width:18px;height:18px;background:var(--acc);flex:none}
+.mnv{margin:0;padding:14px 20px 18px;font-size:12px;color:var(--mut)}
+body.mnon{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.mnu,.mnp{transition:none}}
+/* search bar with a filter icon */
+.sbar{display:flex;align-items:stretch}
+.sbar .search{flex:1;min-width:0;border-right:0}
+.fbtn{position:relative;flex:none;width:52px;border:2px solid #111;background:#fff;color:#111;display:grid;place-items:center;padding:0;cursor:pointer}
+.fbtn.on{background:#111;color:#fff}
+.fbn{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:800 12px/20px 'Inter Tight',sans-serif;text-align:center;padding:0 5px}
+.fsh .mbox{max-width:420px;gap:14px}
+.fsh-h{justify-content:space-between;align-items:center}
+.fsh h2{margin:0;font-size:22px}
+.fsg .lh{display:block;margin-bottom:6px}
+.fsh .seg button{min-height:38px;font-size:14px}
+.fsh .row .btn{flex:1}
+@media (max-width:600px){.modal.fsh{align-items:flex-end;padding:0}.fsh .mbox{max-width:none;max-height:85dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
+.fcn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px}
+.fcn:empty{display:none}
+.fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
+.fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.fcn .lg .dot{margin-left:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;background:var(--bean)}
+.dot.out{background:#b9b9b9}
+.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
+.fcl .fgh{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:8px 0 6px;border-bottom:2px solid #111;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;text-decoration:none}
+.fcl .fgh span{color:var(--mut);font-weight:700;margin-left:6px;margin-right:auto}
+.fcl .fgh .chev{width:8px;height:13px}
+.fci,.fcr{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid #e3e3e3;color:#111;text-decoration:none}
+.fci>span,.fcr>span{flex:1;min-width:0;display:grid}
+.fci b,.fcr b{font:800 16px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.fci span span,.fcr span span{font-size:13px;color:var(--mut)}
+.fci em{font-style:normal;font:800 12px 'Inter Tight',sans-serif;color:var(--mut)}
+.fci .chev,.fcr .chev{width:9px;height:15px;flex:none}
+.fcs{display:grid;gap:6px;margin-top:22px;padding:14px;border:2px solid #111}
+.fcs .row{gap:8px;flex-wrap:wrap;margin-top:4px}
+.rpg{display:grid;gap:18px}
+.rpg h3{margin:0 0 6px}
+.rlk{display:flex;gap:8px;flex-wrap:wrap}
+.rlk:empty{display:none}
+.shp{border-top:2px solid #111;padding:10px 0}
+.shp .shn{font:900 17px 'Inter Tight',sans-serif}
+details.shp>summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px;cursor:pointer;list-style:none;min-height:30px}
+details.shp>summary span{font-size:13px;color:var(--mut)}
+.sha{margin:4px 0}
+.sha a{color:#111;font-weight:600}
+.shw summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;cursor:pointer;font-size:14px;min-height:30px}
+.shw summary span{color:var(--acc);font-weight:700}
+.opn{color:var(--bean)}.cls{color:#b3261e}
+.shw table{border-collapse:collapse;margin-top:4px;font-size:14px}
+.shw th{text-align:left;font-weight:600;padding:3px 18px 3px 0}
+.shw td{padding:3px 0}
+.shw tr.td{font-weight:800}
+details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color:var(--acc);min-height:40px;display:flex;align-items:center;border-top:2px solid #111}
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.cfg>div{border-top:2px solid #111;padding:8px 0}
+.cfg small,.cbr small{display:block;font:800 11px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.cfg b{display:block;font:900 18px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.cfg b a{color:inherit}
+.cfg span{font-size:12px;color:var(--mut)}
+.cbr{background:var(--bean);color:#fff;padding:16px;display:grid;gap:10px}
+.cbr small{color:#cfdcd3}
+.cbr p{margin:0;font-size:14px;color:#e8efe9}
+.cbr .seg button{background:transparent;color:#fff;border-color:#fff}
+.cbr .seg button.on{background:#fff;color:var(--bean)}
+.rhead a.back{color:var(--acc);font-weight:800}
+.fsh .mbox>.row:last-child{position:sticky;bottom:-20px;background:#fff;padding:10px 0 0;margin-top:-4px}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><path d="M22 2 C34 2 42 14 42 28 C42 42 34 54 22 54 C10 54 2 42 2 28 C2 14 10 2 22 2Z" fill="#cf5a12"/><path d="M18.50 4.69L18.15 5.10L17.80 5.52L17.46 5.94L17.14 6.37L16.84 6.81L16.55 7.24L16.27 7.68L16.00 8.13L15.75 8.58L15.52 9.03L15.29 9.49L15.09 9.95L14.89 10.42L14.72 10.89L14.56 11.36L14.41 11.84L14.28 12.32L14.16 12.80L14.07 13.28L13.98 13.77L13.92 14.26L13.87 14.76L13.83 15.25L13.81 15.75L13.81 16.24L13.83 16.74L13.86 17.24L13.92 17.74L13.98 18.24L14.07 18.74L14.17 19.24L14.29 19.74L14.42 20.24L14.57 20.73L14.74 21.23L14.93 21.72L15.13 22.21L15.34 22.70L15.58 23.18L15.83 23.66L16.09 24.14L16.38 24.62L16.67 25.09L16.99 25.56L17.32 26.03L17.66 26.49L18.02 26.94L18.39 27.40L18.78 27.85L19.19 28.29L19.61 28.73L20.04 29.17L20.48 29.59L20.88 29.97L21.25 30.34L21.61 30.71L21.96 31.09L22.29 31.46L22.61 31.83L22.92 32.20L23.21 32.57L23.49 32.94L23.76 33.31L24.01 33.68L24.25 34.05L24.48 34.42L24.70 34.79L24.91 35.16L25.10 35.53L25.28 35.90L25.45 36.27L25.61 36.64L25.75 37.01L25.89 37.38L26.01 37.76L26.12 38.13L26.22 38.50L26.31 38.87L26.39 39.24L26.45 39.62L26.51 39.99L26.55 40.37L26.58 40.75L26.60 41.13L26.61 41.51L26.60 41.90L26.59 42.28L26.56 42.67L26.52 43.06L26.47 43.45L26.40 43.85L26.32 44.24L26.23 44.64L26.12 45.04L26.00 45.44L25.87 45.85L25.72 46.25L25.56 46.66L25.39 47.07L25.20 47.48L25.00 47.89L24.78 48.31L24.55 48.72L24.30 49.13L24.04 49.55L23.75 49.97L25.50 51.31L25.85 50.90L26.20 50.48L26.54 50.06L26.86 49.63L27.16 49.19L27.45 48.76L27.73 48.32L28.00 47.87L28.25 47.42L28.48 46.97L28.71 46.51L28.91 46.05L29.11 45.58L29.28 45.11L29.44 44.64L29.59 44.16L29.72 43.68L29.84 43.20L29.93 42.72L30.02 42.23L30.08 41.74L30.13 41.24L30.17 40.75L30.19 40.25L30.19 39.76L30.17 39.26L30.14 38.76L30.08 38.26L30.02 37.76L29.93 37.26L29.83 36.76L29.71 36.26L29.58 35.76L29.43 35.27L29.26 34.77L29.07 34.28L28.87 33.79L28.66 33.30L28.42 32.82L28.17 32.34L27.91 31.86L27.62 31.38L27.33 30.91L27.01 30.44L26.68 29.97L26.34 29.51L25.98 29.06L25.61 28.60L25.22 28.15L24.81 27.71L24.39 27.27L23.96 26.83L23.52 26.41L23.12 26.03L22.75 25.66L22.39 25.29L22.04 24.91L21.71 24.54L21.39 24.17L21.08 23.80L20.79 23.43L20.51 23.06L20.24 22.69L19.99 22.32L19.75 21.95L19.52 21.58L19.30 21.21L19.09 20.84L18.90 20.47L18.72 20.10L18.55 19.73L18.39 19.36L18.25 18.99L18.11 18.62L17.99 18.24L17.88 17.87L17.78 17.50L17.69 17.13L17.61 16.76L17.55 16.38L17.49 16.01L17.45 15.63L17.42 15.25L17.40 14.87L17.39 14.49L17.40 14.10L17.41 13.72L17.44 13.33L17.48 12.94L17.53 12.55L17.60 12.15L17.68 11.76L17.77 11.36L17.88 10.96L18.00 10.56L18.13 10.15L18.28 9.75L18.44 9.34L18.61 8.93L18.80 8.52L19.00 8.11L19.22 7.69L19.45 7.28L19.70 6.87L19.96 6.45L20.25 6.03ZM18.27 5.36a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0ZM23.53 50.64a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0Z" fill="#1f4d3a"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -812,8 +902,7 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
  sp.addEventListener('click',done);var go=function(){if(!sp.classList.contains('wait'))return;sp.classList.remove('wait');setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?500:1650)};sp.classList.add('wait');try{document.fonts.load('900 150px "Inter Tight"','S').then(go,go)}catch(e){go()}setTimeout(go,700)})();</script>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="10" ry="13" fill="#f7c78f" transform="rotate(30 16 16)"/><path d="M11 6c6 5 4 15 10 20" stroke="#1f4d3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Sweet Spot</a>
-  <nav class="tabs" id="tabs"><a href="#suggestions" id="nav-s">Recipes</a><a href="#my-brews" id="nav-m">My Brews</a></nav>
-  <a class="prof" href="#profile" id="nav-p" aria-label="My profile"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+  <button type="button" class="mnb" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="openMenu()"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
 </div></header>
 <main id="app"><p class="status">Loading Sweet Spot…</p></main>
 <div id="toast" class="toast" hidden></div>
@@ -1269,10 +1358,10 @@ function usualRoast(method){const c={};const add=b=>{if(b.roast&&ROAST[b.roast])
 /* one coffee picker everywhere (Erwin 21 Dec): roasters as headers, their coffees under them; a new coffee opens a pop-up for roaster, name and roast */
 const coffeeList=()=>allRoasters().filter(r=>r.coffees.size).flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:o||'',r:r.name,g:r.name})));
 const roasterOf=c=>{const h=allRoasters().find(r=>[...r.coffees.keys()].some(k=>norm(k)===norm(c)));return h?h.name:''};
-function newCoffee(name){return new Promise(res=>{const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','nc-h');
+function newCoffee(name,roaster){return new Promise(res=>{const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','nc-h');
   let ro='';
   m.innerHTML=`<form class="mbox ncf" id="ncf"><h2 id="nc-h">Add a coffee</h2><small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>
-   <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off"></span></div>
+   <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off" value="${esc(roaster||'')}"></span></div>
    <div class="rcf"><label for="nc-c">Coffee name</label><span class="cw"><input id="nc-c" value="${esc(name||'')}" autocomplete="off"></span></div>
    <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k=>`<button type="button" data-r="${k}" aria-pressed="false">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?" aria-pressed="false">Not sure</button></div></div>
    <p class="amsg" id="nc-m" role="status"></p>
@@ -1675,10 +1764,8 @@ function route(){
   if(location.hash!=='#brew-'+JUST)JUST='';
   stopTimer(true);flow=null;trailPush();document.body.classList.remove('wel');
   const h=(location.hash||'#home').slice(1);
-  const sec=/^(recipe-|suggestions|method-|easy-)/.test(h)?'s':/^(my-brews|log|brew-|edit-|dial-)/.test(h)?'m':/^(profile|account|stats|privacy)$/.test(h)?'p':'';
+  const sec=menuSec(h)||(/^(profile|account|stats|privacy)$/.test(h)?'p':'');
   document.body.classList.toggle('is-home',!sec);
-  const cur=(id,on)=>on?$(id).setAttribute('aria-current','page'):$(id).removeAttribute('aria-current');
-  cur('#nav-p',/^(profile|account|stats)$/.test(h));cur('#nav-s',sec==='s');cur('#nav-m',sec==='m');
   
   if(h!=='home'&&h!=='welcome'&&welcomeOpen()){document.getElementById('welp').remove();document.body.classList.remove('welon')}
   if(h==='account'){view='account';return renderAccount()}
@@ -1687,6 +1774,9 @@ function route(){
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';track('recipe_view',{rk:h.slice(7)});return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
   if(h.startsWith('dial-')){const b=S.brews.find(x=>x.id===h.slice(5));view='dial';if(b)return renderDial(b);return renderMy()}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
+  if(h==='coffees'){view='coffees';return renderCoffees()}
+  if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
+  if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
   if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';return renderMethod(h.slice(7))}
   if(h.startsWith('easy-')&&RECIPES[h.slice(5)]){const k=h.slice(5);if(easyKey(RECIPES[k].method)!==k){location.replace('#recipe-'+k);return}view='easy';return renderEasy(k)}
   if(h==='profile'){view='profile';return renderProfile()}
@@ -1857,7 +1947,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.23';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.10.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -1875,7 +1965,7 @@ function pageInfo(){const st=app.querySelector('.stages [aria-pressed="true"]');
 let h2cP=null;const loadH2C=()=>h2cP||(h2cP=new Promise((ok,no)=>{if(window.html2canvas)return ok();const sc=document.createElement('script');sc.src='vendor/html2canvas.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)}));
 async function snap(){try{await loadH2C();const c=await html2canvas(document.body,{scale:Math.min(2,devicePixelRatio||1),width:innerWidth,height:innerHeight,windowWidth:innerWidth,windowHeight:innerHeight,x:0,y:0,scrollX:0,scrollY:0,logging:false,backgroundColor:'#ffffff',ignoreElements:el=>el.id==='fbk'||el.id==='toast'});
   const w=Math.min(c.width,780),k=w/c.width,o=document.createElement('canvas');o.width=w;o.height=Math.round(c.height*k);o.getContext('2d').drawImage(c,0,0,o.width,o.height);let d=o.toDataURL('image/jpeg',0.6);if(d.length>880000)d=o.toDataURL('image/jpeg',0.35);return d}catch(e){return null}}
-function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.title='Feedback';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';b.setAttribute('aria-label','Send feedback');const pr=document.getElementById('nav-p');pr.before(b);b.onclick=openFeedback}
+function fbButton(){if(!SB_ON||document.getElementById('fbk'))return;const b=document.createElement('button');b.type='button';b.id='fbk';b.title='Feedback';b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';b.setAttribute('aria-label','Send feedback');document.getElementById('mnb').before(b);b.onclick=openFeedback}
 function betaWelcome(){const force=/[?&]beta\b/.test(location.search);
   if(!force&&(!SB_ON||navigator.webdriver))return;try{if(!force&&localStorage.getItem('ss.beta'))return}catch(e){}
   const fb=document.getElementById('fbk');if(!fb)return;
@@ -2068,7 +2158,7 @@ function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.crea
 function renderProfile(){
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My profile</h1></div></section>
+    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My equipment</h1></div></section>
     <section class="band"><div class="wrap f welcome" id="pwrap" style="display:grid;gap:10px">
      <div><h3>My methods</h3>
       <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>shownDevices().includes(k)||mm.includes(k)).map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}${(S.prof.extra||[]).map(x=>`<button type="button" class="on" data-x="${esc(x)}" aria-label="Remove ${esc(x)}">✓ ${esc(x)} <i aria-hidden="true">×</i></button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
@@ -2104,6 +2194,7 @@ function renderRecipe(key){
   let cfName=last?.coffee||'',cfRoaster=last?.roaster||'',lastMix=null;
   const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>b.method===rc.method&&b.grind&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
   let myGrind=grindFor(grinder);if(bb){if(bb.grind)myGrind=bb.grind;if(bb.coffee){cfName=bb.coffee;cfRoaster=bb.roaster||''}}
+  if(cfPick&&!ag&&!bb){cfName=cfPick.coffee;cfRoaster=cfPick.roaster;if(cfPick.roast&&ROAST[cfPick.roast]){roast=cfPick.roast;if(m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast)}}cfPick=null;
   /* coffee is prefilled from the last brew, so its roast comes with it (Erwin, 21 Dec) */
   if(!roast&&cfName){const rd=roastInfo(cfRoaster,cfName).def;if(rd&&ROAST[rd]){roast=rd;if(saved.temp==null&&m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast)}}
   const STG=rc.base?['setup','prep','result']:rc.mix?['setup','brew','prep','result']:['setup','brew','result'],STL={setup:'Setup',brew:'Brew',prep:'Prepare',result:'Result'};
@@ -2380,7 +2471,7 @@ function renderEspresso(key){
   const sv=S.rs[key]||{};
   const lastEsp=ag?ag.b:S.brews.find(b=>isEsp(b));
   let grinder=ag?ag.b.grinder||'':sv.grinder||defGrinder(lastEsp?.grinder||S.brews[0]?.grinder,'espresso');
-  let cfName=lastEsp?.coffee||'',cfRoaster=lastEsp?.roaster||'',roast='';
+  let cfName=lastEsp?.coffee||'',cfRoaster=lastEsp?.roaster||'',roast='';if(cfPick&&!ag){cfName=cfPick.coffee;cfRoaster=cfPick.roaster;if(ROAST[cfPick.roast])roast=cfPick.roast}cfPick=null;
   let dose=rc.dose,target=rc.water,grind='',temp=null,shot=0,out=0,timed=false,shotSet=false,fromPrev=null;
   const taste={flavor:0,strength:0,finish:0};let tasted=false,applied=true;
   // presets: the last shot of this coffee on this grinder (with its "next" if Use next time), so dialling in can go on another day
@@ -2562,18 +2653,27 @@ function advHTML(a,method,max=3,btn='',cur=null){
   ${a.good?'':`<div class="nextbox">Next time: <b>${esc(n.dose)} g</b> coffee · <b>${esc(n.water)} ${WU(method)}</b> water${n.grind?` · grind <b>${esc(n.grind)}</b>`:''}${n.temp!=null&&m.temp!=null?` · <b>${esc(n.temp)} °C</b>`:''}${btn}</div>`}`;
 }
 
+let MB={q:'',st:{}};
+const tasteOf=b=>isEsp(b)?(!b.rated?'none':b.sweet?'good':'off'):tTag(b);
+function mbMatch(b,st,q){const has=(k,v)=>!st[k]||!st[k].size||st[k].has(v);
+  if(!has('m',b.method)||!has('t',tasteOf(b))||!has('r',b.roaster||''))return false;
+  if(st.d&&st.d.size){const age=(Date.now()-(b.ts||0))/864e5;if(!(st.d.has('7')&&age<=7||st.d.has('30')&&age<=30||st.d.has('90')&&age<=90))return false}
+  return !q||norm([b.coffee,b.roaster,b.grinder,b.notes,(METHODS[b.method]||METHODS.other).name].join(' ')).includes(q)}
 function renderMy(){
-  let f='all',qs='';
-  const methods=[...new Set(S.brews.map(b=>b.method))];
   app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Add a brew</a></div></div></section>
-   <section class="band"><div class="wrap">${S.brews.length?`<input class="search" id="sq" type="search" placeholder="Search coffee, roaster, grinder" aria-label="Search brews"><div class="seg" id="sf" style="margin:12px 0">${['all',...methods].map(m=>`<button type="button" data-m="${esc(m)}">${m==='all'?'All':esc((METHODS[m]||METHODS.other).name)}</button>`).join('')}</div><div class="list" id="bl"></div>`
+   <section class="band"><div class="wrap">${S.brews.length?`${searchBar('sq','Search coffee, roaster, grinder','Search brews')}<p class="fcn" id="mbn" role="status"></p><div class="list" id="bl"></div>`
    :`<div class="empty">${ICON.other.replace('viewBox','width="120" height="120" viewBox')}<h3>No brews yet</h3><p class="mut" style="margin:8px 0 16px">Add what you brewed: coffee, grinder, setting, grams and water. Rate it and get tips for the next cup.</p><a class="btn" href="#log">Add your first brew</a><p style="margin-top:14px"><a class="lnk" href="#suggestions">or follow a recipe ›</a></p></div>`}</div></section>`;
   if(!S.brews.length)return;
-  const draw2=()=>{const ql=qs.toLowerCase();const rows=S.brews.filter(b=>(f==='all'||b.method===f)&&(!ql||[b.coffee,b.roaster,b.grinder,b.notes].join(' ').toLowerCase().includes(ql)));
+  const cnt=f=>{const c={};S.brews.forEach(b=>{const v=f(b);if(v)c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+  const groups=[{k:'m',t:'Method',opts:cnt(b=>b.method).map(([k])=>[k,(METHODS[k]||METHODS.other).name])},
+   {k:'t',t:'How it tasted',opts:[['good','Just right'],['off','Needs a tweak'],['none','Not rated']].filter(([v])=>S.brews.some(b=>tasteOf(b)===v))},
+   {k:'r',t:'Roaster',opts:cnt(b=>b.roaster).slice(0,10).map(([v])=>[v,v])},
+   {k:'d',t:'When',one:true,opts:[['7','Last 7 days'],['30','Last 30 days'],['90','Last 3 months']]}].filter(g=>g.opts.length>1||g.k==='d');
+  const draw2=()=>{const q=norm(MB.q.trim()),rows=S.brews.filter(b=>mbMatch(b,MB.st,q));
     $('#bl').innerHTML=rows.length?rows.map(brewRow).join(''):'<p class="mut">No brews match.</p>';
-    app.querySelectorAll('#sf button').forEach(b=>b.classList.toggle('on',b.dataset.m===f))};
-  $('#sq').oninput=e=>{qs=e.target.value;draw2()};
-  app.querySelectorAll('#sf button').forEach(b=>b.onclick=()=>{f=b.dataset.m;draw2()});
+    $('#mbn').innerHTML=Object.values(MB.st).some(s=>s.size)||q?`<b>${rows.length===1?'1 brew':rows.length+' brews'}</b>`:'';filterBadge('sq',MB.st)};
+  $('#sq').value=MB.q;$('#sq').oninput=e=>{MB.q=e.target.value;draw2()};
+  $('#sq-f').onclick=()=>filterSheet('Filter brews',groups,MB.st,cur=>S.brews.filter(b=>mbMatch(b,cur,norm(MB.q.trim()))).length,cur=>{MB.st=cur;draw2()});
   draw2();
 }
 
@@ -2776,6 +2876,239 @@ function renderBrew(b){
     setTimeout(()=>toast(acctMode==='newpw'?'Choose a new password.':'Email confirmed. You are signed in.'),300)}
   else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
   history.replaceState(null,'',location.pathname+location.search+'#account')})();
+/* ---------- ☰ menu (Erwin 21 Dec): the top bar is only the logo, Feedback and ☰; every page lives in the menu ---------- */
+let ADM=null;
+const MENU=()=>[
+ ['home','Home',h=>h==='home'],
+ ['suggestions','Recipe suggestions',(h,s)=>s==='s'],
+ ['my-brews','My Brews',(h,s)=>s==='m'&&h!=='log'],
+ ['coffees','Find coffee',(h,s)=>s==='c'],
+ ['log','Add a brew',h=>h==='log'],
+ null,
+ ['profile','My equipment',h=>h==='profile'],
+ ...(SB_ON?[['account','My account',h=>h==='account',SESS?'✓ Synced':'Sign in']]:[]),
+ ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
+ ['privacy','Privacy',h=>h==='privacy'],
+ ...(ADM?[['stats','Usage stats',h=>h==='stats']]:[])];
+function menuSec(h){return /^(recipe-|suggestions|method-|easy-)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|log|brew-|edit-|dial-)/.test(h)?'m':''}
+function openMenu(){
+  if(document.getElementById('menu'))return closeMenu();
+  const h=(location.hash||'#home').slice(1),s=menuSec(h),b=$('#mnb');
+  const m=document.createElement('div');m.id='menu';m.className='mnu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');
+  m.innerHTML=`<nav class="mnp"><div class="mnh"><b>Menu</b><button type="button" class="mnx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
+   <ul>${MENU().map(it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?'<i class="mnfb" aria-hidden="true"></i>':CHEV}</a></li>`).join('')}</ul>
+   <p class="mnv">Sweet Spot beta ${APPV} · ${APPD}</p></nav>`;
+  document.body.appendChild(m);document.body.classList.add('mnon');b.setAttribute('aria-expanded','true');
+  requestAnimationFrame(()=>m.classList.add('in'));
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.mnx'))return closeMenu();const a=e.target.closest('a');if(!a)return;
+    if(a.dataset.fb){e.preventDefault();closeMenu();setTimeout(openFeedback,240);return}
+    if(a.getAttribute('href')===location.hash||(a.getAttribute('href')==='#home'&&!location.hash)){e.preventDefault();closeMenu()}});
+  m.querySelector('[aria-current]')?.focus({preventScroll:true});
+  track('menu_open',{p:h.slice(0,20)});
+  if(SESS&&ADM===null)sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;if(ADM&&document.getElementById('menu')){closeMenu(true);openMenu()}}).catch(()=>{ADM=false});
+}
+function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu'))closeMenu()});
+addEventListener('hashchange',()=>closeMenu());
+const CHEV='<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg>';
+const FILTER_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
+
+/* ---------- search bar with a filter icon on the right; the icon opens a filter sheet (Erwin 21 Dec) ---------- */
+function searchBar(id,ph,label){return `<div class="sbar"><input class="search" id="${id}" type="search" placeholder="${esc(ph)}" aria-label="${esc(label)}" autocomplete="off"><button type="button" class="fbtn" id="${id}-f" aria-label="Filters">${FILTER_SVG}<b class="fbn" hidden></b></button></div>`}
+/* groups: [{k,t,opts:[[value,label]],one}] ; st: {k:Set} ; count(st) returns how many results the choice gives */
+function filterSheet(title,groups,st,count,apply){
+  const cur={};groups.forEach(g=>cur[g.k]=new Set(st[g.k]||[]));
+  const m=document.createElement('div');m.className='modal fsh';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',title);
+  m.innerHTML=`<div class="mbox"><div class="row fsh-h"><h2>${esc(title)}</h2><button type="button" class="lnk" id="fs-clr">Clear all</button></div>
+   ${groups.map(g=>`<div class="fsg"><span class="lh">${esc(g.t)}</span><div class="seg" data-g="${g.k}">${g.opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+   <div class="row"><button type="button" class="btn" id="fs-go"></button></div></div>`;
+  document.body.appendChild(m);
+  const paint=()=>{m.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>{const on=cur[sg.dataset.g].has(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}));const n=count(cur);m.querySelector('#fs-go').textContent=n===1?'Show 1 result':'Show '+n+' results'};
+  m.querySelectorAll('.seg').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=groups.find(x=>x.k===sg.dataset.g),s=cur[g.k],v=b.dataset.v;if(s.has(v))s.delete(v);else{if(g.one)s.clear();s.add(v)}paint()}));
+  m.querySelector('#fs-clr').onclick=()=>{groups.forEach(g=>cur[g.k].clear());paint()};
+  const done=()=>{m.remove();apply(cur)};
+  m.querySelector('#fs-go').onclick=done;m.addEventListener('click',e=>{if(e.target===m)done()});
+  paint();
+}
+function filterBadge(id,st){const n=Object.values(st).reduce((a,s)=>a+s.size,0),b=document.querySelector('#'+id+'-f .fbn'),btn=document.querySelector('#'+id+'-f');if(!b)return;b.hidden=!n;b.textContent=n;btn.classList.toggle('on',!!n);btn.setAttribute('aria-label',n?`Filters, ${n} on`:'Filters')}
+
+/* ---------- Find coffee (Erwin 21 Dec): search like the brew setup picker, roaster pages, coffee pages ---------- */
+let cfPick=null,FC={q:'',st:{}};
+const ckey=(r,c)=>encodeURIComponent(r)+'~'+encodeURIComponent(c);
+const unkey=k=>{const i=k.indexOf('~');return i<0?null:[decodeURIComponent(k.slice(0,i)),decodeURIComponent(k.slice(i+1))]};
+/* coffees read from the roasters' own shops; a third field 0 = seen before but out of stock now (kept 3 months, see roaster-data notes) */
+function shopInfo(){const m=new Map();const add=(r,cs,checked)=>(cs||[]).forEach(c=>{if(!Array.isArray(c))return;m.set(norm(r)+'|'+norm(c[0]),{checked:checked||'',out:c[2]===0})});
+  ROASTERS.forEach(r=>add(r.name,r.coffees,r.checked));S.catalog.forEach(r=>add(r.name,r.coffees,r.checked));return m}
+const COUNTRY=s=>{const p=String(s||'').split(',').map(x=>x.trim()).filter(x=>x&&!/^(decaf|blend|espresso|filter|natural|washed)/i.test(x)&&!/blend$/i.test(x));const l=p[p.length-1]||'';return /&/.test(l)||/blend/i.test(s)?'':l};
+function coffeeRows(){
+  const SI=shopInfo(),RI=new Map();
+  return allRoasters().flatMap(r=>[...r.coffees].map(([name,origin])=>{const si=SI.get(norm(r.name)+'|'+norm(name));if(!RI.has(r.name))RI.set(r.name,0);
+    const ro=roastInfo(r.name,name,origin).def;return{name,origin,r:r.name,city:r.city||RINFO[r.name]?.city||'',roast:ro,shop:!!si,out:!!si?.out,checked:si?.checked||'',decaf:/decaf|no-caf|cafeïnevrij/i.test(name+' '+origin),blend:/blend/i.test(name+' '+origin),country:COUNTRY(origin)}}));
+}
+const roastShort=k=>ROAST[k]?ROAST[k].n:'';
+const shortDate=d=>String(d||'').replace(/ 20\d\d$/,'');
+function fcGroups(rows){
+  const cnt=(f)=>{const c={};rows.forEach(x=>{const v=f(x);if(v)c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
+  return[
+   {k:'roast',t:'Roast',opts:RKEYS.map(k=>[k,ROAST[k].n])},
+   {k:'country',t:'Origin',opts:cnt(x=>x.country).slice(0,14).map(([v])=>[v,v])},
+   {k:'city',t:'Roaster in',opts:cnt(x=>x.city).slice(0,10).map(([v])=>[v,v])},
+   {k:'more',t:'More',opts:[['instock','In stock'],['decaf','Decaf'],['blend','Blends'],['single','Single origin'],['shop','Roaster has a shop']]}]}
+function fcMatch(x,st,q){
+  const has=(k,v)=>!st[k]||!st[k].size||st[k].has(v);
+  if(!has('roast',x.roast)||!has('country',x.country)||!has('city',x.city))return false;
+  const mo=st.more||new Set();
+  if(mo.has('instock')&&(!x.shop||x.out))return false;if(mo.has('decaf')&&!x.decaf)return false;if(mo.has('blend')&&!x.blend)return false;if(mo.has('single')&&x.blend)return false;if(mo.has('shop')&&!(RINFO[x.r]?.shops||[]).length)return false;
+  if(q){const t=norm([x.name,x.origin,x.r,x.city,roastShort(x.roast)].join(' '));return q.split(/\s+/).every(w=>t.includes(w))}
+  return true}
+function renderCoffees(){
+  const rows=coffeeRows(),shopN=rows.filter(x=>x.shop&&!x.out).length,rN=new Set(rows.filter(x=>x.shop).map(x=>x.r)).size;
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} Dutch roasters · checked ${esc(shortDate(NL))}</p></div></section>
+   <section class="band"><div class="wrap">${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}
+   <p class="fcn" id="fcn" role="status"></p><div class="fcl" id="fcl"></div>
+   <div class="fcs"><b>Missing a roaster or coffee?</b><span class="hint">Tell us and we’ll add it for everyone.</span><div class="row"><button type="button" class="btn alt sm" id="sg-r">Suggest a roaster</button><button type="button" class="btn alt sm" id="sg-c">Suggest a coffee</button></div></div></div></section>`;
+  const qi=$('#fq');qi.value=FC.q;
+  const draw=()=>{const q=norm(FC.q.trim()),hit=rows.filter(x=>fcMatch(x,FC.st,q));
+    /* roasters whose name or city matches come first, like the picker in brew setup */
+    const rm=q?allRoasters().filter(r=>norm(r.name+' '+(r.city||'')).includes(q)).slice(0,6):[];
+    let html='',last='';
+    if(rm.length&&q)html+=`<p class="fgh">Roasters</p>`+rm.map(r=>`<a class="fcr" href="#roaster-${encodeURIComponent(r.name)}"><span><b>${esc(r.name)}</b><span>${esc(r.city||RINFO[r.name]?.city||'')}${(RINFO[r.name]?.shops||[]).length?' · has a shop':''}</span></span>${CHEV}</a>`).join('');
+    hit.forEach(x=>{if(x.r!==last){last=x.r;html+=`<a class="fgh fgl" href="#roaster-${encodeURIComponent(x.r)}">${esc(x.r)}${x.city?` <span>${esc(x.city)}</span>`:''}${CHEV}</a>`}
+      html+=`<a class="fci" href="#coffee-${ckey(x.r,x.name)}"><i class="dot ${x.shop?(x.out?'out':'in'):'usr'}" aria-hidden="true"></i><span><b>${esc(x.name)}</b>${x.origin?`<span>${esc(x.origin)}</span>`:''}</span><em>${esc(roastShort(x.roast))}</em>${CHEV}</a>`});
+    $('#fcl').innerHTML=html||`<p class="mut" style="margin:14px 0">No coffees match. Try fewer filters, or suggest it below.</p>`;
+    $('#fcn').innerHTML=`<b>${hit.length===1?'1 coffee':hit.length+' coffees'}</b><span class="lg"><i class="dot in"></i>In stock <i class="dot out"></i>Out of stock <i class="dot usr"></i>Added by users</span>`;
+    filterBadge('fq',FC.st)};
+  let t=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(draw,120)};
+  $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>rows.filter(x=>fcMatch(x,cur,norm(FC.q.trim()))).length,cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
+  $('#sg-r').onclick=()=>suggestRoaster();$('#sg-c').onclick=()=>newCoffee('').then(nc=>{if(nc)draw()});
+  draw();
+}
+/* Amsterdam time decides "open now" */
+function nlNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t)?.value;return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday')),m:(+g('hour')%24)*60+ +g('minute')}}
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function shopOpen(s){if(!s.h)return null;const n=nlNow(),t=s.h[n.d];if(!t||t==='-')return{open:false,txt:'Closed today'};const[a,b]=t.split('-').map(x=>{const[h,m]=x.split(':');return +h*60+(+m||0)});
+  if(n.m<a)return{open:false,txt:'Opens '+t.split('-')[0]+' today'};if(n.m>=b)return{open:false,txt:'Closed now'};return{open:true,txt:'Open now · until '+t.split('-')[1]}}
+const hrs=t=>!t||t==='-'?'Closed':t.replace('-',' – ');
+function shopHTML(s,first){const o=shopOpen(s),n=nlNow(),addr=[s.a,s.c].filter(Boolean).join(', ');
+  const body=`<p class="sha"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.n||'')+' '+addr)}" target="_blank" rel="noopener">${esc(addr)} ↗</a></p>
+   ${s.h?`<details class="shw"><summary>${o?`<b class="${o.open?'opn':'cls'}">${esc(o.txt)}</b>`:''}<span>All opening hours</span></summary><table>${DAYS.map((d,i)=>`<tr${i===n.d?' class="td"':''}><th>${d}</th><td>${esc(hrs(s.h[i]))}</td></tr>`).join('')}</table></details>`:`<p class="hint">Opening hours: check their website.</p>`}`;
+  return first?`<div class="shp"><b class="shn">${esc(s.n||'Shop')}</b>${body}</div>`:`<details class="shp"><summary><b class="shn">${esc(s.n||'Shop')}</b><span>${esc(s.c||'')}${o?' · '+esc(o.open?'open now':'closed now'):''}</span></summary>${body}</details>`}
+function renderRoaster(name){
+  const r=allRoasters().find(x=>norm(x.name)===norm(name));const I=RINFO[r?.name||name]||{};
+  if(!r){app.innerHTML=`<section class="band"><div class="wrap"><p class="mut">We don’t know this roaster yet.</p><a class="lnk" href="#coffees">‹ Find coffee</a></div></section>`;return}
+  const rows=coffeeRows().filter(x=>x.r===r.name),inS=rows.filter(x=>x.shop&&!x.out),outS=rows.filter(x=>x.shop&&x.out),usr=rows.filter(x=>!x.shop);
+  const shops=I.shops||[];
+  /* first shop open now goes on top; the rest fold away */
+  const ord=shops.slice().sort((a,b)=>(shopOpen(b)?.open?1:0)-(shopOpen(a)?.open?1:0));
+  const li=x=>`<a class="fci" href="#coffee-${ckey(x.r,x.name)}"><i class="dot ${x.shop?(x.out?'out':'in'):'usr'}" aria-hidden="true"></i><span><b>${esc(x.name)}</b>${x.origin?`<span>${esc(x.origin)}</span>`:''}</span><em>${esc(roastShort(x.roast))}</em>${CHEV}</a>`;
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><a class="back" href="#coffees">‹ Find coffee</a><h1>${esc(r.name)}</h1><p class="by">${esc([r.city||I.city,I.about].filter(Boolean).join(' · '))}</p></div></section>
+   <section class="band"><div class="wrap rpg">
+    <div class="rlk">${I.web?`<a class="btn alt sm" href="${esc(I.web)}" target="_blank" rel="noopener">Website ↗</a>`:''}${I.ig?`<a class="btn alt sm" href="https://www.instagram.com/${esc(I.ig)}/" target="_blank" rel="noopener">Instagram ↗</a>`:''}${I.shop&&I.shop!==I.web?`<a class="btn alt sm" href="${esc(I.shop)}" target="_blank" rel="noopener">Webshop ↗</a>`:''}</div>
+    <div><h3>${shops.length>1?shops.length+' shops':'Shop'}</h3>${shops.length?shopHTML(ord[0],true)+(ord.length>1?`<details class="more"><summary>${ord.length-1===1?'1 more shop':ord.length-1+' more shops'}</summary>${ord.slice(1).map(s=>shopHTML(s,false)).join('')}</details>`:''):`<p class="hint">${I.web?'No shop or café that we know of. Order on their website.':'We have no shop details yet.'}</p>`}${shops.some(x=>x.h)?`<p class="hint">Hours checked ${esc(shortDate(RINFO_D))}. They can change, so tap the address to check in Maps.</p>`:''}</div>
+    <div><h3>Coffees</h3>${r.checked||inS.length?`<p class="hint">From their webshop, checked ${esc(shortDate(r.checked||NL))}.</p>`:''}
+     <div class="fcl">${inS.length?`<p class="fgh">In stock (${inS.length})</p>`+inS.map(li).join(''):''}${outS.length?`<p class="fgh">Out of stock (${outS.length})</p>`+outS.map(li).join(''):''}${usr.length?`<p class="fgh">Added by Sweet Spot users (${usr.length})</p>`+usr.map(li).join(''):''}${!rows.length?'<p class="mut">No coffees listed yet.</p>':''}</div>
+     <button type="button" class="lnk" id="rc-add" style="margin-top:10px">+ Missing a coffee from ${esc(r.name)}?</button></div>
+    <p class="hint">Something wrong or out of date? <button type="button" class="lnk" id="rc-fb">Let us know</button></p>
+   </div></section>`;
+  $('#rc-add').onclick=()=>newCoffee('',r.name).then(nc=>{if(nc)renderRoaster(r.name)});
+  $('#rc-fb').onclick=()=>SB_ON?openFeedback():toast('Feedback works on the website.');
+  track('roaster_view',{r:r.name.slice(0,40)});
+}
+const mainRecipe=m=>ORDER.find(k=>{const r=RECIPES[k];return r.method===m&&!r.cold&&!r.add&&!r.mix&&!r.base})||ORDER.find(k=>RECIPES[k].method===m);
+function renderCoffee(k){
+  const p=unkey(k);if(!p){location.replace('#coffees');return}
+  const[rn,cn]=p,x=coffeeRows().find(y=>norm(y.r)===norm(rn)&&norm(y.name)===norm(cn));
+  if(!x){app.innerHTML=`<section class="band"><div class="wrap"><p class="mut">We can’t find this coffee any more.</p><a class="lnk" href="#coffees">‹ Find coffee</a></div></section>`;return}
+  const I=RINFO[x.r]||{},mine=S.brews.filter(b=>norm(b.coffee)===norm(x.name)&&(!b.roaster||norm(b.roaster)===norm(x.r)));
+  const ms=(myMethods().length?myMethods():DEVICES.slice(0,4)).filter(k=>mainRecipe(k)&&(!HIDDEN_M.includes(k)||myMethods().includes(k)));
+  const used=mine[0]?.method;let mk=ms.includes(used)?used:ms[0];
+  const stock=x.shop?(x.out?['Out of stock','cls']:['In stock','opn']):['Not checked',''];
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><a class="back" href="#roaster-${encodeURIComponent(x.r)}">‹ ${esc(x.r)}</a><h1>${esc(x.name)}</h1></div></section>
+   <section class="band"><div class="wrap rpg">
+    <div class="cfg"><div><small>Origin</small><b>${esc(x.origin||'Not listed')}</b></div><div><small>Roast</small><b>${esc(roastShort(x.roast)||'Not sure')}</b></div>
+     <div><small>Roaster</small><b><a href="#roaster-${encodeURIComponent(x.r)}">${esc(x.r)}</a></b><span>${esc(x.city)}</span></div>
+     <div><small>Stock</small><b class="${stock[1]}">${stock[0]}</b><span>${x.shop?'checked '+esc(shortDate(x.checked)):'added by a user'}</span></div></div>
+    <div class="cbr"><small>Brew this coffee</small>${ms.length>1?`<div class="seg" id="cb-m">${ms.map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===mk}" class="${k===mk?'on':''}">${esc(METHODS[k].name)}</button>`).join('')}</div>`:''}
+     <p id="cb-t"></p><button type="button" class="btn" id="cb-go">Brew this coffee ›</button></div>
+    ${mine.length?`<div><h3>Your brews with it</h3><div class="list">${mine.slice(0,3).map(brewRow).join('')}</div></div>`:''}
+    ${I.web||I.shop?`<a class="btn alt" href="${esc(I.shop||I.web)}" target="_blank" rel="noopener">Buy at ${esc(x.r)} ↗</a>`:''}
+   </div></section>`;
+  const tx=()=>{const rk=mainRecipe(mk),rc=RECIPES[rk];$('#cb-t').textContent=rc?`${rc.title}, ${rc.dose} g coffee. Your coffee and roast are filled in.`:''};tx();
+  app.querySelectorAll('#cb-m button').forEach(b=>b.onclick=()=>{mk=b.dataset.m;app.querySelectorAll('#cb-m button').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',y===b)});tx()});
+  $('#cb-go').onclick=()=>{cfPick={coffee:x.name,roaster:x.r,roast:x.roast,origin:x.origin};track('brew_this',{m:mk,c:x.name.slice(0,40),r:x.r.slice(0,40)});location.hash='recipe-'+mainRecipe(mk)};
+  track('coffee_view',{c:x.name.slice(0,40),r:x.r.slice(0,40)});
+}
+function suggestRoaster(){const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','sr-h');
+  m.innerHTML=`<form class="mbox ncf" id="srf"><h2 id="sr-h">Suggest a roaster</h2><small>We’ll check it and add their coffees for everyone.</small>
+   <div class="rcf"><label for="sr-n">Roaster name</label><span class="cw"><input id="sr-n" autocomplete="off"></span></div>
+   <div class="rcf"><label for="sr-c">City (optional)</label><span class="cw"><input id="sr-c" autocomplete="off"></span></div>
+   <div class="rcf"><label for="sr-w">Website or Instagram (optional)</label><span class="cw"><input id="sr-w" autocomplete="off" inputmode="url"></span></div>
+   <p class="amsg" id="sr-m" role="status"></p>
+   <div class="row"><button class="btn alt" type="button" id="sr-x">Cancel</button><button class="btn" type="submit">Send</button></div></form>`;
+  document.body.appendChild(m);const q=s=>m.querySelector(s);q('#sr-n').focus();
+  const done=()=>m.remove();q('#sr-x').onclick=done;m.addEventListener('click',e=>{if(e.target===m)done()});
+  q('#srf').onsubmit=async e=>{e.preventDefault();const n=q('#sr-n').value.trim();if(!n)return q('#sr-m').textContent='Add the roaster’s name.';
+    if(allRoasters().some(r=>norm(r.name)===norm(n))){done();location.hash='roaster-'+encodeURIComponent(allRoasters().find(r=>norm(r.name)===norm(n)).name);toast('We have that one already.');return}
+    addGear('roaster',n);suggest('roaster',n,{city:q('#sr-c').value.trim(),web:q('#sr-w').value.trim(),from:'find'});done();toast('Thanks! We’ll look it up.')}}
+
+/* Roaster details for Find coffee (21 Dec 2026): website, Instagram and shops.
+   Shop addresses and opening hours come from European Coffee Trip café listings, checked 21 Dec 2026. Hours change, so the page links each address to Maps.
+   Hours: "Mo-Fr 8-16; Sa-Su 9-17"; days left out are closed. */
+const RINFO_D='21 Dec 2026';
+const H=t=>{const D=['Mo','Tu','We','Th','Fr','Sa','Su'],o=Array(7).fill('-'),f=x=>{const[h,m]=String(x).split(':');return h.padStart(2,'0')+':'+(m||'00')};
+  String(t||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(seg=>{const[d,r]=seg.split(' '),[a,b]=d.split('-'),i=D.indexOf(a),j=b?D.indexOf(b):i,[s,e]=r.split('-');for(let k=i;k<=j;k++)o[k]=f(s)+'-'+f(e)});return o};
+const S_=(n,a,c,h)=>({n,a,c,h:h?H(h):null});
+const RINFO={
+ 'Friedhats':{web:'https://friedhats.com',ig:'friedhats',shops:[S_('Friedhats FUKU Café','Bos en Lommerweg 136 HS','Amsterdam','Mo-Fr 8-16; Sa-Su 9-17')]},
+ 'Manhattan Coffee Roasters':{web:'https://www.manhattancoffeeroasters.com',ig:'manhattancoffeeroasters'},
+ 'Bocca':{web:'https://bocca.nl',shop:'https://bocca.nl/shop/coffee',ig:'bocca.espressobar',shops:[S_('Bocca Coffee','Kerkstraat 96-98','Amsterdam','Mo-Fr 8-18; Sa-Su 9-18')]},
+ 'Lot61':{web:'https://lot61.com',shop:'https://lot61.com/collections/all',ig:'lot61coffee',shops:[S_('LOT61','Kinkerstraat 112','Amsterdam','Mo-Fr 8-18; Sa-Su 9-18')]},
+ 'Rum Baba':{web:'https://www.rumbaba.nl',ig:'rumbaba33',shops:[S_('Rum Baba','Pretoriusstraat 15','Amsterdam','Mo-Th 7:30-16:30; Fr 7:30-17; Sa 8-17; Su 8:30-17')]},
+ 'White Label Coffee':{web:'https://whitelabelcoffee.nl',shop:'https://whitelabelcoffee.nl/shop',ig:'whitelabelcoffee',shops:[S_('White Label Coffee West','Jan Evertsenstraat 136 H','Amsterdam','Mo-Fr 7:30-17:30; Sa-Su 8-17:30')]},
+ 'DAK Coffee Roasters':{web:'https://www.dakcoffeeroasters.com',ig:'dakcoffeeroasters',shops:[S_('DAK Showroom','Bellamyplein 16H','Amsterdam','Mo-Su 8:30-17')]},
+ 'Badeta Coffee Roasters':{web:'https://badeta.nl',ig:'badetacoffee',shops:[S_('Badeta De Pijp','Tweede van der Helststraat 18H','Amsterdam','Mo-Fr 7:30-16; Sa-Su 7:30-18'),S_('Badeta VanWou','Van Woustraat 14','Amsterdam','Mo-Su 7:30-17'),S_('Badeta Watergraafsmeer','Helmholtzstraat 37','Amsterdam','Mo-Fr 7:30-16; Sa-Su 8-16')]},
+ 'Giraffe Coffee Roasters':{web:'https://giraffecoffee.com',ig:'giraffecoffeeroasters',shops:[S_('Giraffe coffee bar & academy','Hoogstraat 46A','Rotterdam','Mo-Su 8-17')]},
+ 'Keen Coffee':{web:'https://keencoffee.com',ig:'keen_coffee',shops:[S_('Keen Coffee Bar','Ganzenmarkt 30','Utrecht','Mo-Sa 8:30-18; Su 9-18'),S_('Keen Roastery Café','Tractieweg 93','Utrecht','Mo-Fr 8:30-17; Sa 9-15')]},
+ 'Shokunin Coffee Collective':{web:'https://shokunin.coffee',ig:'shokunin.coffee'},
+ 'Ukiyo Koffie':{web:'https://ukiyokoffie.com',ig:'ukiyokoffie',shops:[S_('Ukiyo Koffie','Prins Hendriklaan 50A','Utrecht','Tu 11-16; Th-Fr 11-16; Su 11-16')]},
+ 'SIJL':{web:'https://sijl.nl',ig:'sijl.nl',shops:[S_('SIJL','Gedempte Singel 15','Assen','Mo-Sa 10-17; Su 12-16')]},
+ 'Dutch Barista':{web:'https://dutchbarista.nl',ig:'dutchbaristacoffee'},
+ 'Uncommon':{web:'https://uncommonams.com',ig:'uncommonams',shops:[S_('Uncommon','Eerste Constantijn Huygensstraat 63-H','Amsterdam','Mo-Fr 8-17; Sa-Su 9-18')]},
+ 'A Matter of Concrete':{web:'https://amatterofconcrete.com'},
+ 'Black & Bloom':{web:'https://blackandbloom.nl',ig:'blackandbloomgroningen',shops:[S_('Black & Bloom','Oude Kijk in ’t Jatstraat 32','Groningen','Mo-Sa 9:30-17; Su 10-17')]},
+ 'Roast Factory':{web:'https://www.roastfactory.nl',shop:'https://www.roastfactory.nl/shop/coffee',ig:'roast_factory'},
+ 'Beans&Dreams':{web:'https://beans-dreams.com',ig:'beans.dreams'},
+ 'TUKA Coffee Roasters':{web:'https://tukacoffee.nl',ig:'tukacoffeeroasters'},
+ 'Gosling Coffee':{web:'https://www.goslingcoffee.com',shop:'https://webshop.goslingcoffee.com',ig:'gosling_coffee'},
+ 'TAS Specialty Coffee':{web:'https://tascoffee.nl',ig:'tasspecialtycoffee',shops:[S_('TAS Specialty Coffee','Ridderplein 33','Gemert','Mo 9-12; Tu 9-16; Sa 9-12:30')]},
+ 'Schot Coffee Roasters':{web:'https://schotcoffeeroasters.nl',ig:'schotcoffeeroasters',shops:[S_('Schot Coffee Roasters','Pelgrimsstraat 5C','Rotterdam','We-Sa 9-17; Su 10-17')]},
+ 'Baobab Coffee':{shops:[S_('Baobab roastery (botanical garden)','Poortlandplein 6','Delft')]},
+ 'Fancy Beans Roastery':{web:'https://fancybeans.nl',ig:'fancybeansnl',shops:[S_('Fancy Beans Specialty Coffee','Zuiderhagen 28','Enschede','Mo-Fr 8:30-16; Sa-Su 9:30-17'),S_('Fancy Beans Roastery','De Coöperatie 17a','Enschede','Th-Su 8:30-17')]},
+ 'Locals Coffee Roasters':{web:'https://www.locals-coffee.com',ig:'localskoffie',shops:[S_('Locals Tilburg','Heuvelstraat 128','Tilburg','Mo-Su 9:30-17'),S_('Locals Breda','Ginnekenstraat 133','Breda','Mo-Su 9:30-17')]},
+ 'Koffiebranderij de Koepoort':{web:'https://koffiebranderijdekoepoort.nl',ig:'koepoortkoffie'},
+ 'Kaf Amsterdam':{ig:'kaf_amsterdam',shops:[S_('KAF Amsterdam','Prinsengracht 158H','Amsterdam','We-Su 8-16')]},
+ 'Espressofabriek':{ig:'espressofabriek',shops:[S_('Espressofabriek Westergas','Pazzanistraat 5','Amsterdam','Mo-Fr 8-16; Sa-Su 9-17'),S_('Espressofabriek IJburg','IJburglaan 1489','Amsterdam','Mo-Fr 8-16; Sa-Su 9-17')]},
+ 'Single Estate Coffee Roasters':{web:'https://singleestatecoffee.nl',ig:'singleestatecoffeeroasters',shops:[S_('Single Estate Coffee Roasters','Piet Heinstraat 15','The Hague','Mo-Su 8:30-16')]},
+ 'Stooker Specialty Coffee':{web:'https://stookerspecialtycoffee.com'},
+ 'Coffee Goddess':{web:'https://coffeegoddess.nl',ig:'coffeegoddess.nl'},
+ 'Back To Black':{ig:'backtoblackcoffee',shops:[S_('Back to Black Weteringstraat','Weteringstraat 48','Amsterdam','Mo-Fr 8-18; Sa-Su 9-18'),S_('Back to Black Van Hallstraat','Van Hallstraat 268','Amsterdam','Mo-Fr 8-17:30; Sa-Su 9-18')]},
+ 'Miss Morrison Koffiebranderij':{web:'https://www.missmorrison.nl',ig:'_missmorrison'},
+ 'Untitled Coffee':{web:'https://www.untitledcoffee.com',ig:'untitledcoffee_'},
+ 'Ikigai Coffee Roaster':{web:'https://ikigai.coffee',ig:'ikigai.coffee'},
+ 'Grounded Coffee':{ig:'grounded.coffee',shops:[S_('Grounded','Proveniersstraat 46b','Rotterdam','Mo-Fr 8:30-16; Sa-Su 9-17')]},
+ '30ml Coffee Roasters':{web:'https://shop.30ml.nl',shops:[S_('30ML Nachtegaalstraat','Nachtegaalstraat 61','Utrecht','Mo-Fr 8-17; Sa 9-17; Su 10-17'),S_('30ML Leidsche Rijn','Grauwaartsingel 370','Utrecht','Mo-Sa 9-17; Su 10-17'),S_('30ML Tilburg','Oude Markt 5','Tilburg','Mo-Sa 8-17; Su 10-17')]},
+ 'MOTO Coffee':{web:'https://motocoffee.nl',ig:'motocoffeeshots'},
+ 'Independent Coffee Roasters':{web:'https://www.independentcoffee.nl',ig:'independentcoffeeroasters',shops:[S_('Independent Coffee Roasters','Steenweg 53','Sittard','Sa 10-16')]},
+ 'Ripsnorter':{web:'https://ripsnorter.nl',ig:'ripsnortercoffee',shops:[S_('Ripsnorter','Mariniersweg 65','Rotterdam','Mo-Su 8-16')]},
+ 'Screaming Beans':{ig:'screamingbeans',shops:[S_('Screaming Beans Waterlooplein','Waterlooplein 129','Amsterdam','Mo-Sa 8-18; Su 9-18'),S_('Screaming Beans Runstraat','Runstraat 6','Amsterdam','Mo-Fr 8-18; Sa-Su 9-18')]},
+ 'Branderij Luijendijk':{web:'https://www.branderij-luijendijk.nl',ig:'branderijluijendijk'},
+ 'Koffiestation':{web:'https://www.koffiestation.nl',ig:'koffiestation'},
+ 'Morning Glory Coffee Roasters':{web:'https://www.morningglorycoffee.nl',ig:'morningglorycafe.roastery'},
+ 'Kolibri Coffee Roasters':{web:'https://kolibricoffee.com'},
+ 'Man Met Bril Koffie':{web:'https://shop.manmetbrilkoffie.com',ig:'manmetbrilkoffie',shops:[S_('Man Met Bril Koffie','Vijverhofstraat 70','Rotterdam','Mo-Su 8-17'),S_('Man Met Bril Koffie Hotel','Linker Rottekade 12','Rotterdam','Mo-Fr 7-17; Sa-Su 8-18')]},
+ 'Brandmeester’s':{ig:'brandmeesters',shops:[S_('Brandmeesters','Maasstraat 84','Amsterdam','Mo-Su 8-17')]}
+};
+
 route();fbButton();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
 track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
