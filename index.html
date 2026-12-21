@@ -840,20 +840,26 @@ header.top .logo,body:not(.is-home) header.top .logo{font-size:22px!important;fl
 body.mnon{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mnu,.mnp{transition:none}}
 /* search bar with a filter icon */
-.sbar{display:flex;align-items:stretch}
-.sbar .search{flex:1;min-width:0;border-right:0}
+.sbar{display:flex;align-items:stretch;gap:6px}
+.sbar .search{flex:1;min-width:0;margin:0;border:2px solid #111}/* Erwin 21 Dec: the field keeps its right line */
 .fbtn{position:relative;flex:none;width:52px;border:2px solid #111;background:#fff;color:#111;display:grid;place-items:center;padding:0;cursor:pointer}
 .fbtn.on{background:#111;color:#fff}
 .fbn{position:absolute;top:-8px;right:-8px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:800 12px/20px 'Inter Tight',sans-serif;text-align:center;padding:0 5px}
-.fsh .mbox{max-width:420px;gap:14px}
+.fsh .mbox{max-width:420px;gap:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}
+.fsb{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:grid;gap:12px;padding:2px 2px 4px;margin:0 -2px}/* Erwin 21 Dec: the filter list scrolls and its last row keeps its bottom line */
 .fsh-h{justify-content:space-between;align-items:center}
 .fsh h2{margin:0;font-size:22px}
 .fsg .lh{display:block;margin-bottom:6px}
-.fsh .seg button{min-height:38px;font-size:14px}
+.fsh .seg button{min-height:36px;font-size:14px;padding:0 11px}.fsh .seg{gap:5px}.fsh .row{flex:none}
 .fsh .row .btn{flex:1}
 @media (max-width:600px){.modal.fsh{align-items:flex-end;padding:0}.fsh .mbox{max-width:none;max-height:85dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 .fcn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px}
 .fcn:empty{display:none}
+/* Log a brew (Erwin 21 Dec): like a recipe's Setup */
+.band.lgbody{padding-top:4px}#fm .lp[data-p=setup]{display:grid;gap:10px}#fm .lp[data-p=setup][hidden]{display:none}
+.rg.lgm{align-items:start!important}.rg.lgm>span{padding-top:9px}.lgm .seg{gap:6px}.lgm .seg button{min-height:38px;padding:0 11px;font-size:14px}
+.lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}.lgg{margin-top:2px}
+.band.rhead.fctop{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:10px;box-shadow:0 1px 0 #e3e3e3}.fctop .sbar{margin-top:12px}.band.fcbody{padding-top:2px}
 .fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
 .fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .fcn .lg .dot{margin-left:6px}
@@ -863,6 +869,7 @@ i.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
 .fcl .fgh{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;padding:8px 0 6px;border-bottom:2px solid #111;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#111;text-decoration:none}
 .fcl .fgh span{color:var(--mut);font-weight:700;margin-left:6px;margin-right:auto}
 .fcl .fgh .chev{width:8px;height:13px}
+.fcl a.fgl{font:900 20px 'Inter Tight',sans-serif;text-transform:none;letter-spacing:-.01em;min-height:52px;margin-top:22px;padding:10px 0 8px}.fcl a.fgl span{font:600 14px Inter,sans-serif;letter-spacing:0}.fcl a.fgl .chev{width:10px;height:16px}/* Erwin 21 Dec: roaster names bigger, easier to tell apart and tap */
 .fci,.fcr{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid #e3e3e3;color:#111;text-decoration:none}
 .fci>span,.fcr>span{flex:1;min-width:0;display:grid}
 .fci b,.fcr b{font:800 16px 'Inter Tight',sans-serif;letter-spacing:-.01em}
@@ -871,18 +878,18 @@ i.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
 .fci .chev,.fcr .chev{width:9px;height:15px;flex:none}
 .fcs{display:grid;gap:6px;margin-top:22px;padding:14px;border:2px solid #111}
 .fcs .row{gap:8px;flex-wrap:wrap;margin-top:4px}
-.rpg{display:grid;gap:18px}
-.rpg h3{margin:0 0 6px}
-.rlk{display:flex;gap:8px;flex-wrap:wrap}
-.rlk:empty{display:none}
-.shp{border-top:2px solid #111;padding:10px 0}
-.shp .shn{font:900 17px 'Inter Tight',sans-serif}
-details.shp>summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px;cursor:pointer;list-style:none;min-height:30px}
-details.shp>summary span{font-size:13px;color:var(--mut)}
-.sha{margin:4px 0}
-.sha a{color:#111;font-weight:600}
-.shw summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;cursor:pointer;font-size:14px;min-height:30px}
-.shw summary span{color:var(--acc);font-weight:700}
+.rpg{display:grid;gap:26px}
+.rby a{color:var(--acc);text-decoration:none;font-weight:600;white-space:nowrap}
+h2.rsec{margin:0;padding-bottom:6px;border-bottom:2px solid #111;font:900 24px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+h2.rsec span{color:var(--mut);font-size:18px;margin-left:4px}
+.shp{border-bottom:1px solid #e3e3e3;padding:10px 0}
+.shp .shn{display:block;font:800 16px 'Inter Tight',sans-serif}
+.sha{margin:2px 0;font-size:14px}
+.rpg .sha a{color:#111;text-decoration:underline;text-underline-offset:2px}
+.shx{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.shw summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;cursor:pointer;font-size:14px;min-height:28px;list-style:none}
+.shw summary::-webkit-details-marker{display:none}
+.shw summary span{color:var(--acc);font-weight:600}
 .opn{color:var(--bean)}.cls{color:#b3261e}
 .shw table{border-collapse:collapse;margin-top:4px;font-size:14px}
 .shw th{text-align:left;font-weight:600;padding:3px 18px 3px 0}
@@ -942,7 +949,7 @@ const METHODS={
  kalita:{name:'Kalita Wave',ratio:60,serving:250,temp:98,grind:'Medium-fine'},
  moka:{name:'Moka pot',ratio:100,serving:150,temp:null,grind:'Fine'},
  phin:{name:'Vietnamese phin',ratio:200,serving:100,temp:95,grind:'Medium-fine'},
- espresso:{name:'Espresso',ratio:500,serving:36,temp:93,grind:'Fine'},
+ espresso:{name:'Espresso machine',ratio:500,serving:36,temp:93,grind:'Fine'},
  coldbrew:{name:'Cold brew',ratio:100,serving:250,temp:null,grind:'Coarse'},
  other:{name:'Other',ratio:60,serving:250,temp:null,grind:''}
 };
@@ -1284,9 +1291,11 @@ async function sbFetch(path,opt={},auth=true){
   return j}
 /* taste outcome for stats: good when every answer was in the middle */const tTag=b=>!b.rated?'none':Object.values(b.mtaste||b.taste||{}).every(v=>!+v)?'good':'off';
 function track(name,props={}){if(!SB_ON||navigator.webdriver)return;try{fetch(SB.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name,props,site:location.hostname.slice(0,20)})}).catch(()=>{})}catch(e){}}
-async function suggest(kind,text,extra={}){text=String(text||'').trim().slice(0,500);if(!text||!SB_ON)return false;
+/* where in the app a "+ Add" happened (Erwin 21 Dec): welcome pop-up, or the page, e.g. log, recipe, coffees, roaster, profile */
+const sgFrom=()=>document.getElementById('welp')?'welcome':(location.hash.slice(1).split('-')[0]||'home');
+async function suggest(kind,text,extra={}){text=String(text||'').trim().slice(0,500);if(!text||!SB_ON)return false;extra={from:sgFrom(),...extra};
   const k='mygrind.sg',seen=JSON.parse(localStorage.getItem(k)||'[]'),id=kind+':'+norm(text)+':'+norm(extra.roaster||'');if(seen.includes(id))return true;
-  try{await sbFetch('/rest/v1/suggestions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,text,extra,device:DEV})});seen.push(id);localStorage.setItem(k,JSON.stringify(seen.slice(-300)));track('suggest',{kind});return true}catch(e){return false}}
+  try{await sbFetch('/rest/v1/suggestions',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({kind,text,extra,device:DEV})});seen.push(id);localStorage.setItem(k,JSON.stringify(seen.slice(-300)));track('suggest',{kind,from:extra.from});return true}catch(e){return false}}
 let syncT=null,syncing=false,lastSync=+localStorage.getItem('mygrind.sync')||0;
 function sbQueue(){if(!SB_ON||!SESS)return;clearTimeout(syncT);syncT=setTimeout(syncNow,2500)}
 function mergeState(r){let ch=false;const del={...(r.del||{}),...(S.del||{})};S.del=del;
@@ -1357,6 +1366,9 @@ async function addGear(kind,name,extra){
 
 async function saveProf(){S.prof.ts=Date.now();saveLocal();if(DB&&UID){try{await gearCol().doc('profile-settings').set({id:'profile-settings',kind:'profile',methods:S.prof.methods.slice(),grinders:S.prof.grinders.slice(),roast:S.prof.roast||'',roasts:S.prof.roasts||[],rvar:S.prof.rvar||0,done:S.prof.done||0,ts:S.prof.ts})}catch(e){}}}
 const myMethods=()=>S.prof.methods.filter(k=>METHODS[k]);
+/* Erwin 21 Dec: logging a brew adds its method to your methods, unless you removed that method yourself before */
+function mRemoved(k,off){const r=new Set(S.prof.mrem||[]);off?r.add(k):r.delete(k);S.prof.mrem=[...r]}
+function autoMethod(k){if(!METHODS[k]||k==='other'||S.prof.methods.includes(k)||(S.prof.mrem||[]).includes(k))return;S.prof.methods=[...S.prof.methods,k];saveProf();track('method_auto',{m:k})}
 const myGrinders=()=>S.prof.grinders.filter(Boolean);
 function defGrinder(fallback,method){
   /* a machine's built-in grinder is for espresso only, and it is the one to use there */
@@ -1422,7 +1434,7 @@ function combo(input,items,onPick,addWord){
 }
 function allGrinders(){
   const list=GRINDERS.slice();
-  S.gear.filter(g=>g.kind==='grinder').forEach(g=>{if(!list.some(x=>x.name.toLowerCase()===String(g.name).toLowerCase()))list.push({id:g.id,name:g.name,custom:true,scale:g.scale||{t:'free'},unit:g.unit||'',step:+g.step||1,how:g.how||'Your own grinder.'})});
+  S.gear.filter(g=>g.kind==='grinder').forEach(g=>{if(!list.some(x=>x.name.toLowerCase()===String(g.name).toLowerCase()))list.push({id:g.id,name:g.name,custom:true,scale:g.scale||{t:'free'},unit:g.unit||'',step:+g.step||1,how:g.how||'Your own grinder.',...(g.built?{built:1,espOk:1,kind:'Built-in'}:{})})});
   S.brews.forEach(b=>{if(b.grinder&&!list.some(x=>x.name.toLowerCase()===String(b.grinder).toLowerCase()))list.push({id:'u-'+b.grinder,name:b.grinder,custom:true,scale:{t:'free'},step:1,how:'Your own grinder.'})});
   return list;
 }
@@ -1785,7 +1797,7 @@ function route(){
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';track('recipe_view',{rk:h.slice(7)});return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
   if(h.startsWith('dial-')){const b=S.brews.find(x=>x.id===h.slice(5));view='dial';if(b)return renderDial(b);return renderMy()}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
-  if(h==='coffees'){view='coffees';return renderCoffees()}
+  if(h==='coffees'){if(view!=='coffees')track('find_open',{});view='coffees';return renderCoffees()}
   if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
   if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';return renderMethod(h.slice(7))}
@@ -1806,7 +1818,7 @@ function againOf(b){const n=b.rated&&b.useNext?(b.next||advise(b,b.taste).next):
 function brewAgain(b){const v=againOf(b),rk=rkOf(b);track('brew_again',{rk:rk||'',m:b.method});
   if(b.easy&&rk&&RECIPES[rk]){easySet(rk,{dose:v.dose,water:v.water});location.hash='easy-'+rk;return}
   if(rk){againCtx={key:rk,b,dose:v.dose,water:v.water,temp:v.temp,grind:v.grind,grinder:b.grinder||'',roast:b.roast||''};location.hash='recipe-'+rk;return}
-  pendingDraft={method:b.method,roaster:b.roaster,coffee:b.coffee,grinder:b.grinder,grind:v.grind,dose:v.dose,water:v.water,temp:v.temp??'',roast:b.roast||'',taste:{strength:0,flavor:0,finish:0},rated:false};location.hash='log'}
+  pendingDraft={method:b.method,roaster:b.roaster,coffee:b.coffee,grinder:b.grinder,grind:v.grind,dose:v.dose,water:v.water,temp:v.temp??'',roast:b.roast||'',btime:b.btime||'',shot:b.shot||'',mx:b.mx||'',taste:{strength:0,flavor:0,finish:0},rated:false};location.hash='log'}
 
 /* ---------- toast ---------- */
 let tt;function toast(msg,act,fn){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button type="button" id="tb">${esc(act)}</button>`:''}`;t.hidden=false;if(act)$('#tb').onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?6000:3000)}
@@ -1821,9 +1833,15 @@ function startHref(){for(const m of myMethods()){const ek=easyKey(m);if(ek)retur
 const pRoot=()=>document.getElementById('welp')||app;
 /* "Does your espresso machine grind the beans itself?" (Erwin, 21 Dec): asked in the welcome and Profile once Espresso is ticked */
 function machHTML(){if(!myMethods().includes('espresso'))return '';const mine=myGrinders().filter(isBuilt),ans=mine.length?'yes':S.prof.machine||'';
-  return `<div class="mach" id="mach"><h3>Does your espresso machine grind the beans itself?</h3><div class="seg"><button type="button" data-mq="no" class="${ans==='no'?'on':''}" aria-pressed="${ans==='no'}">No</button><button type="button" data-mq="yes" class="${ans==='yes'?'on':''}" aria-pressed="${ans==='yes'}">Yes</button></div>${ans==='yes'?`<p class="hint" style="margin:8px 0 4px">Which machine?</p><div class="seg" id="mlist">${MACHINES.map(g=>`<button type="button" data-mg="${esc(g.name)}" class="${mine.includes(g.name)?'on':''}" aria-pressed="${mine.includes(g.name)}">${esc(g.name.replace(' (built-in)',''))}</button>`).join('')}</div>`:''}</div>`}
+  return `<div class="mach" id="mach"><h3>Does your espresso machine grind the beans itself?</h3><div class="seg"><button type="button" data-mq="no" class="${ans==='no'?'on':''}" aria-pressed="${ans==='no'}">No</button><button type="button" data-mq="yes" class="${ans==='yes'?'on':''}" aria-pressed="${ans==='yes'}">Yes</button></div>${ans==='yes'?`<p class="hint" style="margin:8px 0 4px">Which machine?</p><div class="seg" id="mlist">${allGrinders().filter(g=>g.built).map(g=>`<button type="button" data-mg="${esc(g.name)}" class="${mine.includes(g.name)?'on':''}" aria-pressed="${mine.includes(g.name)}">${esc(g.name.replace(' (built-in)',''))}</button>`).join('')}<button type="button" class="add" id="mgadd">+ Add</button></div>`:''}</div>`}
 function machWire(redraw){const r=pRoot();
   r.querySelectorAll('[data-mq]').forEach(b=>b.onclick=()=>{S.prof.machine=b.dataset.mq;if(b.dataset.mq==='no')S.prof.grinders=S.prof.grinders.filter(x=>!isBuilt(x));saveProf();track('machine_'+b.dataset.mq);redraw()});
+  /* Erwin 21 Dec: "+ Add" for a machine with a built-in grinder that is not listed, so we learn which ones to add */
+  {const ad=r.querySelector('#mgadd');if(ad)ad.onclick=()=>{const w=document.createElement('span');w.className='madd';w.innerHTML='<input id="mgi" placeholder="Which machine?" aria-label="Espresso machine with a built-in grinder"><button type="button" class="btn sm" id="mgok">Add</button>';ad.replaceWith(w);const i=w.querySelector('#mgi');i.focus();
+    const go=async()=>{const v=i.value.trim().replace(/\s*\(built-in\)$/i,'');if(!v)return;const n=v+' (built-in)';
+      if(!grinderBy(n)){await addGear('grinder',n,{scale:{t:'free'},step:1,built:1,how:'Type the grind setting your machine shows.'});suggest('grinder',n,{machine:1})}
+      S.prof.grinders=[...S.prof.grinders.filter(x=>!isBuilt(x)),n];saveProf();toast('Thanks! We will look up its grind settings.');redraw()};
+    w.querySelector('#mgok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
   r.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{const n=b.dataset.mg,on=S.prof.grinders.includes(n);S.prof.grinders=on?S.prof.grinders.filter(x=>x!==n):[...S.prof.grinders.filter(x=>!isBuilt(x)),n];saveProf();if(!on)track('machine_pick',{g:n});redraw()})}
 function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c=compact&&mg.length;return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}${c?'<button type="button" class="add" id="pgadd">+ Add</button>':''}</div>
   <span class="cw gpick"${c?' hidden':''}><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
@@ -1861,7 +1879,7 @@ function showWelcome(force){
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
      <div class="wbt"><button type="button" class="btn" id="wsave">Save to my profile</button></div>
      <p class="in">You can change this any time in your profile.</p></div>`;
-    o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
+    o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     addMethodUI(draw);grinderPickWire(draw);machWire(draw);
     {const pa=o.querySelector('#pmadd');if(pa&&!wMore&&o.querySelector('#pm [hidden]')){const orig=pa.onclick;pa.onclick=()=>{wMore=true;o.querySelectorAll('#pm [hidden]').forEach(x=>x.hidden=false);orig()}}}
     const fin=how=>{if(how!=='skip')grinderCommitTyped();S.prof.done=1;saveProf();close();
@@ -1932,7 +1950,8 @@ async function renderStats(){
   const kp=[['Phones using it',d.devices],['Accounts',d.accounts],['Brews saved',n('brew_saved')],['Suggestions',(d.suggestions||[]).filter(x=>x.status==='new').length+' new']];
   const days=d.by_day||[],mx=Math.max(1,...days.map(x=>x.devices));
   const bars=(o,keep)=>{const e=Object.entries(o||{});if(!keep)e.sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
-  let fb=[];try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
+  let fb=[],X={};try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
+  try{X=await sbFetch('/rest/v1/rpc/admin_stats_extra',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
   if(view!=='stats')return;
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const funnelHTML=f=>{f=f||[];const top=Math.max(1,f[0]?.n||0);return f.length?f.map((x,i)=>`<div class="sbar fun"><span>${esc(x.k)}${i?' <small>'+pct(x.n,f[i-1].n)+'</small>':''}</span><i style="width:${Math.round(x.n/top*100)}%"></i><b>${x.n}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
@@ -1952,19 +1971,26 @@ async function renderStats(){
    <h3>Saved brews by method</h3><p class="hint sx">All saved brews, guided or added by hand.</p>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
    <h3>Grinders</h3><p class="hint sx">Phones that saved a brew with each grinder.</p>${bars(d.grinders)}
    <h3>App icon votes (latest per phone)</h3>${bars(Object.fromEntries(LOGOS.map(([k,nm])=>[nm,(d.logos||{})[k]||0]).filter(x=>x[1])))}
-   <h3>Suggestions from users</h3>${(d.suggestions||[]).length?`<table class="stbl">${d.suggestions.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.text)}${x.extra&&x.extra.roaster?' <span class="hint">('+esc(x.extra.roaster)+')</span>':''}${x.note?'<br><span class="hint">'+esc(x.note)+'</span>':''}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>`:'<p class="hint">None yet.</p>'}`;
+   <h3>Find coffee</h3><p class="hint sx">Phones that did each thing at least once.</p>${(()=>{const F=X.find||{};return bars(Object.fromEntries([['Opened Find coffee',F.open],['Searched',F.search],['Used the filter',F.filter],['Opened a roaster',F.roaster_view],['Opened a coffee',F.coffee_view],['Tapped Brew this coffee',F.brew_this]].map(([k,n])=>[k,+n||0])),1)})()}
+   <h3>Roaster links tapped</h3><p class="hint sx">Taps on a roaster page and on “Buy at” on a coffee page.</p>${bars(Object.fromEntries(Object.entries(X.links||{}).map(([k,v])=>[{addr:'Café address (Maps)',hours:'Opening hours',web:'Website',ig:'Instagram',webshop:'Webshop',buy:'Buy at roaster'}[k]||k,v])))}
+   ${(X.link_roasters||[]).length?`<p class="hint sx" style="margin-top:8px">Roasters whose links were tapped most</p>${bars(Object.fromEntries(X.link_roasters.map(x=>[x.r,x.n])))}`:''}
+   <h3>Roasters opened</h3><p class="hint sx">Phones that opened each roaster page.</p>${bars(Object.fromEntries((X.roasters||[]).map(x=>[x.r,x.n])))}
+   <h3>Searched for in Find coffee</h3><p class="hint sx">Phones per search.</p>${bars(Object.fromEntries((X.searches||[]).map(x=>[x.q,x.n])))}
+   <h3>“+ Add”: what and where</h3><p class="hint sx">Things people added that the app didn’t have, by kind and by the place in the app.</p>${(X.adds||[]).length?`<table class="stbl">${X.adds.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc({welcome:'Welcome pop-up',log:'Log a brew',profile:'My equipment',recipe:'Recipe',coffees:'Find coffee',roaster:'Roaster page',coffee:'Coffee page',suggestions:'Recipe suggestions',method:'Method page',find:'Find coffee'}[x.from]||x.from)}</td><td>${x.n}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
+   <h3>All actions</h3><p class="hint sx">Every action the app counts, how many times.</p>${bars(E)}
+   <h3>Suggestions from users</h3>${(d.suggestions||[]).length?`<table class="stbl">${d.suggestions.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc(x.text)}${x.extra&&x.extra.roaster?' <span class="hint">('+esc(x.extra.roaster)+')</span>':''}${x.extra&&x.extra.machine?' <span class="hint">(espresso machine)</span>':''}${x.extra&&x.extra.from?' <span class="hint">· '+esc(x.extra.from)+'</span>':''}${x.note?'<br><span class="hint">'+esc(x.note)+'</span>':''}</td><td>${esc(x.status)}</td></tr>`).join('')}</table>`:'<p class="hint">None yet.</p>'}`;
   box.querySelectorAll('[data-shot]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi');b.disabled=true;try{const d=await sbFetch('/rest/v1/rpc/admin_feedback_shot',{method:'POST',body:JSON.stringify({fid:+it.dataset.id})});if(d){const im=document.createElement('img');im.src=d;im.className='fbimg';im.alt='Screenshot';b.replaceWith(im)}}catch(e){b.disabled=false;toast('Could not load the screenshot.')}});
   {const b=box.querySelector('#ststart');if(b)b.onclick=async()=>{const t=new Date(),ds=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(!await askConfirm('Start counting from today?','Earlier visits are kept but no longer counted.','Start from today','Cancel'))return;try{await sbFetch('/rest/v1/rpc/admin_stats_settings',{method:'POST',body:JSON.stringify({start_date:ds,set_start:true})});renderStats()}catch(e){toast('Could not save.')}}}
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.11.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.12.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
-function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
+function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 21 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
-<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. No names, emails, coffees or notes are sent this way. Usage data is deleted after 12 months.</p>
+<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page and what you search for in Find coffee. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
 <h3>Your rights</h3><p>You can save all your data as a file (Profile › My account › Save backup), delete your account and its online data (Profile › My account › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
@@ -2013,9 +2039,9 @@ function againCard(b,v,o={}){const mm=METHODS[b.method],mn=mm?mm.name:b.method,h
   return `<button type="button" class="again${o.sm?' sm':''}${o.used?' used':''}" id="${o.id}"${o.used?' disabled':''}><span class="al">${esc(o.label||'Brew again')}${imp?' <i>· improved</i>':''}${o.used?' <i>· in use</i>':''}</span><span class="an">${esc(ttl)}</span>${b.coffee&&b.roaster?`<span class="am">${esc(b.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span>${o.used?'':o.btn?`<span class="ab">${esc(o.btn)}</span>`:CHEV}</button>`}
 function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers: Add a brew, Recipe suggestions, My brews */
   const nr=Object.keys(RECIPES).filter(k=>shownDevices().includes(RECIPES[k].method)).length;
-  const hb=(cls,href,id,meta,l1,l2)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"><span>${meta}</span></span><span class="bt"><span>${l1}<br>${l2}</span>${CHEV.replace(' class="chev"','')}</span></a>`;
+  const hb=(cls,href,id,meta,l1,l2)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1}<br>${l2}</span>${CHEV.replace(' class="chev"','')}</span></a>`;
   app.innerHTML=`<section class="home h3">
-   ${hb('','#log','hb-log',S.brews.length?'Brew again or set up a new one':'Log a coffee you made','Add a','brew')}
+   ${hb('','#log','hb-log',S.brews.length?'Brew again or set up a new one':'Log a coffee you made','Log a','brew')}
    ${hb(' g','#suggestions','hb-rec',`${nr} recipes · ${shownDevices().length} methods`,'Recipe','suggestions')}
    ${hb('','#my-brews','hb-my',S.brews.length?S.brews.length+(S.brews.length===1?' brew':' brews'):'No brews yet','My','Brews')}</section>`;
 }
@@ -2121,7 +2147,7 @@ function renderEasy(key){
   function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
      <div class="ezf">${[['weak',EZI.weak,'Too weak'],['good',EZI.good,'Just right'],['bitter',EZI.bitter,'Too bitter']].map(([k,e,l])=>`<button type="button" data-k="${k}" class="${pick===k?'on '+k:''}"><em>${e}</em>${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
-     <div class="ezsv"><button type="button" class="btn ezgo" id="ez-sv" ${pick?'':'disabled'}>Save brew</button><button type="button" class="lnk" id="ez-rb">‹ Back to the last step</button></div></div>`;
+     <div class="ezsv"><button type="button" class="btn ezgo" id="ez-sv" ${pick?'':'disabled'}>Save to My Brews</button><button type="button" class="lnk" id="ez-rb">‹ Back to the last step</button></div></div>`;
     box.querySelectorAll('.ezf button').forEach(b=>b.onclick=()=>{pick=b.dataset.k;result()});
     q('#ez-rb').onclick=()=>{stage='brew';const L=list();i=L.length-1;running=false;left=0;brew()};
     q('#ez-sv').onclick=async()=>{if(!pick)return;
@@ -2182,7 +2208,7 @@ function renderProfile(){
     </div></section>`;
     app.querySelectorAll('#pm [data-x]').forEach(b=>b.onclick=()=>{S.prof.extra=(S.prof.extra||[]).filter(x=>x!==b.dataset.x);saveProf();draw()});
     addMethodUI(draw);
-    app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
+    app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     grinderPickWire(draw);machWire(draw);
     
     app.querySelectorAll('#logos button').forEach(b=>b.onclick=()=>{setLogo(b.dataset.l);app.querySelectorAll('#logos button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});const t=app.querySelector('#lvt');if(t)t.textContent='Thanks for your vote!'});
@@ -2242,7 +2268,7 @@ function renderRecipe(key){
   ${rc.mix?`<div id="p-prep" class="panel" hidden><section class="band"><div class="wrap"><h2>Prepare your drink</h2><ol class="mixl" id="mixl"></ol><div class="row" style="margin-top:16px"><button type="button" class="btn" id="torate">How was it? ›</button></div></div></section></div>`:''}
   <div id="p-result" class="panel" hidden><section class="band"><div class="wrap">
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center"><button type="button" class="btn" id="tolog">Save brew ›</button></div><p class="hint" id="savehint" style="margin-top:6px">Saves this brew to My Brews.</p></div>
+    <div class="row" style="margin-top:12px;align-items:center"><button type="button" class="btn" id="tolog">Save to My Brews ›</button></div></div>
   </div></section></div>
   <nav class="stages${rc.mix?' s4':''}" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{app.querySelector('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
@@ -2678,9 +2704,9 @@ function mbMatch(b,st,q){const has=(k,v)=>!st[k]||!st[k].size||st[k].has(v);
   if(st.d&&st.d.size){const age=(Date.now()-(b.ts||0))/864e5;if(!(st.d.has('7')&&age<=7||st.d.has('30')&&age<=30||st.d.has('90')&&age<=90))return false}
   return !q||norm([b.coffee,b.roaster,b.grinder,b.notes,(METHODS[b.method]||METHODS.other).name].join(' ')).includes(q)}
 function renderMy(){
-  app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Add a brew</a></div></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Log a brew</a></div></div></section>
    <section class="band"><div class="wrap">${S.brews.length?`${searchBar('sq','Search coffee, roaster, grinder','Search brews')}<p class="fcn" id="mbn" role="status"></p><div class="list" id="bl"></div>`
-   :`<div class="empty">${ICON.other.replace('viewBox','width="120" height="120" viewBox')}<h3>No brews yet</h3><p class="mut" style="margin:8px 0 16px">Add what you brewed: coffee, grinder, setting, grams and water. Rate it and get tips for the next cup.</p><a class="btn" href="#log">Add your first brew</a><p style="margin-top:14px"><a class="lnk" href="#suggestions">or follow a recipe ›</a></p></div>`}</div></section>`;
+   :`<div class="empty">${ICON.other.replace('viewBox','width="120" height="120" viewBox')}<h3>No brews yet</h3><p class="mut" style="margin:8px 0 16px">Log what you brewed: coffee, grinder, setting, grams and water. Rate it and get tips for the next cup.</p><a class="btn" href="#log">Log your first brew</a><p style="margin-top:14px"><a class="lnk" href="#suggestions">or follow a recipe ›</a></p></div>`}</div></section>`;
   if(!S.brews.length)return;
   const cnt=f=>{const c={};S.brews.forEach(b=>{const v=f(b);if(v)c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
   const groups=[{k:'m',t:'Method',opts:cnt(b=>b.method).map(([k])=>[k,(METHODS[k]||METHODS.other).name])},
@@ -2703,7 +2729,7 @@ function renderLog(edit){
   const last=S.brews[0]||{};
   /* Erwin 21 Dec: Add a brew starts with Brew again (the last brew) or Set up a new brew, then Coffee, Setup, Result like a recipe */
   if(!edit&&!pendingDraft&&!logNew&&S.brews.length){const lb=S.brews[0];
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Add a brew</h1></div></section>
+    app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Log a brew</h1></div></section>
     <section class="band lgstart"><div class="wrap">${againCard(lb,againOf(lb),{id:'lg-again',label:'Brew again'})}
      <p class="lgor">or</p><button type="button" class="btn ghost lgnew" id="lg-new">Set up a new brew ›</button></div></section>`;
     app.querySelector('#lg-again').onclick=()=>brewAgain(lb);
@@ -2712,57 +2738,68 @@ function renderLog(edit){
   const d=edit?JSON.parse(JSON.stringify(edit)):pendingDraft||{method:dm,dose:'',water:'',temp:'',grinder:defGrinder(S.brews.find(b=>b.method===dm)?.grinder||last.grinder),grind:'',roaster:last.roaster||'',coffee:last.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false};
   pendingDraft=null;d.taste=d.taste||{strength:0,flavor:0,finish:0};
   const mk=d.method;
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${edit?'Edit brew':'Add a brew'}</h1></div></section>
-  <section class="band"><div class="wrap"><form class="f" id="fm" autocomplete="off">
-   <div class="lp f" data-p="coffee">
-    <label class="fl">Coffee<span class="cw"><input id="f-coffee" value="${esc(d.coffee)}" placeholder="Search coffee or roaster"></span><span class="hint" id="rhint2"></span></label><input type="hidden" id="f-roaster" value="${esc(d.roaster)}">
-    <div><span class="lh">Roast</span><div class="seg rseg" id="rseg">${RKEYS.map(k=>`<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}</div><span class="hint" id="roh"></span></div>
-    <span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${LOGM().filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&!DEVICES.slice(0,4).includes(k)&&!mm.includes(k);return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&!DEVICES.slice(0,4).includes(k)&&!mm.includes(k))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
-</div>
-   <div class="lp f" data-p="setup" hidden>
-   ${myGrinders().length>1?`<div><span class="lh">My grinders</span><div class="seg" id="gseg">${myGrinders().map(n=>`<button type="button" data-g="${esc(n)}" class="${norm(n)===norm(d.grinder)?'on':''}">${esc(n)}</button>`).join('')}</div></div>`:''}
-   <label class="fl">${myGrinders().length>1?'Or another grinder':'Grinder'}<select id="f-grinder">${grinderOptions(d.grinder,true,d.method)}</select></label>
-   <div id="addg" class="addg" hidden><h3>Add your own grinder</h3>
-    <div class="g2"><label class="fl">Name<input id="ag-name" placeholder="e.g. Lagom Mini 2"></label>
-    <label class="fl">How is the dial marked?<select id="ag-type"><option value="num">Numbers</option><option value="clicks">Clicks counted from closed</option><option value="marks">Dots, letters or words</option><option value="free">No markings</option></select></label></div>
-    <div class="g2" id="ag-range"><label class="fl">Finest number<input id="ag-min" type="number" inputmode="numeric" value="0"></label><label class="fl">Coarsest number<input id="ag-max" type="number" inputmode="numeric" value="40"></label></div>
-    <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
-    <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
+  /* Erwin 21 Dec: "Log a brew" Setup works like a recipe's Setup: method on top, then coffee, roast, grinder, the wheels and the grind setting */
+  const mOpts=LOGM().filter(([k])=>k!=='other'&&(!HIDDEN_M.includes(k)||k===mk||mm.includes(k)));
+  const mShown=k=>k===mk||(mm.length?mm.includes(k):DEVICES.slice(0,4).includes(k));
+  app.innerHTML=`<section class="band rhead lghead"><div class="wrap"><h1>${edit?'Edit brew':'Log a brew'}</h1></div></section>
+  <section class="band lgbody"><div class="wrap"><form class="f" id="fm" autocomplete="off">
+   <div class="lp f" data-p="setup">
+    <div class="rg lgm"><span>Method</span><div class="seg" id="mseg" aria-label="Method">${mOpts.map(([k,m])=>{const hide=!mShown(k);return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${mk==='other'?`<button type="button" data-m="other" class="on">${esc(d.mx||'Other')}</button>`:''}<button type="button" id="mmore" class="add">+ Add</button></div></div>
+    <span class="madd lgmx" id="lgmx" hidden><input id="lgmi" placeholder="What else do you brew with?" aria-label="Other brew method"><button type="button" class="btn sm" id="lgmok">Add</button></span>
+    <div class="rgs"><div class="rg rcf"><label for="f-coffee">Coffee</label><span class="cw"><input id="f-coffee" value="${esc(d.coffee)}" placeholder="Which coffee? Search or add"></span></div><input type="hidden" id="f-roaster" value="${esc(d.roaster)}">
+     <label class="rg" for="f-ro">Roast <select id="f-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label>
+     <label class="rg" for="f-grinder">Grinder <select id="f-grinder">${grinderOptions(d.grinder,true,d.method)}</select></label></div>
+    <p class="hint lgh" id="roh"></p>
+    <div id="addg" class="addg" hidden><h3>Add your own grinder</h3>
+     <div class="g2"><label class="fl">Name<input id="ag-name" placeholder="e.g. Lagom Mini 2"></label>
+     <label class="fl">How is the dial marked?<select id="ag-type"><option value="num">Numbers</option><option value="clicks">Clicks counted from closed</option><option value="marks">Dots, letters or words</option><option value="free">No markings</option></select></label></div>
+     <div class="g2" id="ag-range"><label class="fl">Finest number<input id="ag-min" type="number" inputmode="numeric" value="0"></label><label class="fl">Coarsest number<input id="ag-max" type="number" inputmode="numeric" value="40"></label></div>
+     <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
+     <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
+    <div class="sclr lgw"><div class="scaler two"><div class="num wn"><span class="lb" id="lh-d">Coffee</span><div class="wheel sm" id="w-dose"></div></div><div class="num wn"><span class="lb" id="lh-w">Water</span><div class="wheel sm" id="w-water"></div></div></div>
+     <div class="rside"><span class="lb">Ratio</span><b id="lrt"></b></div></div>
+    <div class="sclr lgw"><div class="scaler two"><div class="num wn" id="n-temp"><span class="lb">Temp</span><div class="wheel sm" id="w-temp"></div></div><div class="num wn"><span class="lb" id="lh-s">Brew time</span><div class="wheel sm" id="w-time"></div></div></div></div>
+    <input type="hidden" id="f-dose" value="${esc(d.dose)}"><input type="hidden" id="f-water" value="${esc(d.water)}"><input type="hidden" id="f-temp" value="${esc(d.temp??'')}"><input type="hidden" id="f-shot" value="${esc(d.shot||'')}"><input type="hidden" id="f-btime" value="${esc(d.btime||'')}">
+    <p class="hint lgh" id="psrc"></p><p class="hint lgh" id="rhint"></p><p class="hint lgh" id="tmh"></p>
+    <div class="fl lgg"><span class="lh">Grind setting</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div>
    </div>
-   <div class="lp f" data-p="setup" hidden>
-   <p class="hint" id="psrc" style="margin:0"></p>
-   <div class="wheels"><div><span class="lh" id="lh-d">Coffee</span><div class="wheel" id="w-dose"></div></div><div><span class="lh" id="lh-w">Water</span><div class="wheel" id="w-water"></div></div><div><span class="lh" id="lh-t">Temp</span><div class="wheel" id="w-temp"></div></div></div>
-   <input type="hidden" id="f-dose" value="${esc(d.dose)}"><input type="hidden" id="f-water" value="${esc(d.water)}"><input type="hidden" id="f-temp" value="${esc(d.temp??'')}"><input type="hidden" id="f-shot" value="${esc(d.shot||'')}">
-   <p class="hint" id="rhint"></p><p class="hint" id="tmh" style="margin-top:-6px"></p></div>
-   <div class="lp f" data-p="setup" hidden><div class="fl"><span class="lh">Grind</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div></div>
    <div class="lp f" data-p="result" hidden>
    <div class="taste"><input type="checkbox" id="f-rated" ${d.rated?'checked':''} hidden>
     <div id="tbox"><div id="tq"></div><div id="adv"></div></div></div>
    <button type="button" class="lnk" id="addn" ${(d.notes||d.note)?'hidden':''}>+ Add a note (optional)</button>
    <label class="fl" id="nbox" ${(d.notes||d.note)?'':'hidden'}><textarea id="f-notes" aria-label="Note" placeholder="Brew time, filter, anything to remember">${esc(d.notes||d.note||'')}</textarea></label>
-   <div class="row"><button class="btn" type="submit" id="sv">Save brew</button></div></div>
+   <div class="row"><button class="btn" type="submit" id="sv">Save to My Brews</button></div></div>
   </form></div></section>
-  <nav class="stages" aria-label="Brew log steps"><button type="button" data-p="coffee" aria-pressed="true">Coffee</button><button type="button" data-p="setup">Setup</button><button type="button" data-p="result">Result</button></nav>`;
-  const LST=['coffee','setup','result'],LSL={coffee:'Coffee',setup:'Setup',result:'Result'};
-  const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='coffee'?!!(v('#f-roaster')||v('#f-coffee')):k==='setup'?!!(v('#f-dose')&&v('#f-water')):true};
+  <nav class="stages" aria-label="Brew log steps"><button type="button" data-p="setup" aria-pressed="true">Setup</button><button type="button" data-p="result">Result</button></nav>`;
+  const LST=['setup','result'],LSL={setup:'Setup',result:'Result'};
+  const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='setup'?!!(v('#f-dose')&&v('#f-water')):true};
   const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled)};
-  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'coffee',lstep,logFilled);
+  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'setup',lstep,logFilled);
   {const $a=app.querySelector('#addn');$a.onclick=()=>{$a.hidden=true;app.querySelector('#nbox').hidden=false;app.querySelector('#f-notes').focus()}}
   const q=s=>app.querySelector(s);let method=mk,stars=d.stars||0,useNext=edit?!!d.useNext:d.useNext!==false,grindVal=d.grind||'',roast=d.roast||'',roastSet=!!d.roast;
   refreshLists();
-  const val=()=>({method,roaster:q('#f-roaster').value.trim(),coffee:q('#f-coffee').value.trim(),grinder:q('#f-grinder').value==='__add'?'':q('#f-grinder').value,grind:grindVal,dose:parseFloat(q('#f-dose').value)||'',water:parseFloat(q('#f-water').value)||'',temp:method==='espresso'||q('#f-temp').value===''?'':+q('#f-temp').value,roast,notes:q('#f-notes').value,...(method==='espresso'?{shot:+q('#f-shot').value||'',target:d.target&&d.method==='espresso'?d.target:parseFloat(q('#f-water').value)||''}:{})});
+  const val=()=>({method,roaster:q('#f-roaster').value.trim(),coffee:q('#f-coffee').value.trim(),grinder:q('#f-grinder').value==='__add'?'':q('#f-grinder').value,grind:grindVal,dose:parseFloat(q('#f-dose').value)||'',water:parseFloat(q('#f-water').value)||'',temp:method==='espresso'||q('#f-temp').value===''?'':+q('#f-temp').value,roast,notes:q('#f-notes').value,...(method==='espresso'?{shot:+q('#f-shot').value||'',target:d.target&&d.method==='espresso'?d.target:parseFloat(q('#f-water').value)||''}:{btime:btSet?+q('#f-btime').value||'':''}),...(method==='other'&&mx?{mx}:{})});
   function hints(){const v=val(),m=METHODS[method],g=grinderBy(v.grinder);
-    q('#rhint').innerHTML=(v.dose&&v.water?`<span class="rtn">Ratio 1:${RT(v.water/v.dose)}</span>`:'')+esc(method==='espresso'?'typical espresso 1:2 in 25 to 30 s':`typical for ${m.name} 1:${r1(1000/m.ratio)}`);
+    q('#lrt').textContent=v.dose&&v.water?'1:'+RT(v.water/v.dose):'–';
+    q('#rhint').textContent=method==='espresso'?'Typical espresso: 1:2 in 25 to 30 s.':method==='other'?'':`Typical for ${m.name}: 1:${r1(1000/m.ratio)}.`;
     const prev=S.brews.find(b=>b.method===method&&b.grinder&&b.grinder.toLowerCase()===v.grinder.toLowerCase()&&b.grind&&(!edit||b.id!==edit.id));
     q('#ghint').textContent=prev?`Last ${METHODS[method].name} on this grinder: ${prev.grind}${prev.stars?' ('+prev.stars+'/5)':''}`:'';
   }
   function adv(){if(!tasted){q('#adv').innerHTML='';return}q('#adv').innerHTML=advHTML(advise(val(),d.taste),method,3,'',val());
 }
   let tasted=!!d.rated;const tUI=()=>tasteUI(q('#tq'),d.taste,()=>{q('#f-rated').checked=true;tasted=true;adv()},slFor(method));tUI();
-  q('#mmore')&&(q('#mmore').onclick=()=>{app.querySelectorAll('#mseg .xm').forEach(b=>b.hidden=false);q('#mmore').remove()});
-  app.querySelectorAll('#mseg button[data-m]').forEach(b=>b.onclick=()=>{method=b.dataset.m;{const fg=q('#f-grinder');if(fg){const old=fg.value;let v=fg.value;if(method!=='espresso'&&isBuilt(v))v=defGrinder('',method);else if(method==='espresso'&&!isBuilt(v))v=defGrinder(v,'espresso');fg.innerHTML=grinderOptions(v,true,method);if(fg.value!==old)fg.dispatchEvent(new Event('change'))}}app.querySelectorAll('#mseg button[data-m]').forEach(x=>x.classList.toggle('on',x===b));d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()});
+  /* Erwin 21 Dec: "+ Add" shows the other methods and asks what else people brew with, so we learn what they use */
+  let mx=d.mx||'',btSet=!edit||!!d.btime;/* an older brew without a brew time keeps none unless you set one */
+  q('#mmore').onclick=()=>{app.querySelectorAll('#mseg .xm').forEach(b=>b.hidden=false);q('#mmore').remove();q('#lgmx').hidden=false;track('log_madd',{})};
+  {const go=async()=>{const i=q('#lgmi'),v=i.value.trim();if(!v)return;const uk=unlockMethod(v);
+     if(uk){suggest('method',v,{unlocked:uk});let b=app.querySelector(`#mseg [data-m="${uk}"]`);if(b){b.hidden=false;b.click()}i.value='';q('#lgmx').hidden=true;toast(METHODS[uk].name+' added to your methods.');return}
+     S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);mx=v;
+     let ob=app.querySelector('#mseg [data-m="other"]');if(!ob){ob=document.createElement('button');ob.type='button';ob.dataset.m='other';app.querySelector('#mseg').appendChild(ob);ob.onclick=()=>pickM(ob)}ob.textContent=v;pickM(ob);i.value='';q('#lgmx').hidden=true;toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!')};
+   q('#lgmok').onclick=go;q('#lgmi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+  const pickM=b=>{method=b.dataset.m;if(!edit)grindVal='';{const fg=q('#f-grinder');if(fg){const old=fg.value;let v=fg.value;if(method!=='espresso'&&isBuilt(v))v=defGrinder('',method);else if(method==='espresso'&&!isBuilt(v))v=defGrinder(v,'espresso');fg.innerHTML=grinderOptions(v,true,method);if(fg.value!==old)fg.dispatchEvent(new Event('change'))}}app.querySelectorAll('#mseg button[data-m]').forEach(x=>x.classList.toggle('on',x===b));d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()};
+  app.querySelectorAll('#mseg button[data-m]').forEach(b=>b.onclick=()=>pickM(b));
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
-  const rnote=()=>{const rv=q('#f-roaster').value.trim(),r=findR(rv);q('#rhint2').textContent=rv?[r?r.name:rv,r?.city].filter(Boolean).join(' · '):''};
+  const rnote=()=>{const rv=q('#f-roaster').value.trim(),r=findR(rv);const h=q('#rhint2');if(h)h.textContent=rv?[r?r.name:rv,r?.city].filter(Boolean).join(' · '):''};
   combo(q('#f-coffee'),coffeeList,(v,isNew,item)=>{
     if(isNew&&v){newCoffee(v).then(nc=>{if(!nc){q('#f-coffee').value='';q('#f-roaster').value=''}else{q('#f-coffee').value=nc.coffee;q('#f-roaster').value=nc.roaster;if(nc.roast){roast=nc.roast;roastSet=true;if(!tempTouched&&METHODS[method].temp!=null)q('#f-temp').value=roastTemp(method,roast)}}rnote();roastUI(!roastSet);if(!touched)preset();else wheels();hints()});return}
     q('#f-roaster').value=item?.r||roasterOf(v)||'';rnote()},'coffee');
@@ -2771,16 +2808,17 @@ function renderLog(edit){
   function roastUI(fromCoffee){
     const ri=roastInfo(q('#f-roaster').value.trim(),q('#f-coffee').value.trim());
     if(fromCoffee&&!roastSet)roast=ri.def;
-    app.querySelectorAll('#rseg button').forEach(b=>{b.classList.toggle('on',b.dataset.r===roast);b.classList.toggle('av',ri.opts.includes(b.dataset.r)&&b.dataset.r!==roast)});
-    const names=ri.opts.map(k=>ROAST[k].l);
-    q('#roh').textContent=!q('#f-coffee').value.trim()&&!q('#f-roaster').value.trim()?'':ri.opts.length>1?`Sold as ${ri.opts.map(k=>ROAST[k].n.toLowerCase()).join(' or ')} roast${ri.guess?' (our guess)':''}. Which is yours?`:ri.opts.length?`Usually ${names[0]}${ri.guess?' (our guess)':''}.`:'Pick the roast on your bag.';
-    const th=ROAST[roast];q('#tmh').innerHTML=METHODS[method].temp==null||method==='espresso'?'':th?`<span class="okkey"></span>${th.n} roast: ${th.t[0]} to ${th.t[1]} °C · <span class="bkey"></span> suggested`:'<span class="okkey"></span>Usual range · pick a roast on the Coffee tab';
+    q('#f-ro').value=ROAST[roast]?roast:'';
+    q('#roh').textContent=!q('#f-coffee').value.trim()&&!q('#f-roaster').value.trim()?'':ri.opts.length>1?`Sold as ${ri.opts.map(k=>ROAST[k].n.toLowerCase()).join(' or ')} roast${ri.guess?' (our guess)':''}. Which is yours?`:'';
+    const th=ROAST[roast];q('#tmh').innerHTML=METHODS[method].temp==null||method==='espresso'?'':th?`<span class="okkey"></span>${th.n} roast: ${th.t[0]} to ${th.t[1]} °C · <span class="bkey"></span> suggested`:'';
   }
-  app.querySelectorAll('#rseg button').forEach(b=>b.onclick=()=>{roast=roast===b.dataset.r?'':b.dataset.r;roastSet=true;roastUI();
-    if(!tempTouched&&METHODS[method].temp!=null&&roast)q('#f-temp').value=roastTemp(method,roast);wheels();hints();adv()});
+  q('#f-ro').onchange=()=>{roast=q('#f-ro').value;roastSet=true;roastUI();
+    if(!tempTouched&&METHODS[method].temp!=null&&roast)q('#f-temp').value=roastTemp(method,roast);wheels();hints();adv()};
   ['#f-roaster','#f-coffee'].forEach(s=>q(s).addEventListener('change',()=>{roastSet=roastSet&&!!edit;roastUI(true);if(!tempTouched&&!touched)preset()}));
   q('#f-rated').onchange=adv;
-  const dial=()=>gauge(q('#gauge'),grinderBy(q('#f-grinder').value),method,grindVal,(l)=>{grindVal=l;hints();adv()});
+  /* start the grind setting from your last brew with this method and grinder, like a recipe does */
+  const lastGrind=()=>{const g=q('#f-grinder').value,pb=S.brews.find(b=>b.method===method&&b.grind&&norm(b.grinder||'')===norm(g||'')&&(!edit||b.id!==edit.id));return pb?String(pb.useNext&&pb.next?.grind?pb.next.grind:pb.grind):''};
+  const dial=()=>{if(!grindVal&&!edit)grindVal=lastGrind();gauge(q('#gauge'),grinderBy(q('#f-grinder').value),method,grindVal,(l)=>{grindVal=l;hints();adv()})};
   let prevG=q('#f-grinder').value;
   q('#f-grinder').onchange=e=>{if(e.target.value==='__add'){q('#addg').hidden=false;q('#ag-name').focus();return}q('#addg').hidden=true;if(e.target.value!==prevG)grindVal='';prevG=e.target.value;dial();hints();adv()};
   app.querySelectorAll('#gseg button').forEach(b=>b.onclick=()=>{const sel=q('#f-grinder');sel.value=[...sel.options].find(o=>norm(o.value)===norm(b.dataset.g))?.value||'';sel.dispatchEvent(new Event('change'))});
@@ -2791,7 +2829,7 @@ function renderLog(edit){
     let scale={t:'free'};
     if(t==='num'||t==='clicks'){const lo=t==='clicks'?0:Math.round(+q('#ag-min').value||0),hi=Math.round(+q('#ag-max').value||0);if(hi<=lo||hi-lo>300){toast('Check the finest and coarsest numbers.');return}scale={t,min:lo,max:hi}}
     if(t==='marks'){const mk=q('#ag-marks').value.trim().split(/\s+/).filter(Boolean);if(mk.length<3){toast('Add at least three marks.');return}const seen={};scale={t:'marks',marks:mk.map(x=>{const m=x==='.'?'•':x.slice(0,4);seen[m]=(seen[m]||0)+1;return{m,l:m==='•'?'Dot '+seen[m]:(seen[m]>1?m+' ('+seen[m]+')':m)}})}}
-    await addGear('grinder',name,{scale,step:1,how:'Your own grinder.'});
+    await addGear('grinder',name,{scale,step:1,how:'Your own grinder.'});suggest('grinder',name,{scale:scale.t});
     q('#f-grinder').innerHTML=grinderOptions(name,true,method);q('#addg').hidden=true;prevG=name;grindVal='';dial();hints();adv();toast('Grinder added.')};
   ['#f-dose','#f-water','#f-temp'].forEach(s=>q(s).addEventListener('input',()=>{hints();adv()}));
   let touched=!!(edit||(d.dose&&d.water)),tempTouched=!!(edit||d.temp!==''&&d.temp!=null);
@@ -2806,21 +2844,22 @@ function renderLog(edit){
     else{const w=m.serving;v={dose:r1(w*m.ratio/1000),water:w,temp:m.temp};src=`Suggested for ${m.name}`}
     const same=best&&coffee&&String(best.coffee).toLowerCase()===coffee&&(best.roast||'')===roast;
     if(roast&&m.temp!=null&&!same){const R=ROAST[roast];const nt=(v.temp==null||v.temp<R.t[0]||v.temp>R.t[1]||!best)?roastTemp(method,roast):v.temp;if(nt!==v.temp){v.temp=nt;src+=`, temp set for ${R.l}`}}
-    q('#f-dose').value=v.dose;q('#f-water').value=v.water;q('#f-temp').value=v.temp??'';if(method==='espresso')q('#f-shot').value=(best&&best.shot)||28;q('#psrc').textContent=src;wheels();hints();adv();
+    q('#f-dose').value=v.dose;q('#f-water').value=v.water;q('#f-temp').value=v.temp??'';if(method==='espresso')q('#f-shot').value=(best&&best.shot)||28;else{const st=rc&&rc.steps&&rc.steps.length?rc.steps[rc.steps.length-1].end:0;q('#f-btime').value=(best&&+best.btime)||(st>=30&&st<=1200?Math.round(st/15)*15:180)}q('#psrc').textContent=src;wheels();hints();adv();
   }
   function wheels(){
     const m=METHODS[method],big=m.ratio>=400,E=method==='espresso';
-    q('#lh-d').textContent=E?'In':'Coffee';q('#lh-w').textContent=E?'Out':'Water';q('#lh-t').textContent=E?'Time':'Temp';
-    if(E){const range=(a,b,st)=>{const o=[];for(let x=a;x<=b+1e-9;x+=st)o.push(Math.round(x*10)/10);return o};const set=(id,val)=>{q(id).value=val;touched=true;q('#psrc').textContent='Adjusted by you';hints();adv()};
-      wheel(q('#w-dose'),range(5,30,0.5),+q('#f-dose').value||18,v=>v+' g',v=>set('#f-dose',v));
-      wheel(q('#w-water'),range(10,120,1),+q('#f-water').value||36,v=>v+' g',v=>set('#f-water',v));
-      if(!q('#f-shot').value)q('#f-shot').value=28;
-      wheel(q('#w-temp'),range(5,90,1),+q('#f-shot').value,v=>v+' s',v=>set('#f-shot',v));return}
     const range=(a,b,st)=>{const o=[];for(let x=a;x<=b+1e-9;x+=st)o.push(Math.round(x*10)/10);return o};
     const set=(id,val)=>{q(id).value=val;touched=true;if(id==='#f-temp')tempTouched=true;q('#psrc').textContent='Adjusted by you';hints();adv()};
+    q('#lh-d').textContent=E?'Dose in':'Coffee';q('#lh-w').textContent=E?'Yield out':'Water';q('#lh-s').textContent=E?'Shot time':'Brew time';q('#n-temp').hidden=E;
+    if(E){wheel(q('#w-dose'),range(5,30,0.5),+q('#f-dose').value||18,v=>v+' g',v=>set('#f-dose',v));
+      wheel(q('#w-water'),range(10,120,1),+q('#f-water').value||36,v=>v+' g',v=>set('#f-water',v));
+      if(!q('#f-shot').value)q('#f-shot').value=28;
+      wheel(q('#w-time'),range(5,90,1),+q('#f-shot').value,v=>v+' s',v=>set('#f-shot',v));return}
     wheel(q('#w-dose'),range(5,80,0.5),+q('#f-dose').value||15,v=>v+' g',v=>set('#f-dose',v));
     wheel(q('#w-water'),big?range(10,120,1):range(30,1500,5),+q('#f-water').value||250,v=>v+' '+WU(method),v=>set('#f-water',v));
-    if(m.temp==null&&q('#f-temp').value===''){q('#w-temp').innerHTML='<p class="wna">Set by<br>the machine</p>'}
+    if(!q('#f-btime').value)q('#f-btime').value=180;
+    wheel(q('#w-time'),range(15,1200,15),+q('#f-btime').value,v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0'),v=>{btSet=true;set('#f-btime',v)});
+    if(m.temp==null&&q('#f-temp').value===''){q('#w-temp').innerHTML='<p class="wna">Set by the machine</p>'}
     else{const R=ROAST[roast],lo=R?R.t[0]:(m.temp!=null?m.temp-4:90),hi=R?R.t[1]:Math.min(100,(m.temp??96)+1),best=roastTemp(method,roast)??m.temp;
       wheel(q('#w-temp'),range(80,100,1),+q('#f-temp').value||m.temp||94,v=>v+' °C',v=>set('#f-temp',v),v=>v<lo||v>hi?'':'ok'+(v===lo?' top':'')+(v===hi?' bot':'')+(v===best?' best':''))}
   }
@@ -2834,7 +2873,7 @@ function renderLog(edit){
     const rated=q('#f-rated').checked;
     const b={...(edit||{}),...v,id:edit?.id||uid(),ts:edit?.ts||Date.now(),rated,taste:rated?{...d.taste}:{strength:0,flavor:0,finish:0},stars:rated?stars:0,...(d.rk&&RECIPES[d.rk]?.method===v.method?{rk:d.rk}:{})};
     if(rated){const a=advise(b,b.taste);b.next=a.next;b.advice=a.out;b.useNext=!a.good}else b.useNext=false;
-    await putBrew(b);
+    await putBrew(b);if(!edit)autoMethod(b.method);
     if(v.roaster)addGear('roaster',v.roaster);
     if(v.coffee)addGear('coffee',v.coffee,{roaster:v.roaster,...(v.roast?{roast:v.roast}:{})});
     track('brew_saved',{m:b.method,g:b.grinder||'',rated:!!b.rated,rk:b.rk||'',src:'log',t:tTag(b),c:b.coffee||'',r:b.roaster||''});JUST=b.id;location.hash='brew-'+b.id;if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','My account',()=>location.hash='account');else toast(b.useNext?'Brew saved. Its suggestions will be used next time.':'Brew saved.');
@@ -2908,7 +2947,7 @@ function renderBrew(b){
 let ADM=null;
 const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lower part */
  ['home','Home',h=>h==='home'],
- ['log','Add a brew',h=>h==='log'],
+ ['log','Log a brew',h=>h==='log'],
  ['suggestions','Recipe suggestions',(h,s)=>s==='s'],
  ['my-brews','My Brews',(h,s)=>s==='m'&&h!=='log'],
  null,
@@ -2948,7 +2987,7 @@ function filterSheet(title,groups,st,count,apply){
   const cur={};groups.forEach(g=>cur[g.k]=new Set(st[g.k]||[]));
   const m=document.createElement('div');m.className='modal fsh';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',title);
   m.innerHTML=`<div class="mbox"><div class="row fsh-h"><h2>${esc(title)}</h2><button type="button" class="lnk" id="fs-clr">Clear all</button></div>
-   ${groups.map(g=>`<div class="fsg"><span class="lh">${esc(g.t)}</span><div class="seg" data-g="${g.k}">${g.opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+   <div class="fsb">${groups.map(g=>`<div class="fsg"><span class="lh">${esc(g.t)}</span><div class="seg" data-g="${g.k}">${g.opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div></div>`).join('')}</div>
    <div class="row"><button type="button" class="btn" id="fs-go"></button></div></div>`;
   document.body.appendChild(m);
   const paint=()=>{m.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>{const on=cur[sg.dataset.g].has(b.dataset.v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}));const n=count(cur);m.querySelector('#fs-go').textContent=n===1?'Show 1 result':'Show '+n+' results'};
@@ -2991,8 +3030,9 @@ function fcMatch(x,st,q){
   return true}
 function renderCoffees(){
   const rows=coffeeRows(),shopN=rows.filter(x=>x.shop&&!x.out).length,rN=new Set(rows.filter(x=>x.shop).map(x=>x.r)).size;
-  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} Dutch roasters · checked ${esc(shortDate(NL))}</p></div></section>
-   <section class="band"><div class="wrap">${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}
+  /* Erwin 21 Dec: title and search stay on top while the long list scrolls */
+  app.innerHTML=`<section class="band rhead fctop"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} Dutch roasters · checked ${esc(shortDate(NL))}</p>${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}</div></section>
+   <section class="band fcbody"><div class="wrap">
    <p class="fcn" id="fcn" role="status"></p><div class="fcl" id="fcl"></div>
    <div class="fcs"><b>Missing a roaster or coffee?</b><span class="hint">Tell us and we’ll add it for everyone.</span><div class="row"><button type="button" class="btn alt sm" id="sg-r">Suggest a roaster</button><button type="button" class="btn alt sm" id="sg-c">Suggest a coffee</button></div></div></div></section>`;
   const qi=$('#fq');qi.value=FC.q;
@@ -3006,7 +3046,7 @@ function renderCoffees(){
     $('#fcl').innerHTML=html||`<p class="mut" style="margin:14px 0">No coffees match. Try fewer filters, or suggest it below.</p>`;
     $('#fcn').innerHTML=`<b>${hit.length===1?'1 coffee':hit.length+' coffees'}</b><span class="lg"><i class="dot in"></i>In stock <i class="dot out"></i>Out of stock <i class="dot usr"></i>Added by users</span>`;
     filterBadge('fq',FC.st)};
-  let t=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(draw,120)};
+  let t=null,ts=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(draw,120);clearTimeout(ts);ts=setTimeout(()=>{const v=FC.q.trim();if(v.length>=3)track('fc_search',{q:v.slice(0,40).toLowerCase()})},2000)};
   $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>rows.filter(x=>fcMatch(x,cur,norm(FC.q.trim()))).length,cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
   $('#sg-r').onclick=()=>suggestRoaster();$('#sg-c').onclick=()=>newCoffee('').then(nc=>{if(nc)draw()});
   draw();
@@ -3017,10 +3057,11 @@ const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunda
 function shopOpen(s){if(!s.h)return null;const n=nlNow(),t=s.h[n.d];if(!t||t==='-')return{open:false,txt:'Closed today'};const[a,b]=t.split('-').map(x=>{const[h,m]=x.split(':');return +h*60+(+m||0)});
   if(n.m<a)return{open:false,txt:'Opens '+t.split('-')[0]+' today'};if(n.m>=b)return{open:false,txt:'Closed now'};return{open:true,txt:'Open now · until '+t.split('-')[1]}}
 const hrs=t=>!t||t==='-'?'Closed':t.replace('-',' – ');
-function shopHTML(s,first){const o=shopOpen(s),n=nlNow(),addr=[s.a,s.c].filter(Boolean).join(', ');
-  const body=`<p class="sha"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.n||'')+' '+addr)}" target="_blank" rel="noopener">${esc(addr)} ↗</a></p>
-   ${s.h?`<details class="shw"><summary>${o?`<b class="${o.open?'opn':'cls'}">${esc(o.txt)}</b>`:''}<span>All opening hours</span></summary><table>${DAYS.map((d,i)=>`<tr${i===n.d?' class="td"':''}><th>${d}</th><td>${esc(hrs(s.h[i]))}</td></tr>`).join('')}</table></details>`:`<p class="hint">Opening hours: check their website.</p>`}`;
-  return first?`<div class="shp"><b class="shn">${esc(s.n||'Shop')}</b>${body}</div>`:`<details class="shp"><summary><b class="shn">${esc(s.n||'Shop')}</b><span>${esc(s.c||'')}${o?' · '+esc(o.open?'open now':'closed now'):''}</span></summary>${body}</details>`}
+/* Erwin 21 Dec: one plain row per café (name, address, open now, hours); no nested folding */
+function shopHTML(s){const o=shopOpen(s),n=nlNow(),addr=[s.a,s.c].filter(Boolean).join(', ');
+  return `<div class="shp"><b class="shn">${esc(s.n||'Café')}</b>
+   <p class="sha"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.n||'')+' '+addr)}" target="_blank" rel="noopener" data-lk="addr">${esc(addr)} ↗</a></p>
+   ${s.h?`<details class="shw" data-lk="hours"><summary>${o?`<b class="${o.open?'opn':'cls'}">${esc(o.txt)}</b>`:''}<span>Opening hours</span></summary><table>${DAYS.map((d,i)=>`<tr${i===n.d?' class="td"':''}><th>${d}</th><td>${esc(hrs(s.h[i]))}</td></tr>`).join('')}</table></details>`:`<p class="shx">Opening hours: check their website.</p>`}</div>`}
 function renderRoaster(name){
   const r=allRoasters().find(x=>norm(x.name)===norm(name));const I=RINFO[r?.name||name]||{};
   if(!r){app.innerHTML=`<section class="band"><div class="wrap"><p class="mut">We don’t know this roaster yet.</p><a class="lnk" href="#coffees">‹ Find coffee</a></div></section>`;return}
@@ -3029,15 +3070,20 @@ function renderRoaster(name){
   /* first shop open now goes on top; the rest fold away */
   const ord=shops.slice().sort((a,b)=>(shopOpen(b)?.open?1:0)-(shopOpen(a)?.open?1:0));
   const li=x=>`<a class="fci" href="#coffee-${ckey(x.r,x.name)}"><i class="dot ${x.shop?(x.out?'out':'in'):'usr'}" aria-hidden="true"></i><span><b>${esc(x.name)}</b>${x.origin?`<span>${esc(x.origin)}</span>`:''}</span><em>${esc(roastShort(x.roast))}</em>${CHEV}</a>`;
-  app.innerHTML=`<section class="band rhead"><div class="wrap"><a class="back" href="#coffees">‹ Find coffee</a><h1>${esc(r.name)}</h1><p class="by">${esc([r.city||I.city,I.about].filter(Boolean).join(' · '))}</p></div></section>
+  const lk=(k,h,t)=>`<a href="${esc(h)}" target="_blank" rel="noopener" data-lk="${k}">${t} ↗</a>`;
+  const links=[I.web?lk('web',I.web,esc(I.web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))):'',I.ig?lk('ig','https://www.instagram.com/'+I.ig+'/','Instagram'):'',I.shop&&I.shop!==I.web?lk('webshop',I.shop,'Webshop'):''].filter(Boolean);
+  /* Erwin 21 Dec: website and Instagram as small links after the city; two clear sections, Cafes and Coffees */
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><a class="back" href="#coffees">‹ Find coffee</a><h1>${esc(r.name)}</h1><p class="by rby">${[esc([r.city||I.city,I.about].filter(Boolean).join(' · ')),...links].filter(Boolean).join(' · ')}</p></div></section>
    <section class="band"><div class="wrap rpg">
-    <div class="rlk">${I.web?`<a class="btn alt sm" href="${esc(I.web)}" target="_blank" rel="noopener">Website ↗</a>`:''}${I.ig?`<a class="btn alt sm" href="https://www.instagram.com/${esc(I.ig)}/" target="_blank" rel="noopener">Instagram ↗</a>`:''}${I.shop&&I.shop!==I.web?`<a class="btn alt sm" href="${esc(I.shop)}" target="_blank" rel="noopener">Webshop ↗</a>`:''}</div>
-    <div><h3>${shops.length>1?shops.length+' shops':'Shop'}</h3>${shops.length?shopHTML(ord[0],true)+(ord.length>1?`<details class="more"><summary>${ord.length-1===1?'1 more shop':ord.length-1+' more shops'}</summary>${ord.slice(1).map(s=>shopHTML(s,false)).join('')}</details>`:''):`<p class="hint">${I.web?'No shop or café that we know of. Order on their website.':'We have no shop details yet.'}</p>`}${shops.some(x=>x.h)?`<p class="hint">Hours checked ${esc(shortDate(RINFO_D))}. They can change, so tap the address to check in Maps.</p>`:''}</div>
-    <div><h3>Coffees</h3>${r.checked||inS.length?`<p class="hint">From their webshop, checked ${esc(shortDate(r.checked||NL))}.</p>`:''}
-     <div class="fcl">${inS.length?`<p class="fgh">In stock (${inS.length})</p>`+inS.map(li).join(''):''}${outS.length?`<p class="fgh">Out of stock (${outS.length})</p>`+outS.map(li).join(''):''}${usr.length?`<p class="fgh">Added by Sweet Spot users (${usr.length})</p>`+usr.map(li).join(''):''}${!rows.length?'<p class="mut">No coffees listed yet.</p>':''}</div>
+    <div><h2 class="rsec">Cafes${shops.length>1?` <span>${shops.length}</span>`:''}</h2>${shops.length?ord.map(shopHTML).join(''):`<p class="shx">${I.web?'No café that we know of. Order on their website.':'We have no café details yet.'}</p>`}${shops.some(x=>x.h)?`<p class="shx">Hours checked ${esc(shortDate(RINFO_D))}. They can change, so tap the address to check in Maps.</p>`:''}</div>
+    <div><h2 class="rsec">Coffees${rows.length?` <span>${rows.length}</span>`:''}</h2>${r.checked||inS.length?`<p class="shx">From their webshop, checked ${esc(shortDate(r.checked||NL))}.</p>`:''}
+     <div class="fcl">${inS.length?`<p class="fgh">In stock (${inS.length})</p>`+inS.map(li).join(''):''}${outS.length?`<p class="fgh">Out of stock (${outS.length})</p>`+outS.map(li).join(''):''}${usr.length?`<p class="fgh">Added by Sweet Spot users (${usr.length})</p>`+usr.map(li).join(''):''}${!rows.length?'<p class="shx">No coffees listed yet.</p>':''}</div>
      <button type="button" class="lnk" id="rc-add" style="margin-top:10px">+ Missing a coffee from ${esc(r.name)}?</button></div>
-    <p class="hint">Something wrong or out of date? <button type="button" class="lnk" id="rc-fb">Let us know</button></p>
+    <p class="shx">Something wrong or out of date? <button type="button" class="lnk" id="rc-fb">Let us know</button></p>
    </div></section>`;
+  /* count taps on the roaster's links (Erwin 21 Dec): website, Instagram, webshop, café address, opening hours */
+  app.querySelectorAll('a[data-lk]').forEach(a=>a.addEventListener('click',()=>track('roaster_link',{k:a.dataset.lk,r:r.name.slice(0,40)})));
+  app.querySelectorAll('details[data-lk]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)track('roaster_link',{k:'hours',r:r.name.slice(0,40)})}));
   $('#rc-add').onclick=()=>newCoffee('',r.name).then(nc=>{if(nc)renderRoaster(r.name)});
   $('#rc-fb').onclick=()=>SB_ON?openFeedback():toast('Feedback works on the website.');
   track('roaster_view',{r:r.name.slice(0,40)});
@@ -3059,11 +3105,12 @@ function renderCoffee(k){
     <div class="cbr"><small>Brew this coffee</small>${ms.length>1?`<div class="seg" id="cb-m">${ms.map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===mk}" class="${k===mk?'on':''}">${esc(METHODS[k].name)}</button>`).join('')}</div>`:''}
      <p id="cb-t"></p><button type="button" class="btn" id="cb-go">Brew this coffee ›</button></div>
     ${mine.length?`<div><h3>Your brews with it</h3><div class="list">${mine.slice(0,3).map(brewRow).join('')}</div></div>`:''}
-    ${I.web||I.shop?`<a class="btn alt" href="${esc(I.shop||I.web)}" target="_blank" rel="noopener">Buy at ${esc(x.r)} ↗</a>`:''}
+    ${I.web||I.shop?`<a class="btn alt" id="cf-buy" href="${esc(I.shop||I.web)}" target="_blank" rel="noopener">Buy at ${esc(x.r)} ↗</a>`:''}
    </div></section>`;
   const tx=()=>{const rk=mainRecipe(mk),rc=RECIPES[rk];$('#cb-t').textContent=rc?`${rc.title}, ${rc.dose} g coffee. Your coffee and roast are filled in.`:''};tx();
   app.querySelectorAll('#cb-m button').forEach(b=>b.onclick=()=>{mk=b.dataset.m;app.querySelectorAll('#cb-m button').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',y===b)});tx()});
   $('#cb-go').onclick=()=>{cfPick={coffee:x.name,roaster:x.r,roast:x.roast,origin:x.origin};track('brew_this',{m:mk,c:x.name.slice(0,40),r:x.r.slice(0,40)});location.hash='recipe-'+mainRecipe(mk)};
+  {const bb=$('#cf-buy');if(bb)bb.addEventListener('click',()=>track('roaster_link',{k:'buy',r:x.r.slice(0,40)}))}
   track('coffee_view',{c:x.name.slice(0,40),r:x.r.slice(0,40)});
 }
 function suggestRoaster(){const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','sr-h');

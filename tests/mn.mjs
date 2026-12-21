@@ -19,7 +19,7 @@ const hb = await p.evaluate(() => { const r = document.querySelector('header.top
 ok(hb.right && hb.h <= 60, 'menu button fits in the top bar');
 await p.click('#mnb'); await p.waitForTimeout(300); await shot('menu');
 const items = await p.$$eval('#menu li a', a => a.map(x => x.textContent.trim()));
-ok(['Home', 'Recipe suggestions', 'My Brews', 'Find coffee', 'Add a brew', 'My equipment', 'Privacy'].every(t => items.some(i => i.startsWith(t))), 'menu items: ' + items.join(' | '));
+ok(['Home', 'Recipe suggestions', 'My Brews', 'Find coffee', 'Log a brew', 'My equipment', 'Privacy'].every(t => items.some(i => i.startsWith(t))), 'menu items: ' + items.join(' | '));
 ok(await p.$eval('#menu a[aria-current]', a => a.textContent.trim()) === 'Home', 'Home is marked current');
 await p.click('#menu >> text=Find coffee'); await p.waitForTimeout(400);
 ok(!(await p.$('#menu')) && (await p.evaluate(() => location.hash)) === '#coffees', 'menu closes and opens Find coffee');
@@ -35,7 +35,7 @@ const nk = await p.$$eval('.fci', a => a.length);
 ok(lbl === `Show ${nk} results` && nk > 3 && nk < n0, 'origin filter: ' + lbl);
 ok(await p.textContent('#fq-f .fbn') === '1', 'filter icon shows 1 filter on');
 await p.click('.fgl'); await p.waitForTimeout(300); await shot('roaster');
-ok(/^#roaster-/.test(await p.evaluate(() => location.hash)) && await p.$('.rpg h3'), 'roaster page opens from the list header');
+ok(/^#roaster-/.test(await p.evaluate(() => location.hash)) && await p.$('.rpg h2.rsec'), 'roaster page opens from the list header');
 await p.goto(U + 'roaster-Friedhats'); await p.waitForTimeout(300);
 ok(/In stock/.test(await p.textContent('.fcl')), 'roaster page lists coffees in stock');
 await p.click('.fci'); await p.waitForTimeout(300); await shot('coffee');
