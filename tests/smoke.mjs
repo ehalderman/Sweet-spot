@@ -19,7 +19,7 @@ ok(/Suggested recipes/.test(await p.textContent('main')) && !/Brew suggestions/.
 
 // 2. Every grinder has a readable start range (was g.mjs)
 await p.goto(U + 'log'); await p.waitForTimeout(250);
-await p.click('.stages [data-p=grind]'); await p.waitForTimeout(150);
+await p.click('.stages [data-p=setup]'); await p.waitForTimeout(150);
 const bad = await p.evaluate(() => { const o = [], sel = document.querySelector('#f-grinder'); for (const opt of sel.options) { if (!opt.value || opt.value === '__add') continue; sel.value = opt.value; sel.dispatchEvent(new Event('change')); const h = document.querySelector('#gauge')?.textContent || ''; if (/to\s*\.|: to|undefined|NaN/.test(h)) o.push(opt.value) } return o });
 ok(!bad.length, 'grinder ranges readable' + (bad.length ? ': ' + bad.join(', ') : ''));
 
@@ -48,6 +48,19 @@ for (const k of ['espresso', 'ristretto', 'lungo']) { await p.goto(U + 'easy-' +
 // 7. Version number in Profile (item 10)
 await p.goto(U + 'profile'); await p.waitForTimeout(250);
 ok(/beta \d+\.\d+\.\d+/.test(await p.textContent('#appv')), 'Profile shows the version');
+
+// 8. Tweaks of 21 Dec (0.11.0)
+await p.goto(U + 'home'); await seed({ brews: [{ id: 'b2', ts: Date.now(), method: 'aeropress', coffee: 'Kenya Kii', roaster: 'Friedhats', dose: 13, water: 235, temp: 96, grinder: 'Wilfa Svart', grind: '20' }], gear: [], rs: {}, prof }); await p.reload(); await p.waitForTimeout(300);
+ok((await p.$$eval('.home .hb', a => a.map(x => x.getAttribute('href')))).join() === '#log,#suggestions,#my-brews' && !/What are/.test(await p.textContent('main')), 'home: Add a brew, Recipe suggestions, My Brews');
+await p.goto(U + 'recipe-aeropress'); await p.waitForTimeout(300);
+ok(/Standard AeroPress/.test(await p.textContent('#rtitle')), 'recipe title is "Standard AeroPress"');
+ok(await p.evaluate(() => getComputedStyle(document.querySelector('header.top .logo'), '::after').width) !== '0px', 'bean logo shows next to Sweet Spot on inner pages');
+await p.click('#gt'); await p.waitForTimeout(300);
+ok(await p.evaluate(() => getComputedStyle(document.querySelector('.pm.dot')).borderRadius) === '0px', 'grinder start range is a band, not circles');
+await p.goto(U + 'log'); await p.waitForTimeout(300);
+ok(!!(await p.$('#lg-again')) && !!(await p.$('#lg-new')), 'Add a brew starts with Brew again or Set up a new brew');
+await p.click('#lg-new'); await p.waitForTimeout(300);
+ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'coffee,setup,result', 'Add a brew tabs: Coffee, Setup, Result');
 
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await b.close(); process.exit(fail ? 1 : 0);

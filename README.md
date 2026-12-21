@@ -2,7 +2,8 @@
 
 A mobile web app that helps coffee lovers dial in and get guided through great recipes for every kind of coffee.
 
-- **My Brews**: add a coffee, grinder setting, recipe and taste, and get advice for next time.
+- **Add a brew**: brew your last one again, or set up a new one in three steps (Coffee, Setup, Result) and get advice for next time.
+- **My Brews**: every brew you saved.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
 - **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to my profile).
 
@@ -28,6 +29,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
 | More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
+| Standard AeroPress, Iced V60… | Simple AeroPress, Hot, One-cup | A recipe's name. The method page shows the short word (Standard, Iced, Diluted…); the recipe itself shows that word plus the method. Each method's main hot recipe is “Standard”. |
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
 | How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
