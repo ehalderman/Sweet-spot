@@ -7,7 +7,7 @@ const shot=async(n)=>{await p.waitForTimeout(400);await p.screenshot({path:`/tmp
 await p.goto(U+'home');await shot('home');
 await p.goto(U+'suggestions');await shot('sugg');
 await p.goto(U+'recipe-v60');await shot('setup');
-await p.click('.stages button[data-p="brew"]');await p.click('#go');await p.waitForTimeout(1500);await shot('brew');
+await p.click('.stages button[data-p="brew"]');await p.click('#gdgo');await p.click('#gnx');await p.click('#gstart');await p.waitForTimeout(1500);await shot('brew');
 await p.click('.stages button[data-p="result"]');await p.evaluate(()=>{const e=document.querySelector('#sl-strength');e.value=-1;e.dispatchEvent(new Event('input'))});await shot('result');
 await p.goto(U+'log');await shot('log');
 await p.click('.stages button[data-p="recipe"]');await shot('logrecipe');

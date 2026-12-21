@@ -13,7 +13,7 @@ await p.locator('.rcf .cbx button').first().click();await p.waitForTimeout(200);
 await p.click('#gt');await p.waitForTimeout(300);await p.screenshot({path:O+'3-gauge.png'});
 await p.click('#gbox button[data-d="1"]');await p.click('#gbox button[data-d="1"]');await p.waitForTimeout(200);
 console.log('tile',await p.evaluate(()=>document.querySelector('#gt').innerText.replace(/\n/g,' / ')));await p.screenshot({path:O+'4-gauge-set.png'});
-await p.click('.stages button[data-p="brew"]');await p.waitForTimeout(300);console.log('btemp',await p.evaluate(()=>document.querySelector('#btemp').innerText));await p.screenshot({path:O+'5-brew.png'});
+await p.click('.stages button[data-p="brew"]');await p.waitForTimeout(300);console.log('btemp',await p.evaluate(()=>document.querySelector('#gdsub').innerText));await p.screenshot({path:O+'5-brew.png'});
 await p.click('.stages button[data-p="result"]');await p.evaluate(()=>{const e=document.querySelector('#sl-flavor');e.value=2;e.dispatchEvent(new Event('input'))});await p.waitForTimeout(300);await p.screenshot({path:O+'6-result.png'});
 console.log('chk',await p.evaluate(()=>document.querySelector('#usenext')?.checked));
 await p.click('#tolog');await p.waitForTimeout(600);console.log('after',await p.evaluate(()=>location.hash+' | '+document.querySelector('#app h1').innerText+' | toast:'+document.querySelector('#toast').innerText));await p.screenshot({path:O+'7-saved.png'});
