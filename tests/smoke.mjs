@@ -32,7 +32,7 @@ ok(g0 !== await p.textContent('#gauge'), 'grind dial responds to Finer');
 await p.goto(U + 'recipe-v60'); await p.waitForTimeout(300); await p.click('.stages [data-p=result]'); await p.waitForTimeout(150);
 ok(!(await p.$('#usenext')) && !(await p.$('#todraft')), 'Result tab has no checkbox and no note link');
 await p.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = -1; e.dispatchEvent(new Event('input')) }); await p.waitForTimeout(150);
-ok(/next time starts with these changes/i.test(await p.textContent('#savehint')), 'save hint explains the changes');
+ok(/^Save to My Brews/.test(await p.textContent('#tolog')) && !(await p.$('#savehint')), 'Save button says "Save to My Brews", no subtext');
 await p.click('#tolog'); await p.waitForTimeout(500);
 const sv = await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews[0]);
 ok(sv && sv.rated && sv.useNext && sv.next, 'Save brew stores the suggested changes');
@@ -51,16 +51,39 @@ ok(/beta \d+\.\d+\.\d+/.test(await p.textContent('#appv')), 'Profile shows the v
 
 // 8. Tweaks of 21 Dec (0.11.0)
 await p.goto(U + 'home'); await seed({ brews: [{ id: 'b2', ts: Date.now(), method: 'aeropress', coffee: 'Kenya Kii', roaster: 'Friedhats', dose: 13, water: 235, temp: 96, grinder: 'Wilfa Svart', grind: '20' }], gear: [], rs: {}, prof }); await p.reload(); await p.waitForTimeout(300);
-ok((await p.$$eval('.home .hb', a => a.map(x => x.getAttribute('href')))).join() === '#log,#suggestions,#my-brews' && !/What are/.test(await p.textContent('main')), 'home: Add a brew, Recipe suggestions, My Brews');
+ok((await p.$$eval('.home .hb', a => a.map(x => x.getAttribute('href')))).join() === '#log,#suggestions,#my-brews' && !/What are/.test(await p.textContent('main')), 'home: Log a brew, Recipe suggestions, My Brews');
 await p.goto(U + 'recipe-aeropress'); await p.waitForTimeout(300);
 ok(/Standard AeroPress/.test(await p.textContent('#rtitle')), 'recipe title is "Standard AeroPress"');
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('header.top .logo'), '::after').width) !== '0px', 'bean logo shows next to Sweet Spot on inner pages');
 await p.click('#gt'); await p.waitForTimeout(300);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.pm.dot')).borderRadius) === '0px', 'grinder start range is a band, not circles');
 await p.goto(U + 'log'); await p.waitForTimeout(300);
-ok(!!(await p.$('#lg-again')) && !!(await p.$('#lg-new')), 'Add a brew starts with Brew again or Set up a new brew');
+ok(!!(await p.$('#lg-again')) && !!(await p.$('#lg-new')), 'Log a brew starts with Brew again or Set up a new brew');
 await p.click('#lg-new'); await p.waitForTimeout(300);
-ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'coffee,setup,result', 'Add a brew tabs: Coffee, Setup, Result');
+ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'setup,result', 'Log a brew tabs: Setup, Result');
+
+// 9. Tweaks of 21 Dec, batch 2 (0.12.0)
+ok(/^Log a brew$/.test((await p.textContent('h1')).trim()) && await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) >= 30, 'Log a brew title is big like other pages');
+ok((await p.$$eval('#fm [data-p=setup] .rg', a => a.map(x => x.textContent.trim().match(/^(Method|Coffee|Roast|Grinder)/)?.[1]))).join() === 'Method,Coffee,Roast,Grinder', 'Log a brew setup order: method, coffee, roast, grinder');
+ok(!!(await p.$('#mseg #mmore.add')) && !(await p.$('#mseg [data-m=other]')), 'method picker has "+ Add", no "Other"');
+await p.click('#mseg [data-m=espresso]'); await p.waitForTimeout(200);
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Dose in,Yield out,Ratio,Shot time', 'espresso wheels: dose in, yield out, shot time');
+await p.click('#mseg [data-m=v60]'); await p.waitForTimeout(200);
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp,Brew time', 'filter wheels: coffee, water, temp, brew time');
+await p.click('#mmore'); await p.click('#mseg [data-m=moccamaster]'); await p.waitForTimeout(200); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(400);
+ok(await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).prof.methods.includes('moccamaster')), 'logging a brew adds its method to My methods');
+await p.goto(U + 'home'); await p.waitForTimeout(200);
+ok(await p.$$eval('.home .hb .tp', a => a.every(x => !x.textContent.trim())) && /Log a/.test(await p.textContent('#hb-log')), 'home blocks have no sub headers, first is Log a brew');
+await p.goto(U + 'my-brews'); await p.waitForTimeout(250);
+ok(await p.evaluate(() => getComputedStyle(document.querySelector('.sbar .search')).borderRightWidth) === '2px', 'search bar keeps its right line');
+await p.goto(U + 'coffees'); await p.waitForTimeout(300); await p.click('#fq-f'); await p.waitForTimeout(200);
+ok(await p.evaluate(() => { const f = document.querySelector('.fsb'); return getComputedStyle(f).overflowY === 'auto' && f.getBoundingClientRect().bottom <= innerHeight }), 'filter sheet scrolls inside the screen');
+await p.click('#fs-go'); await p.evaluate(() => document.querySelector('#app').scrollTop = 3000); await p.waitForTimeout(200);
+ok(await p.evaluate(() => document.querySelector('#fq').getBoundingClientRect().top > 0), 'Find coffee search bar stays on top while scrolling');
+await p.goto(U + 'roaster-Screaming%20Beans'); await p.waitForTimeout(300);
+ok((await p.$$eval('h2.rsec', a => a.map(x => x.firstChild.textContent.trim()))).join() === 'Cafes,Coffees' && !(await p.$('.rlk')) && !!(await p.$('.rby a[data-lk=ig]')), 'roaster page: links after the city, sections Cafes and Coffees');
+await p.goto(U + 'profile'); await p.waitForTimeout(250); await p.click('[data-mq=yes]').catch(() => {}); await p.waitForTimeout(200);
+ok(!!(await p.$('#mlist #mgadd')), 'My equipment: "+ Add" for machines with a built-in grinder');
 
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await b.close(); process.exit(fail ? 1 : 0);
