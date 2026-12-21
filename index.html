@@ -410,6 +410,8 @@ label.fl textarea{min-height:48px;height:48px}
 .cbx button b{font-weight:600}.cbx button span{font-size:13px;color:var(--mut);text-align:end}
 .cbx button:hover,.cbx button.act{background:var(--card)}
 .cbx button.add{color:var(--acc);font-weight:600}
+.cbx .cgh{margin:10px 10px 2px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.cbx button.cgi{padding-left:14px}.cbx button.cgi b::before{content:'•';color:var(--acc);margin-right:8px}
+.ncm .cbx{max-height:200px}.ncm .mbox{max-width:380px;display:grid;gap:12px;max-height:calc(100dvh - 40px);overflow:auto}.ncm h2{margin:0;font-size:24px}.ncm small{margin:0!important}.ncm .rcf label{font-weight:800;font-size:14px;display:block;margin-bottom:4px}.ncm .seg button{min-height:38px;padding:0 10px;font-size:14px}.ncm .mbox p.amsg{margin:0;color:#b3261e;font-size:14px;font-weight:600}.ncm .mbox p.amsg:empty{display:none}
 .cbx .none{font-size:14px;color:var(--mut);padding:10px;margin:0}
 .home{min-height:calc(100vh - 64px);display:flex;align-items:center}.home .wrap{width:100%}
 .big2 a{min-height:180px}
@@ -1212,6 +1214,28 @@ function defGrinder(fallback){const g=myGrinders();if(g.length===1)return g[0];
   return fallback||''}
 function usualRoast(method){const c={};const add=b=>{if(b.roast&&ROAST[b.roast])c[b.roast]=(c[b.roast]||0)+1};S.brews.filter(b=>b.method===method).forEach(add);if(!Object.keys(c).length)S.brews.forEach(add);return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||(ROAST[S.prof.roast]?S.prof.roast:({phin:'medium',moka:'medium'}[method]||'light'))}
 /* ---------- lists ---------- */
+/* one coffee picker everywhere (Erwin 21 Dec): roasters as headers, their coffees under them; a new coffee opens a pop-up for roaster, name and roast */
+const coffeeList=()=>allRoasters().filter(r=>r.coffees.size).flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:o||'',r:r.name,g:r.name})));
+const roasterOf=c=>{const h=allRoasters().find(r=>[...r.coffees.keys()].some(k=>norm(k)===norm(c)));return h?h.name:''};
+function newCoffee(name){return new Promise(res=>{const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','nc-h');
+  let ro='';
+  m.innerHTML=`<form class="mbox ncf" id="ncf"><h2 id="nc-h">Add a coffee</h2><small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>
+   <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off"></span></div>
+   <div class="rcf"><label for="nc-c">Coffee name</label><span class="cw"><input id="nc-c" value="${esc(name||'')}" autocomplete="off"></span></div>
+   <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k=>`<button type="button" data-r="${k}" aria-pressed="false">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?" aria-pressed="false">Not sure</button></div></div>
+   <p class="amsg" id="nc-m" role="status"></p>
+   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">Add coffee</button></div></form>`;
+  document.body.appendChild(m);const q=x=>m.querySelector(x);
+  combo(q('#nc-r'),()=>allRoasters().map(r=>({v:r.name,sub:r.city||''})),()=>{},'roaster');
+  m.querySelectorAll('#nc-ro button').forEach(b=>b.onclick=()=>{ro=b.dataset.r;m.querySelectorAll('#nc-ro button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+  const done=v=>{m.remove();res(v)};q('#nc-x').onclick=()=>done(null);m.addEventListener('click',e=>{if(e.target===m)done(null)});
+  q('#ncf').onsubmit=e=>{e.preventDefault();const rn=q('#nc-r').value.trim(),cn=q('#nc-c').value.trim();
+    if(!rn)return q('#nc-m').textContent='Add the roaster.';if(!cn)return q('#nc-m').textContent='Add the coffee name.';if(!ro)return q('#nc-m').textContent='Pick the roast, or Not sure.';
+    const known=allRoasters().some(r=>norm(r.name)===norm(rn)),rk=ro==='?'?'':ro;
+    if(!known){addGear('roaster',rn);suggest('roaster',rn)}
+    addGear('coffee',cn,{roaster:rn,...(rk?{roast:rk}:{})});suggest('coffee',cn,{roaster:rn,roast:rk||'not sure'});track('coffee_added',{new_roaster:!known});
+    toast('Coffee added. Thanks!');done({coffee:cn,roaster:rn,roast:rk})};
+})}
 function allRoasters(){
   const m=new Map();
   const add=(n,cs,extra)=>{n=String(n||'').trim();if(!n)return;const k=n.toLowerCase();if(!m.has(k))m.set(k,{name:n,city:'',checked:'',coffees:new Map()});const r=m.get(k);if(extra){r.city=r.city||extra.city||'';r.checked=r.checked||extra.checked||''}
@@ -1233,9 +1257,9 @@ function combo(input,items,onPick,addWord){
   x.onclick=()=>{input.value='';sx();input.dispatchEvent(new Event('input'));input.dispatchEvent(new Event('change'));onPick('',false,null);input.focus()};
   input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('autocomplete','off');
   let act=-1,list=[];
-  function open(){const q=norm(input.value.trim()),all=items();list=(q?all.filter(i=>norm(i.v+' '+(i.sub||'')).includes(q)):all).slice(0,80);
+  function open(){const q=norm(input.value.trim()),all=items();list=(q?all.filter(i=>norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
     const exact=all.some(i=>norm(i.v)===q);
-    box.innerHTML=list.map((i,k)=>`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(!list.length&&!q?`<p class="none">Nothing listed yet. Type a name to add it.</p>`:'');
+    box.innerHTML=list.map((i,k)=>(i.g&&i.g!==(list[k-1]||{}).g?`<p class="cgh">${esc(i.g)}</p>`:'')+`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}${i.g?' cgi':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(!list.length&&!q?`<p class="none">Nothing listed yet. Type a name to add it.</p>`:'');
     box.hidden=false;box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
   input.addEventListener('focus',()=>{act=-1;open()});input.addEventListener('input',()=>{act=-1;open()});
   input.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowDown'){act=Math.min(list.length-1,act+1);open();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(0,act-1);open();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(act>=0)pick(list[act].v,false,list[act]);else if(input.value.trim())pick(input.value.trim(),!list.some(i=>norm(i.v)===norm(input.value.trim())))}else if(e.key==='Escape'){box.hidden=true}});
@@ -1774,7 +1798,7 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.9.6';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
+const APPV='0.9.7';/* bump on every release; shown in Profile and sent with feedback */const APPD='21 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 18 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
@@ -2027,7 +2051,7 @@ function renderRecipe(key){
     <div class="num"${BATCH.includes(rc.method)?'':' hidden'}><label for="in-c">Cups <span style="text-transform:none;letter-spacing:0">(${m.serving} ml)</span></label><div class="in"><input id="in-c" type="number" inputmode="decimal" step="0.5" min="0.5"></div><div class="st"><button type="button" data-k="c" data-v="-0.5" aria-label="Fewer cups">−</button><button type="button" data-k="c" data-v="0.5" aria-label="More cups">+</button></div></div>
    </div>
    <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
-   <div class="rgs"><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label></div>
+   <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label></div>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
   <section class="band" style="padding-top:10px;padding-bottom:10px" id="setprep" ${ag||rc.base?"hidden":""}><div class="wrap"><details class="bys"><summary>Before you start <span class="mut">(${(rc.prep||[]).length} steps)</span></summary><ul class="prep" id="prep" style="margin-top:6px"></ul><p class="hint" style="margin-top:6px">${esc(rc.by||'')}</p></details></div></section></div>
@@ -2099,9 +2123,10 @@ function renderRecipe(key){
       myGrind=String(last.grind||'');if(!q('#gbox').hidden)openGauge();sync();track('use_last',{rk:key});toast('Using your last '+m.name+'.');return}
     if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
   {const ci=q('#in-cf');ci.value=cfName;
-   combo(ci,()=>allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name}))),(v,isNew,item)=>{v=String(v||'').trim();cfName=v;cfRoaster=item?.r||(v&&norm(v)===norm(last?.coffee||'')?last?.roaster||'':'');
-     if(v&&!item?.r&&!isNew){const hit=allRoasters().find(r=>[...r.coffees.keys()].some(k=>norm(k)===norm(v)));if(hit)cfRoaster=hit.name}
-     if(isNew&&v){addGear('coffee',v,{});suggest('coffee',v,{});toast('Coffee added.')}
+   combo(ci,coffeeList,(v,isNew,item)=>{v=String(v||'').trim();
+     if(isNew&&v){newCoffee(v).then(nc=>{if(!nc){ci.value=cfName;return}cfName=nc.coffee;cfRoaster=nc.roaster;ci.value=nc.coffee;if(nc.roast){roast=nc.roast;q('#in-ro').value=roast;if(m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast)}sync()});return}
+     cfName=v;cfRoaster=item?.r||(v&&norm(v)===norm(last?.coffee||'')?last?.roaster||'':'');
+     if(v&&!item?.r){const hit=roasterOf(v);if(hit)cfRoaster=hit}
      if(v){const ri=roastInfo(cfRoaster,v,item?.sub);if(ri.def&&ri.def!==roast&&ROAST[ri.def]){roast=ri.def;q('#in-ro').value=roast;if(m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast);sync()}}},'coffee');
    ci.addEventListener('change',()=>{const v=ci.value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}})}
   q('#in-ro').onchange=e=>{roast=e.target.value;if(m.temp!=null&&!rc.cold)temp=roastTemp(rc.method,roast);sync()};
@@ -2250,7 +2275,7 @@ function renderEspresso(key){
    <div class="esdial" id="esdial" hidden></div>
    <div class="sclr"><div class="scaler two"><div class="num wn"><span class="lb">Dose in</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">Yield out</span><div class="wheel sm" id="wh-y"></div></div></div>
    <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
-   <div class="rgs"><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label></div>
+   <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false)}</select></label></div>
    <p class="eswarn" id="eswarn" hidden></p>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
@@ -2302,9 +2327,10 @@ function renderEspresso(key){
   q('#in-g').onchange=e=>{grinder=e.target.value;preset();WD.set(r1(dose));if(!q('#gbox').hidden)openGauge();sync()};
   q('#in-ro').value=roast;q('#in-ro').onchange=e=>{roast=e.target.value;sync()};
   {const ci=q('#in-cf');ci.value=cfName;
-   combo(ci,()=>allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name}))),(v,isNew,item)=>{v=String(v||'').trim();cfName=v;cfRoaster=item?.r||(v&&norm(v)===norm(lastEsp?.coffee||'')?lastEsp?.roaster||'':'');
-     if(v&&!item?.r&&!isNew){const hit=allRoasters().find(r=>[...r.coffees.keys()].some(k=>norm(k)===norm(v)));if(hit)cfRoaster=hit.name}
-     if(isNew&&v){addGear('coffee',v,{});suggest('coffee',v,{});toast('Coffee added.')}
+   combo(ci,coffeeList,(v,isNew,item)=>{v=String(v||'').trim();
+     if(isNew&&v){newCoffee(v).then(nc=>{if(!nc){ci.value=cfName;return}cfName=nc.coffee;cfRoaster=nc.roaster;ci.value=nc.coffee;roast=nc.roast||'';preset();q('#in-ro').value=roast;WD.set(r1(dose));sync()});return}
+     cfName=v;cfRoaster=item?.r||(v&&norm(v)===norm(lastEsp?.coffee||'')?lastEsp?.roaster||'':'');
+     if(v&&!item?.r){const hit=roasterOf(v);if(hit)cfRoaster=hit}
      roast='';preset();if(v){const ri=roastInfo(cfRoaster,v,item?.sub);if(!roast&&ri.def&&ROAST[ri.def])roast=ri.def}q('#in-ro').value=roast;WD.set(r1(dose));sync()},'coffee');
    ci.addEventListener('change',()=>{const v=ci.value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}})}
   // the shot timer
@@ -2435,10 +2461,11 @@ function renderLog(edit){
   const mk=d.method;
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${edit?'Edit brew':'Add a brew'}</h1></div></section>
   <section class="band"><div class="wrap"><form class="f" id="fm" autocomplete="off">
-   <div class="lp f" data-p="coffee"><span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${Object.entries(METHODS).filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&(mm.length?!mm.includes(k):!DEVICES.includes(k));return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&(mm.length?!mm.includes(k):!DEVICES.includes(k)))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
-   <label class="fl">Roaster<span class="cw"><input id="f-roaster" value="${esc(d.roaster)}" placeholder="Search or add"></span><span class="hint" id="rhint2"></span></label>
-    <label class="fl">Coffee<span class="cw"><input id="f-coffee" value="${esc(d.coffee)}" placeholder="Search or add"></span></label>
-    <div><span class="lh">Roast</span><div class="seg rseg" id="rseg">${RKEYS.map(k=>`<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}</div><span class="hint" id="roh"></span></div></div>
+   <div class="lp f" data-p="coffee">
+    <label class="fl">Coffee<span class="cw"><input id="f-coffee" value="${esc(d.coffee)}" placeholder="Search coffee or roaster"></span><span class="hint" id="rhint2"></span></label><input type="hidden" id="f-roaster" value="${esc(d.roaster)}">
+    <div><span class="lh">Roast</span><div class="seg rseg" id="rseg">${RKEYS.map(k=>`<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}</div><span class="hint" id="roh"></span></div>
+    <span class="lh">Method</span><div><div class="seg" id="mseg" aria-label="Method">${Object.entries(METHODS).filter(([k])=>!HIDDEN_M.includes(k)||k===mk||mm.includes(k)).map(([k,m])=>{const hide=k!==mk&&(mm.length?!mm.includes(k):!DEVICES.includes(k));return `<button type="button" data-m="${k}" class="${k===mk?'on':''}${hide?' xm':''}"${hide?' hidden':''}>${esc(m.name)}</button>`}).join('')}${Object.keys(METHODS).some(k=>k!==mk&&!(HIDDEN_M.includes(k)&&!mm.includes(k))&&(mm.length?!mm.includes(k):!DEVICES.includes(k)))?'<button type="button" id="mmore" class="more">More</button>':''}</div></div>
+</div>
    <div class="lp f" data-p="grind" hidden>
    ${myGrinders().length>1?`<div><span class="lh">My grinders</span><div class="seg" id="gseg">${myGrinders().map(n=>`<button type="button" data-g="${esc(n)}" class="${norm(n)===norm(d.grinder)?'on':''}">${esc(n)}</button>`).join('')}</div></div>`:''}
    <label class="fl">${myGrinders().length>1?'Or another grinder':'Grinder'}<select id="f-grinder">${grinderOptions(d.grinder,true)}</select></label>
@@ -2480,9 +2507,11 @@ function renderLog(edit){
   q('#mmore')&&(q('#mmore').onclick=()=>{app.querySelectorAll('#mseg .xm').forEach(b=>b.hidden=false);q('#mmore').remove()});
   app.querySelectorAll('#mseg button[data-m]').forEach(b=>b.onclick=()=>{method=b.dataset.m;app.querySelectorAll('#mseg button[data-m]').forEach(x=>x.classList.toggle('on',x===b));d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()});
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
-  const rnote=()=>{const r=findR(q('#f-roaster').value);q('#rhint2').textContent=r?[r.city,r.coffees.size?r.coffees.size+' coffees listed'+(r.checked?' ('+r.checked+')':''):''].filter(Boolean).join(' · '):''};
-  combo(q('#f-roaster'),()=>allRoasters().map(r=>({v:r.name,sub:[r.city,r.coffees.size?r.coffees.size+' coffees':''].filter(Boolean).join(' · ')})),(v,isNew)=>{if(isNew){addGear('roaster',v);suggest('roaster',v);toast('Roaster added.')}rnote();q('#f-coffee').focus()},'roaster');
-  combo(q('#f-coffee'),()=>{const r=findR(q('#f-roaster').value);if(r)return [...r.coffees].map(([v,o])=>({v,sub:o}));return allRoasters().flatMap(r=>[...r.coffees].map(([v,o])=>({v,sub:r.name+(o?' · '+o:''),r:r.name})))},(v,isNew,item)=>{if(item?.r&&!q('#f-roaster').value.trim()){q('#f-roaster').value=item.r;rnote()}if(isNew){addGear('coffee',v,{roaster:q('#f-roaster').value.trim()});suggest('coffee',v,{roaster:q('#f-roaster').value.trim()});toast('Coffee added.')}},'coffee');
+  const rnote=()=>{const rv=q('#f-roaster').value.trim(),r=findR(rv);q('#rhint2').textContent=rv?[r?r.name:rv,r?.city].filter(Boolean).join(' · '):''};
+  combo(q('#f-coffee'),coffeeList,(v,isNew,item)=>{
+    if(isNew&&v){newCoffee(v).then(nc=>{if(!nc){q('#f-coffee').value='';q('#f-roaster').value=''}else{q('#f-coffee').value=nc.coffee;q('#f-roaster').value=nc.roaster;if(nc.roast){roast=nc.roast;roastSet=true;if(!tempTouched&&METHODS[method].temp!=null)q('#f-temp').value=roastTemp(method,roast)}}rnote();roastUI(!roastSet);if(!touched)preset();else wheels();hints()});return}
+    q('#f-roaster').value=item?.r||roasterOf(v)||'';rnote()},'coffee');
+  q('#f-coffee').addEventListener('change',()=>{const v=q('#f-coffee').value.trim();if(!v)q('#f-roaster').value='';else if(!q('#f-roaster').value)q('#f-roaster').value=roasterOf(v);rnote()});
   q('#f-roaster').addEventListener('input',rnote);rnote();
   function roastUI(fromCoffee){
     const ri=roastInfo(q('#f-roaster').value.trim(),q('#f-coffee').value.trim());

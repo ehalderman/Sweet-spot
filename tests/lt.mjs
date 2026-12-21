@@ -5,8 +5,8 @@ const b = await chromium.launch(); const p = await b.newPage({viewport:{width:39
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 const H=async n=>{const h=await p.evaluate(()=>(document.querySelector('header.top').offsetHeight+document.querySelector('#app').scrollHeight));console.log(n,h,h<=844?'fits':'SCROLLS');await p.screenshot({path:'/tmp/t/lt-'+n+'.png'})};
 await p.goto(new URL('../index.html',import.meta.url).href+'#log');await p.waitForTimeout(300);
-await p.click('#mseg button[data-m=v60]');await p.click('#f-roaster');await p.fill('#f-roaster','bade');await p.waitForTimeout(150);await H('coffee-open');
-await p.click('#f-roaster ~ .cbx button >> nth=0');await p.waitForTimeout(150);await p.click('#f-coffee ~ .cbx button >> nth=0');await H('coffee');
+await p.click('#mseg button[data-m=v60]');await p.click('#f-coffee');await p.fill('#f-coffee','bade');await p.waitForTimeout(150);await H('coffee-open');
+await p.click('#f-coffee ~ .cbx button.cgi >> nth=0');await H('coffee');
 await p.click('.stages button[data-p=grind]');await p.selectOption('#f-grinder','Wilfa Svart');await p.waitForTimeout(400);await H('grind');
 console.log('dial',await p.textContent('#gv'));
 await p.click('.stages button[data-p=recipe]');await H('recipe');
