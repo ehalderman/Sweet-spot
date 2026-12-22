@@ -18,7 +18,7 @@ ok(!(await p.$('#welp')),'closed after save');ok(await p.isVisible('#start-h'),'
 await p.screenshot({path:O+'3.png'});
 // + Add reveals hidden methods; skip closes
 await p.evaluate(()=>localStorage.clear());await p.goto(B+'?welcome');await p.waitForTimeout(400);await p.click('#pmadd');await p.waitForTimeout(150);
-ok(await p.evaluate(()=>!!document.querySelector('#pmi')&&!document.querySelector('#pm [hidden]')),'+ Add shows input and hidden methods');
+ok(await p.evaluate(()=>!!document.querySelector('#pmi')&&!document.querySelector('#pm [data-m][hidden]')),'+ Add shows input and hidden methods');
 await p.click('#wskip');await p.waitForTimeout(200);ok(!(await p.$('#welp')),'× closes');
 await p.reload();await p.waitForTimeout(400);ok(!(await p.$('#welp')),'does not come back after skip');
 ok(!errs.length,'no errors '+errs.join(';'));await b.close();process.exit(fail);
