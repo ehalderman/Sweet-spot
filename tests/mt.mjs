@@ -22,17 +22,17 @@ await p.goto(U + 'matcha'); await w(); ok((await p.$$('.item.opt')).length === 3
 
 // make one cup through to the result: all steps on one screen, whisk timer on top
 async function make(rk) {
-  await p.click('#mt-go'); await w(50); ok((await p.$$('#mt-ln li')).length === (rk === 'iced' ? 6 : 4), rk + ': all steps on one screen'); await shot('steps-' + rk); ok(!(await over()), rk + ': steps fit the width');
+  await p.click('#mt-go'); await w(50); ok((await p.$$('#mt-ln li')).length === (rk === 'iced' ? 7 : 5), rk + ': all steps on one screen'); await shot('steps-' + rk); ok(!(await over()), rk + ': steps fit the width');
   const top = () => p.$eval('#mt-ln', e => e.getBoundingClientRect().top), t0 = await top(), on = () => p.$$eval('#mt-ln li', l => l.findIndex(x => x.className === 'on') + 1);
-  await p.click('#mt-st'); await w(1000); await shot('whisk-' + rk); ok(await on() === 3 && (await top()) === t0, rk + ': timer runs on the first whisk step, list stays put'); await w(30500); ok(await on() === 4, rk + ': second whisk step starts at 30 s');
-  await w(30000); ok(await p.$('#mt-st') && await on() === (rk === 'iced' ? 5 : 0), rk + ': timer ends, next step is marked'); await p.click('#mt-nx'); await w(50) }
+  await p.click('#mt-st'); await w(1000); await shot('whisk-' + rk); ok(await on() === 4 && (await top()) === t0, rk + ': timer runs on the first whisk step, list stays put'); await w(30500); ok(await on() === 5, rk + ': second whisk step starts at 30 s');
+  await w(30000); ok(await p.$('#mt-st') && await on() === (rk === 'iced' ? 6 : 0), rk + ': timer ends, next step is marked'); await p.click('#mt-nx'); await w(50) }
 await p.goto(U + 'matcha-matcha'); await w();
 ok(!/tin/i.test(await txt()), 'no question about the tin at the start'); await shot('setup'); ok(!(await over()), 'setup fits the width');
 await p.click('#mt-in'); await p.fill('#mt-in', 'hug'); await w(); await shot('picker'); await p.click('.cbx button:has-text("Ceremonial A")'); await w();
 ok(/2 g/.test(await txt()) && /60 ml, 75–80 °C/.test(await txt()), 'classic is 2 g, 60 ml, 75–80 °C');
-ok(/2 cups at most/.test(await txt()) && (await p.$$eval('.stages button', a => a.map(x => x.textContent.trim()).join())).replace(/[\d\s]/g, '') === 'Setup,Brew,Result', 'max 2 cups text and three tabs');
+ok(/Make max 2/.test(await txt()) && (await p.$$eval('.stages button', a => a.map(x => x.textContent.trim()).join())).replace(/[\d\s]/g, '') === 'Setup,Brew,Result', 'max 2 cups text and three tabs');
 ok(/What Hug the Tea suggests/.test(await txt('#mt-br')) && /1 g · 50 ml/.test(await txt('#mt-br')), 'brand recipe below ours'); await shot('setup2');
-await p.click('#mt-use'); await w(50); ok((await p.$$eval('.ezv', a => a[0].textContent)) === '1 g' && /50 ml, 75–80/.test(await txt()) && /in use/.test(await txt()), 'Use takes the brand recipe'); await shot('brand'); await p.click('#mt-or'); await w(50); ok(/^60 ml/.test(await p.$$eval('.ezv', a => a[1].textContent)), 'back to our recipe');
+await p.click('#mt-use'); await w(50); ok((await p.$$eval('.ezv', a => a[0].textContent)) === '1 g' && /50 ml, 75–80/.test(await txt()) && !(await p.$('#mt-br')) && /recipe from Hug the Tea/.test(await txt()), 'Use takes the brand recipe and hides its box'); await shot('brand'); await p.click('#mt-or'); await w(50); ok(await p.$('#mt-br'), 'brand box is back with our recipe'); ok(/^60 ml/.test(await p.$$eval('.ezv', a => a[1].textContent)), 'back to our recipe');
 await make('matcha'); ok(await p.$('#mt-q'), 'reaches the result'); ok(await p.$eval('#mt-sv', e => e.disabled), 'save waits for an answer');
 await p.click('[data-k=earthy]'); ok(/When did you open the tin/.test(await txt()) && await p.$eval('#mt-sv', e => e.disabled), 'earthy asks about the tin');
 await p.click('[data-t=old]'); ok(/fresh tin/.test(await txt()) && !(await p.$('.mtbuy')), 'old tin: suggests a fresh tin, no other types');

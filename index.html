@@ -233,7 +233,7 @@ header.top .wrap{display:flex;align-items:center}header.top .logo{flex:0 1 auto;
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0}
+html,body{margin:0}*{touch-action:manipulation}/* no double-tap zoom, pinch still works (Erwin 22 Dec) */
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,7vw,48px)}h2{font-size:clamp(24px,5vw,32px)}h3{font-size:19px}
@@ -420,7 +420,7 @@ html body *{font-variant-numeric:tabular-nums!important}/* every digit the same 
 #rhint .rtn{display:inline-block;min-width:8.2em;font-variant-numeric:tabular-nums}/* ratio can change without moving the text after it (Erwin 21 Dec) */
 .cbx .cgh{margin:10px 10px 2px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.cbx button.cgi{padding-left:14px}.cbx button.cgi b::before{content:'•';color:var(--acc);margin-right:8px}
 .ncm .cbx{max-height:200px}.ncm .mbox{max-width:380px;display:grid;gap:12px;max-height:calc(100dvh - 40px);overflow:auto}.ncm h2{margin:0;font-size:24px}.ncm small{margin:0!important}.ncm .rcf label{font-weight:800;font-size:14px;display:block;margin-bottom:4px}.ncm .seg button{min-height:38px;padding:0 10px;font-size:14px}.ncm .mbox p.amsg{margin:0;color:#b3261e;font-size:14px;font-weight:600}.ncm .mbox p.amsg:empty{display:none}
-.cbx .none{font-size:14px;color:var(--mut);padding:10px;margin:0}
+.cbx{overscroll-behavior:contain}.cbx .none{font-size:14px;color:var(--mut);padding:10px;margin:0}
 .home{min-height:calc(100vh - 64px);display:flex;align-items:center}.home .wrap{width:100%}
 .big2 a{min-height:180px}
 .stages{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
@@ -739,7 +739,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezf button.on.good{background:var(--bean);border-color:var(--bean);color:#fff}.ezf button.on.weak,.ezf button.on.bitter{background:var(--acc);border-color:var(--acc);color:#fff}
 .eztip{background:var(--card);border-left:5px solid var(--bean);padding:12px 14px;margin:14px 0 4px;font-size:15px;line-height:1.4}.eztip.weak,.eztip.bitter{border-color:var(--acc)}
 .savedok{margin:0 0 10px;font:800 14px 'Inter Tight',sans-serif;color:#fff;background:var(--bean);display:inline-block;padding:6px 10px}
-.gtb.mttb{height:122px}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acc);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
+.gtb.mttb{height:122px}.mtcu{gap:6px}.mtcu button{flex:none}.mtcu .mtn{min-width:46px!important}@media (max-width:340px){.mtcu .mtn{font-size:26px!important}.mtv .ezs{font-size:12px}.mtv .ezv{min-width:84px!important}}.mtcu .ezs{margin:0 0 0 4px;font-size:13px;line-height:1.25}.mtv{display:flex;align-items:baseline;gap:10px}.mtv .ezv{min-width:92px;white-space:nowrap}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acc);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
 .simp .mbox{max-width:420px}.simp .mbox p.hint{font-size:13px;font-weight:400}.simx{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;margin:-8px -10px 0 0;cursor:pointer;flex:none}.simp .why{color:var(--bean);font-weight:700}.wacl a{color:var(--acc);font-weight:700}
 .rnp h2{font-size:22px;margin:22px 0 6px}.rnp h2:first-child{margin-top:0}.rnp h2 small{font:600 14px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-left:6px}.rnp ul,.news ul{margin:0;padding-left:20px;font-size:16px;line-height:1.4}.rnp li,.news li{margin:0 0 6px}.news ul{margin:10px 0 16px;font-weight:600}.news .btn{width:100%}.news .btn+.btn{margin-top:10px}
 .welp .mbox p.tagl{margin:-6px 0 0;font:800 clamp(18px,5.4vw,22px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#f5a673}
@@ -808,7 +808,8 @@ ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;l
 ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-template-columns:46px minmax(0,1fr);padding:6px 0;border-bottom:1px solid #e2e2e2;font-size:16px;line-height:1.3}.gls li:last-child{border-bottom:0}.gls i{font-style:normal;font-weight:900}.gls .tm{font-weight:800}
 .gls li.dn .tm{color:#1f7a45}.gls li.on{color:var(--acc);font-weight:900}.gls li.nx{color:#767676}
 .gdone{background:var(--bean);color:#fff;text-align:center;padding:20px 16px;margin:16px 0 18px;display:flex;flex-direction:column;align-items:center}.gdone>span{font:800 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}.gdone>b{font:900 84px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;margin-top:6px}.gdone em{font:800 15px 'Inter Tight',sans-serif;font-style:normal;margin-top:8px}
-.gfix{margin-top:12px;border:2px solid #fff;background:none;color:#fff;padding:8px 14px;font:800 14px 'Inter Tight',sans-serif;cursor:pointer;min-height:40px}.gfw{margin-top:10px;background:#fff;color:#111;width:160px}
+.gtb .gdone{height:118px;margin:0;padding:4px 12px;box-sizing:border-box;justify-content:center}.gtb .gdone>b{font-size:54px;margin-top:2px}.gtb .gdone>b.gdt{font-size:34px;margin:0}.gtb .gdone em{margin-top:4px}
+.gfix{display:block;width:100%;margin:14px 0 18px;border:2px solid #111;background:none;color:#111;padding:8px 14px;font:800 14px 'Inter Tight',sans-serif;cursor:pointer;min-height:40px}.gfw{margin:0 auto 18px;background:#fff;color:#111;width:160px}
 .ezb.gd .pbar i{background:var(--acc)}
 /* Start and the running clock take the same space, so the step list never moves (Erwin, 21 Dec) */
 .ezhd{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:center}.ezhd .ezclk{margin:0}.ezb .ezhd .pbar{margin:8px 0 0}
@@ -1583,6 +1584,7 @@ function allRoasters(){
 }
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 /* searchable picker with "add new" at the end */
+/* iPhones float a bar with a tick above the keyboard, on top of the page */const IOSBAR=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function combo(input,items,onPick,addWord){
   const box=document.createElement('div');box.className='cbx';box.hidden=true;box.setAttribute('role','listbox');input.after(box);
   const x=document.createElement('button');x.type='button';x.className='cx';x.setAttribute('aria-label','Clear');x.textContent='×';input.after(x);
@@ -1594,7 +1596,17 @@ function combo(input,items,onPick,addWord){
   function open(){const q=norm(input.value.trim()),all=items(q);list=(q?all.filter(i=>i.hit||norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
     const exact=all.some(i=>norm(i.v)===q);
     box.innerHTML=list.map((i,k)=>(i.g&&i.g!==(list[k-1]||{}).g?`<p class="cgh">${esc(i.g)}</p>`:'')+`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}${i.g?' cgi':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(!list.length&&!q?`<p class="none">Nothing listed yet. Type a name to add it.</p>`:'');
-    box.hidden=false;box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
+    box.hidden=false;fit();box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
+  /* Erwin 22 Dec: the list ends above the phone keyboard. Too little room: scroll the field up first */
+  const vv=window.visualViewport;
+  function fit(e){if(!box.isConnected){vv?.removeEventListener('resize',fit);vv?.removeEventListener('scroll',fit);app.style.paddingBottom='';return}if(box.hidden)return;
+    box.style.maxHeight='';if(!vv||document.documentElement.clientHeight-vv.height*vv.scale<120)return;
+    const max=parseFloat(getComputedStyle(box).maxHeight)||300,room=()=>vv.offsetTop+vv.height-(IOSBAR?64:8)-input.getBoundingClientRect().bottom-4;
+    if(e?.type!=='scroll'&&room()<Math.min(max,240)&&app.contains(input)){const a=app.getBoundingClientRect().top,up=Math.min(Math.min(max,240)-room(),input.getBoundingClientRect().top-Math.max(a,vv.offsetTop)-34);
+      if(up>0){for(let n=0;n<4;n++){const lack=up-(app.scrollHeight-app.clientHeight-app.scrollTop);if(lack<=0)break;app.style.paddingBottom=parseFloat(getComputedStyle(app).paddingBottom)+lack+(n?40:0)+'px'}app.scrollTop+=up}}
+    box.style.maxHeight=Math.max(96,Math.min(max,room()))+'px'}
+  input.addEventListener('focus',()=>{vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit)});
+  input.addEventListener('blur',()=>{vv?.removeEventListener('resize',fit);vv?.removeEventListener('scroll',fit);setTimeout(()=>{if(!app.contains(document.activeElement)||!document.activeElement.matches('[role=combobox]'))app.style.paddingBottom=''},150)});
   input.addEventListener('focus',()=>{act=-1;open()});input.addEventListener('input',()=>{act=-1;open()});
   input.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowDown'){act=Math.min(list.length-1,act+1);open();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(0,act-1);open();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(act>=0)pick(list[act].v,false,list[act]);else if(input.value.trim())pick(input.value.trim(),!list.some(i=>norm(i.v)===norm(input.value.trim())))}else if(e.key==='Escape'){box.hidden=true}});
   box.addEventListener('mousedown',e=>e.preventDefault());
@@ -2221,11 +2233,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.14.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
+const APPV='0.14.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.14.1',d:'22 Dec 2026',list:['Search lists stay above the keyboard, so you can reach the last option','Tapping twice no longer zooms in','Matcha: a more compact setup screen, and “Start the timer” is now a step','Brew with guidance: the buttons stay in the same place when you finish','Fixed: the menu could open twice']},
  {v:'0.14.0',d:'22 Dec 2026',big:['Matcha: make 1, 1.5 or 2 cups, see all steps at once, and get the recipe your brand suggests','Log a brew: start new, or repeat one of your last 3 brews with one tap','AeroPress champions: find similar coffees you can buy now','My equipment: just type, we fix spelling and put it in the right place'],
   list:['Saved brews: edit, delete and close are icons at the top, and Brew again is up there too','Log a brew: tips sit next to the wheel they belong to','Home: a short line under each title','Championships: 2027 is on the list, with the Instagram of some winners','Fixed: swiping back on an iPhone could go back two pages','New: this page with release notes']},
  {v:'0.13.0',d:'22 Dec 2026',big:['Matcha: three recipes with a whisk timer','AeroPress champions: the winners since 2008 and how to brew something similar'],list:['Log a brew: tabs Setup, Brew and Result','Search your espresso machine in My equipment','Find coffee scrolls faster']},
@@ -2610,7 +2623,7 @@ function renderRecipe(key){
   /* Brew tab (Erwin, 21 Dec): "Brew with guidance" on top, instructions below. Guided = one screen per step inside the Brew tab:
      Get ready (ticks), then the steps; the first step has a big Start in place of the clock, then one clock runs through the whole brew.
      The last step waits for Done; the done screen shows the total time, which can be corrected, and it is saved with the brew. */
-  let gi=-1,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
+  let gi=-1,gHold=null,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
   /* the total time only means something where the drawdown sets it (Erwin 21 Dec): pour-overs and phin */
   const TIMEM=['v60','chemex','kalita','phin'].includes(rc.method);
   const fillTxt=s=>fill(esc(s));
@@ -2620,7 +2633,7 @@ function renderRecipe(key){
   function gOpen(n){q('#bw-ov').hidden=true;q('#bw-g').hidden=false;gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
   function gClose(){q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0}
   function gSeg(cur,all){q('#gseg').innerHTML=Array.from({length:all},(_,k)=>`<i class="${k<cur?'dn':k===cur?'on':''}"></i>`).join('')}
-  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx'),row=bk.parentNode;q('#bw-g').appendChild(row);row.classList.remove('in');bk.hidden=false;nx.hidden=false;nx.className='btn';
+  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx'),row=bk.parentNode;q('#bw-g').appendChild(row);row.classList.remove('in');bk.hidden=false;nx.hidden=false;nx.className='btn';gb.style.minHeight='';
     if(gi===0){q('#gn').textContent=`Step 1 of ${all}`;gSeg(0,all);const g=grinderBy(grinder);
       const hot=temp!=null&&!rc.cold&&METHODS[rc.method].temp!=null,known=hot&&(W||ROAST[roast])&&!rc.tempText,gs=startOf(g),gw=myGrind||(gs?gs.replace(/ \([^)]*\)/g,''):'');
       const tiles=[[r1(dose)+' g','coffee'],[Math.round(water)+' '+WU(rc.method),'water'],...(known?[[temp+' °C','kettle']]:rc.cold?[['Cold','water']]:[])];
@@ -2630,10 +2643,11 @@ function renderRecipe(key){
        <ol class="gls gprep">${items.map((x,k)=>`<li><span class="tm">${k+1}</span><span>${x}</span></li>`).join('')}</ol>`;
       nx.innerHTML='Next ›';return}
     if(gi>N){q('#gn').textContent='Done';gSeg(all,all);const tg=M.T,dif=tEnd-tg,ok=Math.abs(dif)<=Math.max(20,tg*0.12);
-      gb.innerHTML=`${TIMEM?`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em>
-        <button type="button" class="gfix" id="gfix" aria-expanded="${gEditing}">✎ Forgot to stop? Change the time</button><div class="gfw" id="gfw" ${gEditing?'':'hidden'}><div class="wheel sm" id="wh-t"></div></div></div>`:''}
-       <h2 class="gh"${TIMEM?'':' style="margin-top:22px"'}>Done. Enjoy!</h2>${rc.finish?`<p class="gp">${fillTxt(rc.finish.replace(/^Done[.!]\s*/,''))}</p>`:''}
+      /* Erwin 22 Dec: same block as the timer, so Back / How did it taste sit exactly where Back / Done were */
+      gb.innerHTML=`<div class="gtb" id="gtb">${TIMEM?`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em></div>`:'<div class="gdone"><b class="gdt">Done. Enjoy!</b></div>'}</div>
+       ${TIMEM?`<button type="button" class="gfix" id="gfix" aria-expanded="${gEditing}">✎ Forgot to stop? Change the time</button><div class="gfw" id="gfw" ${gEditing?'':'hidden'}><div class="wheel sm" id="wh-t"></div></div><h2 class="gh">Done. Enjoy!</h2>`:''}${rc.finish?`<p class="gp">${fillTxt(rc.finish.replace(/^Done[.!]\s*/,''))}</p>`:''}
        ${TIMEM?'<p class="gnote">The time is saved with your brew. If the taste is off, it helps the advice: a fast brew that tastes sour usually wants a finer grind, a slow one that tastes bitter a coarser grind.</p>':''}`;
+      q('#gtb').appendChild(row);row.classList.add('in');if(gHold){q('#gtb').style.marginBottom=gHold.d+14+'px';gb.style.minHeight=gHold.h+'px'}
       if(TIMEM)q('#gfix').onclick=()=>{gEditing=!gEditing;gRender()};
       if(gEditing){const vals=[];for(let s=5;s<=Math.max(tg*3,tEnd+60);s+=5)vals.push(s);const cur=Math.max(5,Math.round(tEnd/5)*5);wheel(q('#wh-t'),vals,cur,v=>mmss(v),v=>{tEnd=v;const b=q('#gtt');if(b)b.textContent=mmss(v)})}
       nx.innerHTML=br?`Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›`:rc.mix?'Prepare your drink ›':'How did it taste? ›';return}
@@ -2659,7 +2673,9 @@ function renderRecipe(key){
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(q('#gbody'))){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
     gRender();cancelAnimationFrame(timer);timer=requestAnimationFrame(()=>tick())}
-  function gFinish(){running=false;cancelAnimationFrame(timer);tEnd=Math.round(t);try{wl?.release()}catch(e){}beep();track('recipe_done',{rk:key,s:tEnd});gEditing=false;gi=NS()+1;app.scrollTop=0;gRender()}
+  function gFinish(){running=false;cancelAnimationFrame(timer);tEnd=Math.round(t);try{wl?.release()}catch(e){}beep();track('recipe_done',{rk:key,s:tEnd});gEditing=false;
+    /* a scrolled list keeps its scroll position, so the buttons under the thumb don't move */const g=q('#gtb'),B=q('#gbody'),y=app.scrollTop;gHold=g?{d:Math.max(0,Math.round(g.getBoundingClientRect().top-B.getBoundingClientRect().top)-10),h:B.offsetHeight}:null;
+    gi=NS()+1;gRender();app.scrollTop=y}
   function tick(force){
     if(!app.contains(q('#gbody')))return;
     if(running)t=base+(performance.now()-start)/1000;
@@ -3064,15 +3080,15 @@ function renderMatchaRecipe(rk){
   const setStage=n=>{stop();if(n==='brew'){brew();if(!started){started=true;track('matcha_start',{rk})}}if(n==='result'){result();if(!ended){ended=true;track('matcha_done',{rk})}}
     STG.forEach(k=>q('#p-'+k).hidden=k!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
-  function setup(){const ci=MATCUPS.indexOf(cups),br=rk==='matcha'?matRec(mat):null;
+  function setup(){const ci=MATCUPS.indexOf(cups),br=rk==='matcha'?matRec(mat):null,inB=!!br&&v.g===br.g&&v.w===br.w&&v.t===br.t&&v.wh===(br.wh||30);/* inB: this is the brand's recipe, so its box is not needed */
     box('setup').innerHTML=`<div class="mtp"><label class="lab" for="mt-in">Which matcha?</label><div class="mtc"><input id="mt-in" type="text" placeholder="Search brand or type" value="${esc(mat)}"></div></div>
-     <div class="ezt"><span class="lab">How many cups?</span><div class="ezc"><button type="button" id="mt-m" aria-label="Fewer cups"${ci<1?' disabled':''}>−</button><b class="mtn">${cups}</b><button type="button" id="mt-pl" aria-label="More cups"${ci>1?' disabled':''}>+</button></div><span class="ezs">Make 2 cups at most at a time, or it won’t foam well.</span></div>
-     <div class="ezt"><span class="lab">Matcha</span><b class="ezv">${G()} g</b><span class="ezs">${matTsp(G())}</span></div>
+     <div class="ezt"><span class="lab">How many cups?</span><div class="ezc mtcu"><button type="button" id="mt-m" aria-label="Fewer cups"${ci<1?' disabled':''}>−</button><b class="mtn">${cups}</b><button type="button" id="mt-pl" aria-label="More cups"${ci>1?' disabled':''}>+</button><span class="ezs">Make max 2 at a time, or it won’t foam well</span></div></div>
+     <div class="ezt"><span class="lab">Matcha</span><div class="mtv"><b class="ezv">${G()} g</b><span class="ezs">${matTsp(G())}</span></div></div>
      <div class="ezt"><span class="lab">Water</span><b class="ezv">${W()} ml, ${matT(v)} °C</b><span class="ezs">${v.t<80?'Boiled, then left to cool for a few minutes':'Boiled, then poured into a cup first to cool'}</span></div>
-     ${rc.milk?`<div class="ezt"><span class="lab">Milk</span><b class="ezv">${MK()} ml</b><span class="ezs">${rc.ice?'Cold, with ice. Any milk works':'Warm or foamed. Any milk works'}</span></div>`:''}
-     ${adj?`<p class="ezn ezadj">${use==='brand'?'This is the recipe from '+esc(br?.b||'the brand')+'.':'Based on your last cup.'} <button type="button" class="lnk" id="mt-or">Back to our standard recipe</button></p>`:''}
+     ${rc.milk?`<div class="ezt"><span class="lab">Milk</span><div class="mtv"><b class="ezv">${MK()} ml</b><span class="ezs">${rc.ice?'any milk, cold with ice':'any milk, warm or foamed'}</span></div></div>`:''}
+     ${adj?`<p class="ezn ezadj">${inB?'This is the recipe from '+esc(br.b)+'.':'Based on your last cup.'} <button type="button" class="lnk" id="mt-or">Back to our standard recipe</button></p>`:''}
      <button type="button" class="btn ezgo" id="mt-go">Let’s make it ›</button>
-     ${br?`<div class="again sm mtbr" id="mt-br"><span class="al">What ${esc(br.b)} suggests${use==='brand'?' <i>· in use</i>':''}</span><span class="ad">${esc(br.d)}</span><span class="am">For 1 cup · <a href="${esc(br.u)}" target="_blank" rel="noopener">their website</a></span>${use==='brand'?'':'<button type="button" class="ab" id="mt-use">Use</button>'}</div>`:''}`;
+     ${br&&!inB?`<div class="again sm mtbr"id="mt-br"><span class="al">What ${esc(br.b)} suggests</span><span class="ad">${esc(br.d)}</span><span class="am">For 1 cup · <a href="${esc(br.u)}" target="_blank" rel="noopener">their website</a></span><button type="button" class="ab" id="mt-use">Use</button></div>`:''}`;
     const inp=q('#mt-in'),set=x=>{x=x.trim();if(x===mat)return;mat=x;use='last';load();setTimeout(()=>{if(app.contains(inp))setup()},0)};
     combo(inp,matItems,(x,isNew)=>{if(isNew&&x)suggest('other',x,{what:'matcha'});set(x)},'matcha');
     q('#mt-m').onclick=()=>{cups=MATCUPS[ci-1];setup()};q('#mt-pl').onclick=()=>{cups=MATCUPS[ci+1];setup()};
@@ -3083,6 +3099,7 @@ function renderMatchaRecipe(rk){
   const steps=()=>[
     [`Sift ${G()} g of matcha into a bowl. Sifting prevents lumps.`],
     [`Add ${W()} ml of water at ${matT(v)} °C. Never boiling: that makes it bitter.`],
+    ['Start the timer.'],
     [`Whisk fast and rough in a W shape for ${v.wh} seconds.`,0],
     [`Lift the whisk slightly and go a bit slower for ${v.wh} seconds, still in a W, to build the foam.`,1],
     ...(rc.ice?[[`Fill a glass with ice and ${MK()} ml of cold milk.`],['Pour the matcha on top.']]:rc.milk?[[`Warm or foam ${MK()} ml of milk.`],['Pour it into the matcha.']]:[])];
@@ -3402,9 +3419,10 @@ function menuSec(h){return /^(recipe-|suggestions|method-|easy-|matcha|champion)
 function openMenu(){
   if(document.getElementById('menu'))return closeMenu();
   const h=(location.hash||'#home').slice(1),s=menuSec(h),b=$('#mnb');
+  const row=it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?FB_SVG.replace('<svg ','<svg class="mnfb" '):CHEV}</a></li>`;
   const m=document.createElement('div');m.id='menu';m.className='mnu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');
   m.innerHTML=`<nav class="mnp"><div class="mnh"><b>Menu</b><button type="button" class="mnx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
-   <ul>${MENU().map(it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?FB_SVG.replace('<svg ','<svg class="mnfb" '):CHEV}</a></li>`).join('')}</ul>
+   <ul>${MENU().map(row).join('')}</ul>
    <p class="mnv">Sweet Spot beta ${APPV} · ${APPD}</p></nav>`;
   document.body.appendChild(m);document.body.classList.add('mnon');b.setAttribute('aria-expanded','true');
   requestAnimationFrame(()=>m.classList.add('in'));
@@ -3413,7 +3431,7 @@ function openMenu(){
     if(a.getAttribute('href')===location.hash||(a.getAttribute('href')==='#home'&&!location.hash)){e.preventDefault();closeMenu()}});
   m.querySelector('[aria-current]')?.focus({preventScroll:true});
   track('menu_open',{p:h.slice(0,20)});
-  if(SESS&&ADM===null)sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;if(ADM&&document.getElementById('menu')){closeMenu(true);openMenu()}}).catch(()=>{ADM=false});
+  if(SESS&&ADM===null)sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;/* add the row to the open menu; reopening it looked like a jump (Erwin 22 Dec) */if(ADM&&m.isConnected)m.querySelector('ul').insertAdjacentHTML('beforeend',row(MENU().at(-1)))}).catch(()=>{ADM=false});
 }
 function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu'))closeMenu()});
