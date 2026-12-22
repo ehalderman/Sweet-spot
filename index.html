@@ -771,7 +771,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .need{display:flex;align-items:center;gap:12px;border:2px solid #111;padding:12px;margin:6px 0 10px;background:#f3f6f4}.need>div{flex:1;min-width:0}.need small,.milk small{display:block;font:900 12px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}.need b{display:block;font:900 19px/1.15 "Inter Tight",sans-serif}.need span{font-size:14px;color:var(--mut)}.need .btn{flex:none}.milk span{display:block}
 .btn.back{width:100%;margin-top:12px;min-height:56px;font-size:18px}
 #setfull.based .ft,#setfull.based label.rg{display:none!important}
-#setfull.based .scaler,#setfull.based .ratio,#setfull.based .rgs,#setfull.based .facts{display:none!important}
+#setfull.based .sclr,#setfull.based .ratio,#setfull.based .rgs,#setfull.based .facts{display:none!important}
 .need .cups{display:flex;align-items:center;justify-content:space-between;width:100%;font:800 18px "Inter Tight",sans-serif}
 .need{flex-wrap:wrap}.need .st{display:flex;align-items:center;gap:14px}.need .st button{width:48px;height:48px;border:2px solid #111;background:#fff;font:900 24px "Inter Tight",sans-serif}.need .st button:disabled{opacity:.3}.need .st b{font:900 34px "Inter Tight",sans-serif;min-width:28px;text-align:center}
 .ing{list-style:none;width:100%;margin:6px 0 0;padding:0;border-top:2px solid #111}.ing li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #111}
@@ -923,6 +923,119 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .cbr .seg button.on{background:#fff;color:var(--bean)}
 .rhead a.back{color:var(--acc);font-weight:800}
 .fsh .mbox>.row:last-child{position:sticky;bottom:-20px;background:#fff;padding:10px 0 0;margin-top:-4px}
+/* ===== iPad (Erwin, 22 Dec): bigger text and controls from 700 px wide; two columns in landscape. Phones and split screen keep the phone layout.
+   Rule: a button keeps its place. Guided brew, beginner's guide and matcha: main buttons right under the timer block (height --gh), on the left in landscape. */
+.ask{max-width:960px;margin-inline:auto}
+@media (min-width:700px) and (min-height:600px){
+ body{--gh:300px;--gb:68px;font-size:18px}
+ /* shared */
+ .btn{font-size:19px;min-height:56px;padding-inline:24px}.btn.sm{font-size:17px;min-height:50px}
+ .hint,.note,.status{font-size:16px}.mut{font-size:17px}.sm{font-size:16px}
+ .band.rhead h1{font-size:46px}.band.rhead.mini h1{font-size:28px}.rhead .by,.rhead.mini .by.ag{font-size:17px}h3{font-size:22px}
+ .stages button{font-size:19px;min-height:calc(64px + env(safe-area-inset-bottom,0px))}.stages .sn,.stages button.cur .sn,.stages button.done .sn{font-size:18px}
+ .pullhint{font-size:15px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}.pullhint.open{height:60px;font-size:22px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}main#app:has(.stages){padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}main#app:has(.pullhint.open){padding-bottom:128px}
+ .toast,body:has(.stages) .toast{font-size:17px;padding-block:14px}
+ .search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input{font-size:18px;min-height:56px}label.fl{font-size:17px}
+ .fbtn{width:58px}.seg button,.seg#pm button,.seg#pg button,.welcome .seg button{font-size:17px;min-height:48px;padding-inline:16px}
+ .cbx button{font-size:18px;min-height:50px;align-items:center}.cbx button span{font-size:15px}.cbx .cgh{font-size:14px}
+ .modal .mbox{max-width:440px;padding:26px}.modal .mbox p{font-size:23px}.modal .mbox small{font-size:16px}.welp .mbox{max-width:520px}.welp .mbox p.in{font-size:14px}.fsh .mbox,.simp .mbox{max-width:520px}.fsh .seg button{font-size:16px;min-height:44px}.modal .mbox p.hint{font-size:15px}
+ .mnp{width:380px}.mnv{font-size:14px}.fbs{max-width:640px;margin-inline:auto;border:3px solid #111;border-bottom:0;padding-inline:24px}
+ .prose p,.rnp ul,.news ul{font-size:18px}.rnp h2 small{font-size:16px}
+ /* home */
+ .home.h3 .hb{padding-block:22px 30px}.home.h3 .hb:last-child{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+ .hb .bt{font-size:68px}.hb .bt small{font-size:22px;margin-top:14px}.hb .bt svg{width:40px;height:62px}
+ /* lists */
+ .item{padding-block:18px}.item .t,.item.dev .t{font-size:21px}.item .s{font-size:17px}.item .r{font-size:17px}.item.opt .t{font-size:28px}.item.opt .s{font-size:18px}.item .ic,.item.dev .ic{width:62px;height:62px}.item .ic svg,.item.dev .ic svg{width:46px;height:46px}.item .ratio{font-size:20px}
+ .ezmore{font-size:17px}.item .chev{width:18px;height:29px}.lgnew{font-size:32px;min-height:110px;padding-inline:22px}.lgstart h2{font-size:27px}
+ .fcn{font-size:16px}.fcn b{font-size:14px}.fcl a.fgl{font-size:25px;min-height:60px}.fcl a.fgl span{font-size:17px}.fcl .fgh{font-size:14px}.fci,.fcr{min-height:62px}.fci b,.fcr b{font-size:20px}.fci span span,.fcr span span{font-size:16px}.fci em{font-size:15px}
+ .again .al{font-size:15px}.again .an,.again.sm .an{font-size:27px}.again .am{font-size:17px}.again .ad,.again.sm .ad,#facts .again .ad{font-size:18px}.again.sm{padding-block:18px;padding-left:20px}
+ .esnote,.eswarn,.eztip{font-size:18px}.mgrid b{font-size:20px}.mgrid small{font-size:15px;min-height:38px}.mgrid span{font-size:16px}.mgrid svg{max-height:120px}.mkey{font-size:16px}.wacl{font-size:18px}.wacl div{grid-template-columns:130px 1fr}
+ .logos{max-width:640px}
+ .af,#aform{max-width:560px}
+ /* Setup of a recipe, espresso and Log a brew */
+ .rg,#setfull .rg{grid-template-columns:96px minmax(0,1fr)!important;font-size:18px}#setfull .rgs,.rgs{gap:12px}.rg label,.rg>span{font-size:18px}
+ #setfull .rg select,#setfull .rcf input,.rg select,.rcf input{min-height:54px;font-size:19px}
+ .rgs+.sclr{margin-top:20px}.num .lb,.rside .lb,.num label{font-size:15px}.rside{width:120px!important}.rside b{font-size:30px!important}
+ .wheel.sm{height:132px;margin-top:6px}.wheel.sm .wsp,.wheel.sm .wi{height:44px}.wheel.sm .wi,.wheel.sm .wi.on{line-height:44px;font-size:27px}.wheel.sm .wsel{top:44px;height:44px}
+ .facts{font-size:17px}.ft span,.ft .gt em{font-size:15px}#setfull .ft b,#setfull .ft b.sm{font-size:31px;line-height:1.15}.ft i{font-size:16px}
+ .lh,#fm .lh,#fm label.fl{font-size:15px}.lgt{font-size:17px;line-height:26px;min-height:26px}.lgh{font-size:16px}#tmh{font-size:16px}.gnum span,.gauge{font-size:16px}
+ .need span,.milk{font-size:18px}.need b,.need .cups span{font-size:25px!important}.ing li span{font-size:24px}.ing li b{font-size:36px}.ing li.shot span{font-size:21px}.need .st button{width:58px;height:58px}.ingh{font-size:27px}
+ .esdial b{font-size:20px}.esdial small{font-size:16px}
+ .agsum dt{font-size:19px}.agsum dd{font-size:36px}.agsum dd small{font-size:16px}
+ .ezt{padding:16px 20px;margin-bottom:14px}.ez .lab{font-size:15px}.ezv{font-size:38px}.ezs,.ezc .mut,.mtcu .ezs{font-size:18px}.ezn{font-size:18px}.ezc button{width:58px;height:58px;font-size:30px}.ezc b,.mtcu .mtn{font-size:42px;min-width:64px!important}.btn.ezgo{min-height:var(--gb);font-size:22px}.ezk{font-size:18px}.mtv .ezv{min-width:120px}
+ #tmh b{font-size:21px!important}.dchart{max-width:600px}.sclr .scaler:not(.two)>.num:nth-child(3){padding:8px 12px}.sclr .scaler:not(.two)>.num:nth-child(3) .st button{width:48px;min-height:48px;font-size:24px}
+ /* Brew */
+ .gdgo{min-height:92px;padding-inline:24px}.gdgo b{font-size:29px}.gdgo small{font-size:18px}.insh{font-size:15px}.ins3{font-size:15px}ol.insp{font-size:19px;gap:8px}ol.steps li{font-size:19px;grid-template-columns:60px minmax(0,1fr);padding-block:8px}
+ .mixl li>div>b{font-size:24px}.mixl li>div>span{font-size:19px}.mixl .mk{width:42px;height:42px}
+ .gtop,.gtop .gx{font-size:18px}.gseg i{height:8px}.gseg{gap:4px}
+ .gls li{font-size:21px;grid-template-columns:76px minmax(0,1fr);padding:8px 0}.gls li.on{font-size:26px}.gh{font-size:38px}.gp{font-size:21px}.gnote{font-size:18px}
+ .gtl b{font-size:34px}.gtl span{font-size:16px}.gsm{font-size:19px}.gfix{font-size:18px;min-height:52px;max-width:none}.gfw{width:220px}
+ .gr .btn,.gtb .gr.in .btn,.gtb .gr .btn,.ezr .btn{min-height:var(--gb);font-size:22px}.gr #gbk,.ezr .ezbk{flex:0 0 150px!important}
+ .gtb{height:var(--gh);margin-top:16px}.gtb .gst,.gtb .gclk,.gtb .gdone{height:calc(var(--gh) - var(--gb) - 18px)!important}.gtb.mttb{height:calc(var(--gh) - var(--gb) - 18px)}.gtb.mttb .gst,.gtb.mttb .gclk{height:100%!important}
+ .gtb .gclk{grid-template-columns:170px minmax(0,1fr);gap:28px}.gtb .ganim{width:170px;height:204px}.gtb .ganim.mic svg{width:130px;height:130px}.gtb .gclk .clock{font-size:140px}.gclk .pbar{height:10px}
+ .gtb .gstart{height:120px;width:min(100%,420px);font-size:50px}.gtb .gdone>b{font-size:88px}.gtb .gdone>b.gdt{font-size:48px}.gdone>span{font-size:15px}.gdone em{font-size:19px}
+ /* step 1 of the guided brew: Back/Next in the spot they keep during the timer */
+ #bw-g:has(.gprep){display:grid;grid-template-rows:auto auto 16px auto 1fr var(--gb) auto}
+ #bw-g:has(.gprep)>#gbody{display:contents}#bw-g:has(.gprep) .gtop{grid-row:1}#bw-g:has(.gprep) .gseg{grid-row:2}
+ #bw-g:has(.gprep) .gh1{grid-row:4;margin:0;height:58px}#bw-g:has(.gprep) .gtl{grid-row:5;margin:0;height:calc(var(--gh) - var(--gb) - 76px);align-items:center}
+ #bw-g:has(.gprep) .gtl div{height:100%;display:grid;align-content:center}
+ #bw-g:has(.gprep) .gr{grid-row:6;margin:18px 0 0!important;align-self:start}#bw-g:has(.gprep) .gprep{grid-row:7;margin-top:34px!important}
+ /* beginner's guide: Back/Next at one height on every step */
+ .ezb.gd{min-height:min(620px,calc(100dvh - 220px))}.ezb .ezr{margin-top:auto!important}
+ #p-brew .wrap:has(>.mttb){display:flex;flex-direction:column}.mttb~.gls{order:2;margin-top:26px}.mttb~.ezgo{margin-top:18px!important}
+ .ezhd{height:230px}.ezclk{text-align:center}.ezclk{font-size:170px}.ezb .gst .gstart{height:140px;font-size:54px;width:min(100%,420px)}.ezb .gst{height:230px}.ezl2 li{font-size:25px;padding-left:34px}.ezl2 li:before{top:22px;width:12px;height:12px}.ezl2.big li{font-size:30px}.ezl2.big li:before{top:24px}.ezl2 li.op{font-size:19px}
+ .ezh{font-size:40px}.ezf button{font-size:20px;padding-block:26px}.ezdone{font-size:23px}.mtq button{min-height:66px;font-size:20px}.ezsaid,.mtsaid{font-size:28px}
+ #p-shot .now{font-size:28px}#p-shot .row .btn{min-height:var(--gb);font-size:22px}#p-shot .clock{font-size:140px}#p-shot .stage{grid-template-columns:190px minmax(0,1fr);gap:28px}.btemp{font-size:18px}.btemp b{font-size:23px}.tbar .tk{font-size:15px}
+ /* Result and saved brew */
+ .taste h2{font-size:38px}.taste{padding:24px}.sl .h{font-size:20px}.sl{margin-top:14px}.nextbox{padding:18px 22px}.nextbox .nh{font-size:22px}.nt th,.nt .was,.nt .to{font-size:19px;padding-block:5px}.nt .now{font-size:27px}.nt .sm td,.nt .sm b{font-size:16px}.adv{font-size:17px}.adv div{grid-template-columns:120px minmax(0,1fr)}.adv div b{font-size:17px}
+ .meter{grid-template-columns:150px minmax(0,1fr);font-size:18px;margin-top:12px}.meter small{font-size:13px}
+ .dl{gap:16px;grid-template-columns:repeat(4,1fr)}.dl span{font-size:14px}.dl b{font-size:29px!important}.shots{font-size:17px}.shots th{font-size:15px}
+}
+@media (min-width:1000px) and (min-height:600px) and (orientation:landscape){
+ body{--gh:clamp(330px,calc(100dvh - 300px),560px)}
+ .band{padding-block:20px}
+ /* home: titles on one line, in line with the logo */
+ .home.h3 .hb{padding-inline:max(5vw,calc((100% - 960px)/2))}.hb .bt>span br{display:none}
+ /* recipe and espresso Setup: coffee left, amounts right */
+ #setfull:not(.based)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
+ #setfull:not(.based)>.wrap>*{grid-column:1/-1;margin-block:0}#setfull:not(.based)>.wrap>.rgs{grid-column:1;grid-row:2}#setfull:not(.based)>.wrap>.sclr{grid-column:2;grid-row:2}
+ #setfull:not(.based)>.wrap>.esdial,#setfull:not(.based)>.wrap>.wacn{grid-row:1}#setfull:not(.based)>.wrap>.eswarn{grid-column:1;grid-row:3/7}
+ #setfull:not(.based) .facts{display:contents}#setfull:not(.based) .facts>*{grid-column:2;grid-row:4;margin:0}#setfull:not(.based) .facts>span:nth-of-type(2){grid-row:5}#setfull:not(.based) .facts>span:nth-of-type(3){grid-row:6}#setfull:not(.based)>.wrap>.gbox{grid-row:7}#setfull:not(.based) .facts>.ft{grid-row:3}#setfull:not(.based) .facts>#uselast{grid-column:1;grid-row:3/7}
+ #setfull .ft{gap:10px}#setfull #facts .ft i{display:block;font-size:15px}
+ /* Log a brew */
+ #fm .lp[data-p=setup]:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-content:start;grid-template-rows:auto auto auto auto 1fr}
+ #fm .lp[data-p=setup]>*{grid-column:1}#fm .lp[data-p=setup]>.addg{grid-column:1/-1}#fm .lp[data-p=setup]>.lgg{grid-column:2;grid-row:1/6;align-self:start}#fm .lp[data-p=setup]:has(.addg:not([hidden]))>.lgg{display:none}
+ #fm .lp[data-p=brew]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px}
+ #fm .lp[data-p=brew]>*{grid-column:1;grid-row:2}#fm .lp[data-p=brew]>#psrc{grid-column:1/-1;grid-row:1}#fm .lp[data-p=brew]>#rhint{grid-row:3}#fm .lp[data-p=brew]>#rhint+.sclr{grid-column:2}
+ /* Result: sliders left with Save right under them (so it never moves), the advice right */
+ #taste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}#taste>*{grid-column:1}#taste>h2{grid-row:1}#taste>#tq{grid-row:2}#taste>.row{grid-row:3;margin-top:24px!important}#taste>.hint{grid-row:4}#taste>#adv{grid-column:2;grid-row:1/5}
+ #taste>#adv:empty::before,#tbox>#adv:empty::before{content:"Move a slider and your tips for next time appear here.";display:grid;place-items:center;text-align:center;height:100%;min-height:180px;box-sizing:border-box;padding:24px;background:#f3f6f4;color:var(--mut);font-size:18px}
+ #p-result .wheel.sm{height:96px}#p-result .wheel.sm .wsp,#p-result .wheel.sm .wi{height:32px}#p-result .wheel.sm .wi,#p-result .wheel.sm .wi.on{line-height:32px;font-size:22px}#p-result .wheel.sm .wsel{top:32px;height:32px}#p-result .scaler~#taste{padding:16px 24px}#p-result .scaler~#taste>h2{font-size:30px}#p-result .scaler~#taste>.row{margin-top:14px!important}
+ #tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}#adv>:first-child{margin-top:0}
+ /* saved brew: recipe left, taste right */
+ .band:has(>.wrap>.dl)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}.wrap>.dl{grid-template-columns:1fr 1fr;align-content:start;gap:10px 16px}
+ .band:has(>.wrap>.dl)>.wrap>*{grid-column:1}.wrap>.dl~.sec.taste{grid-column:2;grid-row:1/5;margin:0;align-self:start}
+ .band.rhead:has(.svt){padding-block:4px 0}.svt{margin-bottom:-22px;position:relative}.svt+.row{padding-right:0}.dl b{font-size:27px!important}
+ /* instructions: preparation left, brewing right */
+ #bw-ov:not([hidden]):not(:has(>div[hidden])){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}#bw-ov>*{grid-column:1/-1}#bw-ov:not(:has(>div[hidden]))>div{grid-column:1;grid-row:3/5}#bw-ov:not(:has(>div[hidden]))>.ins3{grid-column:2;grid-row:3}#bw-ov:not(:has(>div[hidden]))>.steps{grid-column:2;grid-row:4}
+ /* guided brew: timer and buttons left, all steps right */
+ #gbody:has(>.gtb){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:repeat(5,auto) 1fr}
+ #gbody>.gtb{grid-column:1;grid-row:1/7;align-self:start;margin-bottom:0!important;padding-bottom:0;top:120px}#gbody:has(>.gtb)>:not(.gtb){grid-column:2}#gbody>.gls{margin-top:12px}#gbody>.gfix{margin-top:16px}
+ .gtb .gclk{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px}.gtb .ganim{flex:1 1 0;min-height:0;width:auto;height:auto;padding:4px 0}.gtb .gclk .clock{font-size:min(140px,18dvh);line-height:.95}
+ .gls li{font-size:19px;padding-block:8px}.gls li.on{font-size:24px}
+ #bw-g:has(.gprep){grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 16px auto auto auto 1fr}#bw-g:has(.gprep) .gtop,#bw-g:has(.gprep) .gseg{grid-column:1/-1}#bw-g:has(.gprep) .gprep{grid-column:2;grid-row:4/8;margin-top:-4px!important}
+ /* beginner's guide and matcha: the same split */
+ .ezb.gd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto calc(var(--gh) - var(--gb) - 18px) auto 1fr;min-height:0}
+ .ezb.gd>*{grid-column:1}.ezb.gd>.gtop,.ezb.gd>.gseg{grid-column:1/-1}.ezb.gd>.gh1,.ezb.gd>.ezhd,.ezb.gd>.gst{grid-row:3;margin:16px 0 0;height:auto}.ezb.gd>.ezr{grid-row:4;margin:34px 0 0!important}
+ .ezb.gd>ol,.ezb.gd>ul{grid-column:2;grid-row:3/6;margin:12px 0 0!important}.ezb.gd>ul.big{grid-column:1/-1;grid-row:3}.ezclk{font-size:min(190px,24dvh)}.ezl2:not(.big) li{font-size:23px}
+ #p-brew .wrap:has(>.mttb){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 1fr}#p-brew .wrap>.mttb{padding-bottom:0}.mttb~.gls{grid-column:2;grid-row:1/4}.mttb~.ezgo{grid-column:1;grid-row:2;margin-top:18px!important}
+ /* amounts side by side in the beginner's guide and matcha */
+ .ez .wrap:has(>.ezt){display:flex;flex-wrap:wrap;gap:14px}.ez .wrap:has(>.ezt)>*{flex:1 1 100%;margin:0!important}.ez .wrap>.ezt{flex:1 1 280px}.ez .wrap>.ezt:has(.ezc){flex-basis:100%}.ezt .ezv{font-size:33px}
+ #p-shot .wrap{columns:2;column-gap:48px}#p-shot .insh{break-before:column;margin-top:0}#p-shot .stage{grid-template-columns:150px minmax(0,1fr)}#p-shot .clock{font-size:min(120px,17dvh)}
+}
+@media (min-width:1000px) and (min-height:600px) and (max-height:700px) and (orientation:landscape){#gbody>.gls{margin-top:4px}.gls li{font-size:18px;line-height:1.25;padding-block:6px}.gls li.on{font-size:21px}}
+@media (min-width:1300px) and (min-height:800px) and (orientation:landscape){.wrap,.ask{max-width:1120px}.home.h3 .hb{padding-inline:max(5vw,calc((100% - 1120px)/2))}}
+.item .ratio{margin-left:auto}.item .ratio+.r{margin-left:0}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp-mk"><span class="sp-s">S</span><span class="sp-d"><svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><path d="M22 2 C34 2 42 14 42 28 C42 42 34 54 22 54 C10 54 2 42 2 28 C2 14 10 2 22 2Z" fill="#cf5a12"/><path d="M18.50 4.69L18.15 5.10L17.80 5.52L17.46 5.94L17.14 6.37L16.84 6.81L16.55 7.24L16.27 7.68L16.00 8.13L15.75 8.58L15.52 9.03L15.29 9.49L15.09 9.95L14.89 10.42L14.72 10.89L14.56 11.36L14.41 11.84L14.28 12.32L14.16 12.80L14.07 13.28L13.98 13.77L13.92 14.26L13.87 14.76L13.83 15.25L13.81 15.75L13.81 16.24L13.83 16.74L13.86 17.24L13.92 17.74L13.98 18.24L14.07 18.74L14.17 19.24L14.29 19.74L14.42 20.24L14.57 20.73L14.74 21.23L14.93 21.72L15.13 22.21L15.34 22.70L15.58 23.18L15.83 23.66L16.09 24.14L16.38 24.62L16.67 25.09L16.99 25.56L17.32 26.03L17.66 26.49L18.02 26.94L18.39 27.40L18.78 27.85L19.19 28.29L19.61 28.73L20.04 29.17L20.48 29.59L20.88 29.97L21.25 30.34L21.61 30.71L21.96 31.09L22.29 31.46L22.61 31.83L22.92 32.20L23.21 32.57L23.49 32.94L23.76 33.31L24.01 33.68L24.25 34.05L24.48 34.42L24.70 34.79L24.91 35.16L25.10 35.53L25.28 35.90L25.45 36.27L25.61 36.64L25.75 37.01L25.89 37.38L26.01 37.76L26.12 38.13L26.22 38.50L26.31 38.87L26.39 39.24L26.45 39.62L26.51 39.99L26.55 40.37L26.58 40.75L26.60 41.13L26.61 41.51L26.60 41.90L26.59 42.28L26.56 42.67L26.52 43.06L26.47 43.45L26.40 43.85L26.32 44.24L26.23 44.64L26.12 45.04L26.00 45.44L25.87 45.85L25.72 46.25L25.56 46.66L25.39 47.07L25.20 47.48L25.00 47.89L24.78 48.31L24.55 48.72L24.30 49.13L24.04 49.55L23.75 49.97L25.50 51.31L25.85 50.90L26.20 50.48L26.54 50.06L26.86 49.63L27.16 49.19L27.45 48.76L27.73 48.32L28.00 47.87L28.25 47.42L28.48 46.97L28.71 46.51L28.91 46.05L29.11 45.58L29.28 45.11L29.44 44.64L29.59 44.16L29.72 43.68L29.84 43.20L29.93 42.72L30.02 42.23L30.08 41.74L30.13 41.24L30.17 40.75L30.19 40.25L30.19 39.76L30.17 39.26L30.14 38.76L30.08 38.26L30.02 37.76L29.93 37.26L29.83 36.76L29.71 36.26L29.58 35.76L29.43 35.27L29.26 34.77L29.07 34.28L28.87 33.79L28.66 33.30L28.42 32.82L28.17 32.34L27.91 31.86L27.62 31.38L27.33 30.91L27.01 30.44L26.68 29.97L26.34 29.51L25.98 29.06L25.61 28.60L25.22 28.15L24.81 27.71L24.39 27.27L23.96 26.83L23.52 26.41L23.12 26.03L22.75 25.66L22.39 25.29L22.04 24.91L21.71 24.54L21.39 24.17L21.08 23.80L20.79 23.43L20.51 23.06L20.24 22.69L19.99 22.32L19.75 21.95L19.52 21.58L19.30 21.21L19.09 20.84L18.90 20.47L18.72 20.10L18.55 19.73L18.39 19.36L18.25 18.99L18.11 18.62L17.99 18.24L17.88 17.87L17.78 17.50L17.69 17.13L17.61 16.76L17.55 16.38L17.49 16.01L17.45 15.63L17.42 15.25L17.40 14.87L17.39 14.49L17.40 14.10L17.41 13.72L17.44 13.33L17.48 12.94L17.53 12.55L17.60 12.15L17.68 11.76L17.77 11.36L17.88 10.96L18.00 10.56L18.13 10.15L18.28 9.75L18.44 9.34L18.61 8.93L18.80 8.52L19.00 8.11L19.22 7.69L19.45 7.28L19.70 6.87L19.96 6.45L20.25 6.03ZM18.27 5.36a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0ZM23.53 50.64a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0Z" fill="#1f4d3a"/></g></svg></span><span class="sp-g" id="spg"></span></div><div class="sp-w"><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V26 H0Z" fill="#5a3420"/></svg></div></div>
@@ -1724,11 +1837,11 @@ function gauge(box,g,method,label,onch){
 function wheel(box,vals,cur,fmt,onch,mark){
   let i=vals.reduce((bi,v,k)=>Math.abs(v-cur)<Math.abs(vals[bi]-cur)?k:bi,0);
   box.innerHTML=`<div class="wl" tabindex="0" role="spinbutton" aria-valuenow="${vals[i]}"><div class="wsp"></div>${vals.map((v,k)=>{const c=mark?mark(v):'';return `<div class="wi${c?' '+c:''}" data-k="${k}">${esc(fmt(v))}</div>`}).join('')}<div class="wsp"></div></div><div class="wsel" aria-hidden="true"></div>`;
-  const l=box.querySelector('.wl'),H=l.querySelector('.wi')?.offsetHeight||36;
+  const l=box.querySelector('.wl'),H=()=>l.querySelector('.wi')?.offsetHeight||36;/* read each time: rows are taller on an iPad, and split screen changes them */
   const paint=()=>{l.setAttribute('aria-valuenow',vals[i]);l.querySelectorAll('.wi.on').forEach(e=>e.classList.remove('on'));l.querySelector(`[data-k="${i}"]`)?.classList.add('on')};
-  const go=(k,sm)=>l.scrollTo({top:k*H,behavior:sm&&!reduced?'smooth':'auto'});
+  const go=(k,sm)=>l.scrollTo({top:k*H(),behavior:sm&&!reduced?'smooth':'auto'});
   let raf=0;
-  l.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const k=clamp(Math.round(l.scrollTop/H),0,vals.length-1);if(k!==i){i=k;paint();onch(vals[i])}})},{passive:true});
+  l.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!l.clientHeight)return;/* hidden: scrollTop reads 0 and would set the lowest value */const k=clamp(Math.round(l.scrollTop/H()),0,vals.length-1);if(k!==i){i=k;paint();onch(vals[i])}})},{passive:true});
   l.onclick=e=>{const it=e.target.closest('.wi');if(it)go(+it.dataset.k,true)};
   l.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();go(clamp(i+(e.key==='ArrowDown'?1:-1),0,vals.length-1),true)}};
   paint();
@@ -2200,7 +2313,7 @@ function renderAccount(){
   else{const up=acctMode==='up';body=`<form id="af" class="af" action="#" method="post"><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
     <label class="fl">Password<input id="apw" name="password" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="8" passwordrules="minlength: 8;"':''} placeholder="${up?'8 characters or more':''}" required></label>
     <button type="submit" class="btn" id="ago">${up?'Create account':'Sign in'}</button></form><p class="aswap">${up?'Have an account? <button type="button" class="lnk" id="aswap" data-a="">Sign in</button>':'New here? <button type="button" class="lnk" id="aswap" data-a="up">Create an account</button>'}</p>${up?'':'<button type="button" class="lnk" id="aforgot">Forgot your password?</button>'}`}
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${!SB_ON?'Your brews are saved to your Claude account.':SESS?'Your brews are backed up and sync between your phones and tablets.':'You’re not signed in, so your brews are only on this phone. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${!SB_ON?'Your brews are saved to your Claude account.':SESS?'Your brews are backed up and sync between your phones and tablets.':'You’re not signed in, so your brews are only on this device. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
    <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
    <section class="band"${SESS?' hidden':''}><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
    ${SB_ON?'<p class="hint" style="margin-top:14px">Sweet Spot counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p>':''}</div></section>`;
@@ -2209,9 +2322,9 @@ function renderAccount(){
   q('#aswap')&&(q('#aswap').onclick=()=>{acctMode=q('#aswap').dataset.a;renderAccount();setTimeout(()=>q('#aem')&&q('#aem').focus(),0)});
   q('#aforgot')&&(q('#aforgot').onclick=()=>{acctMode='forgot';renderAccount()});q('#aback')&&(q('#aback').onclick=()=>{acctMode='';renderAccount()});
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
-  q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this phone.')});
+  q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this device.')});
   if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="acct" href="#stats"><span><b>Usage stats</b><span class="hint">Only you see this</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>'}).catch(()=>{});
-  q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this phone stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
+  q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this device stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
     q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email erwin@halderman.eu and it will be done by hand.')}}});
   const go=q('#ago'),af=q('#af');if(!go||!af)return;
   const run=async()=>{const em=(q('#aem')?.value||'').trim(),pw=q('#apw')?.value||'';busy(true);msg('');
@@ -2343,7 +2456,7 @@ async function openFeedback(){const b=document.getElementById('fbk');b.disabled=
   ov.innerHTML=`<form class="fbs" id="fbf"><div class="row" style="justify-content:space-between;align-items:center"><h2>Feedback</h2><button type="button" class="btn ghost sm" id="fbx">Close</button></div>
    <p class="hint">What happened, what confused you, or what would you change? Page: <b>${esc(page)}</b></p>
    <textarea id="fbt" rows="4" required placeholder="Type your note here"></textarea>
-   ${shot?`<label class="fbsh"><input type="checkbox" id="fbi" checked><img src="${shot}" alt="Screenshot of the screen you were on"><span>Include this screenshot</span></label>`:'<p class="hint">No screenshot could be made on this phone.</p>'}
+   ${shot?`<label class="fbsh"><input type="checkbox" id="fbi" checked><img src="${shot}" alt="Screenshot of the screen you were on"><span>Include this screenshot</span></label>`:'<p class="hint">No screenshot could be made on this device.</p>'}
    <label class="fl">Your name (optional)<input id="fbn" autocomplete="name" value="${esc(localStorage.getItem('mygrind.fbname')||'')}"></label>
    <button type="submit" class="btn" id="fbgo">Send feedback</button><p class="hint amsg" id="fbm"></p></form>`;
   document.body.appendChild(ov);document.body.classList.add('fbopen');const q=x=>ov.querySelector(x),close=()=>{ov.remove();document.body.classList.remove('fbopen')};
@@ -2359,7 +2472,7 @@ function againCard(b,v,o={}){const mm=METHODS[b.method],mn=mm?mm.name:b.method,h
   const bits=[ttl.includes(mn)?'':esc(mn),hl('dose',r1(v.dose)+' g'),hl('water',Math.round(v.water)+(b.method==='espresso'?' g out':' '+WU(b.method))),v.grind?hl('grind','grind '+esc(v.grind)+(o.grinder&&b.grinder?' on '+esc(b.grinder):'')):'',v.temp!=null&&v.temp!==''&&!o.noTemp?hl('temp',esc(v.temp)+' °C'):''].filter(Boolean);
   return `<button type="button" class="again${o.sm?' sm':''}${o.used?' used':''}" id="${o.id}"${o.used?' disabled':''}><span class="al">${esc(o.label||'Brew again')}${imp?' <i>· improved</i>':''}${o.used?' <i>· in use</i>':''}</span><span class="an">${esc(ttl)}</span>${b.coffee&&b.roaster?`<span class="am">${esc(b.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span>${o.used?'':o.btn?`<span class="ab">${esc(o.btn)}</span>`:CHEV}</button>`}
 function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 Dec: one line under each title says what it is */
-  const hb=(cls,href,id,l1,l2,sub)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1}<br>${l2}<small>${sub}</small></span>${CHEV.replace(' class="chev"','')}</span></a>`;
+  const hb=(cls,href,id,l1,l2,sub)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1} <br>${l2}<small>${sub}</small></span>${CHEV.replace(' class="chev"','')}</span></a>`;
   app.innerHTML=`<section class="home h3">
    ${hb('','#log','hb-log','Log a','brew','Note down what you have just brewed')}
    ${hb(' g','#suggestions','hb-rec','Recipe','suggestions','Guides on how to brew')}
@@ -2592,7 +2705,7 @@ function renderRecipe(key){
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
     <div class="row" style="margin-top:12px;align-items:center"><button type="button" class="btn" id="tolog">Save to My Brews ›</button></div></div>
   </div></section></div>
-  <nav class="stages${rc.mix?' s4':''}" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
+  <nav class="stages${STG.length>3?' s4':''}" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{app.querySelector('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
 
@@ -2707,7 +2820,7 @@ function renderRecipe(key){
   /* long lists: keep the current and the next step in view, unless the user scrolled in the last few seconds (Erwin 21 Dec) */
   let gUser=0;['touchstart','wheel'].forEach(ev=>app.addEventListener(ev,()=>{gUser=Date.now()},{passive:true}));
   function gFollow(){if(Date.now()-gUser<4000)return;const on=q('#gbody .gls li.on');if(!on)return;const nx=on.nextElementSibling||on,top=q('#gtb'),st=document.querySelector('.stages');
-    const vTop=(top?top.getBoundingClientRect().bottom:app.getBoundingClientRect().top),vBot=(st?st.getBoundingClientRect().top:app.getBoundingClientRect().bottom)-8;
+    const vTop=(top&&getComputedStyle(q('#gbody')).display!=='grid'?top.getBoundingClientRect().bottom:app.getBoundingClientRect().top),vBot=(st?st.getBoundingClientRect().top:app.getBoundingClientRect().bottom)-8;
     const a=on.getBoundingClientRect().top,b=nx.getBoundingClientRect().bottom;let d=0;if(b>vBot)d=b-vBot;if(a-d<vTop)d=a-vTop;if(Math.abs(d)>2)app.scrollBy({top:d,behavior:reduced?'auto':'smooth'})}
   async function gStart(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
     track('recipe_start',{rk:key});running=true;start=performance.now();base=0;t=0;lastStep=0;cs=0;
