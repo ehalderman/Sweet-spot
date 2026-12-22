@@ -15,7 +15,7 @@ await p.goto(U + 'home'); await seed({ brews: [], gear: [], rs: {}, prof }); awa
 
 // 1. Recipes list uses the current words
 await p.goto(U + 'suggestions'); await p.waitForTimeout(250);
-ok(/Suggested recipes/.test(await p.textContent('main')) && !/Brew suggestions/.test(await p.textContent('body')), 'Recipes page title is "Suggested recipes"');
+ok(/Recipe suggestions/.test(await p.textContent("main")) && !/Suggested recipes|Brew suggestions/.test(await p.textContent("body")), "Recipes page title is \"Recipe suggestions\"");
 
 // 2. Every grinder has a readable start range (was g.mjs)
 await p.goto(U + 'log'); await p.waitForTimeout(250);
@@ -60,17 +60,21 @@ ok(await p.evaluate(() => getComputedStyle(document.querySelector('.pm.dot')).bo
 await p.goto(U + 'log'); await p.waitForTimeout(300);
 ok(!!(await p.$('#lg-again')) && !!(await p.$('#lg-new')), 'Log a brew starts with Brew again or Set up a new brew');
 await p.click('#lg-new'); await p.waitForTimeout(300);
-ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'setup,result', 'Log a brew tabs: Setup, Result');
+ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'setup,brew,result', 'Log a brew tabs: Setup, Brew, Result');
 
 // 9. Tweaks of 21 Dec, batch 2 (0.12.0)
 ok(/^Log a brew$/.test((await p.textContent('h1')).trim()) && await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) >= 30, 'Log a brew title is big like other pages');
 ok((await p.$$eval('#fm [data-p=setup] .rg', a => a.map(x => x.textContent.trim().match(/^(Method|Coffee|Roast|Grinder)/)?.[1]))).join() === 'Method,Coffee,Roast,Grinder', 'Log a brew setup order: method, coffee, roast, grinder');
-ok(!!(await p.$('#mseg #mmore.add')) && !(await p.$('#mseg [data-m=other]')), 'method picker has "+ Add", no "Other"');
-await p.click('#mseg [data-m=espresso]'); await p.waitForTimeout(200);
+ok(await p.$eval('#f-m', s => s.tagName === 'SELECT' && [...s.options].some(o => o.value === '__add') && ![...s.options].some(o => o.value === 'other')), 'method is a dropdown with "+ Add", no "Other"');
+ok(!(await p.$('[data-p=setup] .lgw')) && !!(await p.$('[data-p=brew] .lgw')) && !!(await p.$('[data-p=setup] #gauge')), 'wheels on the Brew tab, grind setting stays in Setup');
+const pickM = async k => { await p.click('.stages [data-p=setup]'); await p.selectOption('#f-m', k); await p.click('.stages [data-p=brew]'); await p.waitForTimeout(200) };
+await pickM('espresso');
 ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Dose in,Yield out,Ratio,Shot time', 'espresso wheels: dose in, yield out, shot time');
-await p.click('#mseg [data-m=v60]'); await p.waitForTimeout(200);
+await pickM('v60');
 ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp,Brew time', 'filter wheels: coffee, water, temp, brew time');
-await p.click('#mmore'); await p.click('#mseg [data-m=moccamaster]'); await p.waitForTimeout(200); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(400);
+await pickM('aeropress');
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp', 'AeroPress has no brew time wheel');
+await pickM('moccamaster'); await p.waitForTimeout(200); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(400);
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).prof.methods.includes('moccamaster')), 'logging a brew adds its method to My methods');
 await p.goto(U + 'home'); await p.waitForTimeout(200);
 ok(await p.$$eval('.home .hb .tp', a => a.every(x => !x.textContent.trim())) && /Log a/.test(await p.textContent('#hb-log')), 'home blocks have no sub headers, first is Log a brew');
@@ -82,8 +86,26 @@ await p.click('#fs-go'); await p.evaluate(() => document.querySelector('#app').s
 ok(await p.evaluate(() => document.querySelector('#fq').getBoundingClientRect().top > 0), 'Find coffee search bar stays on top while scrolling');
 await p.goto(U + 'roaster-Screaming%20Beans'); await p.waitForTimeout(300);
 ok((await p.$$eval('h2.rsec', a => a.map(x => x.firstChild.textContent.trim()))).join() === 'Cafes,Coffees' && !(await p.$('.rlk')) && !!(await p.$('.rby a[data-lk=ig]')), 'roaster page: links after the city, sections Cafes and Coffees');
-await p.goto(U + 'profile'); await p.waitForTimeout(250); await p.click('[data-mq=yes]').catch(() => {}); await p.waitForTimeout(200);
-ok(!!(await p.$('#mlist #mgadd')), 'My equipment: "+ Add" for machines with a built-in grinder');
+await p.goto(U + 'profile'); await p.waitForTimeout(250);
+await p.click('#mchi'); await p.fill('#mchi', 'barista pro'); await p.waitForTimeout(150);
+ok(/Sage Barista Pro \(built-in grinder\)/.test(await p.textContent('#mach .cbx')), 'machine search shows "(built-in grinder)"');
+await p.click('#mach .cbx [data-k="0"]'); await p.waitForTimeout(300);
+ok(await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('mygrind.v1')).prof; return pr.mach === 'Sage Barista Pro' && pr.grinders.includes('Sage Barista Pro (built-in)') && pr.grinders.includes('Wilfa Svart') }), 'picking a machine with a grinder adds its grinder, keeps the others');
+await p.fill('#mchi', 'flair 58'); await p.waitForTimeout(150); await p.click('#mach .cbx [data-k="0"]'); await p.waitForTimeout(300);
+ok(await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('mygrind.v1')).prof; return pr.mach === 'Flair 58' && !pr.grinders.some(g => / \(built-in\)$/.test(g)) }), 'a machine without a grinder removes the built-in one');
+
+// 10. Tweaks of 21-22 Dec, batch 3 (0.13.0)
+await p.goto(U + 'coffees'); await p.waitForTimeout(300);
+ok(await p.$$eval('#fcl a.fci', a => a.length) <= 40 && !!(await p.$('#fcmore')), 'Find coffee draws 40 rows first');
+await p.evaluate(() => document.querySelector('#app').scrollTop = 4000); await p.waitForTimeout(400);
+ok(await p.$$eval('#fcl a.fci', a => a.length) > 40, 'more rows load while scrolling');
+const y0 = await p.evaluate(() => document.querySelector('#app').scrollTop);
+await p.evaluate(() => document.querySelectorAll('#fcl a.fci')[45].click()); await p.waitForTimeout(300);
+ok(/Espresso machine,V60,AeroPress,Moccamaster/.test((await p.$$eval('#cb-m button', a => a.map(x => x.textContent))).join()), 'Brew this coffee offers espresso machine, V60, AeroPress, Moccamaster');
+await p.goBack(); await p.waitForTimeout(400);
+ok(Math.abs(await p.evaluate(() => document.querySelector('#app').scrollTop) - y0) < 60, 'back from a coffee returns to the same spot in the list');
+await p.fill('#fq', 'ethiopia'); await p.waitForTimeout(300);
+ok(await p.$$eval('#fcl a.fci', a => a.length) > 0 && await p.$$eval('#fcl a.fci', a => a.length) <= 40, 'search results also load 40 at a time');
 
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await b.close(); process.exit(fail ? 1 : 0);
