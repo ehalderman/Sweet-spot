@@ -13,7 +13,14 @@ The whole app is one file, `index.html`. Outside Claude, brews are saved in the 
 
 ## Tests
 
-Playwright scripts in `tests/` open the app at a 390×844 phone size and check that each screen fits and works. Start with `node tests/smoke.mjs` (main flows, exits 1 on a failure), or run one with `node tests/fit.mjs`. Some scripts open `http://localhost:8766/`, so run `python3 -m http.server 8766` in the repo first. Screenshots go to `/tmp/t/`, never into the repo (they expect Playwright to be installed; adjust the `createRequire` path at the top of each script to your setup).
+`node tests/all.mjs` runs every script in `tests/` (about two minutes) and lists what failed. `node tests/all.mjs smoke r15` runs only those. Each script opens the app with Playwright, mostly at a 390×844 phone size. Pictures go to `/tmp/t/`, never into the repo. Playwright must be installed; adjust the `createRequire` path at the top of each script to your setup.
+
+Rules (Erwin, 22 Dec 2026):
+
+- Every test passes before a pull request is opened. There is no list of known failures.
+- When a change makes a test outdated, the same pull request updates or removes that test.
+- After a failure, fix it and run only the tests that failed.
+- New behaviour gets a check that prints `ok` or `FAIL` and ends with exit code 1 on a failure. Older scripts that only print values still catch crashes and page errors; give them real checks when you touch them.
 
 ## Grinder data
 

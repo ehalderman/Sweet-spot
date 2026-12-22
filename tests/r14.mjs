@@ -45,8 +45,8 @@ const R = await p.evaluate(T => T.map(([t]) => { const m = window.T.gearMatch(t,
 T.forEach(([t, l, s], i) => ok(l ? R[i] && R[i][0] === l && R[i][1] === s : !R[i], `"${t}" → ${R[i] ? R[i].join(' ') : 'new'}`));
 // equipment page
 await go('profile'); ok((await p.$$eval('#pm button[data-m]', a => a.map(x => x.dataset.m).join())) === (await prof()).methods.join(), 'only your own methods'); await shot('equip');
-await p.click('#pmadd'); await wait(); await shot('equip-open'); await p.fill('#pmi', 'aeropres'); await wait(); await shot('equip-type'); await p.keyboard.press('Enter'); await wait(); ok((await prof()).methods.includes('aeropress') && await p.isVisible('#pmi') && !((await prof()).extra || []).length, 'typo adds AeroPress, search stays open');
-const add = async t => { await p.fill('#pmi', t); await p.keyboard.press('Enter'); await wait(300) };
+await p.click('#pmadd'); await wait(); await shot('equip-open'); await p.fill('#pmi', 'aeropres'); await wait(); await shot('equip-type'); await p.keyboard.press('Enter'); await wait(); ok((await prof()).methods.includes('aeropress') && !(await p.isVisible('#pmi')) && await p.isVisible('#pmadd') && !((await prof()).extra || []).length, 'typo adds AeroPress, + Add is back');
+const add = async t => { if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.fill('#pmi', t); await p.keyboard.press('Enter'); await wait(300) };
 await add('sage barista express'); let P = await prof(); ok(P.methods.includes('espresso') && P.mach === 'Sage Barista Express' && P.grinders.some(g => /built-in/.test(g)), 'machine typed as method goes to the machine field'); ok(/set as your espresso machine/.test(await txt('#toast')), 'toast says where it went');
 await add('comandante c40'); P = await prof(); ok(P.grinders.includes('Comandante C40 MK4'), 'grinder typed as method goes to My grinders'); await p.click('#toast button'); await wait(); ok(!(await prof()).grinders.includes('Comandante C40 MK4'), 'and can be undone');
 await add('Siphon'); await add('siphonn'); P = await prof(); ok((P.extra || []).join() === 'Siphon', 'unknown method added once: ' + P.extra);

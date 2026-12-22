@@ -24,7 +24,7 @@ ok(await p.$eval('#menu a[aria-current]', a => a.textContent.trim()) === 'Home',
 await p.click('#menu >> text=Find coffee'); await p.waitForTimeout(400);
 ok(!(await p.$('#menu')) && (await p.evaluate(() => location.hash)) === '#coffees', 'menu closes and opens Find coffee');
 await shot('coffees');
-const n0 = await p.$$eval('.fci', a => a.length); ok(n0 > 300, 'Find coffee lists coffees: ' + n0);
+const n0 = await p.$$eval('.fci', a => a.length); ok(n0 === 40, 'Find coffee starts with 40 coffees: ' + n0);
 await p.fill('#fq', 'friedhats'); await p.waitForTimeout(300);
 ok(await p.$('.fcr') && (await p.$$eval('.fci', a => a.length)) >= 5, 'search shows the roaster on top and its coffees');
 await p.fill('#fq', ''); await p.waitForTimeout(250);
