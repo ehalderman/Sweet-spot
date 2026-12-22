@@ -19,6 +19,6 @@ await p.screenshot({path:O+'3.png'});
 // + Add reveals hidden methods; skip closes
 await p.evaluate(()=>localStorage.clear());await p.goto(B+'?welcome');await p.waitForTimeout(400);await p.click('#pmadd');await p.waitForTimeout(150);
 ok(await p.evaluate(()=>!!document.querySelector('#pmi')&&!document.querySelector('#pm [data-m][hidden]')),'+ Add shows input and hidden methods');
-await p.click('#wskip');await p.waitForTimeout(200);ok(!(await p.$('#welp')),'× closes');
+await p.click('#wskip');await p.waitForTimeout(300);if(await p.$('#welp'))await p.click('#wskip');/* the first tap only closes an open search list (0.15.0) */await p.waitForTimeout(200);ok(!(await p.$('#welp')),'× closes');
 await p.reload();await p.waitForTimeout(400);ok(!(await p.$('#welp')),'does not come back after skip');
 ok(!errs.length,'no errors '+errs.join(';'));await b.close();process.exit(fail);

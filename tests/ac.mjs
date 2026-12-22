@@ -12,8 +12,8 @@ await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=ne
  if(u.pathname==='/rest/v1/rpc/admin_stats')return J({devices:12,accounts:3,by_day:[{d:'2026-12-16',devices:3},{d:'2026-12-17',devices:7},{d:'2026-12-18',devices:5}],events:{recipe_start:20,recipe_done:14,brew_saved:9,brew_again:4,setup_done:6},recipes:[{k:'v60',starts:8,done:6},{k:'phinegg',starts:5,done:3}],methods:{v60:5,phin:4},grinders:{'Wilfa Svart':3,'Comandante C40 MK4':2},suggestions:[{kind:'grinder',text:'Kingrinder K6',status:'new'},{kind:'recipe',text:'Turkish coffee please',status:'new'}]});
  return r.fulfill({status:201,body:''})});
 await p.goto(U+'home');await p.evaluate(()=>localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'l1',ts:9,method:'aeropress',coffee:'Local coffee',dose:11,water:200}],gear:[],rs:{},prof:{methods:['aeropress'],grinders:['Wilfa Svart'],done:1,ts:2}})));
-await p.goto(U+'profile');await p.reload();await p.waitForTimeout(300);console.log('profile acct:',await p.evaluate(()=>document.querySelector('.acct').innerText.replace(/\n/g,' | ')));await p.screenshot({path:'/tmp/t/ac-prof.png'});
-await p.click('.acct');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/ac-in.png'});
+await p.goto(U+'profile');await p.reload();await p.waitForTimeout(300);console.log('no account row in My equipment (0.15.0):',await p.evaluate(()=>!document.querySelector('.acct')));await p.screenshot({path:'/tmp/t/ac-prof.png'});
+await p.goto(U+'account');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/ac-in.png'});
 await p.fill('#aem','me@test.nl');await p.fill('#apw','wrong');await p.click('#ago');await p.waitForTimeout(300);console.log('wrong pw:',await p.evaluate(()=>document.querySelector('#amsg').innerText));
 await p.fill('#apw','secret123');await p.click('#ago');await p.waitForTimeout(800);
 console.log('signed in:',await p.evaluate(()=>document.querySelector('#app').innerText.replace(/\n+/g,' | ').slice(0,200)));
