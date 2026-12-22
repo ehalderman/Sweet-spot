@@ -71,13 +71,13 @@ const pickM = async k => { await p.click('.stages [data-p=setup]'); await p.sele
 await pickM('espresso');
 ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Dose in,Yield out,Ratio,Shot time', 'espresso wheels: dose in, yield out, shot time');
 await pickM('v60');
-ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp,Brew time', 'filter wheels: coffee, water, temp, brew time');
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Brew time,Temp', 'filter wheels: coffee, water, brew time, temp');
 await pickM('aeropress');
 ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp', 'AeroPress has no brew time wheel');
 await pickM('moccamaster'); await p.waitForTimeout(200); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(400);
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).prof.methods.includes('moccamaster')), 'logging a brew adds its method to My methods');
 await p.goto(U + 'home'); await p.waitForTimeout(200);
-ok(await p.$$eval('.home .hb .tp', a => a.every(x => !x.textContent.trim())) && /Log a/.test(await p.textContent('#hb-log')), 'home blocks have no sub headers, first is Log a brew');
+ok(await p.$$eval('.home .hb .tp', a => a.every(x => !x.textContent.trim())) && /Log a/.test(await p.textContent('#hb-log')), 'nothing above the home titles, first is Log a brew');
 await p.goto(U + 'my-brews'); await p.waitForTimeout(250);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.sbar .search')).borderRightWidth) === '2px', 'search bar keeps its right line');
 await p.goto(U + 'coffees'); await p.waitForTimeout(300); await p.click('#fq-f'); await p.waitForTimeout(200);

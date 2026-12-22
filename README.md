@@ -1,8 +1,10 @@
 # Sweet Spot
 
+Better cups, one brew at a time.
+
 A mobile web app that helps coffee lovers dial in and get guided through great recipes for every kind of coffee.
 
-- **Add a brew**: brew your last one again, or set up a new one in three steps (Coffee, Setup, Result) and get advice for next time.
+- **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
 - **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to my profile).
@@ -24,7 +26,11 @@ Use these words in every screen, button and message, so the app says one thing o
 | Say | Not | Meaning |
 |---|---|---|
 | Save brew | Log, store, keep | The button that adds a brew to My Brews. |
-| Add a brew | Log a brew | Adding a brew by hand, without a guided recipe. |
+| Log a brew | Add a brew | Adding a brew by hand, without a guided recipe. Its start screen has Set up a new brew, then Brew again. |
+| Better cups, one brew at a time | | The tagline: welcome pop-up and site description, not on the home screen. |
+| Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
+| What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
+| Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
 | g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
@@ -34,7 +40,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
 | How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
-| Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list (the home band still says Suggested recipes). |
+| Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list and the home block. |
 | My equipment | Profile, My profile | Your methods and grinders. |
 | Find coffee | Coffees, Shop | Searching coffees and roasters, with roaster and coffee pages. |
 | ☰ menu | Tabs | Every page is in the menu; the top bar only has the logo, Feedback and ☰. |
@@ -50,3 +56,7 @@ Use these words in every screen, button and message, so the app says one thing o
 There are no favourites: Brew again and the Next time changes cover repeating a brew.
 
 Buttons: the one main action on a screen is orange, everything else is a black outline.
+
+## Release notes
+
+With every version bump (`APPV`), add an entry on top of `RELNOTES` in `index.html`. Put the 0 to 4 changes worth a pop-up in `big`; a release without `big` shows no pop-up.

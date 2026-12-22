@@ -9,10 +9,10 @@ for(let k=0;k<14&&!(await p.$('.ezf'));k++){await p.locator('#ez-st, #ez-go, #ez
 await p.click('.ezf [data-k=weak]');await p.click('#ez-sv');await p.waitForTimeout(500);
 await p.screenshot({path:'/tmp/t/bd1.png',fullPage:true});
 ok(await p.isVisible('.savedok'),'saved line');ok(await p.isVisible('#bdone'),'Done button');ok(!(await p.$('#again')),'no Brew again right after saving');
-ok(!(await p.$('a[href^="#edit-"]')),'no Edit for beginner brew');ok(await p.isVisible('.dlink #del'),'delete is a link at the bottom');
-await p.click('#eznote');await p.fill('#eznt','Friedhats Odd Couple');await p.click('#eznok');await p.waitForTimeout(300);
+ok(!(await p.$('a[href^="#edit-"]')),'no Edit for beginner brew');ok(await p.isVisible('.svi #del'),'delete is an icon at the top');
+await p.click('#bedit');await p.fill('#eznt','Friedhats Odd Couple');await p.click('#eznok');await p.waitForTimeout(300);
 ok(/Friedhats Odd Couple/.test(await p.textContent('#app')),'note saved');ok(await p.isVisible('#bdone'),'still Done after re-render');
-await p.click('#ezans');await p.click('#ezx .ezf [data-k=good]');await p.waitForTimeout(300);
+await p.click('#bedit');await p.click('#ezx .ezf [data-k=good]');await p.click('#eznok');await p.waitForTimeout(300);
 ok(/Just right/.test(await p.textContent('.ezsaid')),'answer changed to Just right');
 await p.screenshot({path:'/tmp/t/bd2.png',fullPage:true});
 await p.click('#bdone');await p.waitForTimeout(300);ok(await p.evaluate(()=>location.hash)==='#home','Done goes home');

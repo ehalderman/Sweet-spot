@@ -13,6 +13,11 @@
 <link rel="preload" href="fonts/InterTight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <title>Sweet Spot</title>
+<meta name="description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
+<meta property="og:title" content="Sweet Spot">
+<meta property="og:description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
+<meta property="og:image" content="https://sweetspot.halderman.eu/icons/icon-512.png">
+<meta property="og:url" content="https://sweetspot.halderman.eu/">
 <meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, Moccamaster and French press that scale by coffee, water or cups. After brewing you rate strength, flavour and finish on sliders and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
 <style>/* Inter and Inter Tight (SIL Open Font License), self-hosted */
 @font-face {
@@ -509,7 +514,7 @@ header.top .logo{gap:0}
 .hb.g+.hb{border-top:0}
 .hb .tp{display:flex;justify-content:space-between;font-size:15px;font-weight:800}.hb .tp span:last-child{font-weight:500;opacity:.85}
 .hb .bt{display:flex;justify-content:space-between;align-items:flex-end;font-weight:900;font-size:clamp(38px,11vw,48px);line-height:.95;letter-spacing:-.045em}
-.hb .bt svg{flex:none;width:28px;height:44px}
+.hb .bt svg{flex:none;width:28px;height:44px}.hb .bt small{display:block;margin-top:8px;font:600 16px/1.25 "Inter Tight",sans-serif;letter-spacing:0}
 body.is-home{display:flex;flex-direction:column;min-height:100vh}body.is-home main{flex:1;display:flex;flex-direction:column}
 body.is-home .home{flex:1}
 
@@ -553,7 +558,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .again .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:32px}
 .again.sm{margin-top:14px;padding:12px 104px 12px 14px;border-width:2px}.again.sm .an{font-size:20px}.again.sm .ad{font-size:14px}
 .again .ab{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:var(--acc);color:#fff;font:800 15px 'Inter Tight',sans-serif;padding:10px 12px;white-space:nowrap}
-.lgstart .again{margin-top:6px}.lgor{text-align:center;margin:18px 0 10px;font:800 14px 'Inter Tight',sans-serif;color:#555}.lgnew{width:100%}
+.lgstart .again{margin-top:10px}.lgstart h2{margin:26px 0 0;font-size:22px}.lgnew{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:96px;margin-top:6px;border:0;padding:16px;background:var(--acc);color:#fff;font:900 26px/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em;text-align:left;cursor:pointer}.lgnew .chev{flex:none;width:20px;height:32px}.lgnew .chev path{stroke:#fff}
 .again.used{border-color:#cfcfcf;cursor:default;padding-right:14px}.again.used .al{color:#1f7a45}
 #facts .again{flex:1 1 100%;font-size:inherit}#facts .again .ad b{font-weight:900}
 .home.has-again .hb{height:180px}
@@ -620,8 +625,8 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .rg{display:grid!important;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-top:0}
 .rg select{width:100%}
 .again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
-.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
-#pg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}
+.mach input{width:100%;min-height:44px;border:2px solid #111;padding:8px 40px 8px 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
+#pg i,#pm i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden]{display:none}
 .seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
 .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logos button{padding:0;border:3px solid transparent;background:none;border-radius:16px;overflow:hidden;line-height:0;cursor:pointer}.logos button.on{border-color:var(--accent,#cf5a12)}.logos img{width:100%;aspect-ratio:1;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #ddd;outline:1px solid #ddd;outline-offset:-1px}
 #splash.lw{background:#fff}#splash.lw .sp-s{color:#1f4d3a}#splash.lb .sp-s{display:none}#splash.lb .sp-d{width:.62em;height:.8em;margin:0}
@@ -734,12 +739,15 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezf button.on.good{background:var(--bean);border-color:var(--bean);color:#fff}.ezf button.on.weak,.ezf button.on.bitter{background:var(--acc);border-color:var(--acc);color:#fff}
 .eztip{background:var(--card);border-left:5px solid var(--bean);padding:12px 14px;margin:14px 0 4px;font-size:15px;line-height:1.4}.eztip.weak,.eztip.bitter{border-color:var(--acc)}
 .savedok{margin:0 0 10px;font:800 14px 'Inter Tight',sans-serif;color:#fff;background:var(--bean);display:inline-block;padding:6px 10px}
+.gtb.mttb{height:122px}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acc);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
+.simp .mbox{max-width:420px}.simp .mbox p.hint{font-size:13px;font-weight:400}.simx{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;margin:-8px -10px 0 0;cursor:pointer;flex:none}.simp .why{color:var(--bean);font-weight:700}.wacl a{color:var(--acc);font-weight:700}
+.rnp h2{font-size:22px;margin:22px 0 6px}.rnp h2:first-child{margin-top:0}.rnp h2 small{font:600 14px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-left:6px}.rnp ul,.news ul{margin:0;padding-left:20px;font-size:16px;line-height:1.4}.rnp li,.news li{margin:0 0 6px}.news ul{margin:10px 0 16px;font-weight:600}.news .btn{width:100%}.news .btn+.btn{margin-top:10px}
+.welp .mbox p.tagl{margin:-6px 0 0;font:800 clamp(18px,5.4vw,22px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#f5a673}
 .mtp{margin-bottom:10px}.mtc{position:relative;margin-top:4px}.mtp input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:0;padding:4px 40px 4px 12px;font-size:16px}.ezc button:disabled{opacity:.3}
 .mtq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtq button{min-height:52px;border:2px solid var(--ink);background:#fff;font:800 16px 'Inter Tight',sans-serif;color:var(--ink)}.mtq button:first-child{grid-column:1/-1}.mtq .on{background:var(--acc);border-color:var(--acc);color:#fff}.mtq .on.good{background:var(--bean);border-color:var(--bean)}
 .mtth{margin:18px 0 8px}.mtbuy h3{margin:18px 0 4px}.mtbuy a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--soft);color:inherit;text-decoration:none}.mtbuy b,.mtbuy small{display:block}.mtbuy small{color:var(--mut);font-size:14px}.mtbuy .chev{flex:none;width:10px;height:16px}
 .mtsaid{font:900 22px/1.1 'Inter Tight',sans-serif;color:var(--acc);margin:0}.mtsaid.good{color:var(--bean)}
-.bacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.bacts>*{margin:0;text-align:center;justify-content:center}.bacts>:first-child,.bacts>:nth-child(2):last-child{grid-column:1/-1}
-.dlink{margin:28px 0 0;text-align:center}.dlink .lnk{color:var(--mut);font-size:14px;font-weight:600}
+.svt{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}.svt .savedok{margin:0;white-space:nowrap}.svi{display:flex;margin-right:-10px}.svi>*{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#111;padding:0;cursor:pointer}body:has(.svt) .toast{top:auto;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.svag{width:100%;margin-top:14px;justify-content:center}
 .ezsaid{display:flex;align-items:center;gap:12px;margin:10px 0 0;font:900 22px/1.1 'Inter Tight',sans-serif}.ezsaid em{flex:none;width:60px;height:52px;display:grid;place-items:center;background:var(--bean);color:#fff}.ezsaid.weak em,.ezsaid.bitter em{background:var(--acc)}.ezsaid small{display:block;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:3px}
 /* small phones (review item 15): Home and Profile fit 375x667 */
 @media (max-height:700px){.home .top{padding-block:14px 12px;gap:10px}.home.has-again .top h1{font-size:36px}.home.has-again .hb{height:auto;min-height:0;padding-block:14px}.home.has-again .hb:last-child{min-height:0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.again{padding-block:10px}.again .an{font-size:22px}
@@ -863,7 +871,7 @@ body.mnon{overflow:hidden}
 /* Log a brew (Erwin 21 Dec): like a recipe's Setup */
 .band.lgbody{padding-top:4px}#fm .lp[data-p=setup]{display:grid;gap:10px}#fm .lp[data-p=setup][hidden]{display:none}
 .lgm .seg{gap:6px}.lgm .seg button{min-height:38px;padding:0 11px;font-size:14px}
-.lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}.lgg{margin-top:2px}
+.lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}/* each tip keeps its own place, so nothing jumps (Erwin 22 Dec) */.lgt{margin:0;font-size:13px;line-height:20px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tmh{text-align:center;font-size:12px;line-height:1.25}#tmh b{font-size:13px;line-height:1.2;letter-spacing:0;white-space:nowrap;background:rgba(31,77,58,.25);padding:3px 4px}#tmh[hidden]{display:none}.lgw .scaler.one{grid-template-columns:1fr!important}.lgg{margin-top:2px}
 .band.rhead.fctop{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:10px;box-shadow:0 1px 0 #e3e3e3}.fctop .sbar{margin-top:12px}.band.fcbody{padding-top:2px}
 .fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
 .fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -1243,98 +1251,100 @@ const extraAmt=(rc,i,water,f=1)=>{const e=(rc.extras||[])[i];if(!e)return '';con
   if(e.u==='tsp'){const h=Math.max(0.25,Math.round(v*4)/4),w=Math.floor(h),r=h-w;return (w?w:'')+(r===0.25?'¼':r===0.5?'½':r===0.75?'¾':'')+' tsp'}return Math.max(5,Math.round(v/5)*5)+' '+e.u};
 /* World AeroPress Championship winners (Erwin, 22 Dec). Facts from worldaeropresschampionship.com and the links in src; steps in our own words.
    c = grind as clicks on a Comandante C40, our estimate where the winner used something else. own = winner's grinder when we have it: [id, setting].
+   ig = the winner's public Instagram, only where an official or own page links to it. sim = what makes a coffee in our list similar, closest first: [test on name + origin, reason, 1 = any processing].
    Where a winner gave no time for a step, or amounts fall between wheel steps, we filled in or rounded. */
 const WP='https://worldaeropresschampionship.com/pages/';
 const FLIP='Flip onto your cup, holding brewer and plunger together.';
 const INV=['Rinse a paper filter in the cap and keep the cap within reach.','Set the plunger in about 1 cm and stand the AeroPress upside down.','Add the coffee and shake it level.'];
 const UPR=['Rinse a paper filter in the cap and lock it on.','Stand the AeroPress on a sturdy cup and add the coffee.'];
 const WAC=[
- {y:2026,n:'Derlin Roa',co:'Colombia',city:'Mexico City, Mexico',coffee:'Washed Gesha from Finca Pocitos in Veracruz, Mexico, grown by Carlos Cadena and roasted by Constela Café',
+ {y:2027,soon:'Not announced yet'},
+ {y:2026,n:'Derlin Roa',co:'Colombia',ig:'derlinroa',sim:[[/gesha washed|washed gei?sha/,'Also a washed Gesha'],[/\bgei?sha\b/,'Also a Gesha']],city:'Mexico City, Mexico',coffee:'Washed Gesha from Finca Pocitos in Veracruz, Mexico, grown by Carlos Cadena and roasted by Constela Café',
   story:'A coffee grower and barista who co-owns a farm in Huila. The first world title for Colombia.',brew:'A standard, upright brew. Two small pours, a gentle ten-second press and a little cooler water added at the end.',
   look:'A light, washed Gesha. Notes like jasmine and yellow stone fruit.',grind:'Comandante C40, 35 clicks',own:['comandante','35'],c:35,gw:'Coarse',
   src:[WP+'wac-2026-championship-coffee','https://dailycoffeenews.com/2026/12/18/weekly-coffee-news-the-world-aeropress-champion-supporting-public-broadcasting/'],
   r:{dose:19,water:120,temp:90,add:{k:'Top up',f:.5},prep:['Lock a rinsed paper filter in the cap. The winner used a no-drip (Flow Control) cap.',UPR[1],'Let {A} of water cool to about 70 °C for the end.'],
    steps:[[0,15,'pour','Pour {P50} from the centre outward.',.5],[15,30,'wait','Let it bloom.'],[30,45,'pour','Pour the same way up to {W}.',1],[45,90,'wait','Leave it to steep.'],[90,100,'swirl','Swirl gently.'],[100,105,'seal','Set the plunger in.'],[105,115,'press','Press gently for 10 sec.']],finish:'Done. Add {A} of water at about 70 °C.'}},
- {y:2025,n:'Némo Pop',co:'Australia',city:'Seoul, South Korea',coffee:'Washed Sidra from Finca la Carolina, Ecuador, roasted by Stereoscope',
+ {y:2025,n:'Némo Pop',co:'Australia',ig:'nemo.pop',sim:[[/fausto romo/,'Same farmer as the winning coffee'],[/\bsidra\b/,'Also a Sidra'],[/ecuador/,'Also from Ecuador',1]],city:'Seoul, South Korea',coffee:'Washed Sidra from Finca la Carolina, Ecuador, roasted by Stereoscope',
   story:'Won against 65 other national champions after only two years in coffee.',brew:'Upright and quick. The water for diluting goes into the jug first, so the coffee is pressed straight into it. The finest coffee dust was sifted out.',
   look:'A light, washed coffee from Ecuador. Sidra if you can find it, otherwise a floral washed coffee.',grind:'Comandante Trailmaster X25 with Tigershark burrs, 31 clicks',c:28,gw:'Medium-coarse',
   src:[WP+'1st-nemo-pop-australia-2025',WP+'2025-world-aeropress-championship'],
   r:{dose:18,water:100,temp:84,add:{k:'Water in the cup',f:.7},prep:['Put {A} of water at about 50 °C in your cup or jug.','Rinse two paper filters in the cap and lock it on. The winner used a no-drip (Flow Control) cap.','Stand the AeroPress on the cup and add the coffee.'],
    steps:[[0,10,'pour','Pour {W}, wetting all the coffee.',1],[10,25,'wait','Leave it to steep.'],[25,35,'stir','Stir up and down, then left and right.'],[35,50,'seal','Set the plunger in and wait.'],[50,70,'press','Press gently for 20 sec into the water.']],finish:'Done. Swirl and serve.'}},
- {y:2024,n:'George Stanica',co:'Romania',city:'Lisbon, Portugal',coffee:'Washed Ethiopian from Guji (Arsosala), roasted by Olisipo',
+ {y:2024,n:'George Stanica',co:'Romania',sim:[[/washed.*guji/,'Also a washed coffee from Guji'],[/guji/,'Also from Guji, Ethiopia'],[/yirgacheffe/,'Another Ethiopian, from Yirgacheffe']],city:'Lisbon, Portugal',coffee:'Washed Ethiopian from Guji (Arsosala), roasted by Olisipo',
   story:'A home brewer who works in IT, not in coffee. Won against 59 other national champions.',brew:'A strong, hot, upside-down brew, topped up first with hot water and then with a little at room temperature.',
   look:'A light, washed Ethiopian. Guji or Yirgacheffe are good names to look for.',grind:'Comandante C40 with Red Clix, 58 clicks (29 on a normal C40)',own:['comandante','29'],c:29,gw:'Medium-coarse',
   src:[WP+'1st-george-stanica-romania-2024','https://www.beanscenemag.com.au/world-aeropress-champion-2024-crowned-in-portugal/'],
   r:{dose:18,water:100,temp:96,add:{k:'Top up',f:.8},prep:INV,
    steps:[[0,6,'pour','Pour {P50}.',.5],[6,36,'wait','Let it bloom.'],[36,42,'pour','Pour up to {W}.',1],[42,52,'stir','Stir gently for 10 sec.'],[52,80,'wait','Leave it to steep.'],[80,95,'seal','Lock the cap on, push out the air. '+FLIP],[95,130,'press','Press gently for 30 to 40 sec.']],finish:'Done. Add {A} of water: two thirds hot, the rest at room temperature.'}},
- {y:2023,n:'Tay Wipvasutt',co:'Thailand',city:'Melbourne, Australia',coffee:'Washed Kenya AB from Karindundu, Nyeri, roasted by Fieldwork',
+ {y:2023,n:'Tay Wipvasutt',co:'Thailand',ig:'ekameth',sim:[[/nyeri/,'Also from Nyeri, Kenya'],[/washed.*kenya/,'Also a washed Kenyan'],[/kenya/,'Also from Kenya']],city:'Melbourne, Australia',coffee:'Washed Kenya AB from Karindundu, Nyeri, roasted by Fieldwork',
   story:'Co-founder of Brave Roasters in Bangkok. The recipe was only final at 1 am on the morning of the competition.',brew:'The coffee goes in twice: most of it at the start, and a small spoon halfway for extra sweetness and juiciness.',
   look:'A light, washed Kenyan. Nyeri is a good region to look for.',grind:'1Zpresso ZP6, 65 clicks (6.5 on the dial)',own:['1z-zp6','6.5'],c:30,gw:'Coarse',
   src:[WP+'1st-tay-wipvasutt-thailand-2023','https://www.beanscenemag.com.au/ekameth-wipvasutti-wins-2023-world-aeropress-championship/'],
   r:{dose:18,water:100,temp:89,add:{k:'Top up',f:.8},prep:[INV[0],INV[1],'Add {D89} of the coffee and keep {D11} aside.'],
    steps:[[0,10,'pour','Pour {W}.',1],[10,30,'wait','Leave it to steep.'],[30,35,'stir','Stir for 5 sec.'],[35,45,'wait','Get the last {D11} of coffee ready.'],[45,55,'scoop','Add the last {D11} of coffee.'],[55,60,'stir','Stir for 5 sec.'],[60,95,'seal','Push out the air and lock the cap on. '+FLIP],[95,125,'press','Press for about 30 sec.']],finish:'Done. Add {A} of water: half at room temperature, then half hot.'}},
- {y:2022,n:'Jibbi Little',co:'Australia',city:'Vancouver, Canada',coffee:'Striped Red Bourbon from Finca Juan Martin, Colombia, roasted by Quietly',
+ {y:2022,n:'Jibbi Little',co:'Australia',ig:'jibbi.the.littles',sim:[[/^(?!.*pink).*colombia.*\bbourbon\b/,'Also a Bourbon from Colombia'],[/, colombia/,'Also from Colombia']],city:'Vancouver, Canada',coffee:'Striped Red Bourbon from Finca Juan Martin, Colombia, roasted by Quietly',
   story:'Practised in the hotel the night before, and looked into what Canadians like in their coffee.',brew:'A small, strong brew stirred 35 times, then topped up with hot water. The coffee was ground twice and the dust sifted out.',
   look:'A light Colombian. The rounds used a washed one, the semifinal a natural one from the same farm.',grind:'Timemore (very coarse), then Kinu M47 at 4',c:28,gw:'Medium-coarse',
   src:['https://baristamagazine.com/jibbi-little-presses-on-to-find-world-aeropress-glory','https://europeancoffeetrip.com/word-aeropress-championship-2022/'],
   r:{dose:18,water:95,temp:90,add:{k:'Top up',f:.95},prep:INV,
    steps:[[0,10,'pour','Pour {W}.',1],[10,45,'stir','Stir gently, about 35 times.'],[45,80,'wait','Leave it to steep.'],[80,90,'seal','Lock the cap on and push out the air.'],[90,100,'wait',FLIP],[100,130,'press','Press for 30 sec.']],finish:'Done. Top up with {A} of hot water.'}},
- {y:2021,n:'Tuomas Merikanto',co:'Finland',city:'Melbourne, Australia (online)',coffee:'Washed Guatemalan from Finca Nohelia, San Marcos, grown by Pablo Bamaca',
+ {y:2021,n:'Tuomas Merikanto',co:'Finland',sim:[[/washed.*guatemala/,'Also a washed Guatemalan'],[/guatemala/,'Also from Guatemala']],city:'Melbourne, Australia (online)',coffee:'Washed Guatemalan from Finca Nohelia, San Marcos, grown by Pablo Bamaca',
   story:'New to competing and about a year into coffee. Everyone competed from home: baristas in Melbourne brewed the recipes, with the final in March 2022.',brew:'One of the simplest winning recipes, with cooler water and very gentle stirring. Nothing added at the end.',
   look:'A light, washed Guatemalan.',grind:'Macap Labo 70D at 7.0',c:25,gw:'Medium',
   src:['https://dailycoffeenews.com/2022/03/14/here-are-the-winners-of-the-2021-world-aeropress-championship','https://www.beanscenemag.com.au/how-finlands-tuomas-merikanto-won-the-first-and-hopefully-last-virtual-world-aeropress-championship/'],
   r:{dose:18,water:200,temp:80,prep:['Rinse two paper filters in the cap and keep the cap within reach.',INV[1],INV[2]],
    steps:[[0,10,'pour','Pour {P25}.',.25],[10,15,'stir','Stir gently 3 times.'],[15,30,'pour','Pour up to {W}.',1],[30,50,'wait','Leave it to steep.'],[50,60,'stir','Stir gently 3 more times.'],[60,95,'seal','Push out the air and lock the cap on.'],[95,100,'wait',FLIP],[100,120,'press','Press for 20 sec.'],[120,150,'swirl','Swirl the jug to cool the coffee.']],finish:'Done. Pour from a little height and serve.'}},
  {y:2020},
- {y:2019,n:'Wendelien van Bunnik',co:'Netherlands',city:'London, England',coffee:'Pacas from El Salvador, grown by Orlando Aguilar and roasted by Ozone',
+ {y:2019,n:'Wendelien van Bunnik',co:'Netherlands',ig:'wendeliendrinkscoffee',sim:[[/el salvador/,'Also from El Salvador',1]],city:'London, England',coffee:'Pacas from El Salvador, grown by Orlando Aguilar and roasted by Ozone',
   story:'The Dutch Barista Champion that year. The coffee stayed secret until the day, with three hours to adjust the recipe.',brew:'Lots of coffee, little water and a fast, firm stir. Done in a minute, then topped up and cooled before serving.',
   look:'A light coffee from El Salvador. Pacas or Bourbon are the varieties to look for.',grind:'Mahlkönig EK43S at 7 out of 10',c:25,gw:'Medium',
   src:['https://europeancoffeetrip.com/winning-aeropress-recipe-2019/',WP+'2019-world-final'],
   r:{dose:30,water:100,temp:92,add:{k:'Top up',f:1},prep:INV,
    steps:[[0,10,'pour','Pour {W}.',1],[10,20,'stir','Stir firmly, 20 times in 10 sec.'],[20,40,'seal','Lock the cap on and push out the air. '+FLIP],[40,60,'press','Press all the coffee out.']],finish:'Done. Add {A} of water, taste, and add a little more if you like. Stir until it cools to about 60 °C.'}},
- {y:2018,n:'Carolina Ibarra Garay',co:'USA',city:'Sydney, Australia',coffee:'Kenya Mugaya AA',
+ {y:2018,n:'Carolina Ibarra Garay',co:'USA',sim:[[/kenya.*\baa\b/,'Also a Kenya AA'],[/kenya/,'Also from Kenya']],city:'Sydney, Australia',coffee:'Kenya Mugaya AA',
   story:'A barista from California. The judges praised the citrus, the sweetness and the syrupy texture.',brew:'A strong brew with a slow pour and 30 seconds of stirring, topped up with hot and room-temperature water.',
   look:'A light Kenyan with citrus or berry notes. AA is a bean size, so any good Kenyan works.',grind:'Mahlkönig EK43S at 8 out of 10',c:32,gw:'Coarse',
   src:[WP+'2018-world-final'],
   r:{dose:35,water:100,temp:85,add:{k:'Top up',f:1},prep:INV,
    steps:[[0,30,'pour','Pour {W} slowly over 30 sec.',1],[30,60,'stir','Stir well for 30 sec.'],[60,70,'seal','Lock the cap on. '+FLIP],[70,100,'press','Press for 30 sec.']],finish:'Done. Add {A} of water: a bit more than half hot, the rest at room temperature.'}},
- {y:2017,n:'Paulina Miczka',co:'England',city:'Seoul, South Korea',coffee:'Kenya Kamwangi AA, roasted by Fritz',
+ {y:2017,n:'Paulina Miczka',co:'England',ig:'panda_brews',sim:[[/kamwangi/,'Also from Kamwangi, Kenya'],[/kirinyaga/,'Same region, Kirinyaga in Kenya'],[/kenya/,'Also from Kenya']],city:'Seoul, South Korea',coffee:'Kenya Kamwangi AA, roasted by Fritz',
   story:'Knocked out early, then drawn as a wildcard, and won the whole thing.',brew:'Inspired by the 2016 winner: a very strong brew, topped up to a full cup.',
   look:'A light Kenyan with berry or blackcurrant notes.',grind:'8 out of 10 (grinder not published)',c:32,gw:'Coarse',
   src:['https://europeancoffeetrip.com/paulina-miczka-world-aeropress-champion-2017/'],
   r:{dose:35,water:150,temp:84,add:{k:'Top up',f:1.2},prep:INV,
    steps:[[0,15,'pour','Pour {W}.',1],[15,35,'stir','Keep stirring.'],[35,60,'seal','Lock the cap on and wait.'],[60,65,'wait',FLIP],[65,95,'press','Press for 30 sec.']],finish:'Done. Top up with {A} of hot water, to taste.'}},
- {y:2016,n:'Filip Kucharczyk',co:'Poland',city:'Dublin, Ireland',coffee:'Rio Negro from Huila, Colombia, roasted by Workshop',
+ {y:2016,n:'Filip Kucharczyk',co:'Poland',sim:[[/huila/,'Also from Huila, Colombia'],[/colombia/,'Also from Colombia']],city:'Dublin, Ireland',coffee:'Rio Negro from Huila, Colombia, roasted by Workshop',
   story:'Had opened a coffee shop about four years earlier, knowing little about brewing.',brew:'A lot of coffee, ground coarse, in a one-minute brew that is topped up afterwards. It inspired the 2017 winner.',
   look:'A light to medium Colombian. Huila is a good region to look for.',grind:'Coarse (no setting published)',c:33,gw:'Coarse',
   src:['https://europeancoffeetrip.com/world-aeropress-championship-2016/','https://sprudge.com/the-world-aeropress-championship-recipe-and-a-very-special-interview-113610.html'],
   r:{dose:35,water:150,temp:81,add:{k:'Top up',f:.73},prep:INV,
    steps:[[0,15,'pour','Pour {W}.',1],[15,30,'stir','Stir for 15 sec.'],[30,60,'seal','Lock the cap on and wait.'],[60,70,'swirl',FLIP+' Swirl.'],[70,100,'press','Press down.']],finish:'Done. Top up with {A} of water, to taste.'}},
- {y:2015,n:'Lukas Zahradnik',co:'Slovakia',city:'Seattle, USA',coffee:'SL28 from Costa Rica, according to a Slovak newspaper',
+ {y:2015,n:'Lukas Zahradnik',co:'Slovakia',sim:[[/\bsl-?28\b/,'Same variety, SL28'],[/costa rica/,'Also from Costa Rica']],city:'Seattle, USA',coffee:'SL28 from Costa Rica, according to a Slovak newspaper',
   story:'The first Slovak winner, one year after another Slovak came second.',brew:'A small bloom, a quick second pour and a long, slow press. No water added afterwards.',
   look:'A light coffee from Costa Rica. SL28 is a Kenyan variety, so a fruity Kenyan also comes close.',grind:'Mahlkönig EK43 at 7.3',c:21,gw:'Medium-fine',
   src:['https://spectator.sme.sk/culture-and-lifestyle/c/slovak-barista-won-world-aeropress-championship-in-seattle',WP+'2015-world-final'],
   r:{dose:20,water:230,temp:79,prep:INV,
    steps:[[0,5,'pour','Pour {P26}.',.26],[5,15,'stir','Stir or wiggle the brewer.'],[15,45,'wait','Let it bloom.'],[45,55,'pour','Pour up to {W}.',1],[55,65,'seal','Lock the cap on. '+FLIP],[65,110,'press','Press slowly for 45 sec.']],finish:'Done. Swirl and serve.'}},
- {y:2014,n:'Shuichi Sasaki',co:'Japan',city:'Rimini, Italy',coffee:'Perla Chiquita from Ecuador',
+ {y:2014,n:'Shuichi Sasaki',co:'Japan',sim:[[/ecuador/,'Also from Ecuador',1]],city:'Rimini, Italy',coffee:'Perla Chiquita from Ecuador',
   story:'A final on the beach. The judges were tied, so the host made the last call.',brew:'Upright, closer to a pour-over, with a very slow press that stops before the end.',
   look:'A light, clean coffee from Ecuador.',grind:'Mahlkönig EK43 at 9.5',c:26,gw:'Medium',
   src:['https://sprudgelive.com/2014-world-aeropress-championship/',WP+'2014-world-final'],
   r:{dose:16.5,water:250,temp:78,prep:UPR,
    steps:[[0,5,'pour','Pour {P16}.',.16],[5,25,'wait','Let it bloom.'],[25,30,'stir','Stir 5 times.'],[30,42,'pour','Pour up to {W}.',1],[42,45,'stir','Stir once.'],[45,120,'press','Press very slowly for 75 sec. Leave the last bit (about 45 g) in the brewer.']],finish:'Done. Swirl and serve.'}},
- {y:2013,n:'Jeff Verellen',co:'Belgium',city:'Melbourne, Australia',
+ {y:2013,n:'Jeff Verellen',co:'Belgium',sim:[[/washed/,'A washed coffee, which suits this recipe']],city:'Melbourne, Australia',
   story:'The second title for Verellen, after 2011. Nobody else has won twice.',brew:'A long bloom, then slightly cooler water and a slow press that leaves the last bit behind.',
   look:'We couldn’t find which coffee was used. A light, washed coffee suits this recipe.',c:21,gw:'Medium-fine',
   src:[WP+'2013-world-final'],
   r:{dose:17,water:270,temp:83,prep:UPR,
    steps:[[0,8,'pour','Pour {P18.5}.',.185],[8,40,'wait','Let it bloom. Let the kettle cool to about 79 °C.'],[40,60,'pour','Pour up to {W}.',1],[60,70,'seal','Set the plunger in.'],[70,100,'press','Press slowly for 30 sec. Leave the last 50 g in the brewer.']],finish:'Done. Swirl and serve.'}},
- {y:2012,n:'Charlene de Buysere',co:'Belgium',city:'Portland, USA',coffee:'Washed Ethiopian from Sidamo, roasted by Heart',
+ {y:2012,n:'Charlene de Buysere',co:'Belgium',sim:[[/sidam[oa]/,'Also from Sidamo, Ethiopia'],[/ethiopia/,'Also from Ethiopia']],city:'Portland, USA',coffee:'Washed Ethiopian from Sidamo, roasted by Heart',
   story:'Worked at OR Coffee Roasters in Belgium. Won against 17 others at a coffee trade show.',brew:'A plain, upright brew with a bloom. The press stops before the end.',
   look:'A light, washed Ethiopian. Sidamo is still easy to find.',grind:'Coarse (no setting published)',c:33,gw:'Coarse',
   src:[WP+'2012-world-final'],
   r:{dose:18.5,water:250,temp:85,prep:UPR,
    steps:[[0,8,'pour','Pour {P16}.',.16],[8,30,'wait','Let it bloom.'],[30,45,'pour','Pour up to {W}.',1],[45,50,'seal','Set the plunger in.'],[50,100,'press','Press slowly, but not all the way down.']],finish:'Done. Swirl and serve.'}},
- {y:2011,n:'Jeff Verellen',co:'Belgium',city:'Milan, Italy',coffee:'A Kenyan of their own choice. Every competitor had to bring one.',
+ {y:2011,n:'Jeff Verellen',co:'Belgium',sim:[[/kenya/,'A Kenyan']],city:'Milan, Italy',coffee:'A Kenyan of their own choice. Every competitor had to bring one.',
   story:'A barista at Caffenation. This was the first of two world titles.',brew:'Upright and gentle: a bloom, a minute of steeping and only half a press. The rest is thrown away.',
   look:'A light Kenyan, any one you like.',grind:'A little coarser than for filter coffee (no setting published)',c:28,gw:'Medium-coarse',
   src:[WP+'2011-world-final'],
@@ -1366,16 +1376,34 @@ function wacGrind(g,rc){const w=rc&&rc.wy&&wacOf(rc.wy);if(!w||!g)return null;co
 const wacStart=(g,rc)=>{const s=wacGrind(g,rc);return s?(s.exact?'':'about ')+s.t:''};
 function renderChamps(){
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Championships</h1><p class="by">Winners of the World AeroPress Championship</p></div></section>
-  <section class="band"><div class="wrap"><div class="list">${WAC.map(w=>w.n?`<a class="item opt" href="#champion-${w.y}"><span><span class="t">${w.y}</span><br><span class="s">${esc(w.n)}, ${esc(w.co)}${w.r?'':' · story only'}</span></span><span class="r">${CHEV}</span></a>`:`<div class="item opt off"><span><span class="t">${w.y}</span><br><span class="s">Not held because of Covid</span></span></div>`).join('')}</div>
+  <section class="band"><div class="wrap"><div class="list">${WAC.map(w=>w.n?`<a class="item opt" href="#champion-${w.y}"><span><span class="t">${w.y}</span><br><span class="s">${esc(w.n)}, ${esc(w.co)}${w.r?'':' · story only'}</span></span><span class="r">${CHEV}</span></a>`:`<div class="item opt off"><span><span class="t">${w.y}</span><br><span class="s">${w.soon||'Not held because of Covid'}</span></span></div>`).join('')}</div>
   <p class="hint" style="margin-top:14px">Sweet Spot is not connected to the championship. The recipes are written in our own words, based on what the winners published on <a href="${WP}recipes" target="_blank" rel="noopener">worldaeropresschampionship.com</a>.</p></div></section>`;
 }
+/* "Find a similar coffee" (Erwin 22 Dec): up to 5 coffees in stock, each from another roaster, roasters you already brewed first.
+   Works on whatever coffeeRows() holds, so it follows along when roasters from other countries are added. */
+function simCoffees(w){if(!w.sim)return [];
+  const mine=new Set(S.brews.map(b=>norm(b.roaster)).filter(Boolean)),best=new Map(),RO={light:0,omni:0,'':1,medium:2};
+  coffeeRows().forEach(x=>{if(!x.shop||x.out||x.decaf||x.blend||!((x.roast||'') in RO))return;const t=norm(x.name+' '+x.origin),i=w.sim.findIndex(s=>s[0].test(t));if(i<0)return;
+    if(!w.sim[i][2]&&/natural|ferment|anaerob|macerat|cascara/.test(t))return;
+    const c={...x,why:w.sim[i][1],s:(mine.has(norm(x.r))?0:10)+i+RO[x.roast||'']/10},o=best.get(x.r);if(!o||c.s<o.s)best.set(x.r,c)});
+  return [...best.values()].sort((a,b)=>a.s-b.s||a.r.localeCompare(b.r)).slice(0,5)}
+function simSheet(w){const m=document.createElement('div');m.className='modal fsh simp';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Coffees like this one');
+  m.innerHTML=`<div class="mbox"><div class="row fsh-h"><h2>Coffees like this one</h2><button type="button" class="simx" aria-label="Close">${svIcon('done')}</button></div>
+   <p class="hint">In stock at different roasters, checked ${esc(shortDate(NL))}.</p>
+   <div class="fsb list">${simCoffees(w).map(x=>`<a class="item opt" href="#coffee-${esc(ckey(x.r,x.name))}"><span><span class="t">${esc(x.name)}</span><br><span class="s">${esc(x.r)}</span><br><span class="s why">${esc(x.why)}</span></span><span class="r">${CHEV}</span></a>`).join('')}</div></div>`;
+  const done=()=>{m.remove();removeEventListener('hashchange',done);document.removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')done()};
+  addEventListener('hashchange',done);document.addEventListener('keydown',key);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.simx'))return done();const a=e.target.closest('a');if(a)track('champ_similar',{y:w.y,p:a.querySelector('.t').textContent.slice(0,60)})});
+  document.body.appendChild(m);m.querySelector('.simx').focus();track('champ_similar_open',{y:w.y})}
 function renderChamp(w){
   const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>${esc(w.n)}</h1><p class="by">World AeroPress Champion ${w.y}</p></div></section>
-  <section class="band"><div class="wrap"><dl class="wacl">${row('From',w.co)}${row('Held in',w.city)}${row('Coffee',w.coffee||'Not published')}</dl>
+  <section class="band"><div class="wrap"><dl class="wacl">${row('From',w.co)}${row('Held in',w.city)}${row('Coffee',w.coffee||'Not published')}${w.ig?`<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/${w.ig}/" target="_blank" rel="noopener" id="wacig">@${esc(w.ig)}</a></dd></div>`:''}</dl>
+   ${simCoffees(w).length?'<button type="button" class="btn ghost" id="wacsim" style="margin-top:14px">Find a similar coffee</button>':''}
    <h2 class="wach">The winner</h2><p>${esc(w.story)}</p><h2 class="wach">The brew</h2><p>${esc(w.brew)}</p>
    ${w.r?`<div style="margin-top:20px"><a class="btn" id="wacgo" href="#recipe-wac${w.y}">Brew something similar ›</a></div>`:''}
    <p class="hint" style="margin-top:18px">Sources: ${[...(w.r?[WP+'recipes']:[]),...w.src].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${u===WP+'recipes'?'official recipes':esc(new URL(u).hostname.replace(/^www\./,''))}</a>`).join(', ')}</p></div></section>`;
+  $('#wacsim')&&($('#wacsim').onclick=()=>simSheet(w));$('#wacig')&&$('#wacig').addEventListener('click',()=>track('champ_ig',{y:w.y}));
 }
 const ORDER=['v60','v60iced','aeropress','apiced','apconc','apcold','moccamaster','frenchpress','fpcold','chemex','kalita','moka','phin','phinshot','phinsua','phinegg','phincoco','phinsalt','espresso','ristretto','lungo'];
 const DEVICES=['espresso','v60','aeropress','moccamaster','frenchpress','phin','chemex','kalita','moka'];/* order set by Erwin 21 Dec */
@@ -1563,7 +1591,7 @@ function combo(input,items,onPick,addWord){
   x.onclick=()=>{input.value='';sx();input.dispatchEvent(new Event('input'));input.dispatchEvent(new Event('change'));onPick('',false,null);input.focus()};
   input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('autocomplete','off');
   let act=-1,list=[];
-  function open(){const q=norm(input.value.trim()),all=items();list=(q?all.filter(i=>norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
+  function open(){const q=norm(input.value.trim()),all=items(q);list=(q?all.filter(i=>i.hit||norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
     const exact=all.some(i=>norm(i.v)===q);
     box.innerHTML=list.map((i,k)=>(i.g&&i.g!==(list[k-1]||{}).g?`<p class="cgh">${esc(i.g)}</p>`:'')+`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}${i.g?' cgi':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(!list.length&&!q?`<p class="none">Nothing listed yet. Type a name to add it.</p>`:'');
     box.hidden=false;box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
@@ -1930,12 +1958,13 @@ function route(){
   if(location.hash!=='#brew-'+JUST)JUST='';
   stopTimer(true);flow=null;trailPush();document.body.classList.remove('wel');
   const h=(location.hash||'#home').slice(1);
-  const sec=menuSec(h)||(/^(profile|account|stats|privacy)$/.test(h)?'p':'');
+  const sec=menuSec(h)||(/^(profile|account|stats|privacy|release-notes)$/.test(h)?'p':'');
   document.body.classList.toggle('is-home',!sec);
   
   if(h!=='home'&&h!=='welcome'&&welcomeOpen()){document.getElementById('welp').remove();document.body.classList.remove('welon')}
   if(h==='account'){view='account';return renderAccount()}
   if(h==='privacy'){view='privacy';return renderPrivacy()}
+  if(h==='release-notes'){view='notes';return renderNotes()}
   if(h==='stats'){view='stats';return renderStats()}
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';track('recipe_view',{rk:h.slice(7)});return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
   if(h.startsWith('dial-')){const b=S.brews.find(x=>x.id===h.slice(5));view='dial';if(b)return renderDial(b);return renderMy()}
@@ -1954,7 +1983,7 @@ function route(){
   if(h==='log'){view='log';return renderLog(null)}
   if(h.startsWith('brew-')){const b=S.brews.find(x=>x.id===h.slice(5));view='brew';if(b)return b.method==='matcha'?renderMatchaBrew(b):renderBrew(b);return renderMy()}
   if(h.startsWith('edit-')){const b=S.brews.find(x=>x.id===h.slice(5));view='edit';if(b)return b.method==='matcha'?renderMatchaBrew(b):renderLog(b);return renderMy()}
-  view='home';renderHome();setTimeout(()=>{showWelcome(h==='welcome');loginNudge()},0);
+  view='home';renderHome();setTimeout(()=>{showWelcome(h==='welcome');whatsNew()||loginNudge()},0);
 }
 addEventListener('hashchange',()=>{SCROLLTO=0;route();app.scrollTop=SCROLLTO;SCROLLTO=0});
 let pendingDraft=null,againCtx=null,baseRet=null,baseBack=null;
@@ -1995,26 +2024,76 @@ function machHTML(){if(!myMethods().includes('espresso'))return '';const n=myMac
   return `<div class="mach" id="mach"><h3>Your espresso machine</h3><span class="cw"><input id="mchi" value="${esc(n?(it?it.v:n):'')}" placeholder="Search your machine" aria-label="Your espresso machine"></span>${it&&it.gr?`<p class="hint">Its built-in grinder is in your grinders.</p>`:''}</div>`}
 function machWire(redraw){const r=pRoot(),i=r.querySelector('#mchi');if(!i)return;
   combo(i,machList,async(v,isNew,item)=>{const name=String(v||'').replace(MSUF,'').trim();
-    S.prof.grinders=S.prof.grinders.filter(x=>!isBuilt(x));S.prof.mach=name;
-    if(!name){S.prof.machine='';saveProf();redraw();return}
-    if(item&&item.gr){const gn=machGrinder(name);if(!grinderBy(gn))await addGear('grinder',gn,{scale:{t:'free'},step:1,built:1,how:'Type the grind setting your machine shows.'});S.prof.grinders=[...S.prof.grinders,gn]}
-    if(isNew){await addGear('machine',name,{});suggest('grinder',name,{machine:1});toast('Thanks! We will look up your machine.')}
-    S.prof.machine=item&&item.gr?'yes':'no';saveProf();track('machine_pick',{g:name.slice(0,60),n:isNew?1:0});redraw()},'machine')}
+    if(isNew&&name){await smartAdd(name,'machine',redraw);return}
+    await setMachine(name,item||machList().find(x=>norm(x.m)===norm(name)));redraw()},'machine')}
 function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c=compact&&mg.length;return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}${c?'<button type="button" class="add" id="pgadd">+ Add</button>':''}</div>
   <span class="cw gpick"${c?' hidden':''}><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
 function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)return;const v=inp.value.trim();if(!v)return;
+  const sm=gearMatch(v,'grinder');if(sm&&sm.sure&&sm.kind!=='extra'){inp.value='';if(sm.kind==='grinder')addGrinder(sm.id);else{addMethod(sm.kind==='method'?sm.id:'espresso');if(sm.kind==='machine')setMachine(sm.id,sm.item)}return}
   const all=allGrinders(),ex=all.find(g=>norm(g.name)===norm(v)),hits=all.filter(g=>norm(g.name).includes(norm(v))),name=ex?ex.name:hits.length===1?hits[0].name:v;
   if(!S.prof.grinders.some(x=>norm(x)===norm(name)))S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
 function grinderPickWire(redraw){
-  {const ga=pRoot().querySelector('#pgadd');if(ga)ga.onclick=()=>{ga.remove();const w=pRoot().querySelector('.gpick');w.hidden=false;w.querySelector('input').focus()}}
+  {const ga=pRoot().querySelector('#pgadd');if(ga)ga.onclick=()=>{ga.remove();const w=pRoot().querySelector('#pgs').closest('.gpick');w.hidden=false;w.querySelector('input').focus()}}
   pRoot().querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
   const inp=pRoot().querySelector('#pgs');combo(inp,()=>allGrinders().filter(g=>!g.built&&!myGrinders().some(x=>norm(x)===norm(g.name))).map(g=>({v:g.name,sub:g.custom?'Added by you':''})),(v,isNew)=>{v=String(v||'').trim();if(!v)return;
-    if(!S.prof.grinders.some(x=>norm(x)===norm(v)))S.prof.grinders=[...S.prof.grinders,v];saveProf();
-    if(isNew){addGear('grinder',v);suggest('grinder',v);toast('Grinder added. We will look up its settings.')}
-    redraw();setTimeout(()=>{},0)},'grinder')}
-function addMethodUI(redraw){const b=pRoot().querySelector('#pmadd');if(!b)return;b.onclick=()=>{const w=document.createElement('span');w.className='madd';w.innerHTML='<input id="pmi" placeholder="What do you brew with?" aria-label="Other brew method"><button type="button" class="btn sm" id="pmok">Add</button>';b.replaceWith(w);const i=w.querySelector('#pmi');i.focus();
-  const go=async()=>{const v=i.value.trim();if(!v)return;const uk=unlockMethod(v);if(uk){toast(METHODS[uk].name+' added to your methods.');redraw();return}S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!');redraw()};
-  w.querySelector('#pmok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
+    if(isNew){smartAdd(v,'grinder',redraw);return}addGrinder(v);redraw()},'grinder')}
+/* ---------- smart equipment search (Erwin 22 Dec): one matcher for methods, espresso machines and grinders, so a typo or the wrong field still ends up right ---------- */
+const MALIAS={aeropress:['aeropress'],v60:['v60','hario v60','pour over'],moccamaster:['moccamaster','technivorm'],frenchpress:['french press','cafetiere','coffee press','press pot'],chemex:['chemex'],kalita:['kalita wave','kalita'],moka:['moka pot','mokka pot','bialetti','stovetop','percolator'],phin:['vietnamese phin','phin'],espresso:['espresso machine','espressomachine','espresso'],coldbrew:['cold brew']};
+const GFILL=new Set('coffee koffie machine maker grinder grinders filter pot the my a an with brewer dripper hand manual electric for and'.split(' '));
+const gtok=s=>norm(String(s||'').replace(/[’'`]/g,'')).split(/[^a-z0-9]+/).filter(Boolean);
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+/* 0 = the same, up to 0.4 = close, 9 = no match. within: "AeroPress Go" also counts as AeroPress (methods only) */
+function gscore(q,c,within){const qt=gtok(q),ct=gtok(c),qs=qt.join(''),cs=ct.join('');if(!qs||!cs)return 9;if(qs===cs)return 0;
+  const qk=qt.filter(t=>!GFILL.has(t)),ck=ct.filter(t=>!GFILL.has(t)),d=lev(qs,cs),n=Math.min(qs.length,cs.length);let s=9;
+  if(!qk.length)return 9;
+  if(d<=(n<4?0:n<6?1:n<9?2:3))s=d===1?0.05:n>7&&d===2?0.12:0.32;
+  const same=(a,b)=>a===b||Math.min(a.length,b.length)>4&&!/\d/.test(a+b)&&lev(a,b)<2,inn=(a,b)=>a.length&&a.every(t=>b.some(u=>same(t,u)));
+  if(inn(qk,ck))s=Math.min(s,0.12+0.05*(ck.length-qk.length));
+  if(within&&inn(ck,qk))s=Math.min(s,0.1+0.03*(qk.length-ck.length));
+  if(qs.length>3&&cs.startsWith(qs))s=Math.min(s,0.35);return s}
+/* what a typed name most likely is: {kind, k or name, label, sure} or null. from = the field it was typed in, which wins a tie */
+function gearFind(text,from){if(!norm(text)||/nespresso|senseo|dolce ?gusto|tassimo|^\s*brew\s*$/i.test(text))return [];
+  const C=[],add=(kind,id,label,names,within,x)=>{const s=Math.min(...names.filter(Boolean).map(n=>gscore(text,n,within)))+(kind===from||kind==='extra'&&from==='method'?0:0.01);if(s<9)C.push({kind,id,label,s,...x})};
+  Object.entries(MALIAS).forEach(([k,a])=>add('method',k,METHODS[k].name,[METHODS[k].name,...a],true));
+  (S.prof.extra||[]).forEach(x=>add('extra',x,x,[x]));
+  machList().forEach(i=>{const al=(i.sub==='Added by you'?'':i.sub).replace(/\(.*?\)/,'').split(' / ');add('machine',i.m,i.m,[i.m,...al,...(/ \/ /.test(i.m)?i.m.split(' / ').slice(0,1):[])],false,{item:i})});
+  allGrinders().filter(g=>!g.built).forEach(g=>add('grinder',g.name,g.name,[g.name]));
+  return C.sort((a,b)=>a.s-b.s)}
+function gearMatch(text,from){const [a,b]=gearFind(text,from);return a?{...a,sure:a.s<0.03||a.s<0.27&&(!b||b.s-a.s>0.02)}:null}
+async function setMachine(name,item,isNew){
+  S.prof.grinders=S.prof.grinders.filter(x=>!isBuilt(x));S.prof.mach=name;
+  if(!name){S.prof.machine='';saveProf();return}
+  if(item&&item.gr){const gn=machGrinder(name);if(!grinderBy(gn))await addGear('grinder',gn,{scale:{t:'free'},step:1,built:1,how:'Type the grind setting your machine shows.'});S.prof.grinders=[...S.prof.grinders,gn]}
+  if(isNew){await addGear('machine',name,{});suggest('grinder',name,{machine:1})}
+  S.prof.machine=item&&item.gr?'yes':'no';saveProf();track('machine_pick',{g:name.slice(0,60),n:isNew?1:0})}
+const addMethod=k=>{mRemoved(k,false);if(!S.prof.methods.includes(k))S.prof.methods=[...S.prof.methods,k];saveProf()};
+const addGrinder=n=>{if(!S.prof.grinders.some(x=>norm(x)===norm(n)))S.prof.grinders=[...S.prof.grinders,n];saveProf()};
+/* put what was typed in the right place and say where it went. Returns what it became */
+async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)return null;
+  let m=gearMatch(text,from);if(m&&!m.sure&&!await askConfirm('Did you mean '+m.label+'?','You typed “'+text+'”.','Yes','No, add as typed'))m=null;
+  const old=JSON.parse(JSON.stringify(S.prof)),undo=()=>{S.prof=old;saveProf();redraw&&redraw()},moved=m&&m.kind!==from&&m.kind!=='extra';
+  const say=t=>moved&&redraw?toast(t,'Undo',undo):toast(t);
+  if(m)track('gear_match',{from,to:m.kind,g:m.label.slice(0,40)});
+  if(!m){if(from==='method'){S.prof.extra=[...new Set([...(S.prof.extra||[]),text])];saveProf();suggest('method',text);say(text+' added. We will look at adding it for everyone.')}
+    else if(from==='machine'){await setMachine(text,null,true);say('Thanks! We will look up your machine.')}
+    else{addGrinder(text);addGear('grinder',text);suggest('grinder',text);say('Grinder added. We will look up its settings.')}
+    m={kind:from,id:text,label:text,isNew:true}}
+  else if(m.kind==='extra')say(m.label+' is already in your methods.');
+  else if(m.kind==='method'){const had=S.prof.methods.includes(m.id);if(!had&&HIDDEN_M.includes(m.id))suggest('method',text,{unlocked:m.id});addMethod(m.id);say(had?m.label+' is already in your methods.':m.label+' added to your methods.')}
+  else if(m.kind==='machine'){addMethod('espresso');await setMachine(m.id,m.item);say(m.id+' is set as your espresso machine.')}
+  else{addGrinder(m.id);say(m.id+' added to your grinders.')}
+  redraw&&redraw();return m}
+/* the list under the methods field: methods you don't have yet; while typing also close matches, machines and grinders */
+const methodItems=q=>{const mm=myMethods(),L=LOGM().filter(([k])=>k!=='other'&&!mm.includes(k)).map(([k,m])=>({v:m.name,id:k,kind:'method'}));if(!q)return L;
+  const hits=gearFind(q,'method').filter(c=>c.kind!=='extra'),of=(k,g,n)=>hits.filter(c=>c.kind===k).slice(0,n).map(c=>({v:c.label,id:c.id,kind:k,item:c.item,hit:1,...(k==='method'&&mm.includes(c.id)?{sub:'Already in your methods'}:{}),...(g?{g}:{})}));
+  const a=of('method','',4);return [...a,...L.filter(i=>!a.some(x=>x.id===i.id)),...of('machine','Espresso machines',4),...of('grinder','Grinders',4)]};
+let pmOpen=false;/* the search stays open after an add, so you can keep adding (Erwin 22 Dec) */
+function methodFieldHTML(open){return `<button type="button" class="add" id="pmadd"${open?' hidden':''}>+ Add</button></div><span class="cw gpick pmw"${open?'':' hidden'}><input id="pmi" placeholder="Search or type a method…" aria-label="Search brew methods"></span>`}
+function methodFieldWire(redraw){const r=pRoot(),i=r.querySelector('#pmi'),b=r.querySelector('#pmadd');if(!i)return;
+  b.onclick=()=>{pmOpen=true;b.hidden=true;r.querySelector('.pmw').hidden=false;i.focus()};
+  combo(i,methodItems,async(v,isNew,item)=>{v=String(v||'').trim();if(!v)return;pmOpen=true;
+    if(item&&item.kind==='method'){if(HIDDEN_M.includes(item.id))suggest('method',item.v,{unlocked:item.id});addMethod(item.id);redraw();return}
+    await smartAdd(v,'method',redraw)},'method')}
 /* welcome = one personal pop-up over home (Erwin, 20 Dec, after user research): methods + grinder, then Save or Brew now */
 const BEAN='<svg viewBox="0 0 44 56" aria-hidden="true"><g transform="rotate(28 22 28)"><path d="M22 2 C34 2 42 14 42 28 C42 42 34 54 22 54 C10 54 2 42 2 28 C2 14 10 2 22 2Z" fill="#cf5a12"/><path d="M18.50 4.69L18.15 5.10L17.80 5.52L17.46 5.94L17.14 6.37L16.84 6.81L16.55 7.24L16.27 7.68L16.00 8.13L15.75 8.58L15.52 9.03L15.29 9.49L15.09 9.95L14.89 10.42L14.72 10.89L14.56 11.36L14.41 11.84L14.28 12.32L14.16 12.80L14.07 13.28L13.98 13.77L13.92 14.26L13.87 14.76L13.83 15.25L13.81 15.75L13.81 16.24L13.83 16.74L13.86 17.24L13.92 17.74L13.98 18.24L14.07 18.74L14.17 19.24L14.29 19.74L14.42 20.24L14.57 20.73L14.74 21.23L14.93 21.72L15.13 22.21L15.34 22.70L15.58 23.18L15.83 23.66L16.09 24.14L16.38 24.62L16.67 25.09L16.99 25.56L17.32 26.03L17.66 26.49L18.02 26.94L18.39 27.40L18.78 27.85L19.19 28.29L19.61 28.73L20.04 29.17L20.48 29.59L20.88 29.97L21.25 30.34L21.61 30.71L21.96 31.09L22.29 31.46L22.61 31.83L22.92 32.20L23.21 32.57L23.49 32.94L23.76 33.31L24.01 33.68L24.25 34.05L24.48 34.42L24.70 34.79L24.91 35.16L25.10 35.53L25.28 35.90L25.45 36.27L25.61 36.64L25.75 37.01L25.89 37.38L26.01 37.76L26.12 38.13L26.22 38.50L26.31 38.87L26.39 39.24L26.45 39.62L26.51 39.99L26.55 40.37L26.58 40.75L26.60 41.13L26.61 41.51L26.60 41.90L26.59 42.28L26.56 42.67L26.52 43.06L26.47 43.45L26.40 43.85L26.32 44.24L26.23 44.64L26.12 45.04L26.00 45.44L25.87 45.85L25.72 46.25L25.56 46.66L25.39 47.07L25.20 47.48L25.00 47.89L24.78 48.31L24.55 48.72L24.30 49.13L24.04 49.55L23.75 49.97L25.50 51.31L25.85 50.90L26.20 50.48L26.54 50.06L26.86 49.63L27.16 49.19L27.45 48.76L27.73 48.32L28.00 47.87L28.25 47.42L28.48 46.97L28.71 46.51L28.91 46.05L29.11 45.58L29.28 45.11L29.44 44.64L29.59 44.16L29.72 43.68L29.84 43.20L29.93 42.72L30.02 42.23L30.08 41.74L30.13 41.24L30.17 40.75L30.19 40.25L30.19 39.76L30.17 39.26L30.14 38.76L30.08 38.26L30.02 37.76L29.93 37.26L29.83 36.76L29.71 36.26L29.58 35.76L29.43 35.27L29.26 34.77L29.07 34.28L28.87 33.79L28.66 33.30L28.42 32.82L28.17 32.34L27.91 31.86L27.62 31.38L27.33 30.91L27.01 30.44L26.68 29.97L26.34 29.51L25.98 29.06L25.61 28.60L25.22 28.15L24.81 27.71L24.39 27.27L23.96 26.83L23.52 26.41L23.12 26.03L22.75 25.66L22.39 25.29L22.04 24.91L21.71 24.54L21.39 24.17L21.08 23.80L20.79 23.43L20.51 23.06L20.24 22.69L19.99 22.32L19.75 21.95L19.52 21.58L19.30 21.21L19.09 20.84L18.90 20.47L18.72 20.10L18.55 19.73L18.39 19.36L18.25 18.99L18.11 18.62L17.99 18.24L17.88 17.87L17.78 17.50L17.69 17.13L17.61 16.76L17.55 16.38L17.49 16.01L17.45 15.63L17.42 15.25L17.40 14.87L17.39 14.49L17.40 14.10L17.41 13.72L17.44 13.33L17.48 12.94L17.53 12.55L17.60 12.15L17.68 11.76L17.77 11.36L17.88 10.96L18.00 10.56L18.13 10.15L18.28 9.75L18.44 9.34L18.61 8.93L18.80 8.52L19.00 8.11L19.22 7.69L19.45 7.28L19.70 6.87L19.96 6.45L20.25 6.03ZM18.27 5.36a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0ZM23.53 50.64a1.10 1.10 0 1 0 2.20 0a1.10 1.10 0 1 0 -2.20 0Z" fill="#1f4d3a"/></g></svg>';
 let wMore=false;
@@ -2030,15 +2109,16 @@ function showWelcome(force){
     o.innerHTML=`<div class="mbox setup"><button type="button" class="wx" id="wskip" aria-label="Skip for now">×</button>
      <div class="ib">${BEAN}<span>Welcome to Sweet Spot</span></div>
      <h2 id="welh">Let’s find <i>your</i> sweet spot</h2>
+     <p class="tagl">Better cups, one brew at a time</p>
      <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
-     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
+     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
      ${machHTML()}
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
      <div class="wbt"><button type="button" class="btn" id="wsave">Save to my profile</button></div>
      <p class="in">You can change this any time in your profile.</p></div>`;
     o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
-    addMethodUI(draw);grinderPickWire(draw);machWire(draw);
-    {const pa=o.querySelector('#pmadd');if(pa&&!wMore&&o.querySelector('#pm [hidden]')){const orig=pa.onclick;pa.onclick=()=>{wMore=true;o.querySelectorAll('#pm [hidden]').forEach(x=>x.hidden=false);orig()}}}
+    methodFieldWire(draw);grinderPickWire(draw);machWire(draw);
+    {const pa=o.querySelector('#pmadd');if(pa&&!wMore&&o.querySelector('#pm [data-m][hidden]')){const orig=pa.onclick;pa.onclick=()=>{wMore=true;o.querySelectorAll('#pm [data-m][hidden]').forEach(x=>x.hidden=false);orig()}}}
     const fin=how=>{if(how!=='skip')grinderCommitTyped();S.prof.done=1;saveProf();close();
       track('setup_done',{skip:how==='skip',how,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});
       if(how==='brew'){const st=startHref();location.hash=st?st.h.slice(1):'suggestions'}
@@ -2141,8 +2221,37 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.13.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
+const APPV='0.14.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
+/* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
+   With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
+const RELNOTES=[
+ {v:'0.14.0',d:'22 Dec 2026',big:['Matcha: make 1, 1.5 or 2 cups, see all steps at once, and get the recipe your brand suggests','Log a brew: start new, or repeat one of your last 3 brews with one tap','AeroPress champions: find similar coffees you can buy now','My equipment: just type, we fix spelling and put it in the right place'],
+  list:['Saved brews: edit, delete and close are icons at the top, and Brew again is up there too','Log a brew: tips sit next to the wheel they belong to','Home: a short line under each title','Championships: 2027 is on the list, with the Instagram of some winners','Fixed: swiping back on an iPhone could go back two pages','New: this page with release notes']},
+ {v:'0.13.0',d:'22 Dec 2026',big:['Matcha: three recipes with a whisk timer','AeroPress champions: the winners since 2008 and how to brew something similar'],list:['Log a brew: tabs Setup, Brew and Result','Search your espresso machine in My equipment','Find coffee scrolls faster']},
+ {v:'0.12.0',d:'21 Dec 2026',big:['Log a brew now works like a recipe, with scroll wheels'],list:['Find coffee is tidier']},
+ {v:'0.11.0',d:'21 Dec 2026',list:['New order on the home screen','Clearer recipe names','Recipes in three steps: Setup, Brew, Result']},
+ {v:'0.10.0',d:'21 Dec 2026',big:['Find coffee: search hundreds of coffees from Dutch roasters','A page for every roaster, with cafés and opening hours'],list:['A menu at the top right for every page']},
+ {v:'0.9.20 to 0.9.23',d:'21 Dec 2026',list:['Espresso machines with a built-in grinder','The water wheel no longer changes your coffee amount','Better starting amounts for AeroPress']},
+ {v:'0.9.2 to 0.9.19',d:'21 Dec 2026',list:['Brew with guidance: all steps in one list with a timer','Pick your coffee first, and the roast follows','Use the amounts of your last brew with one tap','Add brew methods that are not in our list']},
+ {v:'0.9.1',d:'20 Dec 2026',list:['A shorter welcome','A reminder to back up your brews with a free account']},
+ {v:'0.9.0',d:'20 Dec 2026',list:['First beta version','Recipes for espresso, V60, AeroPress, Moccamaster, French press and phin','Beginner’s guides','Dial in espresso shot by shot','New drawings for every method']}];
+function renderNotes(){track('notes_open',{});
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Release notes</h1><p class="by">What changed in Sweet Spot, newest first</p></div></section>
+  <section class="band"><div class="wrap rnp">${RELNOTES.map(r=>`<h2>${esc(r.v)} <small>${esc(r.d)}</small></h2><ul>${[...(r.big||[]),...(r.list||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div></section>`}
+const vcmp=(a,b)=>{const x=String(a).split('.'),y=String(b).split('.');for(let i=0;i<3;i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0};
+/* pop-up for people who come back after an update: the biggest changes since their last visit, 4 at most. True when it shows */
+function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),set=()=>{try{localStorage.setItem(K,APPV)}catch(e){}};let seen='';try{seen=localStorage.getItem(K)||''}catch(e){return false}
+  if(!force){if(navigator.webdriver||document.querySelector('.beta')||view!=='home')return false;
+    if(needsSetup()||!seen&&visitCount()<2&&!S.brews.length){set();return false}/* new here: nothing to catch up on */
+    if(seen===APPV||welcomeOpen()||document.querySelector('.modal'))return false}
+  const from=force?'0.13.0':seen||'0.13.0',L=RELNOTES.filter(r=>r.big&&vcmp(r.v,from)>0).flatMap(r=>r.big).slice(0,4);
+  if(!L.length){set();return false}
+  const m=document.createElement('div');m.className='modal';m.id='news';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','newsh');
+  m.innerHTML=`<div class="mbox news"><p id="newsh">New since your last visit</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="btn" id="newsok">Got it</button><button type="button" class="btn alt" id="newsall">See full list of changes</button></div>`;
+  const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
+  document.body.appendChild(m);m.querySelector('#newsok').focus();track('news_seen',{n:L.length});return true}
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 21 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Sweet Spot is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Profile › My account).</p>
@@ -2194,13 +2303,12 @@ function againCard(b,v,o={}){const mm=METHODS[b.method],mn=mm?mm.name:b.method,h
   const ttl=b.coffee||(b.roaster?b.roaster+' '+mn:mn),imp=v.ch&&Object.values(v.ch).some(Boolean);
   const bits=[ttl.includes(mn)?'':esc(mn),hl('dose',r1(v.dose)+' g'),hl('water',Math.round(v.water)+(b.method==='espresso'?' g out':' '+WU(b.method))),v.grind?hl('grind','grind '+esc(v.grind)+(o.grinder&&b.grinder?' on '+esc(b.grinder):'')):'',v.temp!=null&&v.temp!==''&&!o.noTemp?hl('temp',esc(v.temp)+' °C'):''].filter(Boolean);
   return `<button type="button" class="again${o.sm?' sm':''}${o.used?' used':''}" id="${o.id}"${o.used?' disabled':''}><span class="al">${esc(o.label||'Brew again')}${imp?' <i>· improved</i>':''}${o.used?' <i>· in use</i>':''}</span><span class="an">${esc(ttl)}</span>${b.coffee&&b.roaster?`<span class="am">${esc(b.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span>${o.used?'':o.btn?`<span class="ab">${esc(o.btn)}</span>`:CHEV}</button>`}
-function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers: Add a brew, Recipe suggestions, My brews */
-  const nr=Object.keys(RECIPES).filter(k=>shownDevices().includes(RECIPES[k].method)).length+Object.keys(MATCHA).length;
-  const hb=(cls,href,id,meta,l1,l2)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1}<br>${l2}</span>${CHEV.replace(' class="chev"','')}</span></a>`;
+function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 Dec: one line under each title says what it is */
+  const hb=(cls,href,id,l1,l2,sub)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1}<br>${l2}<small>${sub}</small></span>${CHEV.replace(' class="chev"','')}</span></a>`;
   app.innerHTML=`<section class="home h3">
-   ${hb('','#log','hb-log',S.brews.length?'Brew again or set up a new one':'Log a coffee you made','Log a','brew')}
-   ${hb(' g','#suggestions','hb-rec',`${nr} recipes · ${shownDevices().length} methods`,'Recipe','suggestions')}
-   ${hb('','#my-brews','hb-my',S.brews.length?S.brews.length+(S.brews.length===1?' brew':' brews'):'No brews yet','My','Brews')}</section>`;
+   ${hb('','#log','hb-log','Log a','brew','Note down what you have just brewed')}
+   ${hb(' g','#suggestions','hb-rec','Recipe','suggestions','Guides on how to brew')}
+   ${hb('','#my-brews','hb-my','My','Brews','All your saved brews')}</section>`;
 }
 function renderSuggestions(){
   const devs=shownDevices();
@@ -2350,13 +2458,13 @@ function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.crea
   const done=v=>{m.remove();document.removeEventListener('keydown',key);res(v)};const key=e=>{if(e.key==='Escape')done(false)};
   m.addEventListener('click',e=>{if(e.target===m)return done(false);const b=e.target.closest('button[data-a]');if(b)done(b.dataset.a==='1')});
   document.addEventListener('keydown',key);document.body.appendChild(m);m.querySelector('[data-a="0"]').focus()})}
-function renderProfile(){
+function renderProfile(){pmOpen=false;
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
     app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My equipment</h1></div></section>
     <section class="band"><div class="wrap f welcome" id="pwrap" style="display:grid;gap:10px">
      <div><h3>My methods</h3>
-      <div class="seg" id="pm">${Object.entries(METHODS).filter(([k])=>shownDevices().includes(k)||mm.includes(k)).map(([k,m])=>`<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}">${esc(m.name)}</button>`).join('')}${(S.prof.extra||[]).map(x=>`<button type="button" class="on" data-x="${esc(x)}" aria-label="Remove ${esc(x)}">✓ ${esc(x)} <i aria-hidden="true">×</i></button>`).join('')}<button type="button" id="pmadd" class="add">+ Add</button></div></div>
+      <div class="seg" id="pm">${mm.map(k=>`<button type="button" class="on" data-m="${k}" aria-label="Remove ${esc(METHODS[k].name)}">✓ ${esc(METHODS[k].name)} <i aria-hidden="true">×</i></button>`).join('')}${(S.prof.extra||[]).map(x=>`<button type="button" class="on" data-x="${esc(x)}" aria-label="Remove ${esc(x)}">✓ ${esc(x)} <i aria-hidden="true">×</i></button>`).join('')}${methodFieldHTML(pmOpen||!mm.length&&!(S.prof.extra||[]).length)}</div>
      ${machHTML()}
      <div><h3>My grinders</h3>${grinderPickHTML(true)}</div>
      <a class="acct${SB_ON&&!SESS?' out':''}" href="#account"><span><b>My account</b><span class="hint">${SB_ON?(SESS?'Signed in as '+esc(SESS.email)+(lastSync?' · synced '+ago(lastSync):''):'Not signed in. '+(S.brews.length?(S.brews.length===1?'Your brew is':'Your '+S.brews.length+' brews are')+' only on this phone.':'Sign in to back up your brews.')):'Saved to your Claude account'}</span></span>${SB_ON&&!SESS?'<span class="asin">Sign in</span>':''}<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>
@@ -2364,8 +2472,8 @@ function renderProfile(){
      <p class="hint" id="appv" style="margin-top:18px;text-align:center">Sweet Spot beta ${APPV} · ${APPD}</p>
     </div></section>`;
     app.querySelectorAll('#pm [data-x]').forEach(b=>b.onclick=()=>{S.prof.extra=(S.prof.extra||[]).filter(x=>x!==b.dataset.x);saveProf();draw()});
-    addMethodUI(draw);
-    app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
+    methodFieldWire(draw);
+    app.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m;S.prof.methods=S.prof.methods.filter(x=>x!==k);mRemoved(k,true);saveProf();draw()});
     grinderPickWire(draw);machWire(draw);
     
     app.querySelectorAll('#logos button').forEach(b=>b.onclick=()=>{setLogo(b.dataset.l);app.querySelectorAll('#logos button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});const t=app.querySelector('#lvt');if(t)t.textContent='Thanks for your vote!'});
@@ -2886,6 +2994,21 @@ const MATTYPES=[
  {b:'The Matcha Man',n:'Top Grade',s:'From Uji'},
  {b:'The Matcha Man',n:'Supreme',s:'From Uji'},
  {b:'Yumesai',n:'Yumesai Matcha',s:'Lightly sweet and nutty',tag:'sweet',u:'https://www.yumesai.nl/collections/shop',from:'2027-01-02'}];
+/* what the brands themselves suggest for a plain matcha, per cup, read from their own sites 22 Dec 2026 (Erwin: shown under our recipe, only when the brand has one).
+   g, w, t, wh = what "Use" fills in (wh = seconds per whisk half); d = their own words in short, tl = their temperature. n = only this product. */
+const MATREC=[
+ {b:'Hug the Tea',n:/Ceremonial A/,g:1,w:50,t:80,tl:'75–80',wh:10,d:'1 g · 50 ml · 75–80 °C · whisk 20 s',u:'https://hugthetea.com/products/matcha-thee-kopen'},
+ {b:'KYŌ-KLUB',g:1.5,w:65,t:75,tl:'70–80',d:'1 to 2 g · 60–70 ml · 70–80 °C',u:'https://kyoklub.com/shop/matcha-ceremonial'},
+ {b:'Mr. Matcha',g:1.2,w:80,t:80,tl:'80',d:'1.2 g · 80 ml · 80 °C',u:'https://mrmatcha.nl/products/ceremoniele-matcha-a-grade-30gr-cannister'},
+ {b:'Hey Matcha',n:/Uji/,g:1.5,w:85,t:80,d:'1 to 2 g · 70–100 ml · not boiling',u:'https://heymatcha.nl/products/hey-matcha-poeder-premium'},
+ {b:'Roppongi',g:2,w:80,t:80,tl:'80',d:'1 to 2 teaspoons · 80 ml · 80 °C',u:'https://roppongi.nl/products/matcha-biologisch-top-grade-ceremonial-okumidori'},
+ {b:'Yumesai',g:2,w:80,t:80,tl:'80',d:'2 g · 80 ml · 80 °C',u:'https://www.yumesai.be/blogs/recepten/usucha-matcha-thee'},
+ {b:'Abla',g:2,w:60,t:75,tl:'70–80',d:'2 g · 60 ml · 70–80 °C',u:'https://ablamatcha.com/'},
+ {b:'Mori Matcha',g:2,w:60,t:75,tl:'70–80',wh:10,d:'70–80 °C · whisk 15 to 20 s',u:'https://morimatcha.eu/blogs/news/the-secrets-for-a-perfect-matcha'},
+ {b:'Simon Lévelt',g:2,w:60,t:70,d:'1 to 4 teaspoons · 60 ml · 70 °C',u:'https://www.simonlevelt.nl/nl/matcha-miyazaki-okumidori/19379-M.html'}];
+const matRec=mat=>{const x=MATTYPES.find(y=>norm(matName(y))===norm(mat));return x?MATREC.find(r=>r.b===x.b&&(!r.n||r.n.test(x.n))):null};
+/* 80 °C is shown as 75–80 (Erwin 22 Dec): that is the range the tea houses give */
+const matT=v=>v.tl||(+v.t>=80?'75–80':v.t);
 const matName=x=>x.n.startsWith(x.b)?x.n:x.b+' '+x.n;
 const matBrews=()=>S.brews.filter(b=>b.method==='matcha');
 const matItems=()=>{const known=MATTYPES.map(x=>({v:matName(x),sub:x.s,g:x.b})),ks=new Set(known.map(x=>norm(x.v)));
@@ -2894,9 +3017,9 @@ const MATT=[['good','Just right'],['bitter','Too bitter'],['thin','Too thin'],['
 const MATTIN=[['new','Less than a month ago'],['old','Longer ago'],['idk','I don’t know']];
 const matTsp=g=>{const h=Math.max(1,Math.round(g)),w=Math.floor(h/2);return `about ${w||''}${h%2?'½':''} level teaspoon${h>2?'s':''}`};
 /* what to change next time; everything per cup */
-function matNext(rk,v,k){const rc=MATCHA[rk],n={g:v.g,t:v.t,wh:v.wh};
-  if(k==='bitter'){if(v.t>75)n.t=75;else if(v.t>70)n.t=70;else if(v.g>rc.g-0.5)n.g=r1(v.g-0.5);else n.wh=20}
-  if(k==='thin'&&v.g<rc.g+1.5)n.g=r1(v.g+0.5);return n}
+function matNext(rk,v,k){const rc=MATCHA[rk],n={g:v.g,w:v.w||rc.w,t:v.t,wh:v.wh};
+  if(k==='bitter'){if(v.t>75)n.t=75;else if(v.t>70)n.t=70;else if(v.g>rc.g-0.5)n.g=r1(v.g-0.5);else n.wh=Math.min(v.wh,20)}
+  if(k==='thin'&&v.g<rc.g+1.5)n.g=r1(v.g+0.5);if(v.tl&&n.t===v.t)n.tl=v.tl;return n}
 function matTip(rk,v,k,tin){const n=matNext(rk,v,k);
   if(k==='good')return 'Great. We’ll start from the same recipe next time.';
   if(k==='bitter')return n.t!==v.t?`Use cooler water next time: ${n.t} °C. Still bitter after that? Use a little less matcha.`
@@ -2923,73 +3046,81 @@ function renderMatcha(){
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${icon('matcha')}</span><h1>Matcha</h1></div></section>
   <section class="band"><div class="wrap"><div class="list">${Object.entries(MATCHA).map(([k,r])=>`<a class="item opt" href="#matcha-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(r.desc)}</span></span><span class="r">${CHEV}</span></a>`).join('')}</div></div></section>`}
 let matAgain=null;
+const MATCUPS=[1,1.5,2];
+/* Erwin 22 Dec: tabs like a coffee recipe (Setup, Brew, Result) and all steps in one overview with the whisk timer on top */
 function renderMatchaRecipe(rk){
   const rc=MATCHA[rk],q=s=>app.querySelector(s),ag=matAgain&&matAgain.rk===rk?matAgain:null;matAgain=null;
-  const lastM=matBrews()[0];let mat=ag?ag.mat||'':lastM?.mat||'',cups=ag?ag.cups||1:1,orig=false,v,adj,raf=null,wl=null;const st={k:'',tin:''};
-  /* start from what the last cup of this recipe with this matcha taught us */
-  const load=()=>{const p=orig?null:matBrews().find(b=>b.rk===rk&&norm(b.mat||'')===norm(mat)),n=p&&p.next;v=n?{g:+n.g||rc.g,t:+n.t||rc.t,wh:+n.wh||30}:{g:rc.g,t:rc.t,wh:30};adj=v.g!==rc.g||v.t!==rc.t||v.wh!==30};load();
-  const G=()=>r1(v.g*cups),W=()=>rc.w*cups,MK=()=>rc.milk*cups;
-  setSteps(null);
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${esc(rc.title)}</h1></div></section><section class="band ez" style="padding-top:4px"><div id="ez"></div></section>`;
-  const box=q('#ez'),stop=()=>{cancelAnimationFrame(raf);try{wl?.release()}catch(e){}wl=null};stopTimer.fn=stop;
+  const lastM=matBrews()[0];let mat=ag?ag.mat||'':lastM?.mat||'',cups=MATCUPS.includes(ag&&ag.cups)?ag.cups:1,use='last',v,adj,raf=null,wl=null,started=false,ended=false;const st={k:'',tin:''};
+  /* start from what the last cup of this recipe with this matcha taught us. use: last = that, orig = our recipe, brand = the brand's own */
+  const load=()=>{const br=use==='brand'&&matRec(mat),p=use==='last'?matBrews().find(b=>b.rk===rk&&norm(b.mat||'')===norm(mat)):null,n=br||p&&p.next;
+    v=n?{g:+n.g||rc.g,w:+n.w||rc.w,t:+n.t||rc.t,wh:+n.wh||30,...(n.tl?{tl:n.tl}:{})}:{g:rc.g,w:rc.w,t:rc.t,wh:30};adj=v.g!==rc.g||v.w!==rc.w||v.t!==rc.t||v.wh!==30};load();
+  const G=()=>r1(v.g*cups),W=()=>Math.round(v.w*cups),MK=()=>rc.milk*cups;
+  const STG=['setup','brew','result'],STL={setup:'Setup',brew:'Brew',result:'Result'};
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${esc(rc.title)}</h1></div></section>
+   ${STG.map(k=>`<div id="p-${k}" class="panel"${k==='setup'?'':' hidden'}><section class="band ez" style="padding-top:4px"><div class="wrap"></div></section></div>`).join('')}
+   <nav class="stages" aria-label="Matcha steps">${STG.map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==='setup'}">${STL[k]}</button>`).join('')}</nav>`;
+  const box=k=>q('#p-'+k+' .wrap'),stop=()=>{cancelAnimationFrame(raf);try{wl?.release()}catch(e){}wl=null};stopTimer.fn=stop;
   const beep=()=>{try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}};
-  function setup(){stop();
-    box.innerHTML=`<div class="wrap">
-     <div class="mtp"><label class="lab" for="mt-in">Which matcha?</label><div class="mtc"><input id="mt-in" type="text" placeholder="Search brand or type" value="${esc(mat)}"></div></div>
-     <div class="ezt"><span class="lab">How many cups?</span><div class="ezc"><button type="button" id="mt-m" aria-label="Fewer cups"${cups<2?' disabled':''}>−</button><b>${cups}</b><button type="button" id="mt-pl" aria-label="More cups"${cups>1?' disabled':''}>+</button><span class="mut">at a time, for a good foam</span></div></div>
+  const setStage=n=>{stop();if(n==='brew'){brew();if(!started){started=true;track('matcha_start',{rk})}}if(n==='result'){result();if(!ended){ended=true;track('matcha_done',{rk})}}
+    STG.forEach(k=>q('#p-'+k).hidden=k!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
+  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
+  function setup(){const ci=MATCUPS.indexOf(cups),br=rk==='matcha'?matRec(mat):null;
+    box('setup').innerHTML=`<div class="mtp"><label class="lab" for="mt-in">Which matcha?</label><div class="mtc"><input id="mt-in" type="text" placeholder="Search brand or type" value="${esc(mat)}"></div></div>
+     <div class="ezt"><span class="lab">How many cups?</span><div class="ezc"><button type="button" id="mt-m" aria-label="Fewer cups"${ci<1?' disabled':''}>−</button><b class="mtn">${cups}</b><button type="button" id="mt-pl" aria-label="More cups"${ci>1?' disabled':''}>+</button></div><span class="ezs">Make 2 cups at most at a time, or it won’t foam well.</span></div>
      <div class="ezt"><span class="lab">Matcha</span><b class="ezv">${G()} g</b><span class="ezs">${matTsp(G())}</span></div>
-     <div class="ezt"><span class="lab">Water</span><b class="ezv">${W()} ml, ${v.t} °C</b><span class="ezs">${v.t<80?'Boiled, then left to cool for a few minutes':'Boiled, then poured into a cup first to cool'}</span></div>
+     <div class="ezt"><span class="lab">Water</span><b class="ezv">${W()} ml, ${matT(v)} °C</b><span class="ezs">${v.t<80?'Boiled, then left to cool for a few minutes':'Boiled, then poured into a cup first to cool'}</span></div>
      ${rc.milk?`<div class="ezt"><span class="lab">Milk</span><b class="ezv">${MK()} ml</b><span class="ezs">${rc.ice?'Cold, with ice. Any milk works':'Warm or foamed. Any milk works'}</span></div>`:''}
+     ${adj?`<p class="ezn ezadj">${use==='brand'?'This is the recipe from '+esc(br?.b||'the brand')+'.':'Based on your last cup.'} <button type="button" class="lnk" id="mt-or">Back to our standard recipe</button></p>`:''}
      <button type="button" class="btn ezgo" id="mt-go">Let’s make it ›</button>
-     ${adj?`<p class="ezn ezadj">Adjusted after your last cup. <button type="button" class="lnk" id="mt-or">Back to the original recipe</button></p>`:''}</div>`;
-    const inp=q('#mt-in'),set=x=>{x=x.trim();if(x===mat)return;mat=x;orig=false;load();setTimeout(()=>{if(app.contains(inp))setup()},0)};
+     ${br?`<div class="again sm mtbr" id="mt-br"><span class="al">What ${esc(br.b)} suggests${use==='brand'?' <i>· in use</i>':''}</span><span class="ad">${esc(br.d)}</span><span class="am">For 1 cup · <a href="${esc(br.u)}" target="_blank" rel="noopener">their website</a></span>${use==='brand'?'':'<button type="button" class="ab" id="mt-use">Use</button>'}</div>`:''}`;
+    const inp=q('#mt-in'),set=x=>{x=x.trim();if(x===mat)return;mat=x;use='last';load();setTimeout(()=>{if(app.contains(inp))setup()},0)};
     combo(inp,matItems,(x,isNew)=>{if(isNew&&x)suggest('other',x,{what:'matcha'});set(x)},'matcha');
-    q('#mt-m').onclick=()=>{cups=1;setup()};q('#mt-pl').onclick=()=>{cups=2;setup()};
-    const o=q('#mt-or');if(o)o.onclick=()=>{orig=true;load();setup()};
-    q('#mt-go').onclick=()=>{mat=inp.value.trim();track('matcha_start',{rk});step(0)}}
+    q('#mt-m').onclick=()=>{cups=MATCUPS[ci-1];setup()};q('#mt-pl').onclick=()=>{cups=MATCUPS[ci+1];setup()};
+    const o=q('#mt-or');if(o)o.onclick=()=>{use='orig';load();setup()};
+    const u=q('#mt-use');if(u)u.onclick=()=>{use='brand';load();track('matcha_brand',{b:br.b});setup();app.scrollTop=0};
+    q('#mt-go').onclick=()=>setStage('brew')}
+  /* [text, whisk half 0 or 1] */
   const steps=()=>[
-    {l:[`Sift ${G()} g of matcha into a bowl. Sifting prevents lumps.`]},
-    {l:[`Add ${W()} ml of water at ${v.t} °C. Never boiling: that makes it bitter.`]},
-    {sec:v.wh*2,l:['Whisk fast and rough in a W shape.','Lift the whisk slightly and go a bit slower, still in a W, to build the foam.']},
-    ...(rc.ice?[{l:[`Fill a glass with ice and ${MK()} ml of cold milk.`,'Pour the matcha on top.']}]:rc.milk?[{l:[`Warm or foam ${MK()} ml of milk.`,'Pour it into the matcha.']}]:[])];
-  function step(i,run){stop();const L=steps(),s=L[i],pre=s.sec&&!run;
-    box.innerHTML=`<div class="wrap ezb gd"><div class="gtop"><span></span><span>Step ${i+1} of ${L.length}</span></div><div class="gseg">${L.map((_,k)=>`<i class="${k<i?'dn':k===i?'on':''}"></i>`).join('')}</div>
-     ${pre?`<div class="gst"><button type="button" class="gstart" id="mt-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${v.wh} seconds rough, then ${v.wh} seconds gentle.</p></div>`:s.sec?`<div class="ezhd"><div class="ezclk" id="mt-clk">${mmss(s.sec)}</div><div class="pbar"><i id="mt-pb"></i></div></div>`:''}
-     <ul class="ezl2${s.sec?'':' big'}" id="mt-ln">${s.l.map((t,j)=>`<li class="${s.sec&&run&&!j?'on':''}">${esc(t)}</li>`).join('')}</ul>
-     <div class="row ezr gr"><button type="button" class="btn ghost ezbk" id="mt-bk">‹ Back</button><button type="button" class="btn ezgo" id="mt-nx"${pre?' hidden':''}>${i<L.length-1?'Next ›':'Done ›'}</button></div></div>`;
-    const go=()=>{stop();if(i<L.length-1)step(i+1);else{track('matcha_done',{rk});result()}};
-    q('#mt-nx').onclick=go;q('#mt-bk').onclick=()=>i?step(i-1):setup();
-    if(pre)q('#mt-st').onclick=()=>step(i,true);
-    if(s.sec&&run){try{navigator.wakeLock?.request('screen').then(x=>{app.contains(clk)?wl=x:x.release()}).catch(()=>{})}catch(e){}
-      const end=performance.now()+s.sec*1000,clk=q('#mt-clk'),pb=q('#mt-pb'),li=[...box.querySelectorAll('#mt-ln li')];let half=false;
-      const tk=()=>{if(!app.contains(clk))return stop();const left=Math.max(0,(end-performance.now())/1000);clk.textContent=mmss(Math.ceil(left));pb.style.width=(100-left/s.sec*100)+'%';
-        if(!half&&left<=s.sec/2){half=true;beep();li[0].className='dn';li[1].className='on'}
-        if(left<=0){beep();go();return}raf=requestAnimationFrame(tk)};tk()}}
+    [`Sift ${G()} g of matcha into a bowl. Sifting prevents lumps.`],
+    [`Add ${W()} ml of water at ${matT(v)} °C. Never boiling: that makes it bitter.`],
+    [`Whisk fast and rough in a W shape for ${v.wh} seconds.`,0],
+    [`Lift the whisk slightly and go a bit slower for ${v.wh} seconds, still in a W, to build the foam.`,1],
+    ...(rc.ice?[[`Fill a glass with ice and ${MK()} ml of cold milk.`],['Pour the matcha on top.']]:rc.milk?[[`Warm or foam ${MK()} ml of milk.`],['Pour it into the matcha.']]:[])];
+  function brew(){
+    box('brew').innerHTML=`<div class="gtb mttb" id="mt-tb"></div><ol class="gls" id="mt-ln">${steps().map(([t,h],i)=>`<li${h!=null?` data-h="${h}"`:''}><span class="tm">${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>
+     <button type="button" class="btn ezgo" id="mt-nx" style="margin-top:20px">How was it? ›</button>`;
+    q('#mt-nx').onclick=()=>setStage('result');
+    const tb=q('#mt-tb'),li=[...app.querySelectorAll('#mt-ln li')],half=[0,1].map(h=>li.find(x=>x.dataset.h===String(h))),sec=v.wh*2;
+    const mark=cur=>li.forEach((x,i)=>{const c=li.indexOf(cur);x.className=cur===true||i<c?'dn':x===cur?'on':''});
+    const idle=done=>{tb.innerHTML=`<div class="gst"><button type="button" class="gstart" id="mt-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>${done?'Again':'Start'}</button><p class="gsm">${done?'Whisking done.':`Tap when you start whisking: ${v.wh} seconds rough, ${v.wh} gentle.`}</p></div>`;q('#mt-st').onclick=run};
+    const run=()=>{tb.innerHTML=`<div class="gclk"><div class="ganim mic">${icon('matcha')}</div><div><div class="clock" id="mt-clk">${mmss(sec)}</div><div class="pbar"><i id="mt-pb"></i></div></div></div>`;
+      const end=performance.now()+sec*1000,clk=q('#mt-clk'),pb=q('#mt-pb');let h2=false;mark(half[0]);
+      try{navigator.wakeLock?.request('screen').then(x=>{app.contains(clk)?wl=x:x.release()}).catch(()=>{})}catch(e){}
+      const tk=()=>{if(!app.contains(clk))return stop();const left=Math.max(0,(end-performance.now())/1000);clk.textContent=mmss(Math.ceil(left));pb.style.width=(100-left/sec*100)+'%';
+        if(!h2&&left<=sec/2){h2=true;beep();mark(half[1])}
+        if(left<=0){beep();stop();mark(half[1].nextElementSibling||true);idle(true);return}raf=requestAnimationFrame(tk)};tk()};
+    idle(false)}
   function result(){
-    box.innerHTML=`<div class="wrap"><p class="ezdone">Your matcha is ready. Enjoy!</p><h2 class="ezh">How was it?</h2><div id="mt-q"></div>
-     <div class="ezsv"><button type="button" class="btn ezgo" id="mt-sv" disabled>Save to My Brews</button><button type="button" class="lnk" id="mt-rb">‹ Back to the last step</button></div></div>`;
+    box('result').innerHTML=`<p class="ezdone">Your matcha is ready. Enjoy!</p><h2 class="ezh">How was it?</h2><div id="mt-q"></div>
+     <div class="ezsv"><button type="button" class="btn ezgo" id="mt-sv" disabled>Save to My Brews</button></div>`;
     const sv=q('#mt-sv'),up=()=>{sv.disabled=!st.k||(st.k==='earthy'&&!st.tin)};matAsk(q('#mt-q'),rk,v,mat,st,up);up();
-    q('#mt-rb').onclick=()=>step(steps().length-1);
     sv.onclick=async()=>{sv.disabled=true;const b={id:uid(),ts:Date.now(),method:'matcha',rk,mat,cups,dose:G(),water:W(),temp:v.t,milk:rc.milk?MK():0,per:{...v},coffee:'',roaster:'',grinder:'',grind:'',roast:'',notes:'',stars:0,...matRated(rk,v,st)};
       await putBrew(b);track('brew_saved',{m:'matcha',rk,rated:true,mat,mq:st.k,t:st.k==='good'?'good':'off'});JUST=b.id;location.hash='brew-'+b.id}}
   setup();
 }
 function renderMatchaBrew(b){
   const rc=MATCHA[b.rk]||MATCHA.matcha,rk=MATCHA[b.rk]?b.rk:'matcha',v=b.per||{g:rc.g,t:rc.t,wh:30},just=JUST===b.id,good=b.mq==='good';
-  app.innerHTML=`<section class="band rhead"><div class="wrap">${just?'<p class="savedok">✓ Saved in My Brews</p>':''}
-   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon('matcha').replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(b.mat||rc.title)}</h1><p class="by">${esc([b.mat?rc.title:'',fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div></div></section>
-  <section class="band"><div class="wrap"><div class="dl"><div><span>Matcha</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Temp</span><b>${esc(b.temp)} °C</b></div>${b.milk?`<div><span>Milk</span><b>${esc(b.milk)} ml</b></div>`:''}${b.cups>1?`<div><span>Cups</span><b>${esc(b.cups)}</b></div>`:''}</div>
+  app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,'')}
+   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon('matcha').replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(b.mat||rc.title)}</h1><p class="by">${esc([b.mat?rc.title:'',fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Make again${b.useNext&&JSON.stringify(b.next)!==JSON.stringify(v)?' with changes':''}</button>`}<div id="mtx"></div></div></section>
+  <section class="band"><div class="wrap"><div class="dl"><div><span>Matcha</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Temp</span><b>${esc(b.per?matT(b.per):b.temp)} °C</b></div>${b.milk?`<div><span>Milk</span><b>${esc(b.milk)} ml</b></div>`:''}${b.cups>1?`<div><span>Cups</span><b>${esc(b.cups)}</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
-   <div class="sec taste"><h2>How it tasted</h2><p class="mtsaid${good?' good':''}">${esc((MATT.find(x=>x[0]===b.mq)||['',''])[1])}</p><div class="eztip ${good?'good':'weak'}">${esc(matTip(rk,v,b.mq,b.tin))}</div>${matBuy(b.mq,b.tin,b.mat)}</div>
-   <div id="mtx"></div><div class="bacts">${just?'<a class="btn" href="#home" id="bdone">Done</a>':`<button class="btn" type="button" id="again">Make again${b.useNext&&JSON.stringify(b.next)!==JSON.stringify(v)?' with changes':''}</button>`}<button class="btn ghost" type="button" id="mt-note">${b.notes?'Edit note':'Add a note'}</button><button class="btn ghost" type="button" id="mt-ans">Change answer</button></div>
-   <p class="dlink"><button class="lnk" type="button" id="del">Delete this brew</button></p></div></section>`;
+   <div class="sec taste"><h2>How it tasted</h2><p class="mtsaid${good?' good':''}">${esc((MATT.find(x=>x[0]===b.mq)||['',''])[1])}</p><div class="eztip ${good?'good':'weak'}">${esc(matTip(rk,v,b.mq,b.tin))}</div>${matBuy(b.mq,b.tin,b.mat)}</div></div></section>`;
   const x=$('#mtx');
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
-  $('#mt-note').onclick=()=>{x.innerHTML=`<label class="fl" style="margin-top:16px">Note<textarea id="mtnt" rows="3">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="mtnok">Save note</button><button class="btn ghost sm" type="button" id="mtnx">Cancel</button></div>`;
-    $('#mtnt').focus();$('#mtnx').onclick=()=>x.innerHTML='';$('#mtnok').onclick=async()=>{await putBrew({...b,notes:$('#mtnt').value.trim()});route();toast('Note saved.')}};
-  $('#mt-ans').onclick=()=>{const st={k:b.mq,tin:b.tin||''};x.innerHTML='<h3 style="margin:18px 0 8px">How was it?</h3><div id="mtq2"></div><button class="btn sm" type="button" id="mtaok" style="margin-top:12px">Save answer</button>';
-    const ok=$('#mtaok');matAsk($('#mtq2'),rk,v,b.mat,st,()=>{ok.disabled=st.k==='earthy'&&!st.tin});x.scrollIntoView({block:'nearest'});
-    ok.onclick=async()=>{await putBrew({...b,...matRated(rk,v,st)});track('taste_change',{rk,t:st.k==='good'?'good':'off'});route();toast('Answer changed.')}};
+  $('#bedit').onclick=()=>{if(x.innerHTML){x.innerHTML='';return}const st={k:b.mq,tin:b.tin||''};
+    x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div id="mtq2"></div><label class="fl" style="margin-top:16px">Note<textarea id="mtnt" rows="3">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="mtaok">Save changes</button><button class="btn ghost sm" type="button" id="mtnx">Cancel</button></div>`;
+    const ok=$('#mtaok');matAsk($('#mtq2'),rk,v,b.mat,st,()=>{ok.disabled=st.k==='earthy'&&!st.tin});$('#mtnx').onclick=()=>x.innerHTML='';
+    ok.onclick=async()=>{const ch=st.k!==b.mq||(st.tin||'')!==(b.tin||'');await putBrew({...b,notes:$('#mtnt').value.trim(),...(ch?matRated(rk,v,st):{})});if(ch)track('taste_change',{rk,t:st.k==='good'?'good':'off'});route();toast('Changes saved.')}};
   $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it'))return;
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
@@ -3026,12 +3157,12 @@ let logNew=false;/* set when "Set up a new brew" was tapped on the Add a brew st
 const BTM=m=>['v60','chemex','kalita','phin'].includes(m);
 function renderLog(edit){
   const cb=S.brews.filter(b=>b.method!=='matcha'),last=cb[0]||{};/* coffee only */
-  /* Erwin 21 Dec: Add a brew starts with Brew again (the last brew) or Set up a new brew, then Coffee, Setup, Result like a recipe */
-  if(!edit&&!pendingDraft&&!logNew&&cb.length){const lb=cb[0];
+  /* Erwin 22 Dec: starts with Set up a new brew (big orange box), then Brew again with your last 3 different brews (coffee + method) */
+  if(!edit&&!pendingDraft&&!logNew&&cb.length){const seen=new Set(),ls=cb.filter(b=>{const k=[b.method,b.mx,b.coffee,b.roaster].map(norm).join('|');return !seen.has(k)&&seen.add(k)}).slice(0,3);
     app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Log a brew</h1></div></section>
-    <section class="band lgstart"><div class="wrap">${againCard(lb,againOf(lb),{id:'lg-again',label:'Brew again'})}
-     <p class="lgor">or</p><button type="button" class="btn ghost lgnew" id="lg-new">Set up a new brew ›</button></div></section>`;
-    app.querySelector('#lg-again').onclick=()=>brewAgain(lb);
+    <section class="band lgstart"><div class="wrap"><button type="button" class="lgnew" id="lg-new"><span>Set up a new brew</span>${CHEV}</button>
+     <h2>Brew again</h2>${ls.map((b,i)=>againCard(b,againOf(b),{id:i?'lg-again'+i:'lg-again',label:fmtDate(b.ts)})).join('')}</div></section>`;
+    ls.forEach((b,i)=>app.querySelector(i?'#lg-again'+i:'#lg-again').onclick=()=>brewAgain(b));
     app.querySelector('#lg-new').onclick=()=>{logNew=true;renderLog(null);logNew=false;track('log_new',{})};return}
   const mm=myMethods(),dm=mm.length===1?mm[0]:mm.length?(mm.includes(last.method)?last.method:mm[0]):(last.method||'v60');
   const d=edit?JSON.parse(JSON.stringify(edit)):pendingDraft||{method:dm,dose:'',water:'',temp:'',grinder:defGrinder(S.brews.find(b=>b.method===dm)?.grinder||last.grinder),grind:'',roaster:last.roaster||'',coffee:last.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false};
@@ -3061,11 +3192,13 @@ function renderLog(edit){
     <div class="fl lgg"><span class="lh">Grind setting</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div>
    </div>
    <div class="lp f" data-p="brew" hidden>
+    <p class="hint lgt" id="psrc"></p>
     <div class="sclr lgw"><div class="scaler two"><div class="num wn"><span class="lb" id="lh-d">Coffee</span><div class="wheel sm" id="w-dose"></div></div><div class="num wn"><span class="lb" id="lh-w">Water</span><div class="wheel sm" id="w-water"></div></div></div>
      <div class="rside"><span class="lb">Ratio</span><b id="lrt"></b></div></div>
-    <div class="sclr lgw"><div class="scaler two"><div class="num wn" id="n-temp"><span class="lb">Temp</span><div class="wheel sm" id="w-temp"></div></div><div class="num wn" id="n-time"><span class="lb" id="lh-s">Brew time</span><div class="wheel sm" id="w-time"></div></div></div></div>
+    <p class="hint lgt" id="rhint"></p>
+    <div class="sclr lgw"><div class="scaler two"><div class="num wn" id="n-time"><span class="lb" id="lh-s">Brew time</span><div class="wheel sm" id="w-time"></div></div><div class="num wn" id="n-temp"><span class="lb">Temp</span><div class="wheel sm" id="w-temp"></div></div></div>
+     <div class="rside" id="tmh"></div></div>
     <input type="hidden" id="f-dose" value="${esc(d.dose)}"><input type="hidden" id="f-water" value="${esc(d.water)}"><input type="hidden" id="f-temp" value="${esc(d.temp??'')}"><input type="hidden" id="f-shot" value="${esc(d.shot||'')}"><input type="hidden" id="f-btime" value="${esc(d.btime||'')}">
-    <p class="hint lgh" id="psrc"></p><p class="hint lgh" id="rhint"></p><p class="hint lgh" id="tmh"></p>
    </div>
    <div class="lp f" data-p="result" hidden>
    <div class="taste"><input type="checkbox" id="f-rated" ${d.rated?'checked':''} hidden>
@@ -3096,10 +3229,10 @@ function renderLog(edit){
   /* Erwin 21 Dec: "+ Add" shows the other methods and asks what else people brew with, so we learn what they use */
   let mx=d.mx||'',btSet=!edit||!!d.btime;/* an older brew without a brew time keeps none unless you set one */
   let prevM=mk;q('#f-m').onchange=()=>{const v=q('#f-m').value;if(v==='__add'){q('#f-m').value=prevM;q('#lgmx').hidden=false;q('#lgmi').focus();track('log_madd',{});return}prevM=v;pickM(v)};
-  {const go=async()=>{const i=q('#lgmi'),v=i.value.trim();if(!v)return;const uk=unlockMethod(v);
-     if(uk){suggest('method',v,{unlocked:uk});if(!mOpts.some(([k])=>k===uk))mOpts.push([uk,METHODS[uk]]);q('#f-m').innerHTML=mOptsHTML(uk);prevM=uk;pickM(uk);i.value='';q('#lgmx').hidden=true;toast(METHODS[uk].name+' added to your methods.');return}
-     S.prof.extra=[...new Set([...(S.prof.extra||[]),v])];saveProf();const ok=await suggest('method',v);mx=v;
-     q('#f-m').innerHTML=mOptsHTML('other',v);prevM='other';pickM('other');i.value='';q('#lgmx').hidden=true;toast(ok?'Thanks! We will look at adding '+v+'.':'Saved. Thanks!')};
+  {const go=async()=>{const i=q('#lgmi'),v=i.value.trim();if(!v)return;const r=await smartAdd(v,'method');if(!r||!app.contains(i))return;i.value='';q('#lgmx').hidden=true;
+     if(r.kind==='grinder'){const fg=q('#f-grinder');fg.innerHTML=grinderOptions(r.id,true,method);fg.dispatchEvent(new Event('change'));return}
+     const k=r.kind==='machine'?'espresso':r.kind==='method'&&!r.isNew?r.id:'other';if(k==='other')mx=r.label;else if(!mOpts.some(([x])=>x===k))mOpts.push([k,METHODS[k]]);
+     q('#f-m').innerHTML=mOptsHTML(k,mx);prevM=k;pickM(k)};
    q('#lgmok').onclick=go;q('#lgmi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
   const pickM=k=>{method=k;if(!edit)grindVal='';{const fg=q('#f-grinder');if(fg){const old=fg.value;let v=fg.value;if(method!=='espresso'&&isBuilt(v))v=defGrinder('',method);else if(method==='espresso'&&!isBuilt(v))v=defGrinder(v,'espresso');fg.innerHTML=grinderOptions(v,true,method);if(fg.value!==old)fg.dispatchEvent(new Event('change'))}}d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()};
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
@@ -3114,7 +3247,8 @@ function renderLog(edit){
     if(fromCoffee&&!roastSet)roast=ri.def;
     q('#f-ro').value=ROAST[roast]?roast:'';
     q('#roh').textContent=!q('#f-coffee').value.trim()&&!q('#f-roaster').value.trim()?'':ri.opts.length>1?`Sold as ${ri.opts.map(k=>ROAST[k].n.toLowerCase()).join(' or ')} roast${ri.guess?' (our guess)':''}. Which is yours?`:'';
-    const th=ROAST[roast];q('#tmh').innerHTML=METHODS[method].temp==null||method==='espresso'?'':th?`<span class="okkey"></span>${th.n} roast: ${th.t[0]} to ${th.t[1]} °C · <span class="bkey"></span> suggested`:'';
+    const th=ROAST[roast],mt=METHODS[method].temp,no=mt==null||method==='espresso',[lo,hi]=no?[]:th?th.t:[mt-4,Math.min(100,mt+1)];
+    q('#tmh').hidden=no;q('#tmh').innerHTML=no?'':`<span>${th?th.n+' roast':'Usual'}</span><b>${lo}–${hi} °C</b><span><span class="bkey"></span> suggested</span>`;
   }
   q('#f-ro').onchange=()=>{roast=q('#f-ro').value;roastSet=true;roastUI();
     if(!tempTouched&&METHODS[method].temp!=null&&roast)q('#f-temp').value=roastTemp(method,roast);wheels();hints();adv()};
@@ -3143,32 +3277,31 @@ function renderLog(edit){
     const best=mine.find(b=>coffee&&String(b.coffee).toLowerCase()===coffee)||mine[0];
     const rc=Object.values(RECIPES).find(r=>r.method===method);
     let v,src;
-    if(best){const n=best.rated&&best.next&&best.useNext?best.next:best;v={dose:+n.dose||+best.dose,water:+n.water||+best.water,temp:n.temp??best.temp};src=`From your ${String(best.coffee).toLowerCase()===coffee&&coffee?'last brew of this coffee':'last '+m.name}${best.rated&&best.next&&best.useNext?', with the suggested changes':''} (${fmtDate(best.ts)})`}
+    if(best){const n=best.rated&&best.next&&best.useNext?best.next:best;v={dose:+n.dose||+best.dose,water:+n.water||+best.water,temp:n.temp??best.temp};src=`From your last ${String(best.coffee).toLowerCase()===coffee&&coffee?'brew of this coffee':m.name}${best.rated&&best.next&&best.useNext?', improved':''} (${fmtShort(best.ts)})`}
     else if(rc){v={dose:rc.dose,water:rc.water,temp:m.temp};src=`Suggested: our ${rc.title} recipe`}
     else{const w=m.serving;v={dose:r1(w*m.ratio/1000),water:w,temp:m.temp};src=`Suggested for ${m.name}`}
     const same=best&&coffee&&String(best.coffee).toLowerCase()===coffee&&(best.roast||'')===roast;
-    if(roast&&m.temp!=null&&!same){const R=ROAST[roast];const nt=(v.temp==null||v.temp<R.t[0]||v.temp>R.t[1]||!best)?roastTemp(method,roast):v.temp;if(nt!==v.temp){v.temp=nt;src+=`, temp set for ${R.l}`}}
+    if(roast&&m.temp!=null&&!same){const R=ROAST[roast];const nt=(v.temp==null||v.temp<R.t[0]||v.temp>R.t[1]||!best)?roastTemp(method,roast):v.temp;v.temp=nt}
     q('#f-dose').value=v.dose;q('#f-water').value=v.water;q('#f-temp').value=v.temp??'';if(method==='espresso')q('#f-shot').value=(best&&best.shot)||28;else{const st=rc&&rc.steps&&rc.steps.length?rc.steps[rc.steps.length-1].end:0;q('#f-btime').value=(best&&+best.btime)||(st>=30&&st<=1200?Math.round(st/15)*15:180)}q('#psrc').textContent=src;wheels();hints();adv();
   }
   function wheels(){
     const m=METHODS[method],big=m.ratio>=400,E=method==='espresso';
     const range=(a,b,st)=>{const o=[];for(let x=a;x<=b+1e-9;x+=st)o.push(Math.round(x*10)/10);return o};
-    const set=(id,val)=>{q(id).value=val;touched=true;if(id==='#f-temp')tempTouched=true;q('#psrc').textContent='Adjusted by you';hints();adv()};
-    q('#lh-d').textContent=E?'Dose in':'Coffee';q('#lh-w').textContent=E?'Yield out':'Water';q('#lh-s').textContent=E?'Shot time':'Brew time';q('#n-temp').hidden=E;q('#n-time').hidden=false;q('#w-time').closest('.scaler').classList.add('two');
+    const set=(id,val)=>{q(id).value=val;touched=true;if(id==='#f-temp')tempTouched=true;q('#psrc').textContent='Adjusted by you.';hints();adv()};
+    q('#lh-d').textContent=E?'Dose in':'Coffee';q('#lh-w').textContent=E?'Yield out':'Water';q('#lh-s').textContent=E?'Shot time':'Brew time';q('#n-temp').hidden=E;q('#n-time').hidden=!E&&!BTM(method);{const s=q('#w-time').closest('.scaler').classList;s.toggle('two',!E&&BTM(method));s.toggle('one',E||!BTM(method))}
     if(E){wheel(q('#w-dose'),range(5,30,0.5),+q('#f-dose').value||18,v=>v+' g',v=>set('#f-dose',v));
       wheel(q('#w-water'),range(10,120,1),+q('#f-water').value||36,v=>v+' g',v=>set('#f-water',v));
       if(!q('#f-shot').value)q('#f-shot').value=28;
       wheel(q('#w-time'),range(5,90,1),+q('#f-shot').value,v=>v+' s',v=>set('#f-shot',v));return}
     wheel(q('#w-dose'),range(5,80,0.5),+q('#f-dose').value||15,v=>v+' g',v=>set('#f-dose',v));
     wheel(q('#w-water'),big?range(10,120,1):range(30,1500,5),+q('#f-water').value||250,v=>v+' '+WU(method),v=>set('#f-water',v));
-    q('#n-time').hidden=!BTM(method);q('#w-time').closest('.scaler').classList.toggle('two',BTM(method));
     if(!q('#f-btime').value)q('#f-btime').value=180;
     wheel(q('#w-time'),range(15,1200,15),+q('#f-btime').value,v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0'),v=>{btSet=true;set('#f-btime',v)});
     if(m.temp==null&&q('#f-temp').value===''){q('#w-temp').innerHTML='<p class="wna">Set by the machine</p>'}
     else{const R=ROAST[roast],lo=R?R.t[0]:(m.temp!=null?m.temp-4:90),hi=R?R.t[1]:Math.min(100,(m.temp??96)+1),best=roastTemp(method,roast)??m.temp;
       wheel(q('#w-temp'),range(80,100,1),+q('#f-temp').value||m.temp||94,v=>v+' °C',v=>set('#f-temp',v),v=>v<lo||v>hi?'':'ok'+(v===lo?' top':'')+(v===hi?' bot':'')+(v===best?' best':''))}
   }
-  if(!touched)preset();else{q('#psrc').textContent=edit?'':'From your last brew';wheels()}
+  if(!touched)preset();else{q('#psrc').textContent=edit?'':'From your last brew.';wheels()}
   roastUI(!roast);
   q('#f-coffee').addEventListener('change',()=>{if(!touched)preset()});
   dial();
@@ -3193,7 +3326,11 @@ const ezHowMuch=dd=>dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(d
 function ezTip(dose,k){if(k==='good')return 'Great. We’ll start from the same recipe next time.';const d=ezNextDose(dose,k),dd=Math.abs(d-dose);
   return k==='weak'?`A bit weak? Use ${d} g of coffee next time (${ezHowMuch(dd)} more). Still weak after that? Grind a little finer.`
     :`Too bitter? Use ${d} g of coffee next time (${ezHowMuch(dd)} less). Still bitter after that? Grind a little coarser.`}
-let JUST='';/* id of the brew just saved: its page ends with Done (Erwin, 20 Dec) */
+/* Erwin 22 Dec: Edit, Delete and Done are icons on the top line of a saved brew; e = edit link, or '' for a button that opens the panel */
+const SVI={edit:'<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',done:'<path d="M5 5l14 14M19 5L5 19"/>'};
+const svIcon=k=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SVI[k]}</svg>`;
+const svTop=(b,e)=>{const just=JUST===b.id;return `<div class="svt">${just?'<p class="savedok">✓ Saved in My Brews</p>':'<span></span>'}<span class="svi">${e?`<a href="${e}" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</a>`:`<button type="button" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</button>`}<button type="button" id="del" aria-label="Delete this brew">${svIcon('del')}</button><a href="${just?'#home':'#my-brews'}" id="bdone" aria-label="${just?'Done':'Close'}">${svIcon('done')}</a></span></div>`};
+let JUST='';/* id of the brew just saved: its page has no Brew again, and × goes home (Erwin, 20 Dec) */
 function renderBrew(b){
   const just=JUST===b.id,ez=b.easy&&b.rated&&!b.mtaste;
   const m=METHODS[b.method]||METHODS.other;
@@ -3208,27 +3345,25 @@ function renderBrew(b){
   const easySaid=()=>{const t=b.taste||{},k=+t.strength<0?'weak':+t.flavor>0?'bitter':'good',L={weak:'Too weak',good:'Just right',bitter:'Too bitter'}[k];
     const tip=k==='good'?'Great. We’ll start from the same recipe next time.':((b.advice||[])[0]||{}).x||'';
     return `<h2>How it tasted</h2><p class="ezsaid ${k}"><em>${EZI[k]}</em><span><small>You said</small>${L}</span></p>${tip?`<div class="eztip ${k}">${esc(tip)}</div>`:''}`};
-  app.innerHTML=`<section class="band rhead"><div class="wrap">${just?'<p class="savedok">✓ Saved in My Brews</p>':''}
-   <div class="row" style="gap:14px;margin-top:4px"><span class="ic" style="width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,ez?'':'#edit-'+esc(b.id))}
+   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Brew again${b.useNext?' with changes':''}</button>`}<div id="ezx"></div></div></section>
   <section class="band"><div class="wrap">
    <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${b.easy&&b.rated&&!mrc?easySaid():mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,'',b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
-   <div id="ezx"></div><div class="bacts">${just?'<a class="btn" href="#home" id="bdone">Done</a>':`<button class="btn" type="button" id="again">Brew again${b.useNext?' with changes':''}</button>`}${ez?`<button class="btn ghost" type="button" id="eznote">${b.notes?'Edit note':'Add a note'}</button><button class="btn ghost" type="button" id="ezans">Change answer</button>`:`<a class="btn ghost" href="#edit-${esc(b.id)}">Edit</a>`}</div>
    ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Sweet spot found':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`:''}
-
-   <p class="dlink"><button class="lnk" type="button" id="del">Delete this brew</button></p>
   </div></section>`;
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
-  if(ez){const x=$('#ezx');
-    $('#eznote').onclick=()=>{x.innerHTML=`<label class="fl" style="margin-top:16px">Note<textarea id="eznt" rows="3" placeholder="The coffee you used, or anything you noticed">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="eznok">Save note</button><button class="btn ghost sm" type="button" id="eznx">Cancel</button></div>`;
-      const t=$('#eznt');t.focus();$('#eznx').onclick=()=>x.innerHTML='';
-      $('#eznok').onclick=async()=>{await putBrew({...b,notes:t.value.trim()});track('brew_note',{rk:b.rk||''});route();toast('Note saved.')}};
-    $('#ezans').onclick=()=>{x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div class="ezf">${[['weak','Too weak'],['good','Just right'],['bitter','Too bitter']].map(([k,l])=>`<button type="button" data-k="${k}"><em>${EZI[k]}</em>${l}</button>`).join('')}</div>`;
-      x.scrollIntoView({block:'nearest'});
-      x.querySelectorAll('.ezf button').forEach(bt=>bt.onclick=async()=>{const k=bt.dataset.k,d=+b.dose,nd=ezNextDose(d,k);
-        const nb={...b,taste:ezTaste(k),next:{...(b.next||{water:+b.water}),dose:nd},advice:k==='good'?[]:[{k:k==='weak'?'More coffee':'Less coffee',x:ezTip(d,k)}],useNext:k!=='good'};
-        await putBrew(nb);if(b.rk&&S.brews.find(y=>y.rk===b.rk&&y.easy)?.id===b.id)easySet(b.rk,{dose:nd,water:+b.water});track('taste_change',{rk:b.rk||'',t:k==='good'?'good':'off'});route();toast('Answer changed.')})}}
+  if(ez)$('#bedit').onclick=()=>{const x=$('#ezx');if(x.innerHTML){x.innerHTML='';return}
+    const t=b.taste||{},was=+t.strength<0?'weak':+t.flavor>0?'bitter':'good';let k=was;
+    x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div class="ezf">${[['weak','Too weak'],['good','Just right'],['bitter','Too bitter']].map(([k,l])=>`<button type="button" data-k="${k}"><em>${EZI[k]}</em>${l}</button>`).join('')}</div>
+     <label class="fl" style="margin-top:16px">Note<textarea id="eznt" rows="3" placeholder="The coffee you used, or anything you noticed">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="eznok">Save changes</button><button class="btn ghost sm" type="button" id="eznx">Cancel</button></div>`;
+    const bs=x.querySelectorAll('.ezf button'),sel=()=>bs.forEach(y=>{const on=y.dataset.k===k;y.className=on?'on '+k:'';y.setAttribute('aria-pressed',on)});sel();bs.forEach(y=>y.onclick=()=>{k=y.dataset.k;sel()});
+    $('#eznx').onclick=()=>x.innerHTML='';
+    $('#eznok').onclick=async()=>{let nb={...b,notes:$('#eznt').value.trim()};
+      if(k!==was){const d=+b.dose,nd=ezNextDose(d,k);nb={...nb,taste:ezTaste(k),next:{...(b.next||{water:+b.water}),dose:nd},advice:k==='good'?[]:[{k:k==='weak'?'More coffee':'Less coffee',x:ezTip(d,k)}],useNext:k!=='good'};
+        if(b.rk&&S.brews.find(y=>y.rk===b.rk&&y.easy)?.id===b.id)easySet(b.rk,{dose:nd,water:+b.water});track('taste_change',{rk:b.rk||'',t:k==='good'?'good':'off'})}
+      if(nb.notes!==(b.notes||''))track('brew_note',{rk:b.rk||''});await putBrew(nb);route();toast('Changes saved.')}};
 
   $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it'))return;
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
@@ -3236,10 +3371,10 @@ function renderBrew(b){
 
 /* swipe in from the left edge to go back.
    Safari in a normal browser tab has its own back swipe; doing ours too went back two pages (Erwin, 20 Dec).
-   So ours only runs where the browser has none: added to the home screen, or inside Claude. */
+   The home-screen app on an iPhone or iPad has it too (Erwin, 22 Dec), so ours never runs there; only elsewhere, or inside Claude. */
 {let sx=null,sy=0,href='';
- const iosTab=/iP(hone|ad|od)|Macintosh.*Mobile/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches&&window.top===window;
- if(!iosTab){
+ const ios=(/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)&&window.top===window;
+ if(!ios){
  addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY;href=location.href},{passive:true});
  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(location.href===href&&t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)history.length>1?history.back():(location.hash='home');sx=null},{passive:true});}}
 (function(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));
@@ -3260,6 +3395,7 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
  ['profile','My equipment',h=>h==='profile'],
  ...(SB_ON?[['account',SESS?'My account':'Log in / Sign up',h=>h==='account']]:[]),
  ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
+ ['release-notes','Release notes',h=>h==='release-notes'],
  ['privacy','Privacy',h=>h==='privacy'],
  ...(ADM?[['stats','Usage stats',h=>h==='stats']]:[])];
 function menuSec(h){return /^(recipe-|suggestions|method-|easy-|matcha|champion)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|log|brew-|edit-|dial-)/.test(h)?'m':''}
