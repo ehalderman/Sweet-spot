@@ -36,8 +36,8 @@ await p.click('#mt-use'); await w(50); ok((await p.$$eval('.ezv', a => a[0].text
 await make('matcha'); ok(await p.$('#mt-q'), 'reaches the result'); ok(await p.$eval('#mt-sv', e => e.disabled), 'save waits for an answer');
 await p.click('[data-k=earthy]'); ok(/When did you open the tin/.test(await txt()) && await p.$eval('#mt-sv', e => e.disabled), 'earthy asks about the tin');
 await p.click('[data-t=old]'); ok(/fresh tin/.test(await txt()) && !(await p.$('.mtbuy')), 'old tin: suggests a fresh tin, no other types');
-await p.click('[data-t=new]'); const e1 = await p.textContent('.mtbuy'); ok(/Mr\. Matcha/.test(e1) && !/Hug the Tea/.test(e1), 'fresh tin: suggests other types, not the one used'); await shot('earthy');
-await p.click('[data-k=grassy]'); ok((await p.$$('.mtbuy a')).length === 3 && !/open the tin/.test(await txt()), 'grassy: three sweeter types');
+await p.click('[data-t=new]'); const e1 = await p.textContent('.mtbuy'); ok(/Mori Matcha Kasumi/.test(e1) && !/Hug the Tea/.test(e1), 'fresh tin: suggests other types, not the one used'); await shot('earthy');
+await p.click('[data-k=grassy]'); ok((await p.$$('.mtbuy a')).length === 5 && !/open the tin/.test(await txt()), 'grassy: five sweeter types');
 await p.click('[data-k=bitter]'); ok(/75 °C/.test(await p.textContent('.eztip')), 'bitter: cooler water'); await p.click('#mt-sv'); await w();
 let s = (await saved())[0]; ok(s.method === 'matcha' && s.mat === 'Hug the Tea Ceremonial A (drinking grade)' && s.next.t === 75, 'saved with the next temperature'); ok(/Saved in My Brews/.test(await txt()), 'shows the saved brew'); await shot('saved');
 
