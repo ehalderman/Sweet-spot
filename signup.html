@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cupgrade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Create account · Cupgrade</title>
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="auth.css?v=1">
+</head>
+<body>
+<!-- Its own page on purpose (Erwin, 23 Dec): the iPhone did not recognise the form the app drew itself.
+     Keep the form plain, in the HTML from the start, and leave this page with a real form submit (auth.js). -->
+<header><div><a class="logo" href="./#home" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a></div></header>
+<main>
+<h1>Create account</h1>
+<p class="hint">Free and optional. It backs up your brews and keeps them in sync on all your devices.</p>
+<form id="signup" method="post" action="./#account">
+<div class="fld"><label for="username">Email</label><input id="username" name="username" type="text" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+<div class="fld"><label for="password">Password</label><span class="pwb"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" passwordrules="minlength: 8;" placeholder="8 characters or more" required><button type="button" id="pweye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20L20 4"/></svg></button></span></div>
+<p class="msg" id="msg" role="alert"></p>
+<button type="submit" class="go" id="go">Create account</button>
+</form>
+<p class="sw">Have an account? <a class="big" href="login.html">Log in</a></p>
+</main>
+<script src="auth.js?v=1"></script>
+</body>
+</html>

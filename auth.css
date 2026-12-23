@@ -1,0 +1,23 @@
+/* Log in and Create account (login.html, signup.html): the app's look in one small file */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/Inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(fonts/InterTight-latin.woff2) format('woff2')}
+*{box-sizing:border-box;touch-action:manipulation}[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font:16px/1.45 Inter,system-ui,sans-serif}
+header{background:#1f4d3a;padding:env(safe-area-inset-top) max(5vw,16px) 0}
+header div,main{max-width:560px;margin:0 auto}
+header div{min-height:56px;display:flex;align-items:center}
+.logo{display:flex;align-items:center;color:#fff;text-decoration:none;font:900 28px 'Inter Tight',Inter,sans-serif;letter-spacing:-.045em}.logo svg{width:38.7px;height:30.5px;margin-right:9px}.logo b{font-weight:inherit;color:#e0661a}
+main{padding:22px max(5vw,16px) calc(32px + env(safe-area-inset-bottom))}
+h1{margin:0;font:900 36px/.95 'Inter Tight',Inter,sans-serif;letter-spacing:-.045em;word-spacing:.1em}
+.hint{margin:8px 0 0;color:#5b5b5b;font-size:15px}
+form{display:grid;gap:14px;margin-top:22px}
+.fld{display:grid;gap:4px}label{font-size:14px;font-weight:700}
+input{width:100%;min-height:52px;border:2px solid #111;border-radius:0;background:#fff;color:#111;padding:10px 12px;font:16px Inter,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.pwb{position:relative;display:block}.pwb input{padding-right:56px}
+.pwb button{position:absolute;right:2px;top:2px;bottom:2px;width:50px;border:0;background:none;color:#111;display:grid;place-items:center;cursor:pointer;padding:0}.pwb svg{width:24px;height:24px}.pwb button[aria-pressed="false"] .sl{display:none}
+.go{min-height:56px;border:0;border-radius:0;background:#cf5a12;color:#fff;font:900 18px 'Inter Tight',Inter,sans-serif;cursor:pointer}.go[disabled]{opacity:.45}
+:focus-visible{outline:3px solid #cf5a12;outline-offset:2px}
+.msg{margin:0;color:#b3261e;font-weight:700}.msg:empty{display:none}
+p.sw{margin:20px 0 0}main a{color:#cf5a12;font-weight:700}main a.big{display:inline-block;padding:10px 0}
+@media (min-width:740px){body{font-size:18px}.hint,label{font-size:17px}input{font-size:18px;min-height:56px}h1{font-size:46px}main{padding-top:36px}}

@@ -61,7 +61,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | ☰ menu | Tabs | Every page is in the menu; the top bar only has the logo, Feedback and ☰. |
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
-| My account | Backup & sync, My data, Back up | The Profile card and page with sign-in, sync and the backup file. Signed out, the card says so and shows a Sign in button. |
+| My account | Backup & sync, My data, Back up | The Profile card and page with sync and the backup file. Logged out, it has the buttons Log in and Create account. |
+| Log in, Log out, Create account | Sign in, Sign out, Sign up | Each has its own page: `login.html` and `signup.html`, with `auth.js` and `auth.css`. |
 | My methods, My grinders | How I brew | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |

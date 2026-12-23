@@ -1,6 +1,6 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
 const {chromium}=require('playwright');const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();
-const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'#';
+const errs=[];p.on('pageerror',e=>errs.push(e.message));const U='http://localhost:8766/#';
 const log=[];let remote={brews:[{id:'r1',ts:5,method:'v60',coffee:'Remote coffee',dose:15,water:250}],del:{},prof:{methods:['v60'],grinders:['Niche Zero'],ts:1}};
 await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=new URL(r.request().url()),m=r.request().method(),body=r.request().postData();log.push(m+' '+u.pathname+u.search.slice(0,40));
  const J=(o,st=200)=>r.fulfill({status:st,contentType:'application/json',body:JSON.stringify(o)});
@@ -14,8 +14,8 @@ await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=ne
 await p.goto(U+'home');await p.evaluate(()=>localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'l1',ts:9,method:'aeropress',coffee:'Local coffee',dose:11,water:200}],gear:[],rs:{},prof:{methods:['aeropress'],grinders:['Wilfa Svart'],done:1,ts:2}})));
 await p.goto(U+'profile');await p.reload();await p.waitForTimeout(300);console.log('no account row in My equipment (0.15.0):',await p.evaluate(()=>!document.querySelector('.acct')));await p.screenshot({path:'/tmp/t/ac-prof.png'});
 await p.goto(U+'account');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/ac-in.png'});
-await p.fill('#username','me@test.nl');await p.fill('#password','wrong');await p.click('#ago');await p.waitForTimeout(300);console.log('wrong pw:',await p.evaluate(()=>document.querySelector('#amsg').innerText));
-await p.fill('#password','secret123');await p.click('#ago');await p.waitForTimeout(800);
+await p.click('#alogin');await p.waitForURL(/login/);await p.fill('#username','me@test.nl');await p.fill('#password','wrong');await p.click('#go');await p.waitForTimeout(300);console.log('wrong pw:',await p.evaluate(()=>document.querySelector('#msg').innerText));
+await p.fill('#password','secret123');await p.click('#go');await p.waitForTimeout(800);
 console.log('signed in:',await p.evaluate(()=>document.querySelector('#app').innerText.replace(/\n+/g,' | ').slice(0,200)));
 console.log('local brews after sync:',await p.evaluate(()=>JSON.parse(localStorage.getItem('mygrind.v1')).brews.map(b=>b.coffee).join()),'remote now:',remote.brews.map(b=>b.coffee).join());
 await p.screenshot({path:'/tmp/t/ac-signed.png'});
