@@ -16,8 +16,8 @@
 <meta name="description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
 <meta property="og:title" content="Cupgrade">
 <meta property="og:description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
-<meta property="og:image" content="https://sweetspot.halderman.eu/icons/icon-512.png">
-<meta property="og:url" content="https://sweetspot.halderman.eu/">
+<meta property="og:image" content="https://cupgrade.app/icons/icon-512.png">
+<meta property="og:url" content="https://cupgrade.app/">
 <meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, Moccamaster and French press that scale by coffee, water or cups. After brewing you rate strength, flavour and finish on sliders and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
 <style>/* Inter and Inter Tight (SIL Open Font License), self-hosted */
 @font-face {
@@ -2307,7 +2307,7 @@ const AERR=m=>/invalid login/i.test(m)?'Email or password is wrong.':/already re
 const RDR=()=>encodeURIComponent(location.origin+location.pathname);
 function renderAccount(){
   let body='';
-  if(!SB_ON)body=`<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, sweetspot.halderman.eu.</p>`;
+  if(!SB_ON)body=`<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, cupgrade.app.</p>`;
   else if(acctMode==='newpw')body=`<form id="af" class="af" action="#" method="post"><h2>Choose a new password</h2><input type="email" name="email" autocomplete="username" value="${esc(SESS?.email||'')}" hidden><label class="fl">New password<input id="apw" name="password" type="password" autocomplete="new-password" minlength="8" required></label><button type="submit" class="btn" id="ago">Save password</button></form>`;
   else if(SESS)body=`<div class="ast"><span class="aok${lastSync?'':' wait'}" id="ast">${lastSync?'✓ Synced '+ago(lastSync):'Syncing…'}</span><span class="hint">Signed in as <b>${esc(SESS.email||'…')}</b></span></div><div id="adm"></div><div class="row" style="gap:8px;margin-top:4px"><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><button type="button" class="lnk adel" id="adel">Delete my account</button>`;
   else if(acctMode==='forgot')body=`<form id="af" class="af" action="#" method="post"><h2>Reset your password</h2><label class="fl">Email<input id="aem" name="email" type="email" autocomplete="username" inputmode="email" required></label><button type="submit" class="btn" id="ago">Send reset link</button></form><button type="button" class="lnk" id="aback">Back to sign in</button>`;
@@ -2391,7 +2391,7 @@ try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}ca
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
- {v:'0.17.0',d:'23 Dec 2026',big:['Sweet Spot is now called Cupgrade: same app, new name','A new logo and a new opening animation'],list:['The vote for the app icon is closed, thanks for helping','To get the new icon on your home screen, remove the app there and add it again. Sign in first (Menu › My account), so your brews are safe']},
+ {v:'0.17.0',d:'23 Dec 2026',big:['Sweet Spot is now called Cupgrade: same app, new name','A new logo and a new opening animation'],list:['The vote for the app icon is closed, thanks for helping','New address: cupgrade.app. Sign in there (Menu › My account) to see your saved brews, and add the app to your home screen again']},
  {v:'0.16.0',d:'23 Dec 2026',big:['Made for iPad: bigger text, bigger timers, and two columns when you turn it sideways'],list:['Brew with guidance on an iPad: the buttons keep their place from the first step to the last','Fixed: Log a brew could show a different amount than the one it saved','Fixed: egg and coconut coffee showed a loose ratio box']},
  {v:'0.15.1',d:'22 Dec 2026',list:['Search boxes glide up smoothly, and only as far as needed','My equipment: “+ Add” sits behind your last method again once you have added one']},
  {v:'0.15.0',d:'22 Dec 2026',big:['11 more roasters, like Rush Rush, Caffènation and Wakuli','16 more matcha brands, also from the supermarket','Search lists: tap outside to cancel, and the list stays clear of the keyboard'],list:['Coffees added for La Cabra, The Barn, Coffee Collective, Tim Wendelboe, Flying Frog, Untitled Coffee and BRYG','The roast now comes from each coffee, not from the roaster','Matcha: better suggestions when yours tastes bitter, grassy or dull','A new matcha icon','My account is now only in the menu']},
