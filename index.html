@@ -244,6 +244,9 @@ header.top .wrap{display:flex;align-items:center}header.top .logo{flex:0 1 auto;
 [hidden]{display:none!important}
 html,body{margin:0}*{touch-action:manipulation}/* no double-tap zoom, pinch still works (Erwin 22 Dec) */
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+/* what you press fades at once, so you see the tap landed (Erwin, 23 Dec). Not in the scroll wheels */
+a:active,button:not(:disabled):active,summary:active,[role=button]:active{opacity:.5}.wheel :active{opacity:1}
+#bksw{position:fixed;left:0;top:0;z-index:999;width:44px;height:44px;margin:-22px 0 0 -44px;background:#1f4d3a;color:#fff;display:grid;place-items:center;font-size:24px;pointer-events:none}#bksw.on{background:#cf5a12}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,7vw,48px)}h2{font-size:clamp(24px,5vw,32px)}h3{font-size:19px}
 p{margin:0}
@@ -626,7 +629,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .ast{display:grid;gap:4px}.aok{font:800 20px 'Inter Tight',sans-serif;color:#1f7a45}.aok.wait{color:var(--mut)}.lnk.adel{color:var(--mut);font-weight:600;justify-self:start;margin-top:10px}
 .ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.kpis div{border:2px solid #111;padding:8px 10px;display:grid}.kpis b{font:900 26px/1.1 "Inter Tight",sans-serif}.kpis span{font-size:13px}
-#stb h3{margin:18px 0 8px}.sx{margin:-4px 0 8px}.stset{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #111;padding:8px 10px;margin-bottom:14px;font-size:14px;font-weight:700}.sbar.fun span small{font-weight:600;color:var(--mut);font-size:12px}.gsd{margin-bottom:18px}.gsd>b{display:block}.gsd .stbl td:not(:first-child),.gsd .stbl th:not(:first-child){width:70px}
+#stb h3{margin:18px 0 8px}.sx{margin:-4px 0 8px}.stset{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #111;padding:8px 10px;margin-bottom:14px;font-size:14px;font-weight:700}.sbar.fun span small{font-weight:600;color:var(--mut);font-size:12px}.gsd{margin-bottom:18px}.gsd>b{display:block}.gsd .mt td{font-weight:800;border-bottom:2px solid #111}.gsd .nf td{color:var(--mut);font-style:italic}.gsd .stbl td:not(:first-child),.gsd .stbl th:not(:first-child){width:70px}
 .spark{display:flex;align-items:flex-end;gap:2px;height:70px;border-bottom:2px solid #111}.spark i{flex:1;background:#1f4d3a;min-width:3px}
 .sbar{display:grid;grid-template-columns:40% 1fr 32px;align-items:center;gap:6px;font-size:14px;margin:4px 0}.sbar i{height:12px;background:#cf5a12;display:block}.sbar b{text-align:right}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl td{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top}.stbl td:not(:nth-child(2)){white-space:nowrap}
@@ -2184,7 +2187,7 @@ function route(){
   if(h==='championships'){view='champs';track('champ_open',{});return renderChamps()}
   if(h.startsWith('champion-')&&wacOf(h.slice(9))){view='champ';track('champ_view',{y:+h.slice(9)});return renderChamp(wacOf(h.slice(9)))}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
-  if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
+  if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=WASBACK||view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
   if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
   if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';track('method_open',{m:h.slice(7)});return renderMethod(h.slice(7))}
@@ -2196,7 +2199,11 @@ function route(){
   if(h.startsWith('edit-')){const b=S.brews.find(x=>x.id===h.slice(5));view='edit';if(b)return b.method==='matcha'?renderMatchaBrew(b):renderLog(b);return renderMy()}
   view='home';renderHome();setTimeout(()=>{showWelcome(h==='welcome');whatsNew()?popUsed():popNext()},0);
 }
-addEventListener('hashchange',()=>{SCROLLTO=0;route();app.scrollTop=SCROLLTO;SCROLLTO=0});
+/* Going back returns to where you were on that page; a page you open anew starts at the top (Erwin, 23 Dec).
+   Every page in the browser history gets a number. If the page we arrive at already has one, we came back to it. */
+let HID=0,WASBACK=false;const SPOT={},hNew=()=>{HID=Date.now()+Math.random();history.replaceState({...history.state,id:HID},'')};
+addEventListener('hashchange',()=>{if(HID)SPOT[HID]={y:app.scrollTop,s:flow?.cur};const id=history.state?.id;WASBACK=!!id;if(id)HID=id;else hNew();
+  SCROLLTO=0;route();const o=WASBACK&&SPOT[HID];WASBACK=false;app.scrollTop=SCROLLTO||(o&&o.s===flow?.cur?o.y:0);SCROLLTO=0});
 let pendingDraft=null,againCtx=null,baseRet=null,baseBack=null;
 const rkOf=b=>RECIPES[b.rk]&&RECIPES[b.rk].method===b.method?b.rk:(ORDER.find(k=>RECIPES[k].method===b.method&&!RECIPES[k].cold)||ORDER.find(k=>RECIPES[k].method===b.method)||null);
 function againOf(b){const n=b.rated&&b.useNext?(b.next||advise(b,b.taste).next):b;
@@ -2465,18 +2472,16 @@ async function renderStats(){
   const box=app.querySelector('#stb');
   if(!SB_ON||!SESS){box.innerHTML='<p>Log in with the admin account on the website to see usage.</p>';return}
   try{await sbFetch('/rest/v1/rpc/admin_stats_settings',{method:'POST',body:JSON.stringify({exclude_device:DEV})})}catch(e){}
-  let d;try{d=await sbFetch('/rest/v1/rpc/admin_stats',{method:'POST',body:JSON.stringify({days:statsDays})})}catch(e){box.innerHTML='<p>Only the app owner can see this page.</p>';return}
+  /* the settings go first (they leave out this phone), then everything at once instead of one after another */
+  const ask=(f,b,or)=>sbFetch('/rest/v1/rpc/'+f,{method:'POST',body:JSON.stringify(b)}).then(x=>x||or,()=>or),dy={days:statsDays};
+  const rmap={};Object.keys(RECIPES).forEach(k=>rmap[k]=RECIPES[k].method);Object.keys(MATCHA).forEach(k=>rmap[k]='matcha');
+  const [d,fb,X,K,Q,P]=await Promise.all([ask('admin_stats',dy,null),ask('admin_feedback',{lim:50},[]),ask('admin_stats_extra',dy,{}),ask('admin_stats_countries',dy,[]),ask('admin_stats_paths',{...dy,map:rmap},null),ask('admin_stats_pops',dy,{})]);
   if(view!=='stats')return;
+  if(!d){box.innerHTML='<p>Only the app owner can see this page.</p>';return}
   const E=d.events||{},n=k=>+E[k]||0,rname=k=>RECIPES[k]?(METHODS[RECIPES[k].method]?.name+' · '+RECIPES[k].short):k||'?';
   const kp=[['Phones using it',d.devices],['Accounts',d.accounts],['Brews saved',n('brew_saved')],['Suggestions',(d.suggestions||[]).filter(x=>x.status==='new').length+' new']];
   const days=d.by_day||[],mx=Math.max(1,...days.map(x=>x.devices));
   const bars=(o,keep)=>{const e=Object.entries(o||{});if(!keep)e.sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
-  let fb=[],X={};try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
-  try{X=await sbFetch('/rest/v1/rpc/admin_stats_extra',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
-  let K=[];try{K=await sbFetch('/rest/v1/rpc/admin_stats_countries',{method:'POST',body:JSON.stringify({days:statsDays})})||[]}catch(e){}
-  let Q={};try{Q=await sbFetch('/rest/v1/rpc/admin_stats_recipes',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
-  let P={};try{P=await sbFetch('/rest/v1/rpc/admin_stats_pops',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
-  if(view!=='stats')return;
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const funnelHTML=f=>{f=f||[];const top=Math.max(1,f[0]?.n||0);return f.length?f.map((x,i)=>`<div class="sbar fun"><span>${esc(x.k)}${i?' <small>'+pct(x.n,f[i-1].n)+'</small>':''}</span><i style="width:${Math.round(x.n/top*100)}%"></i><b>${x.n}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
   const popsHTML=P=>{const N={gear:'Add equipment',home:'Add to home screen',save:'Save a brew',acct:'Make an account',rate:'Feedback',share:'Share with a friend',try:'Something new to try'},O=P.pops||{},R=P.rate||{};
@@ -2484,10 +2489,15 @@ async function renderStats(){
     <p class="hint sx">Share: “did it” counts phones that opened a shared link. Home screen: iPhones can’t tell us, so only Android is counted. ${P.pwa||0} of ${P.phones||0} phones opened Cupgrade from the home screen.</p>
     <p class="sx"><b>Average rating: ${R.n?(+R.avg).toFixed(1)+' of 5':'–'}</b> (${R.n||0} ${R.n===1?'person':'people'})</p>`};
   const tasteHTML=t=>{t=t||{};const all=(t.good||0)+(t.off||0);return all?`<div class="kpis"><div><b>${pct(t.good||0,all)}</b><span>Just right (${t.good||0} of ${all} rated brews)</span></div><div><b>${t.after_off?pct(t.fixed||0,t.after_off):'–'}</b><span>Next brew was just right after one that wasn't (${t.fixed||0} of ${t.after_off||0})</span></div></div>`:'<p class="hint">No rated brews yet.</p>'};
-  /* one path per method (Erwin, 23 Dec): method opened, then its recipes opened, started, finished. All in phones */
-  const pathHTML=Q=>{const M=Q.methods||{},by={},put=(o,g)=>Object.entries(o||{}).forEach(([k,x])=>{const m=RECIPES[k]?.method||(MATCHA[k]?'matcha':'other');(by[m]=by[m]||[]).push({n:g?'Beginner’s guide':(RECIPES[k]||MATCHA[k])?.short||k,...x})});put(Q.guides,1);put(Q.recipes);
-    const top=m=>Math.max(M[m]||0,...(by[m]||[]).map(x=>x.open)),ms=[...new Set([...Object.keys(M),...Object.keys(by)])].sort((a,b)=>top(b)-top(a));
-    return ms.length?ms.map(m=>`<div class="gsd"><b>${esc(METHODS[m]?.name||'Other')}</b><span class="hint">${M[m]?'Method page opened by '+M[m]+(M[m]===1?' phone':' phones'):'Method page: not opened yet'}</span>${by[m]?`<table class="stbl pops"><tr><th></th><th>Opened</th><th>Started</th><th>Finished</th></tr>${by[m].sort((a,b)=>b.open-a.open).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.open}</td><td>${x.start}</td><td>${x.done} <small>${pct(x.done,x.open)}</small></td></tr>`).join('')}</table>`:''}</div>`).join(''):'<p class="hint">Nothing yet.</p>'};
+  /* Erwin, 23 Dec: the total per method, under it every recipe with how many opened and finished it, and who went no further. All in phones, also with 0 */
+  const pathHTML=Q=>{if(!Q)return '<p class="hint">Could not load this. Open the page again to retry.</p>';
+    const M=Q.methods||{},R=Q.recipes||{},G=Q.guides||{},by={},tot=m=>M[m]?.total||0,add=(m,n,x)=>(by[m]=by[m]||[]).push({n,open:x?.open||0,done:x?.done||0});
+    Object.keys(RECIPES).forEach(k=>{if(easyKey(RECIPES[k].method)===k||G[k])add(rmap[k],'Beginner’s guide',G[k])});
+    [...Object.keys(RECIPES),...Object.keys(MATCHA)].forEach(k=>add(rmap[k],(RECIPES[k]||MATCHA[k]).short,R[k]));
+    [...new Set([...Object.keys(R),...Object.keys(G)])].filter(k=>!rmap[k]).forEach(k=>{if(R[k])add('other',k,R[k]);if(G[k])add('other',k+' guide',G[k])});
+    const ms=[...new Set([...DEVICES,'matcha',...Object.keys(by),...Object.keys(M)])].filter(m=>tot(m)||(by[m]&&!HIDDEN_M.includes(m))).sort((a,b)=>tot(b)-tot(a));
+    const of=(a,b)=>a+(b?` <small>${pct(a,b)}</small>`:'');
+    return ms.map(m=>`<div class="gsd"><table class="stbl pops"><tr><th></th><th>Opened</th><th>Finished</th></tr><tr class="mt"><td>${esc(METHODS[m]?.name||'Other')}</td><td>${tot(m)}</td><td></td></tr>${(by[m]||[]).sort((a,b)=>b.open-a.open).map(x=>`<tr><td>${esc(x.n)}</td><td>${of(x.open,tot(m))}</td><td>${of(x.done,x.open)}</td></tr>`).join('')}<tr class="nf"><td>Went no further</td><td>${of(M[m]?.only||0,tot(m))}</td><td></td></tr></table></div>`).join('')};
   const bysHTML=d=>{const V=d.recipe_view||{},B=d.bys||{},ks=Object.keys(V).sort((a,b)=>V[b]-V[a]);return ks.length?`<table class="stbl">${ks.map(k=>`<tr><td>${esc(rname(k))}</td><td>${B[k]||0} of ${V[k]}</td><td>${pct(B[k]||0,V[k])}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'};
   const guideHTML=d=>{const G=d.guide||{},ks=Object.keys(G);return ks.length?ks.map(k=>{const st=G[k],n=Math.max(...Object.keys(st).map(Number));return `<div class="gsd"><b>${esc(rname(k))}</b><span class="hint">${(d.guide_open||{})[k]||0} opened · ${(d.guide_done||{})[k]||0} finished</span>${bars(Object.fromEntries(Array.from({length:n},(_,i)=>['Step '+(i+1),st[i+1]||0])),1)}</div>`}).join(''):'<p class="hint">No guide use yet.</p>'};
   box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl" data-raw>${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div>${f.context?.rating?`<p><b>Rating: ${+f.context.rating} of 5</b></p>`:''}<p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
@@ -2497,7 +2507,7 @@ async function renderStats(){
    <h3>Pop-ups</h3><p class="hint sx">Phones that saw each one, tapped yes, and really did it within 7 days.</p>${popsHTML(P)}
    <h3>Coming back</h3><p class="hint sx">The best sign the app is useful: people who return on another day.</p><div class="kpis">${[['Opened on 2+ days',d.returning?.days2??0],['Saved brews on 2+ days',d.returning?.brew2??0],['Used Brew again',d.returning?.again??0]].map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <h3>How the coffee tasted</h3><p class="hint sx">Rated brews that were just right, and how often the advice fixed a brew that wasn't.</p>${tasteHTML(d.taste)}
-   <h3>Methods and recipes</h3><p class="hint sx">Phones that opened, started and finished each recipe. Finished = the timer ran to the end, the espresso shot was timed, or the matcha was made. Method pages are counted since version 0.19.2, so older visits only show in the recipes.</p>${pathHTML(Q)}
+   <h3>Methods and recipes</h3><p class="hint sx">In phones. The method row counts everyone who opened the method or one of its recipes. One phone can open several recipes, so the rows can add up to more. Opened % is of that method, finished % is of those who opened the recipe. Finished = the timer ran to the end, the espresso shot was timed, or the matcha was made.</p>${pathHTML(Q)}
    <h3>Beginner's guides: step by step</h3><p class="hint sx">Phones that reached each step. Where the number falls, the step may be unclear.</p>${guideHTML(d)}
    <h3>“Before you start” opened</h3><p class="hint sx">Per recipe: phones that unfolded it, out of phones that opened the recipe.</p>${bysHTML(d)}
    <h3>Phones per day</h3><p class="hint sx">Each bar is one day: how many different phones opened the app. Tap a bar for the date.</p><div class="spark">${days.map(x=>`<i title="${esc(x.d)}: ${x.devices}" style="height:${Math.max(4,Math.round(x.devices/mx*100))}%"></i>`).join('')||'<p class="hint">No visits yet.</p>'}</div>
@@ -2517,11 +2527,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.19.3';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.19.4';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.19.4',d:'23 Dec 2026',list:['Cupgrade feels faster: buttons react at once, and it opens sooner on slow internet','Going back returns to where you were on the page','Smoother swipe back in the home-screen app on iPhone and iPad']},
  {v:'0.19.3',d:'23 Dec 2026',list:['Log in and Create account each have their own page, so your phone can fill in and save your login']},
  {v:'0.19.2',d:'23 Dec 2026',list:['Cold brew is no longer in the list of methods. The cold recipes are still under AeroPress and French press','Usage stats show which methods and recipes are opened, started and finished']},
  {v:'0.19.1',d:'23 Dec 2026',list:['The cup in the app icon and the opening animation is better centred']},
@@ -3710,14 +3721,30 @@ function renderBrew(b){
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
-/* swipe in from the left edge to go back.
-   Safari in a normal browser tab has its own back swipe; doing ours too went back two pages (Erwin, 20 Dec).
-   The home-screen app on an iPhone or iPad has it too (Erwin, 22 Dec), so ours never runs there; only elsewhere, or inside Claude. */
-{let sx=null,sy=0,href='';
- const ios=(/iP(hone|ad|od)/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)&&window.top===window;
+/* swipe in from the left edge to go back. Never ours and the phone's own at the same time, that went back two pages (Erwin, 20 and 22 Dec).
+   - Safari tab on an iPhone or iPad: Safari does it, we do nothing.
+   - Home-screen app on an iPhone or iPad: ours. After the phone's own swipe taps reacted slowly there (Erwin, 23 Dec), so we stop that one
+     (preventDefault on the first touch) and go back ourselves. If the phone won't let us stop it, we do nothing.
+   - Everywhere else: ours. */
+{let sx=null,sy=0,ly=0,href='',tgt=null,mv=0,tip=null;
+ const ios=IOS&&window.top===window,own=ios&&isPWA(),EDGE=28,FAR=70;
+ const back=()=>history.length>1?history.back():(location.hash='home');
+ const end=()=>{sx=null;tip?.remove();tip=null};
  if(!ios){
- addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY;href=location.href},{passive:true});
- addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(location.href===href&&t.clientX-sx>70&&Math.abs(t.clientY-sy)<60)history.length>1?history.back():(location.hash='home');sx=null},{passive:true});}}
+ addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<EDGE&&!document.body.classList.contains('is-home')?t.clientX:null;sy=t.clientY;href=location.href},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(location.href===href&&t.clientX-sx>FAR&&Math.abs(t.clientY-sy)<60)back();sx=null},{passive:true});}
+ if(own){
+ addEventListener('touchstart',e=>{end();const t=e.touches[0];if(e.touches.length>1||t.clientX>=EDGE||!e.cancelable||e.target.closest?.('input,textarea,select'))return;
+   e.preventDefault();sx=t.clientX;sy=ly=t.clientY;mv=0;tgt=e.target;href=location.href},{passive:false});
+ addEventListener('touchmove',e=>{if(sx==null)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+   if(!mv&&Math.max(Math.abs(dx),Math.abs(dy))>8)mv=Math.abs(dx)>Math.abs(dy)?1:2;/* 1 = going back, 2 = scrolling */
+   if(mv===2&&app.contains(tgt))app.scrollTop-=t.clientY-ly;ly=t.clientY;
+   if(mv===1){if(!tip){tip=document.createElement('div');tip.id='bksw';tip.textContent='‹';tip.style.top=sy+'px';document.body.appendChild(tip)}
+     tip.style.transform=`translateX(${Math.max(0,Math.min(48,dx*.7))}px)`;tip.classList.toggle('on',dx>FAR)}},{passive:true});
+ addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],go=mv===1&&t.clientX-sx>FAR&&location.href===href,el=!mv&&tgt;end();
+   if(go)back();else if(el)el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))},{passive:true});/* stopping the first touch also stops the tap, so give it back */
+ addEventListener('touchcancel',end,{passive:true})}
+ addEventListener('touchstart',()=>{},{passive:true});}/* iPhones only show :active when the page listens for touches */
 (function(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));
   if(p.get('access_token')){sessFrom({access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_in:p.get('expires_in'),expires_at:+p.get('expires_at')||0});acctMode=p.get('type')==='recovery'?'newpw':'';
     sbFetch('/auth/v1/user').then(u=>{if(SESS&&u){SESS.email=u.email;SESS.uid=u.id;setSess(SESS)}syncNow();const un=acctMode==='newpw'&&view==='account'&&document.querySelector('#username');if(un){un.value=SESS?.email||'';un.closest('.fld').hidden=!un.value}else if(view==='account')renderAccount()}).catch(()=>{});
@@ -4006,6 +4033,7 @@ const RINFO={
  'Brandmeester’s':{ig:'brandmeesters',shops:[S_('Brandmeesters','Maasstraat 84','Amsterdam','Mo-Su 8-17')]}
 };
 
+HID=history.state?.id||0;if(!HID)hNew();
 afterLogin();route();fbButton();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
 if(/[?&]s=share\b/.test(location.search)){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
