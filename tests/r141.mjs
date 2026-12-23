@@ -25,10 +25,10 @@ async function page(w, h, init) {
 { const kb = () => { const t = new EventTarget(); t.height = innerHeight; t.scale = 1; t.offsetTop = 0; Object.defineProperty(window, 'visualViewport', { value: t }); window.KB = h => { t.height = document.documentElement.clientHeight - h; t.dispatchEvent(new Event('resize')) }; Object.defineProperty(navigator, 'userAgent', { value: 'iPhone' }) };
   for (const [w, h, k] of [[390, 844, 336], [375, 667, 260]]) { const p = await page(w, h, kb);
     for (const [hash, sel, pre] of [['profile', '#pmi', '#pmadd'], ['profile', '#pgs', '#pgadd'], ['matcha-matcha', '#mt-in'], ['recipe-v60', '#in-cf']]) {
-      await p.goto(F + 'home'); await p.goto(F + hash); await p.waitForTimeout(150); if (pre && await p.isVisible(pre)) await p.click(pre); await p.click(sel); await p.evaluate(k => KB(k), k); await p.waitForTimeout(100);
+      await p.goto(F + 'home'); await p.goto(F + hash); await p.waitForTimeout(150); if (pre && await p.isVisible(pre)) await p.click(pre); await p.click(sel); await p.evaluate(k => KB(k), k + 58); await p.waitForTimeout(500);/* what is left ends above the ✓ bar */
       const r = await p.evaluate(s => { const i = document.querySelector(s), c = i.parentNode.querySelector('.cbx'); c.scrollTop = 1e6; const R = e => e.getBoundingClientRect(), l = c.lastElementChild; return { list: R(c).bottom, last: R(l).bottom, h: R(c).height, top: R(i).top, app: R(app).top } }, sel);
       ok(r.last <= h - k - 64 && r.list <= h - k - 63 && r.h >= (sel === '#in-cf' ? 80 : 150) && r.top >= r.app, `${w}x${h} ${sel}: last option above the keyboard (list ${Math.round(r.h)} high)`); await shot(p, `kb-${w}-${sel.slice(1)}`);
-      await p.evaluate(() => { document.activeElement.blur(); KB(0) }); await p.waitForTimeout(250); ok(await p.evaluate(() => app.style.paddingBottom === ''), sel + ': page is back to normal') }
+      await p.evaluate(() => { document.activeElement.blur(); KB(0) }); await p.waitForTimeout(700); ok(await p.evaluate(() => app.style.paddingBottom === ''), sel + ': page is back to normal') }
     await p.context().close() } }
 
 // 4-6, 9. matcha setup: text beside the numbers, nothing moves, button in view

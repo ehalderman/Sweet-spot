@@ -26,22 +26,27 @@ for (const touch of [false, true]) { const p = await page({ hasTouch: touch, isM
   // enter still adds; tapping outside doesn't
   await go(p, 'profile'); if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.click('#pmi'); await p.fill('#pmi', 'Clever dripper'); await at(195, 60); await p.waitForTimeout(250);
   ok((await p.inputValue('#pmi')) === '' && !(await p.evaluate(() => (T_.S.prof.extra || []).length)), `${T}: nothing added after a tap outside`);
-  await p.click('#pmi'); await p.fill('#pmi', 'Clever dripper'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); ok(await p.evaluate(() => (T_.S.prof.extra || []).includes('Clever dripper')), `${T}: Enter adds it`);
+  if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.fill('#pmi', 'Clever dripper'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); ok(await p.evaluate(() => (T_.S.prof.extra || []).includes('Clever dripper')), `${T}: Enter adds it`);
   // × is not "outside"
   await p.click('#mchi'); await p.fill('#mchi', 'gagg'); await p.click('.mach .cbx button[data-k="0"]'); await p.waitForTimeout(250); const mv = await p.inputValue('#mchi'); await p.click('#mchi'); await p.click('#mchi ~ .cx'); await p.waitForTimeout(200); ok(/Gaggia/.test(mv) && (await p.inputValue('#mchi')) === '', `${T}: × still clears`);
   // hint
   await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250);
-  for (const s of ['#pmi', '#mchi', '#pgs']) { if (s === '#pgs' && await p.isVisible('#pgadd')) await p.click('#pgadd'); await p.click(s); await p.waitForTimeout(60); ok(/Not in the list\? Type its name to add it\.$/.test(await p.evaluate(s => document.querySelector(s).parentNode.querySelector('.cbx').textContent, s)), `${T}: ${s} ends with the hint`); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250) }
+  for (const s of ['#pmi', '#mchi', '#pgs']) { const a = { '#pgs': '#pgadd', '#pmi': '#pmadd' }[s]; if (a && await p.isVisible(a)) await p.click(a); await p.click(s); await p.waitForTimeout(60); ok(/Not in the list\? Type its name to add it\.$/.test(await p.evaluate(s => document.querySelector(s).parentNode.querySelector('.cbx').textContent, s)), `${T}: ${s} ends with the hint`); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250) }
   ok(!(await p.$('#pwrap .acct')) && !/My account/.test(await p.textContent('#app')), T + ': no My account in My equipment');
   await p.context().close() }
 
-// the field moves under the bar and the list ends above the ✓ bar, also when the iPhone shifts the page late
+// 0.15.1: the field glides up only as far as needed, the list ends just above the ✓ bar, also when the iPhone shifts the page
 { const kb = () => { const t = new EventTarget(); t.height = innerHeight; t.scale = 1; t.offsetTop = 0; Object.defineProperty(window, 'visualViewport', { value: t }); window.KB = (h, o) => { t.height = document.documentElement.clientHeight - h; t.offsetTop = o || 0; t.dispatchEvent(new Event('resize')) }; window.VT = t; window.scrollTo = () => { t.offsetTop = 0 }; Object.defineProperty(navigator, 'userAgent', { value: 'iPhone' }) };
-  const p = await page({}, kb);
-  for (const s of ['#mchi', '#pgs', '#pmi']) { await go(p, 'profile'); const a = { '#pgs': '#pgadd', '#pmi': '#pmadd' }[s]; if (a && await p.isVisible(a)) await p.click(a); await p.click(s); await p.evaluate(() => KB(290, 43)); await p.waitForTimeout(150); await p.evaluate(() => { VT.height = document.documentElement.clientHeight - 336 }); await p.waitForTimeout(1200);
-    const r = await p.evaluate(s => { const i = document.querySelector(s), c = i.parentNode.querySelector('.cbx'), R = e => e.getBoundingClientRect(); c.scrollTop = 1e6; return { top: R(i).top - R(app).top, bottom: R(c).bottom, last: R(c.lastElementChild).bottom, h: R(c).height } }, s);
-    ok(Math.abs(r.top - 34) < 3 && r.bottom <= 844 - 336 - 63 && r.last <= r.bottom && r.h > 180, `${s}: just under the bar, ends above the ✓ bar ${JSON.stringify(r)}`); await shot(p, 'kb' + s.slice(1)); await p.evaluate(() => { document.activeElement.blur(); KB(0) }); await p.waitForTimeout(200) }
-  await p.context().close() }
+  const p = await page({ viewport: { width: 402, height: 874 } }, kb), END = 478;/* sizes from Erwin's iPhone: the visible page ends at 478, the ✓ bar starts at 488 */
+  for (const s of ['#mchi', '#pgs', '#pmi']) { await go(p, 'profile'); const a = { '#pgs': '#pgadd', '#pmi': '#pmadd' }[s]; if (a && await p.isVisible(a)) await p.click(a, { noWaitAfter: true }); else await p.click(s);
+    await p.evaluate(() => { window.Y = []; const f = () => { Y.push(app.scrollTop); if (Y.length < 40) requestAnimationFrame(f) }; f() }); await p.waitForTimeout(60); await p.evaluate(e => KB(874 - e, 43), END); await p.waitForTimeout(1300);
+    const r = await p.evaluate(s => { const i = document.querySelector(s), c = i.parentNode.querySelector('.cbx'), R = e => e.getBoundingClientRect(); c.scrollTop = 1e6; return { top: R(i).top - R(app).top, bottom: R(c).bottom, last: R(c.lastElementChild).bottom, h: R(c).height, jump: Math.max(...Y.slice(1).map((y, k) => y - Y[k])), moved: app.scrollTop } }, s);
+    ok(r.top >= 33 && r.bottom <= END && r.bottom > END - 30 && r.last <= r.bottom && r.h > 200, `${s}: list ends just above the ✓ bar ${JSON.stringify(r)}`); ok(!r.moved || r.jump < r.moved / 2, `${s}: glides, no jump`); await shot(p, 'kb' + s.slice(1));
+    await p.evaluate(() => { document.activeElement.blur(); KB(0) }); await p.waitForTimeout(700); ok(await p.evaluate(() => app.style.paddingBottom === ''), s + ': no empty room left under the page') }
+  await go(p, 'profile'); await p.click('#pmadd'); await p.waitForTimeout(300); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(700); ok(await p.isVisible('#pmadd') && !(await p.isVisible('#pmi')), 'empty search: + Add comes back');
+  await p.click('#pmadd'); await p.fill('#pmi', 'french'); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
+  ok(await p.isVisible('#pmadd') && !(await p.isVisible('#pmi')) && await p.evaluate(() => T_.S.prof.methods.includes('frenchpress') && document.querySelector('#pm').lastElementChild.id === 'pmadd'), 'after adding: + Add behind the last method');
+  await p.click('#pgadd'); await p.fill('#pgs', 'niche zero'); await p.keyboard.press('Enter'); await p.waitForTimeout(400); ok(await p.isVisible('#pgadd') && !(await p.isVisible('#pgs')), 'grinders work the same'); await p.context().close() }
 
 // roasters and matcha
 { const p = await page({}); const R = await p.evaluate(() => ['Rush Rush', 'Caffènation', 'Bonanza Coffee Roasters', 'Koppi', 'Drop Coffee', 'Wakuli', 'Five Ways Coffee Roasters', 'Sprout Coffee Roasters', 'Moyee Coffee', 'Boot Koffie', 'La Cabra', 'The Barn', 'Coffee Collective', 'Tim Wendelboe'].map(n => [n, T_.allRoasters().find(r => r.name === n)?.coffees.size || 0]));

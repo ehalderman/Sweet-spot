@@ -626,7 +626,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .rg select{width:100%}
 .again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
 .mach input{width:100%;min-height:44px;border:2px solid #111;padding:8px 40px 8px 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
-#pg i,#pm i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden]{display:none}
+#pg i,#pm i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden],.seg #pgadd[hidden]{display:none}
 .seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
 .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logos button{padding:0;border:3px solid transparent;background:none;border-radius:16px;overflow:hidden;line-height:0;cursor:pointer}.logos button.on{border-color:var(--accent,#cf5a12)}.logos img{width:100%;aspect-ratio:1;display:block;border-radius:12px;box-shadow:inset 0 0 0 1px #ddd;outline:1px solid #ddd;outline-offset:-1px}
 #splash.lw{background:#fff}#splash.lw .sp-s{color:#1f4d3a}#splash.lb .sp-s{display:none}#splash.lb .sp-d{width:.62em;height:.8em;margin:0}
@@ -1597,7 +1597,14 @@ function allRoasters(){
 }
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 /* searchable picker with "add new" at the end */
-/* iPhones float a bar with a tick above the keyboard, on top of the page */const IOSBAR=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* glide: scroll the page smoothly (Erwin 22 Dec). A touch, or going to another page, stops it */
+let GL=null,KBEND=0;/* KBEND: where the visible page ended when the keyboard was last open */
+const glStop=()=>{if(!GL)return;cancelAnimationFrame(GL.f);const d=GL.done;GL=null;d&&d()};
+function glide(to,done){glStop();const from=app.scrollTop,h=location.hash,g=GL={to,done,f:0};
+  if(reduced||Math.abs(to-from)<2){app.scrollTop=to;return glStop()}
+  let t0=0;const step=t=>{if(GL!==g)return;if(location.hash!==h)return glStop();t0=t0||t;const k=Math.min(1,(t-t0)/320);app.scrollTop=from+(to-from)*(k<.5?2*k*k:1-2*(1-k)*(1-k));if(k<1)g.f=requestAnimationFrame(step);else glStop()};g.f=requestAnimationFrame(step)}
+for(const e of ['touchstart','wheel'])$('#app').addEventListener(e,glStop,{passive:true});
 function combo(input,items,onPick,addWord){
   const box=document.createElement('div');box.className='cbx';box.hidden=true;box.setAttribute('role','listbox');input.after(box);
   const x=document.createElement('button');x.type='button';x.className='cx';x.setAttribute('aria-label','Clear');x.textContent='×';input.after(x);
@@ -1610,19 +1617,25 @@ function combo(input,items,onPick,addWord){
     const exact=all.some(i=>norm(i.v)===q);
     box.innerHTML=list.map((i,k)=>(i.g&&i.g!==(list[k-1]||{}).g?`<p class="cgh">${esc(i.g)}</p>`:'')+`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}${i.g?' cgi':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(q?'':`<p class="none">${!list.length?'Nothing listed yet. Type a name to add it.':all.length>list.length?'Type to see more, or to add your own.':'Not in the list? Type its name to add it.'}</p>`);
     box.hidden=false;fit();box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
-  /* Erwin 22 Dec: on a phone the field moves to just under the green bar, and the list ends above the keyboard.
+  /* Erwin 22 Dec: on a phone the field glides up just far enough to show about five rows above the keyboard, and stays put if there is room.
+     The visible part of the page (visualViewport) already ends above the iPhone's ✓ bar (seen on Erwin's phone), so no extra room for that.
      Measured again a few times, because iPhones move the page themselves while the keyboard opens. */
-  const vv=window.visualViewport,TOUCH=IOSBAR||matchMedia('(pointer:coarse)').matches;let was='',ts=[];
-  function lift(){if(!TOUCH||!app.contains(input))return;const up=input.getBoundingClientRect().top-app.getBoundingClientRect().top-34;if(up<=0)return;
-    for(let n=0;n<4;n++){const lack=up-(app.scrollHeight-app.clientHeight-app.scrollTop);if(lack<=0)break;app.style.paddingBottom=parseFloat(getComputedStyle(app).paddingBottom)+lack+(n?40:0)+'px'}app.scrollTop+=up}
+  const ROWS=212,vv=window.visualViewport,TOUCH=IOS||matchMedia('(pointer:coarse)').matches;let was='',ts=[];
+  const kbOpen=()=>vv&&document.documentElement.clientHeight-vv.height*vv.scale>=120;
+  const room=end=>end-8-input.getBoundingClientRect().bottom-4+(GL?GL.to-app.scrollTop:0);/* where the field ends up, also while it still glides */
+  function lift(){if(!TOUCH||!app.contains(input)||box.hidden)return;
+    if(kbOpen())KBEND=vv.offsetTop+vv.height;const end=kbOpen()?KBEND:KBEND||document.documentElement.clientHeight*.55;/* not open yet: last time's size, or a guess */
+    const left=GL?GL.to-app.scrollTop:0,top=input.getBoundingClientRect().top-left-app.getBoundingClientRect().top-34,up=Math.min(Math.min(ROWS,box.scrollHeight+4)-room(end),top);if(up<=2)return;
+    const y=app.scrollTop,to=y+left+up,bs=box.scrollTop;box.style.display='none';/* the open list must not count as page length */for(let n=0;n<4;n++){const lack=to-(app.scrollHeight-app.clientHeight);if(lack<=0)break;app.style.paddingBottom=parseFloat(getComputedStyle(app).paddingBottom)+lack+(n?40:0)+'px'}box.style.display='';box.scrollTop=bs;app.scrollTop=y;glide(to,fit)}
   function unfit(){vv?.removeEventListener('resize',settle);vv?.removeEventListener('scroll',fit);app.removeEventListener('scroll',fit);ts.forEach(clearTimeout);ts=[]}
-  function fit(){if(!box.isConnected){unfit();app.style.paddingBottom='';return}if(box.hidden)return;
-    box.style.maxHeight=box.style.paddingBottom='';if(!vv||document.documentElement.clientHeight-vv.height*vv.scale<120)return;
-    const max=parseFloat(getComputedStyle(box).maxHeight)||300,room=vv.offsetTop+vv.height-(IOSBAR?64:8)-input.getBoundingClientRect().bottom-4,st=box.scrollTop;
-    box.style.maxHeight=Math.max(96,Math.min(max,room))+'px';if(IOSBAR&&box.scrollHeight>box.clientHeight+1)box.style.paddingBottom='64px';/* so the last option can always scroll clear of the bar */box.scrollTop=st}
+  function fit(){if(!box.isConnected){unfit();if(!GL)app.style.paddingBottom='';return}if(box.hidden)return;
+    box.style.maxHeight='';if(!kbOpen())return;
+    const max=parseFloat(getComputedStyle(box).maxHeight)||300,st=box.scrollTop;box.style.maxHeight=Math.max(96,Math.min(max,room(vv.offsetTop+vv.height)))+'px';box.scrollTop=st}
   function settle(){if(!box.isConnected)return fit();if(document.activeElement!==input||box.hidden)return;if(TOUCH&&app.contains(input)&&(window.scrollY>0||vv?.offsetTop>0))window.scrollTo(0,0);lift();fit()}
-  input.addEventListener('focus',()=>{was=input.value;unfit();vv?.addEventListener('resize',settle);vv?.addEventListener('scroll',fit);app.addEventListener('scroll',fit,{passive:true});lift();ts=[120,350,700,1100].map(t=>setTimeout(settle,t))});
-  input.addEventListener('blur',()=>{unfit();setTimeout(()=>{if(!app.contains(document.activeElement)||!document.activeElement.matches('[role=combobox]'))app.style.paddingBottom=''},150)});
+  /* the room added under the page goes away again, gliding back down if needed */
+  const calm=()=>{const pad=app.style.paddingBottom;if(!pad)return;const now=parseFloat(pad);app.style.paddingBottom='';const max=app.scrollHeight-app.clientHeight;app.style.paddingBottom=now+'px';if(app.scrollTop<=max+1)app.style.paddingBottom='';else glide(max,()=>{app.style.paddingBottom=''})};
+  input.addEventListener('focus',()=>{was=input.value;unfit();vv?.addEventListener('resize',settle);vv?.addEventListener('scroll',fit);app.addEventListener('scroll',fit,{passive:true});ts=[0,120,350,700,1100].map(t=>setTimeout(settle,t))});
+  input.addEventListener('blur',()=>{unfit();setTimeout(()=>{const a=document.activeElement;if(!app.contains(a)||!a.matches('[role=combobox]'))calm()},150)});
   /* Erwin 22 Dec: a tap outside cancels what you typed and only closes the list. Scrolling the page doesn't. */
   const outside=e=>{if(!box.isConnected)watch(false);return !box.hidden&&box.isConnected&&!input.contains(e.target)&&!box.contains(e.target)&&!x.contains(e.target)};
   const cancel=()=>{input.value=was;sx();box.hidden=true;act=-1;input.blur()};
@@ -2070,7 +2083,7 @@ function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)re
   const all=allGrinders(),ex=all.find(g=>norm(g.name)===norm(v)),hits=all.filter(g=>norm(g.name).includes(norm(v))),name=ex?ex.name:hits.length===1?hits[0].name:v;
   if(!S.prof.grinders.some(x=>norm(x)===norm(name)))S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
 function grinderPickWire(redraw){
-  {const ga=pRoot().querySelector('#pgadd');if(ga)ga.onclick=()=>{ga.remove();const w=pRoot().querySelector('#pgs').closest('.gpick');w.hidden=false;w.querySelector('input').focus()}}
+  {const ga=pRoot().querySelector('#pgadd');if(ga){const i=pRoot().querySelector('#pgs'),w=i.closest('.gpick');ga.onclick=()=>{ga.hidden=true;w.hidden=false;i.focus()};addBack(i,ga,w)}}
   pRoot().querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
   const inp=pRoot().querySelector('#pgs');combo(inp,()=>allGrinders().filter(g=>!g.built&&!myGrinders().some(x=>norm(x)===norm(g.name))).map(g=>({v:g.name,sub:g.custom?'Added by you':''})),(v,isNew)=>{v=String(v||'').trim();if(!v)return;
     if(isNew){smartAdd(v,'grinder',redraw);return}addGrinder(v);redraw()},'grinder')}
@@ -2124,11 +2137,13 @@ async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)
 const methodItems=q=>{const mm=myMethods(),L=LOGM().filter(([k])=>k!=='other'&&!mm.includes(k)).map(([k,m])=>({v:m.name,id:k,kind:'method'}));if(!q)return L;
   const hits=gearFind(q,'method').filter(c=>c.kind!=='extra'),of=(k,g,n)=>hits.filter(c=>c.kind===k).slice(0,n).map(c=>({v:c.label,id:c.id,kind:k,item:c.item,hit:1,...(k==='method'&&mm.includes(c.id)?{sub:'Already in your methods'}:{}),...(g?{g}:{})}));
   const a=of('method','',4);return [...a,...L.filter(i=>!a.some(x=>x.id===i.id)),...of('machine','Espresso machines',4),...of('grinder','Grinders',4)]};
-let pmOpen=false;/* the search stays open after an add, so you can keep adding (Erwin 22 Dec) */
+let pmOpen=false;/* after an add the search hides again behind + Add (Erwin 22 Dec: most people won't add many) */
+/* leaving the search empty also brings + Add back */
+const addBack=(i,b,w)=>i.addEventListener('blur',()=>setTimeout(()=>{if(!i.isConnected||document.activeElement===i||i.value.trim())return;pmOpen=pmOpen&&i.id!=='pmi';w.hidden=true;b.hidden=false},200));
 function methodFieldHTML(open){return `<button type="button" class="add" id="pmadd"${open?' hidden':''}>+ Add</button></div><span class="cw gpick pmw"${open?'':' hidden'}><input id="pmi" placeholder="Search or type a method…" aria-label="Search brew methods"></span>`}
 function methodFieldWire(redraw){const r=pRoot(),i=r.querySelector('#pmi'),b=r.querySelector('#pmadd');if(!i)return;
-  b.onclick=()=>{pmOpen=true;b.hidden=true;r.querySelector('.pmw').hidden=false;i.focus()};
-  combo(i,methodItems,async(v,isNew,item)=>{v=String(v||'').trim();if(!v)return;pmOpen=true;
+  b.onclick=()=>{pmOpen=true;b.hidden=true;r.querySelector('.pmw').hidden=false;i.focus()};if(myMethods().length||(S.prof.extra||[]).length)addBack(i,b,r.querySelector('.pmw'));
+  combo(i,methodItems,async(v,isNew,item)=>{v=String(v||'').trim();if(!v)return;pmOpen=false;
     if(item&&item.kind==='method'){if(HIDDEN_M.includes(item.id))suggest('method',item.v,{unlocked:item.id});addMethod(item.id);redraw();return}
     await smartAdd(v,'method',redraw)},'method')}
 /* welcome = one personal pop-up over home (Erwin, 20 Dec, after user research): methods + grinder, then Save or Brew now */
@@ -2258,11 +2273,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.15.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
+const APPV='0.15.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.15.1',d:'22 Dec 2026',list:['Search boxes glide up smoothly, and only as far as needed','My equipment: “+ Add” sits behind your last method again once you have added one']},
  {v:'0.15.0',d:'22 Dec 2026',big:['11 more roasters, like Rush Rush, Caffènation and Wakuli','16 more matcha brands, also from the supermarket','Search lists: tap outside to cancel, and the list stays clear of the keyboard'],list:['Coffees added for La Cabra, The Barn, Coffee Collective, Tim Wendelboe, Flying Frog, Untitled Coffee and BRYG','The roast now comes from each coffee, not from the roaster','Matcha: better suggestions when yours tastes bitter, grassy or dull','A new matcha icon','My account is now only in the menu']},
  {v:'0.14.1',d:'22 Dec 2026',list:['Search lists stay above the keyboard, so you can reach the last option','Tapping twice no longer zooms in','Matcha: a more compact setup screen, and “Start the timer” is now a step','Brew with guidance: the buttons stay in the same place when you finish','Fixed: the menu could open twice']},
  {v:'0.14.0',d:'22 Dec 2026',big:['Matcha: make 1, 1.5 or 2 cups, see all steps at once, and get the recipe your brand suggests','Log a brew: start new, or repeat one of your last 3 brews with one tap','AeroPress champions: find similar coffees you can buy now','My equipment: just type, we fix spelling and put it in the right place'],

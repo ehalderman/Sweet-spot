@@ -14,7 +14,7 @@ ok(/Wilfa Svart/.test(await p.textContent('#welp #pg')),'grinder picked inside p
 await p.screenshot({path:O+'2.png'});
 ok(await p.evaluate(()=>{const m=document.querySelector('#welp .mbox');return m.getBoundingClientRect().bottom<=innerHeight+1}),'fits screen');
 await p.click('#wsave');await p.waitForTimeout(300);
-ok(!(await p.$('#welp')),'closed after save');ok(await p.isVisible('#start-h'),'home shows Suggested for you');ok(await p.evaluate(()=>location.hash)!=='#welcome','stays home');
+ok(!(await p.$('#welp')),'closed after save');ok(await p.isVisible('#hb-log'),'home is usable after saving');ok(await p.evaluate(()=>location.hash)!=='#welcome','stays home');
 await p.screenshot({path:O+'3.png'});
 // + Add reveals hidden methods; skip closes
 await p.evaluate(()=>localStorage.clear());await p.goto(B+'?welcome');await p.waitForTimeout(400);await p.click('#pmadd');await p.waitForTimeout(150);
