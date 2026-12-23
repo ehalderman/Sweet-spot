@@ -64,7 +64,7 @@ await go('champion-2026'); ok(await p.getAttribute('#wacig', 'href') === 'https:
 ok((await p.$$eval('.simp a .s:not(.why)', a => a.slice(0, 2).map(x => x.textContent).join())) === 'Friedhats,MOTO Coffee', 'roasters you brewed come first'); await p.click('.simp a'); await wait(); ok(/^#coffee-/.test(await hash()) && !(await p.$('.simp')) && !/can’t find/.test(await txt()), 'opens our coffee page'); await p.goBack(); await wait(); ok((await hash()) === '#champion-2026', 'back to the winner');
 
 // release notes
-await go('release-notes'); ok((await txt('.rnp h2')).includes(await p.evaluate(() => window.T.APPV())), 'page starts with this release'); await shot('notes'); await go('home'); await p.click('#mnb'); await wait(300); ok(await p.isVisible('#menu a[href="#release-notes"]'), 'in the menu'); await p.keyboard.press('Escape');
+await go('release-notes'); ok((await txt('.rnp h2')).includes(await p.evaluate(() => window.T.APPV())), 'page starts with this release'); await shot('notes'); await go('settings'); ok(await p.isVisible('.list a[href="#release-notes"]'), 'in Settings'); await go('home');
 await p.goto('http://app.test/?news#home'); await wait(300); const li = await p.$$('#news li'); ok(li.length >= 2 && li.length <= 4, 'pop-up with 2 to 4 changes'); await shot('news'); await p.click('#newsall'); await wait(); ok((await hash()) === '#release-notes' && !(await p.$('#news')), 'See full list of changes opens the page');
 // real conditions, without the test-browser flag
 p = await page(); await p.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false })); await go('home'); await wait(400); ok(!(await p.$('#news')), 'first visit: no pop-up');

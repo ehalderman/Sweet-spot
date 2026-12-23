@@ -43,7 +43,7 @@ const go = async (p, h) => { await p.goto(F + 'home'); await p.goto(F + h); awai
   await go(p, 'recipe-v60'); ok(/\d{3}(–\d{3})? °F/.test(await txt(p)), 'recipe setup in °F'); await shot(p, 'us');
   ok(await p.evaluate(() => T_.S.brews[0].temp) === 94, 'the saved brew keeps °C');
   await go(p, 'coffees'); ok(/Onyx/.test(await p.textContent('.fcl .fgl')), 'US: Onyx on top');
-  await p.click('#mnb'); await p.waitForTimeout(250); await p.click('#menu a[href="#country"]'); await p.waitForTimeout(300); ok(await p.inputValue('#co-s') === 'US' && (await txt(p, '#co-t .on')) === '°F', 'menu page: United States, °F'); await shot(p, 'country');
+  await p.click('#mnb'); await p.waitForTimeout(250); await p.click('#menu a[href="#settings"]'); await p.waitForTimeout(300); ok(/United States · °F/.test(await txt(p, '.list')), 'Settings shows the country and unit'); await p.click('.list a[href="#country"]'); await p.waitForTimeout(300); ok(await p.inputValue('#co-s') === 'US' && (await txt(p, '#co-t .on')) === '°F', 'menu page: United States, °F'); await shot(p, 'country');
   await p.click('#co-t [data-t=C]'); ok((await txt(p, '#co-t .on')) === '°C', 'switch to °C'); await go(p, 'brew-a'); ok(/94 °C/.test(await txt(p)), '°C again');
   await go(p, 'country'); await p.selectOption('#co-s', 'NL'); await p.reload(); ok(await p.evaluate(() => T_.CO) === 'NL', 'a picked country stays'); await go(p, 'coffees'); ok(!(await p.$('#fchi')), 'NL picked: no hello'); await p.context().close() }
 
