@@ -10,7 +10,7 @@ const read = p => p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')
 const p = await phone({ brews: [1, 2, 3].map(brew), gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Wilfa Svart'], done: 1, ts: Date.now() } });
 ok(/Not backed up yet/.test(await p.textContent('#bkh')), 'says there is no backup yet');
 const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#bks')]), file = path.join(dir, dl.suggestedFilename()); await dl.saveAs(file); await p.waitForTimeout(200);
-ok(/^sweet-spot-backup-.*\.json$/.test(dl.suggestedFilename()) && /Last backup/.test(await p.textContent('#bkh')), 'backup file saved: ' + dl.suggestedFilename());
+ok(/^cupgrade-backup-.*\.json$/.test(dl.suggestedFilename()) && /Last backup/.test(await p.textContent('#bkh')), 'backup file saved: ' + dl.suggestedFilename());
 const q = await phone({ brews: [brew(1)], gear: [], rs: {}, prof: { methods: [], grinders: [], ts: 0 } }); await q.setInputFiles('#bkf', file); await q.waitForTimeout(400); let d = await read(q);
 ok(d.brews.length === 3 && d.prof.grinders.join() === 'Wilfa Svart' && /Restored 2/.test(await q.textContent('#toast')), 'restored on another phone, nothing twice');
 fs.writeFileSync(path.join(dir, 'wrong.json'), 'not a backup'); await q.setInputFiles('#bkf', path.join(dir, 'wrong.json')); await q.waitForTimeout(300); d = await read(q);
