@@ -1,3 +1,5 @@
+-- NOT RUN YET. Once it runs, add this to the privacy page (renderPrivacy, With an account) and remove these two lines:
+-- "Once a week we make a safety copy, which only we can open and which is deleted after 4 weeks. So if you delete your account, it is gone from the app at once and from the last copy within 4 weeks."
 -- Weekly safety copy inside the database (Erwin, 23 Dec 2026). Helps after a mistake: a wrong delete, a bad change, a broken sync.
 -- It does NOT help if the whole Supabase project is lost: for that a copy outside Supabase is needed.
 -- Private: schema "backup" is not reachable from the app or the website, only from the Supabase SQL editor.

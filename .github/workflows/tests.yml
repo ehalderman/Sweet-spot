@@ -21,5 +21,12 @@ jobs:
           sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
           npm install --prefix /opt/node22/lib --no-save --no-audit --no-fund playwright@1.63.0
           node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Install the Inter font
+        # tests that measure the layout fall back to the system font, and on Claude's machine that is Inter
+        run: |
+          sudo apt-get install -y fonts-inter
+          mkdir -p ~/.config/fontconfig
+          echo '<?xml version="1.0"?><fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f && fc-match sans-serif
       - name: Run all tests
         run: node tests/all.mjs
