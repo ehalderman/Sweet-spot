@@ -646,6 +646,8 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .beta .bx{position:relative;background:#fff;border:2px solid #111;width:100%;max-width:380px;padding:22px 20px 20px}
 .beta .ar{position:fixed;width:0;height:0;border:12px solid transparent;border-bottom-color:#fff;border-top:0;transform:translateX(-50%)}
 .acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #111;padding:10px 12px;text-decoration:none;color:inherit}.acct>span{display:grid;gap:2px}.acct .chev{width:14px;height:22px;flex:none}
+/* the whole line opens the recipe, only the cross closes it */
+#trynew{position:relative;margin-bottom:14px;padding-right:4px}#trynew a{display:grid;gap:2px;color:inherit;text-decoration:none}#trynew a::after{content:"";position:absolute;inset:0}#trynew button{position:relative;z-index:1;flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#111;padding:0;cursor:pointer}
 .beta .tag{display:inline-block;background:#cf5a12;color:#fff;font:900 13px/1 "Inter Tight",sans-serif;letter-spacing:.12em;padding:6px 8px}
 .beta h2{font:900 30px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:12px 0 10px}
 .beta p{margin:0 0 10px;font-size:16px;line-height:1.45}
@@ -2422,14 +2424,19 @@ async function popShare(force){if(!force)track('pop_seen',{p:'share'});
   if(!force)track('pop_tap',{p:'share'});const url='https://cupgrade.app/?s=share';
   try{if(navigator.share)return await navigator.share({title:'Cupgrade',text:'Better cups, one brew at a time.',url})}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Link copied.')}catch(e){toast('Share this link: cupgrade.app')}}
-/* "Something new to try" on Recipe suggestions (Erwin, 23 Dec): after 5 brews with one method, a recipe of that method they haven't made. Iced or cold first */
-function tryNew(){const fin=popState().fin,did=new Set(Object.keys(fin)),n={};S.brews.forEach(b=>{const k=rkOf(b);if(k)did.add(k);n[b.method]=(n[b.method]||0)+1});
+/* "Something new to try" on Recipe suggestions (Erwin, 23 Dec): after 5 brews with one method, a recipe of that method they haven't made. Iced or cold first.
+   It stayed until you made the recipe, which annoyed Erwin. So once closed or opened, that recipe never comes back, and another one waits 4 weeks and 5 more brews */
+const TRYGAP=28*864e5,madeN=p=>Math.max(S.brews.length,Object.values(p.fin).reduce((a,n)=>a+n,0));
+function tryDone(rk){const p=popState();p.tryNo={...p.tryNo,[rk]:1};p.tryAt=Date.now();p.tryN=madeN(p);popSave(p)}
+function tryNew(){const p=popState(),fin=p.fin,no=p.tryNo||{};if(p.tryAt&&(Date.now()-p.tryAt<TRYGAP||madeN(p)<p.tryN+5))return null;const did=new Set(Object.keys(fin)),n={};S.brews.forEach(b=>{const k=rkOf(b);if(k)did.add(k);n[b.method]=(n[b.method]||0)+1});
   const f={};Object.entries(fin).forEach(([k,c])=>{const m=RECIPES[k]&&RECIPES[k].method;if(m)f[m]=(f[m]||0)+c});
-  const L=shownDevices().map(m=>({m,n:Math.max(n[m]||0,f[m]||0),ks:ORDER.filter(k=>RECIPES[k].method===m&&k!=='phinshot'&&!did.has(k))})).filter(x=>x.n>=5&&x.ks.length).sort((a,b)=>b.n-a.n);
+  const L=shownDevices().map(m=>({m,n:Math.max(n[m]||0,f[m]||0),ks:ORDER.filter(k=>RECIPES[k].method===m&&k!=='phinshot'&&!did.has(k)&&!no[k])})).filter(x=>x.n>=5&&x.ks.length).sort((a,b)=>b.n-a.n);
   if(!L.length)return null;const x=L[0],cold=k=>/iced|cold/i.test(RECIPES[k].short+RECIPES[k].desc)?0:1;return {m:x.m,n:x.n,rk:x.ks.sort((a,b)=>cold(a)-cold(b))[0]}}
 let tryShown='';
 function tryHTML(){const t=tryNew();if(!t)return '';if(tryShown!==t.rk){tryShown=t.rk;track('try_seen',{rk:t.rk})}
-  return `<a class="acct" id="trynew" href="#recipe-${t.rk}" data-rk="${t.rk}" style="margin-bottom:14px"><span><b>Something new? Try ${esc(RECIPES[t.rk].title)}</b><span class="hint">You’ve made ${t.n} brews with your ${esc(METHODS[t.m].name.replace(/^Espresso/,'espresso'))}</span></span>${CHEV}</a>`}
+  return `<div class="acct" id="trynew"><a href="#recipe-${t.rk}"><b>Something new? Try ${esc(RECIPES[t.rk].title)}</b><span class="hint">You’ve made ${t.n} brews with your ${esc(METHODS[t.m].name.replace(/^Espresso/,'espresso'))}</span></a><button type="button" aria-label="Close this suggestion"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>`}
+function tryWire(){const t=app.querySelector('#trynew');if(!t)return;const rk=tryShown;
+  t.querySelector('a').onclick=()=>{track('try_tap',{rk});tryDone(rk)};t.querySelector('button').onclick=()=>{track('try_close',{rk});tryDone(rk);t.remove()}}
 let acctMode='',CONFIRM='';/* CONFIRM = email of a new account that still has to be confirmed */
 /* back from login.html or signup.html: say what happened, once */
 function afterLogin(){let a=null;try{a=JSON.parse(sessionStorage.getItem('ss.after')||'null');sessionStorage.removeItem('ss.after')}catch(e){}
@@ -2493,7 +2500,7 @@ async function renderStats(){
   const funnelHTML=f=>{f=f||[];const top=Math.max(1,f[0]?.n||0);return f.length?f.map((x,i)=>`<div class="sbar fun"><span>${esc(x.k)}${i?' <small>'+pct(x.n,f[i-1].n)+'</small>':''}</span><i style="width:${Math.round(x.n/top*100)}%"></i><b>${x.n}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
   const popsHTML=P=>{const N={gear:'Add equipment',home:'Add to home screen',save:'Save a brew',acct:'Make an account',rate:'Feedback',share:'Share with a friend',try:'Something new to try'},O=P.pops||{},R=P.rate||{};
     return `<table class="stbl pops"><tr><th></th><th>Saw it</th><th>Tapped yes</th><th>Did it</th></tr>${Object.keys(N).map(k=>{const x=O[k]||{};return `<tr><td>${N[k]}</td><td>${x.seen||0}</td><td>${x.tap||0} <small>${pct(x.tap||0,x.seen)}</small></td><td>${x.done||0}${k==='share'?'':` <small>${pct(x.done||0,x.seen)}</small>`}</td></tr>`}).join('')}</table>
-    <p class="hint sx">Share: “did it” counts phones that opened a shared link. Home screen: iPhones can’t tell us, so only Android is counted. ${P.pwa||0} of ${P.phones||0} phones opened Cupgrade from the home screen.</p>
+    <p class="hint sx">Share: “did it” counts phones that opened a shared link. Home screen: iPhones can’t tell us, so only Android is counted. ${P.pwa||0} of ${P.phones||0} phones opened Cupgrade from the home screen. Something new to try: ${O.try?.close||0} of ${O.try?.seen||0} phones closed it${O.try?.seen?` (${pct(O.try.close||0,O.try.seen)})`:''}.</p>
     <p class="sx"><b>Average rating: ${R.n?(+R.avg).toFixed(1)+' of 5':'–'}</b> (${R.n||0} ${R.n===1?'person':'people'})</p>`};
   const tasteHTML=t=>{t=t||{};const all=(t.good||0)+(t.off||0);return all?`<div class="kpis"><div><b>${pct(t.good||0,all)}</b><span>Just right (${t.good||0} of ${all} rated brews)</span></div><div><b>${t.after_off?pct(t.fixed||0,t.after_off):'–'}</b><span>Next brew was just right after one that wasn't (${t.fixed||0} of ${t.after_off||0})</span></div></div>`:'<p class="hint">No rated brews yet.</p>'};
   /* Erwin, 23 Dec: the total per method, under it every recipe with how many opened and finished it, and who went no further. All in phones, also with 0 */
@@ -2534,11 +2541,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.19.5';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.19.6';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.19.6',d:'23 Dec 2026',list:['Recipe suggestions: you can close the “Something new?” line, and it shows up less often']},
  {v:'0.19.5',d:'23 Dec 2026',list:['A shorter menu: country and units, release notes and privacy are now under Settings','Settings: add Cupgrade to your home screen','The cup in the app icon and the opening animation sits a little more to the left']},
  {v:'0.19.4',d:'23 Dec 2026',list:['Cupgrade feels faster: buttons react at once, and it opens sooner on slow internet','Going back returns to where you were on the page','Smoother swipe back in the home-screen app on iPhone and iPad']},
  {v:'0.19.3',d:'23 Dec 2026',list:['Log in and Create account each have their own page, so your phone can fill in and save your login']},
@@ -2641,7 +2649,7 @@ function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 
 }
 function renderSuggestions(){
   const devs=shownDevices();
-  setTimeout(()=>{askWire();const t=app.querySelector('#trynew');if(t)t.onclick=()=>track('try_tap',{rk:t.dataset.rk})},0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
+  setTimeout(()=>{askWire();tryWire()},0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
   <section class="band"><div class="wrap">${tryHTML()}<div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
    return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a></div>
    </div>${ASK}</section>`;
