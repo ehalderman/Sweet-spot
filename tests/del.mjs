@@ -1,5 +1,5 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch();
+const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });
 const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{if(sessionStorage.getItem('x'))return;sessionStorage.setItem('x',1);localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'b1',ts:Date.now(),method:'v60',dose:15,water:250,grind:'20',coffee:'Test',roaster:'Friedhats',rating:4}],prof:{methods:['v60'],grinders:[],done:1,ts:1}}))});
 await p.goto(''+new URL('../index.html',import.meta.url).href+'#brew-b1');await p.waitForTimeout(500);

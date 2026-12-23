@@ -21,12 +21,12 @@ jobs:
           sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
           npm install --prefix /opt/node22/lib --no-save --no-audit --no-fund playwright@1.63.0
           node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps chromium
-      - name: Same letters as on a phone
-        # some tests measure the layout: Inter as the fallback font, and no hinting (it makes text a few pixels wider, phones don't do it)
+      - name: Install the Inter font
+        # some tests measure the layout with the system font, and on Claude's machine that is Inter
         run: |
           sudo apt-get install -y fonts-inter
           mkdir -p ~/.config/fontconfig
-          echo '<?xml version="1.0"?><fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias><match target="pattern"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match><match target="font"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          echo '<?xml version="1.0"?><fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
           fc-cache -f && fc-match sans-serif
       - name: Run all tests
         run: node tests/all.mjs

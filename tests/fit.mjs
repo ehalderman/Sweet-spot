@@ -1,7 +1,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const b = await chromium.launch(); const p = await b.newPage({viewport:{width:390,height:844}});
+const b = await chromium.launch({ args: ['--font-render-hinting=none'] }); const p = await b.newPage({viewport:{width:390,height:844}});
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 const H=async n=>{const h=await p.evaluate(()=>(document.querySelector('header.top').offsetHeight+document.querySelector('#app').scrollHeight));console.log(n.padEnd(22),h,h<=844?'fits':'SCROLLS');await p.screenshot({path:'/tmp/t/f-'+n+'.png'})};
 await p.goto(new URL('../index.html',import.meta.url).href+'');await p.waitForTimeout(300);await H('home');

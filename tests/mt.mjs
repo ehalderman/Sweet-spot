@@ -2,7 +2,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 await p.clock.install();
 const errs = []; p.on('pageerror', e => errs.push(e.message));

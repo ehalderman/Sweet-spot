@@ -2,7 +2,7 @@
 // Run: node tests/r20.mjs   (exit code 1 on any failed check)
 import { createRequire } from 'module'; import fs from 'fs';
 const require = createRequire('/opt/node22/lib/node_modules/'); const { chromium } = require('playwright');
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await chromium.launch(), F = 'http://sweet.test/';
+const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1';
 async function open({ brews = [], sess, stock, w = 390, h = 844, visits } = {}) {

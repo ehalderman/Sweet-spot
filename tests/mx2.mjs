@@ -1,5 +1,5 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
+const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const p=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'#';
 for(const k of ['phinsua','phincoco','phinsalt','phinegg']){
 await p.goto(U+'recipe-'+k);await p.reload();await p.waitForTimeout(300);await p.click('.stages [data-p=result]');

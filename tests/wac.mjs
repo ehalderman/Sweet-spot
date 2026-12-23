@@ -5,7 +5,7 @@ import { readFileSync } from 'fs';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
 const V = process.argv.includes('-v');
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 // the app's code is private to the page, so serve a copy that also exposes the recipe data

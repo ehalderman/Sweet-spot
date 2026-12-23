@@ -13,7 +13,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html';
   if (!f.startsWith(root + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) });
 await new Promise(go => srv.listen(0, '127.0.0.1', go));
-const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
+const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch({ args: ['--font-render-hinting=none'] }), c = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
 await p.goto(U + '#welcome'); await p.waitForSelector('#welh');
 ok(await p.innerText('#welh') === 'Ready for a Cupgrade?', 'welcome title');
 const shot = (i, flavor, sweet) => ({ id: 's' + i, ts: Date.now() - (9 - i) * 6e4, method: 'espresso', rk: 'espresso', coffee: 'Kii', roaster: 'Friedhats', grinder: 'Niche Zero', grind: '1' + i, dose: 18, water: 36, shot: 27, rated: true, taste: { flavor, strength: 0 }, sweet });

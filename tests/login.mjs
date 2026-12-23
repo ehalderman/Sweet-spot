@@ -3,7 +3,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), b = await chromium.launch();
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), b = await chromium.launch({ args: ['--font-render-hinting=none'] });
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' }, asked = [];
 const srv = http.createServer((q, r) => { asked.push(q.method + ' ' + q.url); let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html';

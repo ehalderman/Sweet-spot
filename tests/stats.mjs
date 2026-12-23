@@ -3,7 +3,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const fs = require('fs'), b = await chromium.launch(), F = 'http://sweet.test/#', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const fs = require('fs'), b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/#', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const STATS = { methods: { aeropress: { total: 10, only: 4 }, matcha: { total: 2, only: 1 }, espresso: { total: 4, only: 0 }, coldbrew: { total: 1, only: 1 } }, recipes: { aeropress: { open: 2, done: 1 }, wac2023: { open: 1, done: 0 }, espresso: { open: 4, done: 1 }, matcha: { open: 1, done: 1 } }, guides: { aeropress: { open: 3, done: 2 } } };
 async function page(prof, sess, brews = []) {

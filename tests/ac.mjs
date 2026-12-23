@@ -1,5 +1,5 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();
+const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));const U='http://localhost:8766/#';
 const log=[];let remote={brews:[{id:'r1',ts:5,method:'v60',coffee:'Remote coffee',dose:15,water:250}],del:{},prof:{methods:['v60'],grinders:['Niche Zero'],ts:1}};
 await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=new URL(r.request().url()),m=r.request().method(),body=r.request().postData();log.push(m+' '+u.pathname+u.search.slice(0,40));

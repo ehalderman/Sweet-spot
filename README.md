@@ -22,6 +22,8 @@ Rules (Erwin, 22 Dec 2026):
 - After a failure, fix it and run only the tests that failed.
 - New behaviour gets a check that prints `ok` or `FAIL` and ends with exit code 1 on a failure. Older scripts that only print values still catch crashes and page errors; give them real checks when you touch them.
 
+Start the browser with `--font-render-hinting=none`, as every script does: hinting makes text a few pixels wider, and phones don't do it.
+
 Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 
 ## Recipe pages and roaster stock
