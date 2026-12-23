@@ -1,4 +1,4 @@
-# Sweet Spot
+# Cupgrade
 
 Better cups, one brew at a time.
 

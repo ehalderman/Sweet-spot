@@ -54,7 +54,7 @@ await p.goto(U + 'home'); await seed({ brews: [{ id: 'b2', ts: Date.now(), metho
 ok((await p.$$eval('.home .hb', a => a.map(x => x.getAttribute('href')))).join() === '#log,#suggestions,#my-brews' && !/What are/.test(await p.textContent('main')), 'home: Log a brew, Recipe suggestions, My Brews');
 await p.goto(U + 'recipe-aeropress'); await p.waitForTimeout(300);
 ok(/Standard AeroPress/.test(await p.textContent('#rtitle')), 'recipe title is "Standard AeroPress"');
-ok(await p.evaluate(() => getComputedStyle(document.querySelector('header.top .logo'), '::after').width) !== '0px', 'bean logo shows next to Sweet Spot on inner pages');
+ok(await p.evaluate(() => { const l = document.querySelector('header.top .logo'), v = l.querySelector('svg').getBoundingClientRect(); return l.innerText.trim() === 'Cupgrade' && v.width > 20 && v.height > 15 }), 'cup logo shows next to Cupgrade on inner pages');
 await p.click('#gt'); await p.waitForTimeout(300);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.pm.dot')).borderRadius) === '0px', 'grinder start range is a band, not circles');
 await p.goto(U + 'log'); await p.waitForTimeout(300);
