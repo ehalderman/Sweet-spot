@@ -36,6 +36,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Log a brew | Add a brew | Adding a brew by hand, without a guided recipe. Its start screen has Set up a new brew, then Brew again. |
 | Better cups, one brew at a time | | The tagline: welcome pop-up and site description, not on the home screen. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
+| Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
 | What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |

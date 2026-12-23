@@ -21,6 +21,6 @@ console.log('toast',await p.evaluate(()=>document.querySelector('#toast').innerT
 if(sent&&sent.shot){const buf=Buffer.from(sent.shot.split(',')[1],'base64');require('fs').writeFileSync('/tmp/t/fb-shot.jpg',buf)}
 await p.goto(U+'account');await p.waitForTimeout(200);console.log('form:',await p.evaluate(()=>[!!document.querySelector('form#af'),document.querySelector('#username').getAttribute('autocomplete'),document.querySelector('#password').name]));
 await p.fill('#username','a@b.nl');await p.fill('#password','pw123456');await p.press('#password','Enter');await p.waitForTimeout(600);console.log('after enter:',await p.evaluate(()=>document.querySelector('#app').innerText.slice(0,120).replace(/\n+/g,' | ')));
-await p.click('#adm a');await p.waitForTimeout(600);await p.click('[data-shot]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t/fb-stats.png'});
+await p.click('#mnb');await p.click('#menu a[href="#stats"]');await p.waitForTimeout(600);await p.click('[data-shot]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/t/fb-stats.png'});
 await p.goto(U+'privacy');await p.waitForTimeout(200);console.log('privacy H',await p.evaluate(()=>document.querySelector('#app').scrollHeight));
 console.log('errs',errs);await b.close();
