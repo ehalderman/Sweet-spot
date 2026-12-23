@@ -626,7 +626,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .ast{display:grid;gap:4px}.aok{font:800 20px 'Inter Tight',sans-serif;color:#1f7a45}.aok.wait{color:var(--mut)}.lnk.adel{color:var(--mut);font-weight:600;justify-self:start;margin-top:10px}
 .ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.kpis div{border:2px solid #111;padding:8px 10px;display:grid}.kpis b{font:900 26px/1.1 "Inter Tight",sans-serif}.kpis span{font-size:13px}
-#stb h3{margin:18px 0 8px}.sx{margin:-4px 0 8px}.stset{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #111;padding:8px 10px;margin-bottom:14px;font-size:14px;font-weight:700}.sbar.fun span small{font-weight:600;color:var(--mut);font-size:12px}.gst{margin-bottom:12px}.gst>b{display:block}
+#stb h3{margin:18px 0 8px}.sx{margin:-4px 0 8px}.stset{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #111;padding:8px 10px;margin-bottom:14px;font-size:14px;font-weight:700}.sbar.fun span small{font-weight:600;color:var(--mut);font-size:12px}.gsd{margin-bottom:18px}.gsd>b{display:block}.gsd .stbl td:not(:first-child),.gsd .stbl th:not(:first-child){width:70px}
 .spark{display:flex;align-items:flex-end;gap:2px;height:70px;border-bottom:2px solid #111}.spark i{flex:1;background:#1f4d3a;min-width:3px}
 .sbar{display:grid;grid-template-columns:40% 1fr 32px;align-items:center;gap:6px;font-size:14px;margin:4px 0}.sbar i{height:12px;background:#cf5a12;display:block}.sbar b{text-align:right}.sbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stbl{width:100%;border-collapse:collapse;font-size:14px}.stbl td{border-bottom:1px solid #ddd;padding:6px 4px;vertical-align:top}.stbl td:not(:nth-child(2)){white-space:nowrap}
@@ -1554,7 +1554,7 @@ const DEVICES=['espresso','v60','aeropress','moccamaster','frenchpress','phin','
 const MDESC={espresso:'Dial in a shot, then milk drinks'};
 const DRAWAS={chemex:'v60',kalita:'v60'};
 /* Methods parked for now (Erwin, 19 Dec): hidden until someone asks for one, then added to their methods. */
-const HIDDEN_M=['chemex','kalita','moka'];
+const HIDDEN_M=['chemex','kalita','moka','coldbrew'];/* cold brew is a drink, not a method (Erwin, 23 Dec): only found by typing it */
 const UNLOCK={chemex:/chemex/i,kalita:/kalita|\bwave\b/i,moka:/\bmoka\b|mokka|stove ?top|bialetti/i};
 const shownDevices=()=>DEVICES.filter(d=>!HIDDEN_M.includes(d)||(S.prof.methods||[]).includes(d));
 function unlockMethod(text){const k=Object.keys(UNLOCK).find(k=>UNLOCK[k].test(String(text||'')));if(!k)return null;
@@ -2179,7 +2179,7 @@ function route(){
   if(h==='stats'){view='stats';return renderStats()}
   if(h.startsWith('recipe-')&&RECIPES[h.slice(7)]){view='recipe';track('recipe_view',{rk:h.slice(7)});return RECIPES[h.slice(7)].method==='espresso'?renderEspresso(h.slice(7)):renderRecipe(h.slice(7))}
   if(h.startsWith('dial-')){const b=S.brews.find(x=>x.id===h.slice(5));view='dial';if(b)return renderDial(b);return renderMy()}
-  if(h==='matcha'){view='matcha';return renderMatcha()}
+  if(h==='matcha'){view='matcha';track('method_open',{m:'matcha'});return renderMatcha()}
   if(h.startsWith('matcha-')&&MATCHA[h.slice(7)]){view='matcha';track('recipe_view',{rk:h.slice(7)});return renderMatchaRecipe(h.slice(7))}
   if(h==='championships'){view='champs';track('champ_open',{});return renderChamps()}
   if(h.startsWith('champion-')&&wacOf(h.slice(9))){view='champ';track('champ_view',{y:+h.slice(9)});return renderChamp(wacOf(h.slice(9)))}
@@ -2187,7 +2187,7 @@ function route(){
   if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
   if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
-  if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';return renderMethod(h.slice(7))}
+  if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';track('method_open',{m:h.slice(7)});return renderMethod(h.slice(7))}
   if(h.startsWith('easy-')&&RECIPES[h.slice(5)]){const k=h.slice(5);if(easyKey(RECIPES[k].method)!==k){location.replace('#recipe-'+k);return}view='easy';return renderEasy(k)}
   if(h==='profile'){view='profile';return renderProfile()}
   if(h==='my-brews'){view='my-brews';return renderMy()}
@@ -2296,7 +2296,7 @@ async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)
   else{addGrinder(m.id);say(m.id+' added to your grinders.')}
   redraw&&redraw();return m}
 /* the list under the methods field: methods you don't have yet; while typing also close matches, machines and grinders */
-const methodItems=q=>{const mm=myMethods(),L=LOGM().filter(([k])=>k!=='other'&&!mm.includes(k)).map(([k,m])=>({v:m.name,id:k,kind:'method'}));if(!q)return L;
+const methodItems=q=>{const mm=myMethods(),L=LOGM().filter(([k])=>k!=='other'&&k!=='coldbrew'&&!mm.includes(k)).map(([k,m])=>({v:m.name,id:k,kind:'method'}));if(!q)return L;
   const hits=gearFind(q,'method').filter(c=>c.kind!=='extra'),of=(k,g,n)=>hits.filter(c=>c.kind===k).slice(0,n).map(c=>({v:c.label,id:c.id,kind:k,item:c.item,hit:1,...(k==='method'&&mm.includes(c.id)?{sub:'Already in your methods'}:{}),...(g?{g}:{})}));
   const a=of('method','',4);return [...a,...L.filter(i=>!a.some(x=>x.id===i.id)),...of('machine','Espresso machines',4),...of('grinder','Grinders',4)]};
 let pmOpen=false;/* after an add the search hides again behind + Add (Erwin 22 Dec: most people won't add many) */
@@ -2474,6 +2474,7 @@ async function renderStats(){
   let fb=[],X={};try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
   try{X=await sbFetch('/rest/v1/rpc/admin_stats_extra',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
   let K=[];try{K=await sbFetch('/rest/v1/rpc/admin_stats_countries',{method:'POST',body:JSON.stringify({days:statsDays})})||[]}catch(e){}
+  let Q={};try{Q=await sbFetch('/rest/v1/rpc/admin_stats_recipes',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
   let P={};try{P=await sbFetch('/rest/v1/rpc/admin_stats_pops',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
   if(view!=='stats')return;
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
@@ -2483,8 +2484,12 @@ async function renderStats(){
     <p class="hint sx">Share: “did it” counts phones that opened a shared link. Home screen: iPhones can’t tell us, so only Android is counted. ${P.pwa||0} of ${P.phones||0} phones opened Cupgrade from the home screen.</p>
     <p class="sx"><b>Average rating: ${R.n?(+R.avg).toFixed(1)+' of 5':'–'}</b> (${R.n||0} ${R.n===1?'person':'people'})</p>`};
   const tasteHTML=t=>{t=t||{};const all=(t.good||0)+(t.off||0);return all?`<div class="kpis"><div><b>${pct(t.good||0,all)}</b><span>Just right (${t.good||0} of ${all} rated brews)</span></div><div><b>${t.after_off?pct(t.fixed||0,t.after_off):'–'}</b><span>Next brew was just right after one that wasn't (${t.fixed||0} of ${t.after_off||0})</span></div></div>`:'<p class="hint">No rated brews yet.</p>'};
+  /* one path per method (Erwin, 23 Dec): method opened, then its recipes opened, started, finished. All in phones */
+  const pathHTML=Q=>{const M=Q.methods||{},by={},put=(o,g)=>Object.entries(o||{}).forEach(([k,x])=>{const m=RECIPES[k]?.method||(MATCHA[k]?'matcha':'other');(by[m]=by[m]||[]).push({n:g?'Beginner’s guide':(RECIPES[k]||MATCHA[k])?.short||k,...x})});put(Q.guides,1);put(Q.recipes);
+    const top=m=>Math.max(M[m]||0,...(by[m]||[]).map(x=>x.open)),ms=[...new Set([...Object.keys(M),...Object.keys(by)])].sort((a,b)=>top(b)-top(a));
+    return ms.length?ms.map(m=>`<div class="gsd"><b>${esc(METHODS[m]?.name||'Other')}</b><span class="hint">${M[m]?'Method page opened by '+M[m]+(M[m]===1?' phone':' phones'):'Method page: not opened yet'}</span>${by[m]?`<table class="stbl pops"><tr><th></th><th>Opened</th><th>Started</th><th>Finished</th></tr>${by[m].sort((a,b)=>b.open-a.open).map(x=>`<tr><td>${esc(x.n)}</td><td>${x.open}</td><td>${x.start}</td><td>${x.done} <small>${pct(x.done,x.open)}</small></td></tr>`).join('')}</table>`:''}</div>`).join(''):'<p class="hint">Nothing yet.</p>'};
   const bysHTML=d=>{const V=d.recipe_view||{},B=d.bys||{},ks=Object.keys(V).sort((a,b)=>V[b]-V[a]);return ks.length?`<table class="stbl">${ks.map(k=>`<tr><td>${esc(rname(k))}</td><td>${B[k]||0} of ${V[k]}</td><td>${pct(B[k]||0,V[k])}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'};
-  const guideHTML=d=>{const G=d.guide||{},ks=Object.keys(G);return ks.length?ks.map(k=>{const st=G[k],n=Math.max(...Object.keys(st).map(Number));return `<div class="gst"><b>${esc(rname(k))}</b><span class="hint">${(d.guide_open||{})[k]||0} opened · ${(d.guide_done||{})[k]||0} finished</span>${bars(Object.fromEntries(Array.from({length:n},(_,i)=>['Step '+(i+1),st[i+1]||0])),1)}</div>`}).join(''):'<p class="hint">No guide use yet.</p>'};
+  const guideHTML=d=>{const G=d.guide||{},ks=Object.keys(G);return ks.length?ks.map(k=>{const st=G[k],n=Math.max(...Object.keys(st).map(Number));return `<div class="gsd"><b>${esc(rname(k))}</b><span class="hint">${(d.guide_open||{})[k]||0} opened · ${(d.guide_done||{})[k]||0} finished</span>${bars(Object.fromEntries(Array.from({length:n},(_,i)=>['Step '+(i+1),st[i+1]||0])),1)}</div>`}).join(''):'<p class="hint">No guide use yet.</p>'};
   box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl" data-raw>${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div>${f.context?.rating?`<p><b>Rating: ${+f.context.rating} of 5</b></p>`:''}<p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
    <div class="kpis" style="margin-top:18px">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <div class="stset"><span>${d.start_date?'Counting from '+esc(fmtShort(d.start_date)):'Counting the last '+statsDays+' days'}${d.excluded?' · not counting your '+(d.excluded>1?d.excluded+' phones':'phone'):''}</span><button type="button" class="lnk" id="ststart">${d.start_date?'Start again from today':'Start counting from today'}</button></div>
@@ -2492,11 +2497,11 @@ async function renderStats(){
    <h3>Pop-ups</h3><p class="hint sx">Phones that saw each one, tapped yes, and really did it within 7 days.</p>${popsHTML(P)}
    <h3>Coming back</h3><p class="hint sx">The best sign the app is useful: people who return on another day.</p><div class="kpis">${[['Opened on 2+ days',d.returning?.days2??0],['Saved brews on 2+ days',d.returning?.brew2??0],['Used Brew again',d.returning?.again??0]].map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <h3>How the coffee tasted</h3><p class="hint sx">Rated brews that were just right, and how often the advice fixed a brew that wasn't.</p>${tasteHTML(d.taste)}
-   <h3>Beginner's guides</h3><p class="hint sx">Phones that reached each step. Where the number falls, the step may be unclear.</p>${guideHTML(d)}
+   <h3>Methods and recipes</h3><p class="hint sx">Phones that opened, started and finished each recipe. Finished = the timer ran to the end, the espresso shot was timed, or the matcha was made. Method pages are counted since version 0.19.2, so older visits only show in the recipes.</p>${pathHTML(Q)}
+   <h3>Beginner's guides: step by step</h3><p class="hint sx">Phones that reached each step. Where the number falls, the step may be unclear.</p>${guideHTML(d)}
    <h3>“Before you start” opened</h3><p class="hint sx">Per recipe: phones that unfolded it, out of phones that opened the recipe.</p>${bysHTML(d)}
    <h3>Phones per day</h3><p class="hint sx">Each bar is one day: how many different phones opened the app. Tap a bar for the date.</p><div class="spark">${days.map(x=>`<i title="${esc(x.d)}: ${x.devices}" style="height:${Math.max(4,Math.round(x.devices/mx*100))}%"></i>`).join('')||'<p class="hint">No visits yet.</p>'}</div>
    <h3>Countries</h3><p class="hint sx">Phones per country, guessed from their time zone or picked in the menu. Counted since version 0.19.0.</p>${bars(Object.fromEntries((Array.isArray(K)?K:[]).map(x=>[coName(x.co),x.n])))}
-   <h3>Recipes: started · finished</h3><p class="hint sx">Advanced recipes only (not the guides): times started and times the timer ran to the end.</p>${(d.recipes||[]).length?`<table class="stbl">${d.recipes.map(r=>`<tr><td>${esc(rname(r.k))}</td><td>${r.starts}</td><td>${r.done}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'}
    <h3>Saved brews by method</h3><p class="hint sx">All saved brews, guided or added by hand.</p>${bars(Object.fromEntries(Object.entries(d.methods||{}).map(([k,v])=>[METHODS[k]?.name||k,v])))}
    <h3>Grinders</h3><p class="hint sx">Phones that saved a brew with each grinder.</p>${bars(d.grinders)}
    <h3>Find coffee</h3><p class="hint sx">Phones that did each thing at least once.</p>${(()=>{const F=X.find||{};return bars(Object.fromEntries([['Opened Find coffee',F.open],['Searched',F.search],['Used the filter',F.filter],['Opened a roaster',F.roaster_view],['Opened a coffee',F.coffee_view],['Tapped Brew this coffee',F.brew_this]].map(([k,n])=>[k,+n||0])),1)})()}
@@ -2512,11 +2517,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.19.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.19.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.19.2',d:'23 Dec 2026',list:['Cold brew is no longer in the list of methods. The cold recipes are still under AeroPress and French press','Usage stats show which methods and recipes are opened, started and finished']},
  {v:'0.19.1',d:'23 Dec 2026',list:['The cup in the app icon and the opening animation is better centred']},
  {v:'0.19.0',d:'23 Dec 2026',list:['Roasters from your own country now come first','Add to home screen: the steps now match your iPhone','Menu › Country and units: change your country, or switch between °C and °F','Find coffee: filter by the country of the roaster']},
  {v:'0.18.0',d:'23 Dec 2026',list:['Now and then a short question or tip on the home screen, never more than one per visit','Recipe suggestions: something new to try once you have made a few brews','Rate Cupgrade and share it with a friend']},
@@ -3162,8 +3168,8 @@ function renderEspresso(key){
     q('#now').innerHTML=!running&&!t?'Tap Start the moment you press the button on your machine.':running?(t<lo?`Stop at <b>${T} g</b> on the scale.`:t<=hi?`<span class="okc">In the window.</span> Stop at <b>${T} g</b>.`:`<span class="bad">Running slow.</span> Stop at <b>${T} g</b> anyway.`):`Shot: <b>${Math.round(t)} s</b>.`;
     if(running)raf=requestAnimationFrame(paintShot)}
   q('#go').onclick=async()=>{
-    if(running){running=false;cancelAnimationFrame(raf);try{wl?.release()}catch(e){}shot=Math.round(t);timed=true;shotSet=true;q('#go').textContent='Start shot';q('#go').classList.remove('org');q('#rs').hidden=false;paintShot();track('shot_timed',{rk:key});setTimeout(()=>setStage('result'),600);return}
-    t=0;running=true;start=performance.now();q('#go').textContent='Stop shot';q('#go').classList.add('org');q('#rs').hidden=true;try{wl=await navigator.wakeLock?.request('screen')}catch(e){}paintShot()};
+    if(running){running=false;cancelAnimationFrame(raf);try{wl?.release()}catch(e){}shot=Math.round(t);timed=true;shotSet=true;q('#go').textContent='Start shot';q('#go').classList.remove('org');q('#rs').hidden=false;paintShot();track('shot_timed',{rk:key});setTimeout(()=>{if(app.contains(myClk))setStage('result')},600);return}
+    t=0;running=true;start=performance.now();track('recipe_start',{rk:key});q('#go').textContent='Stop shot';q('#go').classList.add('org');q('#rs').hidden=true;try{wl=await navigator.wakeLock?.request('screen')}catch(e){}paintShot()};
   q('#rs').onclick=()=>{t=0;q('#rs').hidden=true;paintShot()};
   q('#ownt').onclick=()=>{timed=false;setStage('result')};
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(raf);try{wl?.release()}catch(e){}};
