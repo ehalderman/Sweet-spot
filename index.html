@@ -212,6 +212,15 @@
   src: url(fonts/InterTight-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* ‹ › ↑ in text: the arrow from the cup (tools/arrow-font.py). Later faces win, so these replace Inter's own arrows */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
 
 /* review 40-43 */
 @media (max-width:359px){header.top nav.tabs a{padding-inline:6px;font-size:15px}}
@@ -450,7 +459,7 @@ h1,h2,h3{font-family:"Inter Tight",sans-serif;font-weight:900;letter-spacing:-.0
 header.top{background:var(--bean);color:#fff;border-bottom:0;padding-block:0}
 header.top .wrap{min-height:56px}
 header.top .logo{color:#fff;font-weight:900;font-size:22px;letter-spacing:-.045em;text-decoration:none}
-header.top .logo svg{display:block;flex:none;width:30px;height:24px;margin-right:7px}header.top .logo b{font-weight:inherit;color:#f4a06b}
+header.top .logo svg{display:block;flex:none;width:38.7px;height:30.5px;margin-right:9px}header.top .logo b{font-weight:inherit;color:#e0661a}/* a touch lighter than --acc: thin letters look darker on green */
 nav.tabs{align-self:stretch}nav.tabs a{color:#fff;opacity:.72;font-weight:800;border-radius:0;padding-inline:9px;min-height:56px;box-shadow:inset 0 -4px transparent}
 nav.tabs a[aria-current]{opacity:1;background:none;box-shadow:inset 0 -4px var(--acc)}
 a.prof{color:#fff;border-radius:0;opacity:.72;height:56px;width:44px}a.prof[aria-current]{opacity:1;background:none;box-shadow:inset 0 -4px var(--acc)}
@@ -595,9 +604,9 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .agsum dd small{display:block;font:600 13px "Inter Tight",sans-serif;letter-spacing:0;color:var(--mut)}
 .agsum .ch dd{color:#1f7a45}.agsum .ch dd small:last-child{color:#1f7a45}
 .agsum .row{margin-top:20px;flex-wrap:nowrap}.agsum #agstart{flex:1;min-height:60px;font-size:19px}.agsum #agedit{min-height:60px}
-/* opening animation: the cup lands, its arrow opens up and slides away, with the app behind it (script next to #splash) */
-#splash{position:fixed;inset:0;z-index:100;overflow:hidden;transition:opacity .28s ease}
-#splash.out{opacity:0}#splash svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* opening animation: the cup lands, its arrow grows until the screen is orange, then the app opens (script next to #splash) */
+#splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#1f4d3a;}
+#splash.out{opacity:0;transition:opacity .28s ease}#splash svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* prepare stage for mixed drinks */
 .mixl{list-style:none;margin:12px 0 0;padding:0;border-top:2px solid #111}
 .mixl li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #111}
@@ -691,7 +700,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 .scaler.two{grid-template-columns:1fr 1fr}
 /* ratio + reset beside the wheels (Erwin, 20 Dec): ratio is shown, not set */
 .sclr{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}.sclr .scaler:not(.two){grid-template-columns:1fr 1fr}.sclr .scaler:not(.two)>.num:nth-child(3){order:-1;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:6px 8px}.sclr .scaler:not(.two)>.num:nth-child(3) label{flex:1;margin:0}.sclr .scaler:not(.two)>.num:nth-child(3) .in{width:56px}.sclr .scaler:not(.two)>.num:nth-child(3) .st{margin:0;display:flex;gap:6px}.sclr .scaler{flex:1;min-width:0}.rside{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid #111;padding:6px 4px}.rside .lb{font-size:13px;color:var(--mut);font-weight:600}.sclr .lb,.sclr .num .lb,.sclr .num label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;text-align:center}.sclr .num.wn .lb{margin-bottom:4px}
-.rg select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23111' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 18px center/14px 9px;padding-right:46px}.rside b{font:900 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}.rside .btn{min-height:34px;padding:0 10px;font-size:14px}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.rg select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.7'/%3E%3C/svg%3E") no-repeat right 18px center/14px 9px;padding-right:46px}.rside b{font:900 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}.rside .btn{min-height:34px;padding:0 10px;font-size:14px}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .wheel.sm{height:90px;margin-top:2px;background:var(--card)}.wheel.sm .wsp{height:30px}.wheel.sm .wsel{top:30px;height:30px}.wheel.sm .wi{height:30px;line-height:30px}.wheel.sm .wi.on{line-height:30px}
 #setfull .rgs{gap:6px}#setfull .rg select,#setfull .rcf input{min-height:40px}#setfull .ft b{font-size:22px}#setfull .ft b.sm{font-size:17px;line-height:1.15}
 header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}header.top nav.tabs{flex:none}a.prof{width:38px}
@@ -809,7 +818,7 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .stages .sn,.stages button.cur .sn{border:0;width:auto;height:auto;background:none;color:inherit;font:900 15px/1 'Inter Tight',sans-serif}
 .stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
 /* ☰ menu + Find coffee (21 Dec) */
-header.top .logo,body:not(.is-home) header.top .logo{font-size:22px!important;flex:0 1 auto}
+header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
 #fbk{margin-left:auto!important}
 .mnb{flex:none;margin-left:auto;width:48px;height:56px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer}
 #fbk+.mnb{margin-left:4px}
@@ -1020,34 +1029,34 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .item .ratio{margin-left:auto}.item .ratio+.r{margin-left:0}
 </style>
 <body>
-<div id="splash" aria-hidden="true"><svg><path class="sp-bg" fill="#1f4d3a" fill-rule="evenodd"/><clipPath id="spc"><path clip-rule="evenodd"/></clipPath><g clip-path="url(#spc)"><g class="sp-cup"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/></g></g><path class="sp-ar" fill="none" stroke="#cf5a12"/></svg></div>
+<div id="splash" aria-hidden="true"><svg><g class="sp-cup"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/></g><path class="sp-ar" d="M-30 30L0 0L30 30" fill="none" stroke="#cf5a12" stroke-width="16"/></svg></div>
 <script>(function(){var sp=document.getElementById('splash');var seen=false;try{seen=sessionStorage.getItem('ss.splash')==='1';sessionStorage.setItem('ss.splash','1')}catch(e){}
  if(seen||(navigator.webdriver&&!/splash/.test(location.search))){sp.remove();return}
  /* iOS 26 Safari paints the strip under its toolbar with the page background, not fixed layers: match it while the splash shows */
  var bg=function(c){document.documentElement.style.background=c;if(document.body)document.body.style.background=c};bg('#1f4d3a');
- var over=false,clear=function(){if(!over){over=true;bg(document.querySelector('.beta')?'#7c7c7c':'')}};
+ var over=false,full=false,clear=function(){if(!over){over=true;bg(document.querySelector('.beta')?'#7c7c7c':'')}};
  var done=function(){if(!sp.isConnected||sp.classList.contains('out'))return;sp.classList.add('out');setTimeout(function(){sp.remove();clear()},300)};
  sp.addEventListener('click',done);
- var $=function(q){return sp.querySelector(q)},hole=$('.sp-bg'),clip=$('#spc path'),cup=$('.sp-cup'),ar=$('.sp-ar');
+ var $=function(q){return sp.querySelector(q)},cup=$('.sp-cup'),ar=$('.sp-ar');
  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* part of the time line, 0 to 1; t in ms */
- var part=function(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))},out=function(x){return 1-Math.pow(1-x,3)},inn=function(x){return x*x*x},io=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},pop=function(x){return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
+ var part=function(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))},out=function(x){return 1-Math.pow(1-x,3)},inn=function(x){return x*x},pop=function(x){return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
  var draw=function(t){var W=sp.clientWidth,H=sp.clientHeight,u=Math.min(W*.62,H*.5,300)/140,x0=W/2-102*u,y0=H/2-102*u;
-  var land=pop(part(t,0,420)),show=part(t,0,160),rise=out(part(t,260,560)),dip=Math.sin(Math.PI*part(t,700,900)),open=io(part(t,880,1260)),go=inn(part(t,960,1560));
+  var land=pop(part(t,0,420)),rise=out(part(t,260,560)),dip=Math.sin(Math.PI*part(t,680,860)),grow=inn(part(t,840,1300));
   /* the cup grows in around its middle */
-  cup.setAttribute('transform','translate('+(W/2)+' '+(H/2)+') scale('+(u*(.7+.3*land))+') translate(-102 -102)');cup.style.opacity=show;
-  /* arrow: tip (x,y), half its width e, thickness w. It opens until its legs leave the screen, while it slides up */
-  var far=W/2+H,x=x0+88*u+(W/2-x0-88*u)*open,w=16*u+(Math.min(W*.2,130)-16*u)*open,e=30*u+(far-30*u)*open,y=y0+(82+22*(1-rise)+7*dip)*u;y+=(-(W/2+w*1.5)-y)*go;
-  ar.setAttribute('d','M'+(x-e)+' '+(y+e)+'L'+x+' '+y+'L'+(x+e)+' '+(y+e));ar.setAttribute('stroke-width',w);ar.style.opacity=part(t,260,380);
-  /* everything under the arrow is cut away, so the app shows */
-  var d='M0 0H'+W+'V'+H+'H0Z'+(open>0?'M'+x+' '+y+'L'+(x+e)+' '+(y+e)+'H'+(x-e)+'Z':'');hole.setAttribute('d',d);clip.setAttribute('d',d)};
+  cup.setAttribute('transform','translate('+(W/2)+' '+(H/2)+') scale('+(u*(.7+.3*land))+') translate(-102 -102)');cup.style.opacity=part(t,0,160);
+  /* the arrow grows from its tip, which moves to the middle, until its line (16 wide) covers the corners */
+  var big=Math.sqrt(W*W+H*H)/2/7.5,k=u*Math.pow(big/u,grow)*(1-.12*dip),x=x0+88*u,y=y0+(82+22*(1-rise)+5*dip)*u;
+  ar.setAttribute('transform','translate('+(x+(W/2-x)*grow)+' '+(y+(H/2-y)*grow)+') scale('+k+')');ar.style.opacity=part(t,260,380);
+  /* the screen is orange: open the app */
+  if(t>=1300){if(!full){full=true;sp.style.background='#cf5a12';clear()}sp.style.opacity=1-part(t,1320,1580)}};
  if(still){draw(690);setTimeout(done,700);return}
  draw(0);var t=0,last=0;
  /* a slow phone gets a pause instead of skipped steps: one frame never counts for more than 50 ms */
- var step=function(now){if(!sp.isConnected||sp.classList.contains('out'))return;t+=last?Math.min(50,now-last):0;last=now;draw(t);if(t>=900)clear();if(t>=1560){sp.remove();return}requestAnimationFrame(step)};
+ var step=function(now){if(!sp.isConnected||sp.classList.contains('out'))return;t+=last?Math.min(50,now-last):0;last=now;draw(t);if(t>=1580){sp.remove();return}requestAnimationFrame(step)};
  requestAnimationFrame(step);setTimeout(done,6000)})();</script>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#home" aria-label="Cupgrade, home"><svg viewBox="32 46 140 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a>
+  <a class="logo" href="#home" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a>
   <button type="button" class="mnb" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="openMenu()"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
 </div></header>
 <main id="app"><p class="status">Loading Cupgrade…</p></main>
@@ -2261,7 +2270,7 @@ function methodFieldWire(redraw){const r=pRoot(),i=r.querySelector('#pmi'),b=r.q
     if(item&&item.kind==='method'){if(HIDDEN_M.includes(item.id))suggest('method',item.v,{unlocked:item.id});addMethod(item.id);redraw();return}
     await smartAdd(v,'method',redraw)},'method')}
 /* welcome = one personal pop-up over home (Erwin, 20 Dec, after user research): methods + grinder, then Save or Brew now */
-const CUP='<svg viewBox="32 46 140 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg>';
+const CUP='<svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff8ee"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff8ee" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg>';
 let wMore=false;
 const WEL_HIDE=['phin'];
 function welcomeOpen(){return !!document.getElementById('welp')}
@@ -2324,7 +2333,7 @@ function renderAccount(){
   q('#aforgot')&&(q('#aforgot').onclick=()=>{acctMode='forgot';renderAccount()});q('#aback')&&(q('#aback').onclick=()=>{acctMode='';renderAccount()});
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
   q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this device.')});
-  if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="acct" href="#stats"><span><b>Usage stats</b><span class="hint">Only you see this</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>'}).catch(()=>{});
+  if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="acct" href="#stats"><span><b>Usage stats</b><span class="hint">Only you see this</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>'}).catch(()=>{});
   q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this device stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
     q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email erwin@halderman.eu and it will be done by hand.')}}});
   const go=q('#ago'),af=q('#af');if(!go||!af)return;
@@ -2386,11 +2395,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.17.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.17.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.17.1',d:'23 Dec 2026',list:['A bigger logo','The opening animation is smoother: the arrow fills the screen, then the app opens','All arrows in the app now have the shape of the arrow in the cup']},
  {v:'0.17.0',d:'23 Dec 2026',big:['Sweet Spot is now called Cupgrade: same app, new name','A new logo and a new opening animation'],list:['The vote for the app icon is closed, thanks for helping','New address: cupgrade.app. Sign in there (Menu › My account) to see your saved brews, and add the app to your home screen again']},
  {v:'0.16.0',d:'23 Dec 2026',big:['Made for iPad: bigger text, bigger timers, and two columns when you turn it sideways'],list:['Brew with guidance on an iPad: the buttons keep their place from the first step to the last','Fixed: Log a brew could show a different amount than the one it saved','Fixed: egg and coconut coffee showed a loose ratio box']},
  {v:'0.15.1',d:'22 Dec 2026',list:['Search boxes glide up smoothly, and only as far as needed','My equipment: “+ Add” sits behind your last method again once you have added one']},
@@ -2484,7 +2494,7 @@ function renderSuggestions(){
   const devs=shownDevices();
   setTimeout(askWire,0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
   <section class="band"><div class="wrap"><div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
-   return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a></div>
+   return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a></div>
    </div>${ASK}</section>`;
 }
 const ASK=`<div class="ask" id="ask"><button type="button" class="btn ghost" id="askb">Missing a recipe? Tell us</button></div>`;
@@ -2505,8 +2515,8 @@ function milkHTML(){const CAP=300,col={e:'#5a3420',m:'#efe2cc',f:'#f6f1e8'};
 function renderMethod(d){
   const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];const ek=easyKey(d);
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${icon(d)}</span><h1>${esc(m.name)}</h1></div>${d==='espresso'?`<div class="wrap"><div class="esnote" style="margin:14px 0 0"><b>Espresso works differently.</b> Weigh coffee in, drink out, and time the shot. Change one thing at a time until it tastes right.</div></div>`:''}</section>
-  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to the ${esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a></div></section>`:''}
-  <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(r.desc)}</span></span>${r.tmin?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
+  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to the ${esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a></div></section>`:''}
+  <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(r.desc)}</span></span>${r.tmin?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
 }
 /* Beginner's guide: one simple screen per step for the method's main hot recipe. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
 const easyKey=d=>ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
@@ -3000,7 +3010,7 @@ function renderEspresso(key){
     {const bt=q('#btemp');bt.innerHTML=`<span>Grind <b>${GB}</b></span><span>In <b>${r1(dose)} g</b> · Out <b>${Math.round(target)} g</b></span>`}
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${esc(p.replace('{D}',r1(dose)+' g'))}</li>`).join('');
     const d=q('#esdial'),sh=cfName?shotsOf({coffee:cfName,roaster:cfRoaster,grinder}):[];d.hidden=!sh.length;
-    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Sweet spot found':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`}
+    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Sweet spot found':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`}
     q('#tk1').textContent=lo+' s';q('#tk2').textContent=hi+' s';q('#tk1').style.left=(lo/TMAX*100)+'%';q('#tk2').style.left=(hi/TMAX*100)+'%';
     const win=q('#tbar .win');win.style.left=(lo/TMAX*100)+'%';win.style.width=((hi-lo)/TMAX*100)+'%';
     S.rs[key]={dose,target,grinder};saveLocal();paintShot();
@@ -3552,7 +3562,7 @@ function renderBrew(b){
    <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${b.easy&&b.rated&&!mrc?easySaid():mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,'',b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
-   ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Sweet spot found':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg></a>`:''}
+   ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Sweet spot found':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`:''}
   </div></section>`;
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
   if(ez)$('#bedit').onclick=()=>{const x=$('#ezx');if(x.innerHTML){x.innerHTML='';return}
@@ -3620,7 +3630,7 @@ function openMenu(){
 function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu'))closeMenu()});
 addEventListener('hashchange',()=>closeMenu());
-const CHEV='<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 4l18 18L4 40" fill="none" stroke="#cf5a12" stroke-width="6" stroke-linecap="square"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
 const FILTER_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
 
 /* ---------- search bar with a filter icon on the right; the icon opens a filter sheet (Erwin 21 Dec) ---------- */
