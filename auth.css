@@ -19,7 +19,7 @@ input{width:100%;min-height:52px;border:2px solid #111;border-radius:0;backgroun
 .go{min-height:56px;border:0;border-radius:0;background:#cf5a12;color:#fff;font:900 18px 'Inter Tight',Inter,sans-serif;cursor:pointer}.go[disabled]{opacity:.45}
 :focus-visible{outline:3px solid #cf5a12;outline-offset:2px}
 .msg{margin:0;color:#b3261e;font-weight:700}.msg:empty{display:none}
-p.sw{margin:20px 0 0}main a{color:#cf5a12;font-weight:700}main a.big{display:inline-block;padding:10px 0}
+p.sw{margin:20px 0 0}main a{color:#b84b0b;font-weight:700}main a.big{display:inline-block;padding:10px 0}
 @media (min-width:740px){body{font-size:18px}.hint,label{font-size:17px}input{font-size:18px;min-height:56px}h1{font-size:46px}main{padding-top:36px}}
 /* what you press fades at once, same as in the app */
 a:active,button:not(:disabled):active{opacity:.5}

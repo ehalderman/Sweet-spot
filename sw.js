@@ -1,11 +1,12 @@
 // Cupgrade offline cache: the page loads from the network when it can, from the cache when offline.
-const C='cupgrade-v2';// v2: login.html and signup.html are pages of their own
-const CORE=['./','./index.html','./login.html','./signup.html','./auth.css?v=2','./auth.js?v=1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const C='cupgrade-v3';// v2: login.html and signup.html are pages of their own. v3: recipes/ stays out of the saved copies
+const CORE=['./','./index.html','./login.html','./signup.html','./auth.css?v=3','./auth.js?v=1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(r.mode==='navigate'){
+    if(!/\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(u.pathname)||/\/recipes\//.test(u.pathname))return;// recipe pages, sitemap: plain web pages, never saved as the app
     const m=/\/(login|signup)(\.html)?$/.exec(u.pathname),PAGE=m?'./'+m[1]+'.html':'./index.html';// each page has its own saved copy
     // Network first, but on a slow connection show the saved copy after 2 s (Erwin, 23 Dec; was 8).
     // The fresh copy is always saved (waitUntil keeps the worker alive until it is), and a page that got the old copy is told so it can offer a refresh.

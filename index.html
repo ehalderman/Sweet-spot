@@ -16,8 +16,15 @@
 <meta name="description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
 <meta property="og:title" content="Cupgrade">
 <meta property="og:description" content="Better cups, one brew at a time. Guided recipes for coffee and matcha, and advice for your next cup.">
-<meta property="og:image" content="https://cupgrade.app/icons/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cupgrade">
+<meta property="og:image" content="https://cupgrade.app/icons/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cupgrade: better cups, one brew at a time">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://cupgrade.app/">
+<link rel="canonical" href="https://cupgrade.app/">
 <meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, Moccamaster and French press that scale by coffee, water or cups. After brewing you rate strength, flavour and finish on sliders and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
 <style>/* Inter and Inter Tight (SIL Open Font License), self-hosted */
 @font-face {
@@ -237,7 +244,7 @@ header.top .wrap{display:flex;align-items:center}header.top .logo{flex:0 1 auto;
 --bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14241c,#eaf2ec);--mut:light-dark(#566a5d,#9fb3a6);
 --card:light-dark(#eef5ef,#17251e);--line:light-dark(#d4e3d7,#2a3d33);
 --bean:light-dark(#1f4d3a,#163a2b);--onbean:#f2f7f1;--crema:light-dark(#f7c78f,#e9b47a);
---acc:#cf5a12;--good:light-dark(#2f7a4b,#6cc48e);
+--acc:#cf5a12;--acct:#b84b0b;--good:light-dark(#2f7a4b,#6cc48e);
 --brew:#5a2f17;--brew2:#2e170b;--glass:light-dark(#eef3f5,#2a3237)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -251,7 +258,7 @@ h1{font-size:clamp(32px,7vw,48px)}h2{font-size:clamp(24px,5vw,32px)}h3{font-size
 p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.mbox:focus{outline:none}
 .band{padding:clamp(20px,4vw,40px) max(5vw,16px)}
 .wrap{max-width:960px;margin:0 auto}
 header.top{background:var(--bean);color:var(--onbean);padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
@@ -282,7 +289,7 @@ nav.tabs a[aria-current=page]{background:rgba(255,255,255,.14);opacity:1}
 .big2 a svg{width:44px;height:44px;display:block;margin-bottom:10px;background:#1f4d3a;border-radius:12px;padding:4px}
 .big2 a{display:block;text-decoration:none;color:var(--ink);background:var(--onbean);border-radius:18px;padding:18px;min-height:120px}
 .big2 a h3{font-size:22px;color:#14241c}.big2 a p{color:#566a5d;font-size:14px;margin-top:6px}
-.big2 a .k{font:700 13px Inter;color:#cf5a12;margin-bottom:8px;display:block}
+.big2 a .k{font:700 13px Inter;color:var(--acct);margin-bottom:8px;display:block}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{max-width:200px;grid-row:1}}
 .list{display:grid;gap:10px}
 .item{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:var(--card);text-decoration:none;color:var(--ink);border:1px solid transparent;width:100%;text-align:start}
@@ -341,7 +348,7 @@ ul.prep{margin:0;padding-inline-start:18px;display:grid;gap:2px;font-size:15px;l
 .taste{background:var(--card);border-radius:20px;padding:14px 16px}
 .sl{margin-top:8px}
 .sl .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.sl .h b{font-weight:600}.sl .h span{font-weight:600;color:var(--acc)}
+.sl .h b{font-weight:600}.sl .h span{font-weight:600;color:var(--acct)}
 .sl input[type=range]{width:100%;accent-color:var(--acc);height:36px;margin:0}
 .taste .sl .ends{display:none}
 .sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-4px}
@@ -350,7 +357,7 @@ ul.prep{margin:0;padding-inline-start:18px;display:grid;gap:2px;font-size:15px;l
 .stars button.on{background:var(--acc);color:#fff;border-color:transparent}
 .adv{display:grid;gap:6px;margin-top:10px;font-size:14px;line-height:1.4}
 .adv div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;padding:8px 10px;background:var(--bg);border-radius:12px}
-.adv div b{font-size:13px;text-transform:none;color:var(--acc)}
+.adv div b{font-size:13px;text-transform:none;color:var(--acct)}
 .adv div.first{outline:2px solid var(--acc)}
 .nextbox{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bean);color:var(--onbean);font-size:15px}
 .nextbox .nb{display:block;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:700;font-size:15px}.nextbox .nb.on{background:rgba(255,255,255,.16)}
@@ -386,7 +393,7 @@ label.fl textarea{min-height:48px;height:48px}
 .item.dev{padding:9px 12px;gap:12px}.item.dev .ic{width:44px;height:44px;border-radius:12px}.item.dev .ic svg{width:32px;height:32px}.item.dev .t{font-size:16px}.list:has(.dev){gap:8px}.vcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vc{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--bean);color:var(--onbean);font-weight:600;font-size:14px;text-decoration:none}
 .stage .row{flex-wrap:nowrap;gap:6px}.stage .row .btn{padding-inline:12px;font-size:15px;white-space:nowrap}
 #pg button{min-height:36px;padding:0 11px;font-size:13.5px}#pm button{min-height:38px;padding:0 12px;font-size:14px}
-.rgs{display:flex;flex-wrap:wrap;gap:0 14px}.rseg{flex-wrap:nowrap}.rseg button{padding:0 9px;font-size:14px;min-height:38px;flex:1 1 auto}#mseg button{min-height:38px;padding:0 12px;font-size:14px}.seg button.av{border-color:var(--acc);color:var(--acc)}
+.rgs{display:flex;flex-wrap:wrap;gap:0 14px}.rseg{flex-wrap:nowrap}.rseg button{padding:0 9px;font-size:14px;min-height:38px;flex:1 1 auto}#mseg button{min-height:38px;padding:0 12px;font-size:14px}.seg button.av{border-color:var(--acc);color:var(--acct)}
 .rg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}
 .rg select{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--onbean);padding:0 10px;font-size:16px;max-width:100%}
 .rg select option,.rg select optgroup{color:#14241c;background:#fff}
@@ -425,7 +432,7 @@ label.fl textarea{min-height:48px;height:48px}
 .cbx button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;min-height:44px;padding:8px 10px;border:0;background:none;border-radius:10px;text-align:start;font-weight:400}
 .cbx button b{font-weight:600}.cbx button span{font-size:13px;color:var(--mut);text-align:end}
 .cbx button:hover,.cbx button.act{background:var(--card)}
-.cbx button.add{color:var(--acc);font-weight:600}
+.cbx button.add{color:var(--acct);font-weight:600}
 .rgs+.sclr{margin-top:14px}/* coffee, roast, grinder above the amounts (Erwin 21 Dec) */
 html body *{font-variant-numeric:tabular-nums!important}/* every digit the same width, so live numbers (timers, ratios, wheels) never push the text beside them; a font: shorthand on .clock had reset this */
 #rhint .rtn{display:inline-block;min-width:8.2em;font-variant-numeric:tabular-nums}/* ratio can change without moving the text after it (Erwin 21 Dec) */
@@ -449,13 +456,13 @@ html body *{font-variant-numeric:tabular-nums!important}/* every digit the same 
 .wi.on{color:var(--ink);font:700 22px "Inter Tight",sans-serif;line-height:36px}
 .wi.ok{background:rgba(31,77,58,.13);color:var(--bean);font-weight:600}.wi.ok.top{border-radius:10px 10px 0 0}.wi.ok.bot{border-radius:0 0 10px 10px}.wi.best::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle}
 .wsel{position:absolute;left:6px;right:6px;top:72px;height:36px;border-radius:10px;border:2px solid var(--acc);pointer-events:none}
-.wna{margin:0;height:100%;display:grid;place-items:center;color:var(--mut);font-size:14px}.lh{font-size:14px;font-weight:600}.lnk{justify-self:start;background:none;border:0;padding:8px 0;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer}
+.wna{margin:0;height:100%;display:grid;place-items:center;color:var(--mut);font-size:14px}.lh{font-size:14px;font-weight:600}.lnk{justify-self:start;background:none;border:0;padding:8px 0;color:var(--acct);font-weight:600;font-size:15px;cursor:pointer}
 .g2.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 body:has(.stages){padding-bottom:84px}
 body:has(.stages) .toast{bottom:96px}
 .confirm{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:10px}
 /* ===== Theme C: Swiss grid ===== */
-:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--card:#f3f3f1;--line:#111;--soft:#d9d9d6;--bean:#1f4d3a;--onbean:#fff;--acc:#cf5a12;--glass:#eef1f3}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--card:#f3f3f1;--line:#111;--soft:#d9d9d6;--bean:#1f4d3a;--onbean:#fff;--acc:#cf5a12;--acct:#b84b0b;--glass:#eef1f3}
 body{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500}
 h1,h2,h3{font-family:"Inter Tight",sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.95}
 header.top{background:var(--bean);color:#fff;border-bottom:0;padding-block:0}
@@ -488,15 +495,15 @@ a.prof{color:#fff;border-radius:0;opacity:.72;height:56px;width:44px}a.prof[aria
 .target b{font-family:"Inter Tight",sans-serif;font-weight:900}
 .pbar{border-radius:0;background:#ededed;height:6px}.pbar i{background:#111}
 ol.steps{gap:0}ol.steps li{border-radius:0;background:#fff;border-top:1px solid #111;padding:5px 0}ol.steps li:last-child{border-bottom:1px solid #111}
-ol.steps li .tm{color:#111;font-weight:800}ol.steps li.on{background:#fff;color:#111;font-weight:800;border-top:2px solid #111;box-shadow:inset 4px 0 var(--acc);padding-left:10px}ol.steps li.on .tm{color:var(--acc)}
+ol.steps li .tm{color:#111;font-weight:800}ol.steps li.on{background:#fff;color:#111;font-weight:800;border-top:2px solid #111;box-shadow:inset 4px 0 var(--acc);padding-left:10px}ol.steps li.on .tm{color:var(--acct)}
 .taste{background:#fff;border:2px solid #111;border-radius:0}
-.sl .h span{color:var(--acc);font-weight:800}.sl input[type=range]{accent-color:#111}
+.sl .h span{color:var(--acct);font-weight:800}.sl input[type=range]{accent-color:#111}
 .stars button{border-radius:0;border:2px solid #111;font-weight:900}.stars button.on{background:#111;color:#fff}
-.adv div{border-radius:0;background:var(--card)}.adv div b{color:#111;font-weight:800}.adv div.first{outline:2px solid #111}.adv div.first b{color:var(--acc)}
+.adv div{border-radius:0;background:var(--card)}.adv div b{color:#111;font-weight:800}.adv div.first{outline:2px solid #111}.adv div.first b{color:var(--acct)}
 .nextbox{border-radius:0}.nextbox b{font-family:"Inter Tight";font-weight:900}.nextbox .nb{border-radius:0;font-weight:800}
 label.fl input,label.fl select,label.fl textarea,.gfree,.search{border-radius:0;border:2px solid #111}
 label.fl{font-weight:800}.lh{font-weight:800}
-.seg button{border-radius:0;border:2px solid #111;background:#fff;font-weight:700}.seg button.on{background:#111;color:#fff;border-color:#111}.seg button.av{border-color:var(--acc);color:var(--acc)}
+.seg button{border-radius:0;border:2px solid #111;background:#fff;font-weight:700}.seg button.on{background:#111;color:#fff;border-color:#111}.seg button.av{border-color:var(--acc);color:var(--acct)}
 .cbx{border-radius:0;border:2px solid #111;box-shadow:0 12px 30px rgba(0,0,0,.14)}.cbx button{border-radius:0}.cx{border-radius:0}
 .stages{border-top:2px solid #111;gap:0;padding:0 0 env(safe-area-inset-bottom,0px)}
 .stages button{border-radius:0;background:#fff;min-height:56px;font-weight:800;border-left:1px solid #111}.stages button:first-child{border-left:0}
@@ -537,8 +544,8 @@ main#app{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contai
 body:has(.stages){padding-bottom:0}main#app:has(.stages){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.stages{padding-bottom:0}.stages button{min-height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 body.is-home{min-height:0}body.is-home main{display:flex;flex-direction:column}
 .pullhint{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:7;height:24px;border:0;background:#fff;color:var(--mut);font:700 12px "Inter Tight",sans-serif;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,color .15s;cursor:pointer}
-.pullhint .pa{display:inline-block;font-size:14px;color:var(--acc)}
-.pullhint.ready{color:var(--acc)}
+.pullhint .pa{display:inline-block;font-size:14px;color:var(--acct)}
+.pullhint.ready{color:var(--acct)}
 /* revealed Next button */
 .pullhint.open{height:52px;bottom:calc(56px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;font:900 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
 main#app:has(.pullhint.open){padding-bottom:112px}
@@ -560,7 +567,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .home .top h1{padding:0;flex:none}
 .home.has-again .top h1{font-size:clamp(40px,11vw,52px)}
 .again{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;background:#fff;border:2px solid #111;border-radius:0;padding:14px 52px 14px 16px;color:#111;font-family:"Inter Tight",sans-serif;cursor:pointer;margin-top:auto}
-.again .al{font:800 13px "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.again .al{font:800 13px "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:var(--acct)}
 .again .al i{font-style:normal;color:#1f7a45}
 .again .an{font:900 26px/1.05 "Inter Tight";letter-spacing:-.035em}
 .again .am{font:500 14px "Inter Tight";color:var(--mut)}
@@ -623,8 +630,8 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 .again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
 .mach input{width:100%;min-height:44px;border:2px solid #111;padding:8px 40px 8px 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
 #pg i,#pm i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden],.seg #pgadd[hidden]{display:none}
-.seg button.add{border-style:dashed;color:#cf5a12;border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
-.lnk{background:none;border:0;padding:4px 0;text-align:left;color:#cf5a12;font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}.amsg:empty{display:none}
+.seg button.add{border-style:dashed;color:var(--acct);border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
+.lnk{background:none;border:0;padding:4px 0;text-align:left;color:var(--acct);font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}.amsg:empty{display:none}
 .ast{display:grid;gap:4px}.aok{font:800 20px 'Inter Tight',sans-serif;color:#1f7a45}.aok.wait{color:var(--mut)}.lnk.adel{color:var(--mut);font-weight:600;justify-self:start;margin-top:10px}
 .ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.kpis div{border:2px solid #111;padding:8px 10px;display:grid}.kpis b{font:900 26px/1.1 "Inter Tight",sans-serif}.kpis span{font-size:13px}
@@ -637,7 +644,7 @@ main#app:has(.pullhint.open){padding-bottom:112px}
 /* sign-in fields: label and box are siblings, so password apps read them as one login */
 .fld{display:grid;gap:4px}.fld label{font-size:14px;font-weight:800}.fld input{min-height:48px;border-radius:0;border:2px solid #111;background:var(--bg);color:#111;padding:10px 12px;font-size:16px;width:100%}.fld input[readonly]{color:var(--mut)}
 .pwb{position:relative;display:block}.pwb input{padding-right:56px}.pwb button{position:absolute;right:2px;top:2px;bottom:2px;width:50px;border:0;background:none;color:#111;display:grid;place-items:center;cursor:pointer;padding:0}.pwb svg{width:24px;height:24px}.pwb button[aria-pressed="false"] .sl{display:none}
-.prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a,.hint a,.band p a{color:#cf5a12}.aswap{margin:0;font-size:15px}.aswap .lnk{padding:0;font-size:15px}
+.prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a,.hint a,.band p a{color:var(--acct)}.aswap{margin:0;font-size:15px}.aswap .lnk{padding:0;font-size:15px}
 #fbk{color:#fff;background:none;border:0;width:34px;height:56px;display:grid;place-items:center;opacity:.72;flex:none;margin-left:auto;padding:0}#fbk:hover{opacity:1}#fbk+a.prof{margin-left:0}body:not(.is-home) #fbk{margin-left:0}
 #fbk:disabled{opacity:.5}body.fbopen #fbk{opacity:.4}
 #fbk{background:#cf5a12;opacity:1;width:36px;height:36px;align-self:center;margin-right:4px}#fbk:hover{background:#b54d0f}
@@ -667,7 +674,7 @@ main#app:has(.intro){background:#1f4d3a}
 .intro .il{font-size:18px;line-height:1.4;margin:0;color:#e8efe9}
 .ip{list-style:none;margin:4px 0 0;padding:0;counter-reset:ip;border-top:2px solid rgba(255,255,255,.35)}
 .ip li{counter-increment:ip;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25)}
-.ip li::before{content:"0" counter(ip);grid-row:span 2;font:900 22px "Inter Tight",sans-serif;color:#cf5a12}
+.ip li::before{content:"0" counter(ip);grid-row:span 2;font:900 22px "Inter Tight",sans-serif;color:var(--acct)}
 .ip b{font:900 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}.ip span{font-size:15px;line-height:1.4;color:#dfe8e2;margin-top:2px}
 .intro .ig{background:#cf5a12;border-color:#cf5a12;color:#fff;width:100%;min-height:54px;font-size:18px;margin-top:6px}
 .intro .in{font-size:14px;color:#cfdcd3;margin:0;text-align:center}.intro .lnk{color:#fff;font-size:14px}
@@ -694,6 +701,7 @@ main#app:has(.intro){background:#1f4d3a}
 .btemp{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:2px}.btemp b{font:900 18px "Inter Tight",sans-serif;white-space:nowrap}
 .nextbox .nh{font:900 16px "Inter Tight",sans-serif;margin-bottom:2px}.nt{width:100%;border-collapse:collapse}.nt th{text-align:left;font-weight:700;font-size:14px;padding:2px 6px 2px 0;white-space:nowrap}
 .nt td{padding:2px 0}.nt .was,.nt .to{white-space:nowrap}.nt .was{text-decoration:line-through;opacity:.7;font-size:14px}.nt .to{padding:0 6px;opacity:.8}.nt .now{font:900 19px "Inter Tight",sans-serif;color:#ffb27a}
+.nwhy,.nthen{margin:6px 0 0;font-size:14px;line-height:1.35}.nthen b,.nextbox .nthen b{font:800 14px "Inter Tight",sans-serif}
 .nt .sm td{white-space:normal;font-size:13px;opacity:.85;padding-top:4px}.nt .sm b{font-size:13px;font-family:inherit}
 header.top{padding-top:env(safe-area-inset-top)}
 .unx{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px "Inter Tight",sans-serif;cursor:pointer;color:#fff}.unx input{width:22px;height:22px;margin:0;accent-color:#cf5a12;flex:none}
@@ -710,7 +718,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 #setfull .rgs{gap:6px}#setfull .rg select,#setfull .rcf input{min-height:40px}#setfull .ft b{font-size:22px}#setfull .ft b.sm{font-size:17px;line-height:1.15}
 header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}header.top nav.tabs{flex:none}a.prof{width:38px}
 @media (max-width:400px){body:not(.is-home) header.top .logo{font-size:19px}header.top .wrap{gap:2px}header.top nav.tabs a{padding-inline:6px}#fbk{width:32px}a.prof{width:36px}}@media (max-width:359px){body:not(.is-home) header.top .logo{font-size:15px}header.top nav.tabs a{padding-inline:3px;font-size:14px}#fbk,a.prof{width:30px}}
-.ft .gt{border:2px solid #111;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-content:start;text-align:left;background:#fff;color:#111;font:inherit;cursor:pointer}.ft .gt[aria-expanded=true]{border-color:#cf5a12}.ft .gt em{font-style:normal;font-weight:800;font-size:12px;color:#cf5a12;align-self:center;white-space:nowrap}.ft .gt b,.ft .gt i{grid-column:1/-1}
+.ft .gt{border:2px solid #111;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-content:start;text-align:left;background:#fff;color:#111;font:inherit;cursor:pointer}.ft .gt[aria-expanded=true]{border-color:#cf5a12}.ft .gt em{font-style:normal;font-weight:800;font-size:12px;color:var(--acct);align-self:center;white-space:nowrap}.ft .gt b,.ft .gt i{grid-column:1/-1}
 .gbox{margin:4px 0 10px}.gbox .gauge,.gbox{color:#111}
 .rcf .cw{position:relative;display:block}.rcf input{width:100%;min-height:44px;border:2px solid #111;border-radius:0;padding:0 34px 0 10px;font-size:16px;font-weight:700;background:#fff;color:#111}.rcf input::placeholder{font-weight:500;color:#777}body.wel header.top .wrap{visibility:hidden;height:8px;overflow:hidden}
 .has-again .top{flex:none}.home .hb{flex:1 1 auto}
@@ -720,13 +728,13 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezl2 li.on{font-weight:900}.ezl2 li.on:before{background:var(--acc);border-color:var(--acc)}.ezl2 li.dn:before{background:var(--bean);border-color:var(--bean)}/* Erwin 20 Dec: done steps stay readable, no grey */
 .ezdone{font:800 18px/1.3 'Inter Tight',sans-serif;color:var(--bean);margin:4px 0 18px}
 .ezbk{flex:0 0 auto!important;padding-inline:16px}.ezl2 li.op{font-weight:500;font-size:15px;color:var(--mut)}.ezl2 li.op:before{border-style:dashed}.ezl2.big li{font-size:22px;font-weight:900}
-.ezsv{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink)}.ezsv .lnk{display:block;margin:16px auto 0}.ezadj{background:#fdf0e6;padding:8px 10px}.ezadj .lnk{color:var(--acc);font-weight:700;text-decoration:underline;padding:0;display:inline}
+.ezsv{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink)}.ezsv .lnk{display:block;margin:16px auto 0}.ezadj{background:#fdf0e6;padding:8px 10px}.ezadj .lnk{color:var(--acct);font-weight:700;text-decoration:underline;padding:0;display:inline}
 .ezmore{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:6px 0 0}
-.ezk{color:var(--acc);font-weight:800;font-size:14px;margin:2px 0 0}
+.ezk{color:var(--acct);font-weight:800;font-size:14px;margin:2px 0 0}
 .ez .wrap{padding-top:0}.ez .lab{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .ezt{border:2px solid var(--ink);padding:10px 14px;margin-bottom:10px}.ezv{display:block;font:900 28px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin-top:2px}.ezs{display:block;font-size:14px;color:var(--mut);margin-top:2px}
 .ezc{display:flex;align-items:center;gap:10px;margin-top:6px}.ezc button{width:44px;height:44px;border:2px solid var(--ink);background:#fff;font:900 24px 'Inter Tight',sans-serif;color:var(--ink)}.ezc b{font:900 32px 'Inter Tight',sans-serif;min-width:26px;text-align:center}.ezc .mut{font-size:14px;color:var(--mut)}
-.ezn{font-size:14px;color:var(--mut);margin:10px 0}.ezn a{color:var(--acc);font-weight:700}
+.ezn{font-size:14px;color:var(--mut);margin:10px 0}.ezn a{color:var(--acct);font-weight:700}
 .btn.ezgo{width:100%;background:var(--acc);font-size:18px;min-height:56px}.btn.ezgo:disabled{opacity:.35}
 .ezb{display:flex;flex-direction:column}.ezclk{font:900 clamp(72px,24vw,110px)/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
 .ezs1{font:800 clamp(24px,7vw,30px)/1.15 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:12px 0 18px}.ezs2{font-size:16px;margin:4px 0 0}
@@ -734,9 +742,11 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezh{font-size:30px;margin:6px 0 14px}.ezf{display:flex;gap:10px}.ezf button{flex:1;border:2px solid var(--ink);background:#fff;padding:16px 4px;font:800 15px 'Inter Tight',sans-serif;color:var(--ink)}.ezf em{display:block;font-style:normal;font-size:30px;line-height:0;margin-bottom:8px}.ezf em svg{display:inline-block}
 .ezf button.on.good{background:var(--bean);border-color:var(--bean);color:#fff}.ezf button.on.weak,.ezf button.on.bitter{background:var(--acc);border-color:var(--acc);color:#fff}
 .eztip{background:var(--card);border-left:5px solid var(--bean);padding:12px 14px;margin:14px 0 4px;font-size:15px;line-height:1.4}.eztip.weak,.eztip.bitter{border-color:var(--acc)}
+.btr{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:700;font-size:15px}.btr span{flex:1;white-space:nowrap}.btr button{min-height:44px;padding:0 13px;border:2px solid #111;background:#fff;color:#111;font:800 15px 'Inter Tight',sans-serif;cursor:pointer}
+.keep{margin:12px 0 0;font-size:14px;color:var(--mut)}.keep a{color:var(--acct);font-weight:700;white-space:nowrap}
 .savedok{margin:0 0 10px;font:800 14px 'Inter Tight',sans-serif;color:#fff;background:var(--bean);display:inline-block;padding:6px 10px}
-.gtb.mttb{height:122px}.mtcu{gap:6px}.mtcu button{flex:none}.mtcu .mtn{min-width:46px!important}@media (max-width:340px){.mtcu .mtn{font-size:26px!important}.mtv .ezs{font-size:12px}.mtv .ezv{min-width:84px!important}}.mtcu .ezs{margin:0 0 0 4px;font-size:13px;line-height:1.25}.mtv{display:flex;align-items:baseline;gap:10px}.mtv .ezv{min-width:92px;white-space:nowrap}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acc);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
-.simp .mbox{max-width:420px}.simp .mbox p.hint{font-size:13px;font-weight:400}.simx{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;margin:-8px -10px 0 0;cursor:pointer;flex:none}.simp .why{color:var(--bean);font-weight:700}.wacl a{color:var(--acc);font-weight:700}
+.gtb.mttb{height:122px}.mtcu{gap:6px}.mtcu button{flex:none}.mtcu .mtn{min-width:46px!important}@media (max-width:340px){.mtcu .mtn{font-size:26px!important}.mtv .ezs{font-size:12px}.mtv .ezv{min-width:84px!important}}.mtcu .ezs{margin:0 0 0 4px;font-size:13px;line-height:1.25}.mtv{display:flex;align-items:baseline;gap:10px}.mtv .ezv{min-width:92px;white-space:nowrap}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acct);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
+.simp .mbox{max-width:420px}.simp .mbox p.hint{font-size:13px;font-weight:400}.simx{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;margin:-8px -10px 0 0;cursor:pointer;flex:none}.simp .why{color:var(--bean);font-weight:700}.wacl a{color:var(--acct);font-weight:700}
 .rnp h2{font-size:22px;margin:22px 0 6px}.rnp h2:first-child{margin-top:0}.rnp h2 small{font:600 14px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-left:6px}.rnp ul,.news ul{margin:0;padding-left:20px;font-size:16px;line-height:1.4}.rnp li,.news li{margin:0 0 6px}.news ul{margin:10px 0 16px;font-weight:600}.news .btn{width:100%}.news .btn+.btn{margin-top:10px}
 .pop ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.4;font-weight:600}.pop li{margin:0 0 10px;font-weight:400}.pop li b{font-weight:800}.modal.pop li small{margin:2px 0 0;font-size:14px;font-weight:400}.hico{width:22px;height:22px;vertical-align:-5px}.pop li small .hico{width:18px;height:18px;vertical-align:-4px}.rate5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.rate5 button{min-height:48px;border:2px solid #111;border-radius:0;background:#fff;color:#111;font:900 20px "Inter Tight",sans-serif;cursor:pointer}.rate5 button[aria-pressed=true]{background:var(--bean);border-color:var(--bean);color:#fff}.ratel{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:4px 0 14px}.pop textarea{width:100%;border:2px solid #111;border-radius:0;padding:8px 10px;font-size:16px}.modal.pop .mbox .amsg{font-size:14px;font-weight:600;margin:6px 0;color:#b3261e}.pop .amsg:empty{display:none}.pop .row{margin-top:12px}.pop .btn:disabled{opacity:.45}
 .pops th{text-align:left;font-size:12px}.pops small{color:var(--mut)}
@@ -756,7 +766,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .esnote{margin-top:20px;background:#f3f6f4;border-left:5px solid var(--bean);padding:12px 14px;font-size:14.5px;line-height:1.45}
 .esdial a,a.esdial{display:flex;align-items:center;gap:10px;border:2px solid #111;padding:10px 12px;margin:6px 0 10px;color:inherit;text-decoration:none;background:#fdf0e6}
 .esdial span{flex:1;min-width:0}.esdial b{display:block;font:800 16px "Inter Tight",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.esdial small{font-size:13px;color:var(--mut)}.esdial .chev{width:14px;height:22px;flex:none}
-.eswarn{margin:8px 0 0;padding:10px 12px;background:#fdf0e6;border-left:5px solid var(--acc);font-size:14px;line-height:1.4}.eswarn a{color:var(--acc);font-weight:700}
+.eswarn{margin:8px 0 0;padding:10px 12px;background:#fdf0e6;border-left:5px solid var(--acc);font-size:14px;line-height:1.4}.eswarn a{color:var(--acct);font-weight:700}
 .tbar{position:relative;height:26px;background:#eceae5;margin:18px 0 30px}.tbar .win{position:absolute;top:0;bottom:0;background:#bfdcc8;border-left:2px solid var(--bean);border-right:2px solid var(--bean)}
 .tbar .fill{position:absolute;left:0;top:9px;height:8px;background:#111;width:0}.tbar.on .fill:after{content:"";position:absolute;right:-3px;top:-9px;width:6px;height:26px;background:var(--acc)}
 .tbar .tk{position:absolute;top:30px;font-size:12px;transform:translateX(-50%);color:var(--bean);font-weight:700}
@@ -767,7 +777,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .dchart{width:100%;height:auto;display:block;margin-top:6px}
 .shots{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}.shots th{text-align:left;font:900 12px "Inter Tight",sans-serif;border-bottom:2px solid #111;padding:4px 4px 4px 0}.shots td{padding:8px 4px 8px 0;border-bottom:1px solid #ddd}.shots tr[data-id]{cursor:pointer}.shots .best{background:#eef6f0;font-weight:700}
 .found{margin-top:14px;background:var(--bean);color:#fff;padding:14px}.found b{font:900 19px "Inter Tight",sans-serif;display:block}.found span{font-size:14.5px;display:block;margin-top:4px}
-.need{display:flex;align-items:center;gap:12px;border:2px solid #111;padding:12px;margin:6px 0 10px;background:#f3f6f4}.need>div{flex:1;min-width:0}.need small,.milk small{display:block;font:900 12px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}.need b{display:block;font:900 19px/1.15 "Inter Tight",sans-serif}.need span{font-size:14px;color:var(--mut)}.need .btn{flex:none}.milk span{display:block}
+.need{display:flex;align-items:center;gap:12px;border:2px solid #111;padding:12px;margin:6px 0 10px;background:#f3f6f4}.need>div{flex:1;min-width:0}.need small,.milk small{display:block;font:900 12px "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--acct)}.need b{display:block;font:900 19px/1.15 "Inter Tight",sans-serif}.need span{font-size:14px;color:var(--mut)}.need .btn{flex:none}.milk span{display:block}
 .btn.back{width:100%;margin-top:12px;min-height:56px;font-size:18px}
 #setfull.based .ft,#setfull.based label.rg{display:none!important}
 #setfull.based .sclr,#setfull.based .ratio,#setfull.based .rgs,#setfull.based .facts{display:none!important}
@@ -804,7 +814,7 @@ ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;l
 .gclk .clock{font-size:clamp(64px,21vw,92px);text-align:center}.gclk .pbar{margin-top:8px}.gclk .pbar i{background:var(--acc)}.gclk .gsm{text-align:center}
 .gcur{margin:16px 0 0;padding-top:12px;border-top:2px solid #111}.gtg{margin:10px 0 0;padding-top:8px;border-top:2px solid #111;font:700 16px 'Inter Tight',sans-serif}.gtg:empty{display:none}.gtg b{font-size:28px;font-weight:900;color:var(--acc)}
 ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-template-columns:46px minmax(0,1fr);padding:6px 0;border-bottom:1px solid #e2e2e2;font-size:16px;line-height:1.3}.gls li:last-child{border-bottom:0}.gls i{font-style:normal;font-weight:900}.gls .tm{font-weight:800}
-.gls li.dn .tm{color:#1f7a45}.gls li.on{color:var(--acc);font-weight:900}.gls li.nx{color:#767676}
+.gls li.dn .tm{color:#1f7a45}.gls li.on{color:var(--acct);font-weight:900}.gls li.nx{color:#767676}
 .gdone{background:var(--bean);color:#fff;text-align:center;padding:20px 16px;margin:16px 0 18px;display:flex;flex-direction:column;align-items:center}.gdone>span{font:800 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}.gdone>b{font:900 84px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;margin-top:6px}.gdone em{font:800 15px 'Inter Tight',sans-serif;font-style:normal;margin-top:8px}
 .gtb .gdone{height:118px;margin:0;padding:4px 12px;box-sizing:border-box;justify-content:center}.gtb .gdone>b{font-size:54px;margin-top:2px}.gtb .gdone>b.gdt{font-size:34px;margin:0}.gtb .gdone em{margin-top:4px}
 .gfix{display:block;width:100%;margin:14px 0 18px;border:2px solid #111;background:none;color:#111;padding:8px 14px;font:800 14px 'Inter Tight',sans-serif;cursor:pointer;min-height:40px}.gfw{margin:0 auto 18px;background:#fff;color:#111;width:160px}
@@ -824,6 +834,7 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .stages button{color:#555}.stages button.cur,.stages button[aria-pressed=true]{color:#111;font-weight:900;box-shadow:inset 0 4px var(--acc)}
 .stages .sn,.stages button.cur .sn{border:0;width:auto;height:auto;background:none;color:inherit;font:900 15px/1 'Inter Tight',sans-serif}
 .stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
+.stages.nudge{grid-template-columns:1fr 1.45fr 1fr}.stages.s4.nudge{grid-template-columns:1fr 1.7fr 1fr 1fr}.stages button.go{background:var(--acc);color:#fff;font-weight:900;white-space:nowrap}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
 #fbk{margin-left:auto!important}
@@ -893,7 +904,7 @@ i.dot.usr{background:#fff;box-shadow:inset 0 0 0 2px var(--acc)}
 .fcs{display:grid;gap:6px;margin-top:22px;padding:14px;border:2px solid #111}
 .fcs .row{gap:8px;flex-wrap:wrap;margin-top:4px}
 .rpg{display:grid;gap:26px}
-.rby a{color:var(--acc);text-decoration:none;font-weight:600;white-space:nowrap}
+.rby a{color:var(--acct);text-decoration:none;font-weight:600;white-space:nowrap}
 h2.rsec{margin:0;padding-bottom:6px;border-bottom:2px solid #111;font:900 24px 'Inter Tight',sans-serif;letter-spacing:-.02em}
 h2.rsec span{color:var(--mut);font-size:18px;margin-left:4px}
 .shp{border-bottom:1px solid #e3e3e3;padding:10px 0}
@@ -903,13 +914,13 @@ h2.rsec span{color:var(--mut);font-size:18px;margin-left:4px}
 .shx{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .shw summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;cursor:pointer;font-size:14px;min-height:28px;list-style:none}
 .shw summary::-webkit-details-marker{display:none}
-.shw summary span{color:var(--acc);font-weight:600}
+.shw summary span{color:var(--acct);font-weight:600}
 .opn{color:var(--bean)}.cls{color:#b3261e}
 .shw table{border-collapse:collapse;margin-top:4px;font-size:14px}
 .shw th{text-align:left;font-weight:600;padding:3px 18px 3px 0}
 .shw td{padding:3px 0}
 .shw tr.td{font-weight:800}
-details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color:var(--acc);min-height:40px;display:flex;align-items:center;border-top:2px solid #111}
+details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color:var(--acct);min-height:40px;display:flex;align-items:center;border-top:2px solid #111}
 .cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .cfg>div{border-top:2px solid #111;padding:8px 0}
 .cfg small,.cbr small{display:block;font:800 11px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em}
@@ -921,7 +932,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .cbr p{margin:0;font-size:14px;color:#e8efe9}
 .cbr .seg button{background:transparent;color:#fff;border-color:#fff}
 .cbr .seg button.on{background:#fff;color:var(--bean)}
-.rhead a.back{color:var(--acc);font-weight:800}
+.rhead a.back{color:var(--acct);font-weight:800}
 .fsh .mbox>.row:last-child{position:sticky;bottom:-20px;background:#fff;padding:10px 0 0;margin-top:-4px}
 /* ===== iPad (Erwin, 22 Dec): bigger text and controls from 700 px wide; two columns in landscape. Phones and split screen keep the phone layout.
    Rule: a button keeps its place. Guided brew, beginner's guide and matcha: main buttons right under the timer block (height --gh), on the left in landscape. */
@@ -986,7 +997,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  .ezh{font-size:40px}.ezf button{font-size:20px;padding-block:26px}.ezdone{font-size:23px}.mtq button{min-height:66px;font-size:20px}.ezsaid,.mtsaid{font-size:28px}
  #p-shot .now{font-size:28px}#p-shot .row .btn{min-height:var(--gb);font-size:22px}#p-shot .clock{font-size:140px}#p-shot .stage{grid-template-columns:190px minmax(0,1fr);gap:28px}.btemp{font-size:18px}.btemp b{font-size:23px}.tbar .tk{font-size:15px}
  /* Result and saved brew */
- .taste h2{font-size:38px}.taste{padding:24px}.sl .h{font-size:20px}.sl{margin-top:14px}.nextbox{padding:18px 22px}.nextbox .nh{font-size:22px}.nt th,.nt .was,.nt .to{font-size:19px;padding-block:5px}.nt .now{font-size:27px}.nt .sm td,.nt .sm b{font-size:16px}.adv{font-size:17px}.adv div{grid-template-columns:120px minmax(0,1fr)}.adv div b{font-size:17px}
+ .taste h2{font-size:38px}.taste{padding:24px}.sl .h{font-size:20px}.sl{margin-top:14px}.nextbox{padding:18px 22px}.nextbox .nh{font-size:22px}.nt th,.nt .was,.nt .to{font-size:19px;padding-block:5px}.nt .now{font-size:27px}.nt .sm td,.nt .sm b{font-size:16px}.nwhy,.nthen,.nextbox .nthen b{font-size:17px}.adv{font-size:17px}.adv div{grid-template-columns:120px minmax(0,1fr)}.adv div b{font-size:17px}
  .meter{grid-template-columns:150px minmax(0,1fr);font-size:18px;margin-top:12px}.meter small{font-size:13px}
  .dl{gap:16px;grid-template-columns:repeat(4,1fr)}.dl span{font-size:14px}.dl b{font-size:29px!important}.shots{font-size:17px}.shots th{font-size:15px}
 }
@@ -1102,11 +1113,15 @@ const METHODS={
    Starting ranges (Dec 2026) combine the maker's guide where there is one with Honest Coffee Guide's
    per-grinder charts and retailer guides (see GSRC). They are starting points: taste decides. */
 const dotted=(n,b)=>{const a=[];for(let i=1;i<=n;i++){a.push({m:String(i),l:String(i)});if(i<n)for(let j=1;j<=b;j++)a.push({m:'•',l:i+'.'+j})}return a};
+/* a dial you read to one decimal, and one that counts down (KitchenAid: a high number is fine) */
+const tenths=(lo,hi)=>{const a=[];for(let i=lo*10;i<=hi*10;i++)a.push({m:i%10?'':String(i/10),l:String(i/10)});return a};
+const down=n=>{const a=[];for(let i=n;i>=1;i--)a.push({m:i%5?'':String(i),l:String(i)});return a};
 /* Wilfa Svart: an unnumbered ring of dots with five method names (STEEP, FRENCH PRESS, FILTER, AEROPRESS, MOCCA).
    Retailers list "5 grind settings with 32 steps in between", so we number 37 dots, 1 = finest. */
 const SVART={t:'zones',n:37,flip:true,zones:[{name:'MOCCA',from:1,to:5},{name:'AEROPRESS',from:6,to:14},{name:'FILTER',from:15,to:23},{name:'FRENCH PRESS',from:24,to:32},{name:'STEEP',from:33,to:37}]};
 const GSRC={hcg:['Honest Coffee Guide','https://honestcoffeeguide.com/coffee-grind-size-chart/'],ap:['AeroPress grind cheatsheet','https://cdn.shopify.com/s/files/1/2417/1627/files/AeroPress-Grind-Guide-Cheatsheet.pdf'],bb:['Basic Barista','https://thebasicbarista.com/blogs/topics/comandante-grind-size-chart'],fellow:["Fellow's Ode guide",'https://www.maxicoffee.com/images/pdf/Ode_Gen2_GTKYG_V5%20-%20Copie.pdf'],opus:["Fellow's Opus guide",'https://manuals.plus/m/9905d676fc642cc2b34c39160df3764690f4a036fafc0877a51abedfa6edfe17'],wilfa:["Wilfa's manual",'https://www.manualslib.com/manual/2051277/Wilfa-Uniform.html?page=57'],niche:["Niche's guide",'https://www.nichecoffee.co.uk/blogs/exploring-coffee/the-ultimate-grind-size-guide-for-niche-grinders'],baratza:["Baratza's settings",'https://support.clivecoffee.com/baratza-recommended-grinder-settings'],nb:['Neighbourhood Café Lisbon','https://www.neighbourhoodlisbon.com/blog/neighbourhood-coffee-guide-dialling-your-wilfa-at-home'],ar:['Adams + Russell','https://www.adamsandrussell.co.uk/product/wilfa-svart-coffee-grinder/'],'1z':['1Zpresso','https://1zpresso.coffee/zp6-special'],df:["DF64 grind chart",'https://cdn.shopify.com/s/files/1/0774/3632/2009/files/1_DF64_Grind_Size_US.pdf']};
-const ESP_START={comandante:['8','13'],'1z-k-ultra':['0.2.5','0.4.0'],'fellow-opus':['1','2'],'baratza-encore-esp':['5','12'],'wilfa-uniform':['2','8'],'df64-gen2':['10','16'],'niche-zero':['12','20'],'1zpresso-jx-pro':['1.2.0','1.8.0'],'1zpresso-j-ultra':['0.9.0','1.3.0'],'kingrinder-k6':['20','35'],'porlex-mini-ii':['4','6'],'baratza-vario':['1','2'],'breville-sage-smart-grinder-pro':['6','14'],'varia-vs3':['1','3'],'mahlk-nig-x54':['3','7']};
+const ESP_START={comandante:['8','13'],'1z-k-ultra':['0.2.5','0.4.0'],'fellow-opus':['1','2'],'baratza-encore-esp':['5','12'],'wilfa-uniform':['2','8'],'df64-gen2':['10','16'],'niche-zero':['12','20'],'1zpresso-jx-pro':['1.2.0','1.8.0'],'1zpresso-j-ultra':['0.9.0','1.3.0'],'kingrinder-k6':['20','35'],'porlex-mini-ii':['4','6'],'baratza-vario':['1','2'],'breville-sage-smart-grinder-pro':['6','14'],'varia-vs3':['1','3'],'mahlk-nig-x54':['3','7'],
+ '1zpresso-x-ultra':['0.4.1','1.0.9'],'1zpresso-k-max':['0.2.6','0.4.3'],'1zpresso-j-max':['0.7.8','1.4.1'],'timemore-c3-esp':['0.6.1','1.0.1'],'kingrinder-k2':['28','47'],'kinu-m47-phoenix':['1.3','2.1'],'comandante-x25':['8','13'],'baratza-sette-270':['1','6'],'timemore-sculptor-064s':['0','2'],'timemore-sculptor-078s':['0','2'],'df54':['11','27'],'df83':['11','26'],'kitchenaid-5kcg8433':['70','62'],'smeg-cgf11':['0','3'],'option-o-lagom-mini':['21','34'],'option-o-lagom-casa':['0.4.4','0.7.3'],'varia-vs6':['1','4'],'mahlkonig-ek43':['1.4','3.7'],'option-o-lagom-p64':['0','1']};
 const ESP_OK=['eureka-specialita'];
 const GRINDERS=[
  {id:"comandante",top:1,name:"Comandante C40 MK4",kind:'Hand',scale:{t:'clicks',max:40},unit:'clicks',step:2,how:"Count clicks from fully closed: turn the knob clockwise until it stops, then count back.",start:{aeropress:["14", "20"],v60:["20", "26"],moccamaster:["22", "28"],frenchpress:["30", "36"],chemex:["24", "30"],kalita:["21", "26"],moka:["12", "16"]},src:["hcg", "ap", "bb"]},
@@ -1135,7 +1150,38 @@ const GRINDERS=[
  {id:"oxo-brew-conical",name:"OXO Brew Conical",kind:'Electric',scale:{t:'num',min:1,max:15},step:1,how:"15 main settings, 1 is finest.",start:{aeropress:["5", "7"],v60:["6", "8"],moccamaster:["8", "10"],frenchpress:["12", "15"],chemex:["8", "10"],kalita:["6", "8"],moka:["4", "5"]},src:["hcg"]},
  {id:"varia-vs3",name:"Varia VS3",kind:'Electric',scale:{t:'num',min:0,max:19},step:0.5,how:"Stepless dial numbered 0 to 19 (Gen 2).",start:{aeropress:["4", "6"],v60:["5", "7"],moccamaster:["6", "8"],frenchpress:["9", "13"],chemex:["6", "8"],kalita:["5", "7"],moka:["3", "5"]},src:["hcg"]},
  {id:"mahlk-nig-x54",name:"Mahlkönig X54",kind:'Electric',scale:{t:'num',min:1,max:35},step:1,how:"Numbered dial, 1 is finest.",start:{aeropress:["12", "18"],v60:["14", "20"],moccamaster:["18", "24"],frenchpress:["25", "32"],chemex:["18", "24"],kalita:["15", "20"],moka:["8", "12"]},src:["hcg"]},
- ...[['Option-O Lagom P64',2,''],['Mazzer Philos',2,''],['Moccamaster KM5',1,'']].map(([name,step,unit])=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,scale:{t:'free'},step,unit,how:'Type the number or mark on your dial.'}))
+ /* 23 Dec: settings from Honest Coffee Guide, narrowed to the same part of its ranges as the grinders above */
+ {id:"1zpresso-q-air",name:"1Zpresso Q Air",kind:'Hand',scale:{t:'rnt',nums:10,ticks:3,rot:4},step:2,how:"External dial: 10 numbers per turn, 3 clicks per number. Written as turn.number.click, counted from fully closed.",start:{aeropress:["1.1.0", "1.6.0"],v60:["1.6.0", "2.0.2"],moccamaster:["1.7.2", "2.2.1"],frenchpress:["2.4.0", "2.9.0"],chemex:["1.9.0", "2.4.0"],kalita:["1.6.2", "2.0.2"],moka:["0.9.1", "1.2.2"]},src:["hcg"]},
+ {id:"1zpresso-x-ultra",name:"1Zpresso X-Ultra",kind:'Hand',scale:{t:'rnt',nums:6,ticks:10,rot:4},step:5,how:"External dial: 6 numbers per turn, 10 clicks per number. Written as turn.number.click, counted from fully closed.",start:{aeropress:["1.1.4", "1.4.7"],v60:["1.4.7", "2.2.0"],moccamaster:["1.5.8", "2.3.1"],frenchpress:["2.4.2", "3.1.5"],chemex:["2.0.9", "2.4.2"],kalita:["1.5.3", "2.2.0"],moka:["1.0.3", "1.2.5"]},src:["hcg"]},
+ {id:"1zpresso-k-max",name:"1Zpresso K-Max",kind:'Hand',scale:{t:'rnt',nums:9,ticks:10,rot:2},step:5,how:"External dial: 9 numbers per turn, 10 clicks per number. Written as turn.number.click, counted from fully closed.",start:{aeropress:["0.4.7", "0.6.7"],v60:["0.6.7", "0.8.8"],moccamaster:["0.7.4", "1.0.5"],frenchpress:["1.1.1", "1.3.2"],chemex:["0.8.1", "1.1.1"],kalita:["0.7.1", "0.8.8"],moka:["0.4.0", "0.5.3"]},src:["hcg"]},
+ {id:"1zpresso-j-max",name:"1Zpresso J-Max",kind:'Hand',scale:{t:'rnt',nums:9,ticks:10,rot:5},step:10,how:"External dial: 9 numbers per turn, 10 clicks per number. Written as turn.number.click, counted from fully closed.",start:{aeropress:["1.5.1", "2.2.4"],v60:["2.2.4", "2.8.7"],moccamaster:["2.4.5", "3.1.8"],frenchpress:["3.3.9", "4.1.2"],chemex:["2.6.6", "3.3.9"],kalita:["2.3.5", "2.8.7"],moka:["1.3.0", "1.7.2"]},src:["hcg"]},
+ {id:"timemore-c2",name:"Timemore Chestnut C2",kind:'Hand',scale:{t:'clicks',max:30},unit:'clicks',step:1,how:"Count clicks from fully closed.",start:{aeropress:["12", "17"],v60:["17", "22"],moccamaster:["19", "24"],frenchpress:["26", "30"],chemex:["20", "26"],kalita:["18", "22"],moka:["10", "14"]},src:["hcg"]},
+ {id:"timemore-c3-esp",name:"Timemore Chestnut C3 ESP",kind:'Hand',scale:{t:'rnt',nums:10,ticks:3,rot:3},step:2,how:"External dial: 10 numbers per turn, 3 clicks per number. Written as turn.number.click, counted from fully closed.",start:{aeropress:["1.1.1", "1.6.0"],v60:["1.6.0", "2.1.0"],moccamaster:["1.7.2", "2.2.2"],frenchpress:["2.4.1", "2.9.0"],chemex:["1.9.1", "2.4.1"],kalita:["1.7.0", "2.1.0"],moka:["0.9.2", "1.2.2"]},src:["hcg"]},
+ {id:"kingrinder-k2",name:"Kingrinder K2",kind:'Hand',scale:{t:'clicks',max:140},unit:'clicks',step:5,how:"Count all clicks from fully closed.",start:{aeropress:["51", "73"],v60:["73", "96"],moccamaster:["81", "104"],frenchpress:["111", "134"],chemex:["88", "111"],kalita:["77", "96"],moka:["43", "58"]},src:["hcg"]},
+ {id:"kingrinder-p2",name:"Kingrinder P2",kind:'Hand',scale:{t:'clicks',max:130},unit:'clicks',step:3,how:"Count all clicks from fully closed.",start:{aeropress:["35", "50"],v60:["50", "66"],moccamaster:["55", "71"],frenchpress:["76", "91"],chemex:["61", "76"],kalita:["53", "66"],moka:["30", "40"]},src:["hcg"]},
+ {id:"kinu-m47-phoenix",name:"Kinu M47 Phoenix",kind:'Hand',scale:{t:'marks',marks:tenths(0,9)},step:2,how:"Count full turns from fully closed, then the tenths of a turn: 3.5 is three and a half turns.",start:{aeropress:["2.3", "3.3"],v60:["3.3", "4.3"],moccamaster:["3.6", "4.6"],frenchpress:["4.9", "5.9"],chemex:["3.9", "4.9"],kalita:["3.5", "4.3"],moka:["2", "2.6"]},src:["hcg"]},
+ {id:"hario-mini-slim-pro",name:"Hario Mini Mill Slim Pro",kind:'Hand',scale:{t:'clicks',max:20},unit:'clicks',step:1,how:"Count clicks from fully closed.",start:{aeropress:["4", "6"],v60:["6", "9"],moccamaster:["7", "10"],frenchpress:["11", "13"],chemex:["8", "11"],kalita:["7", "9"],moka:["3", "5"]},src:["hcg"]},
+ {id:"javapresse",name:"JavaPresse Manual Grinder",kind:'Hand',scale:{t:'clicks',max:20},unit:'clicks',step:1,how:"Count clicks from fully closed.",start:{aeropress:["5", "7"],v60:["7", "9"],moccamaster:["8", "10"],frenchpress:["11", "13"],chemex:["8", "11"],kalita:["7", "9"],moka:["4", "5"]},src:["hcg"]},
+ {id:"comandante-x25",name:"Comandante X25 Trailmaster",kind:'Hand',scale:{t:'clicks',max:40},unit:'clicks',step:2,how:"Count clicks from fully closed.",start:{aeropress:["14", "20"],v60:["20", "26"],moccamaster:["22", "28"],frenchpress:["30", "36"],chemex:["24", "30"],kalita:["21", "26"],moka:["12", "16"]},src:["hcg"]},
+ {id:"fellow-ode1",name:"Fellow Ode Gen 1",kind:'Electric',scale:{t:'marks',marks:dotted(11,2)},step:1,how:"Dial 1 (fine) to 11 (coarse) with two dots between each number. 4.1 means the first dot after 4.",start:{aeropress:["1", "1.1"],v60:["1", "2.2"],moccamaster:["1.1", "3.1"],frenchpress:["4", "6"],chemex:["2", "4"],kalita:["1", "2.2"]},src:["hcg"]},
+ {id:"baratza-sette-270",name:"Baratza Sette 270",kind:'Electric',scale:{t:'num',min:1,max:31},step:1,how:"Numbered 1 (fine) to 31 (coarse). The letters A to I on the second ring are fine steps: leave them in the middle for filter coffee.",start:{aeropress:["7", "14"],v60:["14", "21"],moccamaster:["16", "23"],frenchpress:["25", "31"],chemex:["18", "25"],kalita:["15", "21"],moka:["5", "9"]},src:["hcg"]},
+ {id:"timemore-sculptor-064s",name:"Timemore Sculptor 064S",kind:'Electric',scale:{t:'num',min:0,max:16},step:1,how:"Stepless dial numbered 0 to 16.",start:{aeropress:["3", "6"],v60:["6", "9"],moccamaster:["7", "11"],frenchpress:["12", "15"],chemex:["8", "12"],kalita:["7", "9"],moka:["2", "4"]},src:["hcg"]},
+ {id:"timemore-sculptor-078s",name:"Timemore Sculptor 078S",kind:'Electric',scale:{t:'num',min:0,max:18},step:1,how:"Stepless dial numbered 0 to 18.",start:{aeropress:["3", "5"],v60:["5", "8"],moccamaster:["6", "9"],frenchpress:["10", "13"],chemex:["7", "10"],kalita:["6", "8"],moka:["2", "3"]},src:["hcg"]},
+ {id:"df54",name:"DF54 (Turin)",kind:'Electric',scale:{t:'num',min:0,max:90},step:3,how:"Stepless dial numbered 0 to 90. You can stop between numbers.",start:{aeropress:["30", "49"],v60:["49", "68"],moccamaster:["55", "74"],frenchpress:["80", "90"],chemex:["62", "80"],kalita:["52", "68"],moka:["24", "36"]},src:["hcg"]},
+ {id:"df83",name:"DF83 (Turin)",kind:'Electric',scale:{t:'num',min:0,max:90},step:3,how:"Stepless dial numbered 0 to 90. You can stop between numbers.",start:{aeropress:["28", "46"],v60:["46", "64"],moccamaster:["52", "70"],frenchpress:["76", "90"],chemex:["58", "76"],kalita:["49", "64"],moka:["23", "34"]},src:["hcg"]},
+ {id:"delonghi-kg79",name:"De’Longhi KG79 / KG89",kind:'Electric',scale:{t:'clicks',max:16},unit:'clicks',step:1,how:"Turn the dial to its finest setting and count the clicks from there.",start:{aeropress:["0", "3"],v60:["3", "6"],moccamaster:["4", "7"],frenchpress:["8", "11"],chemex:["5", "8"],kalita:["4", "6"],moka:["0", "1"]},src:["hcg"]},
+ {id:"melitta-molino",name:"Melitta Molino",kind:'Electric',scale:{t:'num',min:1,max:17},step:1,how:"17 settings, 1 is finest.",start:{aeropress:["4", "7"],v60:["7", "10"],moccamaster:["8", "11"],frenchpress:["11", "14"],chemex:["9", "11"],kalita:["7", "10"],moka:["3", "5"]},src:["hcg"]},
+ {id:"melitta-calibra",name:"Melitta Calibra",kind:'Electric',scale:{t:'num',min:1,max:39},step:2,how:"39 settings, 1 is finest.",start:{aeropress:["1", "6"],v60:["6", "12"],moccamaster:["8", "14"],frenchpress:["16", "22"],chemex:["10", "16"],kalita:["7", "12"],moka:["1", "3"]},src:["hcg"]},
+ {id:"kitchenaid-5kcg8433",name:"KitchenAid Burr Grinder (5KCG8433)",kind:'Electric',scale:{t:'marks',marks:down(70)},step:2,how:"Numbered 1 to 70, and here a higher number is finer: 70 is finest, 1 is coarsest.",start:{aeropress:["59", "47"],v60:["47", "34"],moccamaster:["42", "30"],frenchpress:["25", "13"],chemex:["38", "25"],kalita:["45", "34"],moka:["64", "55"]},src:["hcg"]},
+ {id:"smeg-cgf11",name:"Smeg CGF11",kind:'Electric',scale:{t:'num',min:0,max:30},step:1,how:"30 settings, the lowest is finest.",start:{aeropress:["4", "10"],v60:["10", "15"],moccamaster:["11", "17"],frenchpress:["19", "24"],chemex:["13", "19"],kalita:["11", "15"],moka:["3", "6"]},src:["hcg"]},
+ {id:"krups-gvx2",name:"Krups GVX2",kind:'Electric',scale:{t:'num',min:1,max:17},step:1,how:"17 dots on the dial. Count them from the finest one, which is 1.",start:{aeropress:["2", "6"],v60:["6", "10"],moccamaster:["7", "12"],frenchpress:["13", "17"],chemex:["9", "13"],kalita:["7", "10"],moka:["1", "3"]},src:["hcg"]},
+ {id:"option-o-lagom-mini",name:"Option-O Lagom Mini",kind:'Electric',scale:{t:'clicks',max:140},unit:'dots',step:4,how:"Count the dots from where the burrs touch.",start:{aeropress:["37", "54"],v60:["54", "71"],moccamaster:["60", "76"],frenchpress:["82", "99"],chemex:["65", "82"],kalita:["57", "71"],moka:["32", "43"]},src:["hcg"]},
+ {id:"option-o-lagom-casa",name:"Option-O Lagom Casa",kind:'Electric',scale:{t:'rnt',nums:10,ticks:10,rot:3},step:5,how:"Dial with 10 numbers per turn and 10 marks per number. Written as turn.number.mark, counted from where the burrs touch.",start:{aeropress:["0.7.9", "1.1.4"],v60:["1.1.4", "1.4.9"],moccamaster:["1.2.6", "1.6.1"],frenchpress:["1.7.2", "2.0.7"],chemex:["1.3.7", "1.7.2"],kalita:["1.2.0", "1.4.9"],moka:["0.6.7", "0.9.1"]},src:["hcg"]},
+ {id:"varia-vs6",name:"Varia VS6",kind:'Electric',scale:{t:'num',min:0,max:24},step:1,how:"Stepless dial, a lower number is finer.",start:{aeropress:["5", "8"],v60:["8", "11"],moccamaster:["9", "12"],frenchpress:["13", "16"],chemex:["10", "13"],kalita:["8", "11"],moka:["4", "6"]},src:["hcg"]},
+ {id:"mahlkonig-ek43",name:"Mahlkönig EK43",kind:'Electric',scale:{t:'marks',marks:tenths(1,11)},step:3,how:"Stepless dial numbered 1 to 11. Some EK43s have a dial from 0 to 16, and those numbers are different.",start:{aeropress:["4.1", "6.8"],v60:["6.8", "9.5"],moccamaster:["7.7", "10.4"],frenchpress:["10.9", "11"],chemex:["8.6", "11"],kalita:["7.2", "9.5"],moka:["3.2", "5"]},src:["hcg"]},
+ {id:"option-o-lagom-p64",name:"Option-O Lagom P64",kind:'Electric',scale:{t:'marks',marks:tenths(0,10)},step:2,how:"Stepless dial numbered 0 to 10, a lower number is finer.",start:{aeropress:["1.3", "3"],v60:["3", "4.6"],moccamaster:["3.5", "5.2"],frenchpress:["5.7", "7.4"],chemex:["4.1", "5.7"],kalita:["3.2", "4.6"],moka:["0.8", "1.9"]},src:["hcg"]},
+ {id:"moccamaster-km5",name:"Moccamaster KM5",kind:'Electric',scale:{t:'num',min:1,max:9},step:1,how:"Numbered 1 (fine) to 9 (coarse).",start:{aeropress:["1", "2"],v60:["2", "4"],moccamaster:["2", "4"],frenchpress:["5", "6"],chemex:["3", "5"],kalita:["2", "4"],moka:["1", "2"]},src:["hcg"]},
+ ...[['Mazzer Philos',2,'']].map(([name,step,unit])=>({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,scale:{t:'free'},step,unit,how:'Type the number or mark on your dial.'}))
 ];
 /* espresso machines with a built-in grinder (Erwin, 21 Dec): espresso only. Dial sizes from Sage's own setup guides (Pro: 30, start at 15; Express Impress: 25; Touch Impress: 30); the Express's 16 settings and inner burr 1 to 10 (factory 6) are its widely documented layout. La Specialista models differ, so it takes the number as typed. */
 const MACHINES=[
@@ -1535,12 +1581,12 @@ function simCoffees(w){if(!w.sim)return [];
   return [...best.values()].sort((a,b)=>a.s-b.s||a.r.localeCompare(b.r)).slice(0,5)}
 function simSheet(w){const m=document.createElement('div');m.className='modal fsh simp';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Coffees like this one');
   m.innerHTML=`<div class="mbox"><div class="row fsh-h"><h2>Coffees like this one</h2><button type="button" class="simx" aria-label="Close">${svIcon('done')}</button></div>
-   <p class="hint">In stock at different roasters, checked ${esc(shortDate(NL))}.</p>
+   <p class="hint">In stock at different roasters, checked ${esc(shortDate(STOCKD))}.</p>
    <div class="fsb list">${simCoffees(w).map(x=>`<a class="item opt" href="#coffee-${esc(ckey(x.r,x.name))}"><span><span class="t">${esc(x.name)}</span><br><span class="s">${esc(x.r)}</span><br><span class="s why">${esc(x.why)}</span></span><span class="r">${CHEV}</span></a>`).join('')}</div></div>`;
   const done=()=>{m.remove();removeEventListener('hashchange',done);document.removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')done()};
   addEventListener('hashchange',done);document.addEventListener('keydown',key);
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.simx'))return done();const a=e.target.closest('a');if(a)track('champ_similar',{y:w.y,p:a.querySelector('.t').textContent.slice(0,60)})});
-  document.body.appendChild(m);m.querySelector('.simx').focus();track('champ_similar_open',{y:w.y})}
+  document.body.appendChild(m);focusBox(m);track('champ_similar_open',{y:w.y})}
 function renderChamp(w){
   const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>${esc(w.n)}</h1><p class="by">World AeroPress Champion ${w.y}</p></div></section>
@@ -1909,45 +1955,49 @@ const SL_=window.SL_={
  flavor:{q:'How did it taste?',l:['Very sour','A bit sour','Balanced','A bit bitter','Harsh, bitter'],e:['Sour','Good','Harsh']},
  finish:{q:'How did it finish?',l:['Thin, hollow','A bit thin','Sweet, clean','A bit dry','Dry, astringent'],e:['Hollow','Sweet','Dry']}
 };
+/* One change per brew, so you learn what helped (Erwin, 23 Dec). out[0] is that change, with a short reason in why;
+   the next best change is kept as {then:1} and shown as "If that isn’t enough". next holds only the first change. */
+const WHY={sour:'Sour often means too little was extracted.',bitter:'Bitter often means too much was extracted.',thin:'A thin finish often means too little was extracted.',dry:'A dry finish often means too much was extracted.',
+  weak:'Watery often means too little coffee for the water.',strong:'Too strong often means too much coffee for the water.',uneven:'Sour and dry together often means the water ran through unevenly.'};
 function advise(b,t){
   if(b.method==='espresso')return espAdvise(b,t);
   const m=METHODS[b.method]||METHODS.other, g=grinderBy(b.grinder);
   const s=+t.strength||0,f=+t.flavor||0,a=+t.finish||0;
-  const out=[],next={dose:+b.dose||0,water:+b.water||0,temp:b.temp===''||b.temp==null?null:+b.temp,grind:b.grind||''};
+  const next={dose:+b.dose||0,water:+b.water||0,temp:b.temp===''||b.temp==null?null:+b.temp,grind:b.grind||''};
   const e=f+(a*0.6);
   if(!s&&!f&&!a){return{out:[{k:'Keep it',x:'That sounds like a great cup. Brew it the same way next time.'}],next,good:true}}
+  const c=[];/* possible changes, best first: k and x to show, set = what it changes in next */
+  const dir=e<=-0.9?'finer':e>=0.9?'coarser':null,tw=f<0?WHY.sour:f>0?WHY.bitter:a<0?WHY.thin:WHY.dry;
   // channeling / uneven
-  if(f<=-1&&a>=1)out.push({k:'Technique',x:'Sour and dry together means uneven extraction. Pour gentler and swirl to level the bed.'});
+  if(f<=-1&&a>=1)c.push({k:'Technique',x:'Pour more gently and swirl to level the bed.',why:WHY.uneven,set:{}});
   // grind
-  const dir=e<=-0.9?'finer':e>=0.9?'coarser':null;
   if(dir){
-    const n=Math.abs(e)>=1.8?2:1;let x=`Grind ${dir}${n>1?' by a clear step':' by a little'}.`;
+    const n=Math.abs(e)>=1.8?2:1;let x=`Grind ${dir}${n>1?' by a clear step':' by a little'}.`,to='',end=false;
     const sc=g?scaleOf(g):null,pi=sc?sc.find(b.grind):-1,cur=parseFloat(String(b.grind).replace(',','.'));
-    if(sc&&pi>=0){const np=clamp(pi+(dir==='finer'?-1:1)*Math.max(1,g.step||1)*n,0,sc.pos.length-1);next.grind=sc.pos[np].l;x=np===pi?`Grind ${dir}: you are at the end of the dial, so change the dose instead.`:`Grind ${dir}: try ${sc.say(np)} instead of ${sc.say(pi)}.`}
-    else if(g&&g.step>0&&!isNaN(cur)&&/^[\d.,\s]+$/.test(String(b.grind))){const nv=r1(cur+g.step*n*(dir==='finer'?-1:1));next.grind=String(nv);x=`Grind ${dir}: try ${nv}${g.unit?' '+g.unit:''} instead of ${cur}.`}
+    if(sc&&pi>=0){const np=clamp(pi+(dir==='finer'?-1:1)*Math.max(1,g.step||1)*n,0,sc.pos.length-1);end=np===pi;to=sc.pos[np].l;x=`Grind ${dir}: try ${sc.say(np)} instead of ${sc.say(pi)}.`}
+    else if(g&&g.step>0&&!isNaN(cur)&&/^[\d.,\s]+$/.test(String(b.grind))){const nv=r1(cur+g.step*n*(dir==='finer'?-1:1));to=String(nv);x=`Grind ${dir}: try ${nv}${g.unit?' '+g.unit:''} instead of ${cur}.`}
     else if(g)x=`Grind ${dir}: a small turn of the dial on your ${g.name}.`;
-    out.push({k:'Grind',x});
-    if(b.cold)out.push({k:'Time',x:b.method==='frenchpress'?(dir==='finer'?'Or leave it in the fridge a few hours longer.':'Or take it out of the fridge a few hours sooner.'):(dir==='finer'?'Or stir 20 seconds longer.':'Or stir 20 seconds less.')});
-    else if(b.method==='aeropress'||b.method==='frenchpress')out.push({k:'Time',x:dir==='finer'?'Or steep 30 to 60 seconds longer.':'Or steep 30 seconds less.'});
+    if(!end)c.push({k:'Grind',x,why:tw,set:to?{grind:to}:{}});
   }
   // temperature
-  const wac=isWac(b),R=wac?null:ROAST[b.roast],lo=R?R.t[0]:wac?70:88,hi=R?R.t[1]:100,an=R?(/^[aeiou]/.test(R.l)?'an ':'a '):'',rl=R?` for ${an}${R.l}`:'';
-  if(m.temp!=null&&next.temp!=null&&!isNaN(next.temp)){
-    if(f<=-1&&next.temp<hi){const nt=Math.min(hi,Math.max(lo,next.temp+(f<=-2?4:2)));out.push({k:'Temperature',x:`Use hotter water: ${nt} °C instead of ${next.temp} °C.`});next.temp=nt}
-    else if(f>=1&&next.temp>lo){const nt=Math.max(lo,Math.min(hi,next.temp-(f>=2?4:2)));out.push({k:'Temperature',x:`Use slightly cooler water: ${nt} °C instead of ${next.temp} °C${rl}.`});next.temp=nt}
-    else if(R&&(next.temp<lo||next.temp>hi)){const nt=next.temp<lo?lo:hi;out.push({k:'Temperature',x:`${lo} to ${hi} °C suits ${an}${R.l}. Try ${nt} °C.`});next.temp=nt}
-    else if(R&&f<=-1&&next.temp>=hi)out.push({k:'Temperature',x:`You are already at the top of the range${rl}, so grind finer instead.`});
-  }else if(m.temp==null&&f!==0&&(b.method==='moccamaster')){out.push({k:'Temperature',x:'The Moccamaster sets its own temperature, so adjust grind and dose instead.'})}
+  const wac=isWac(b),R=wac?null:ROAST[b.roast],lo=R?R.t[0]:wac?70:88,hi=R?R.t[1]:100;
+  if(m.temp!=null&&next.temp!=null&&!isNaN(next.temp)){let nt=null,why=tw;
+    if(f<=-1&&next.temp<hi)nt=Math.min(hi,Math.max(lo,next.temp+(f<=-2?4:2)));
+    else if(f>=1&&next.temp>lo)nt=Math.max(lo,Math.min(hi,next.temp-(f>=2?4:2)));
+    else if(R&&(next.temp<lo||next.temp>hi)){nt=next.temp<lo?lo:hi;why=`${R.n} roasts often taste best at ${lo} to ${hi} °C.`}
+    if(nt!=null&&nt!==next.temp)c.push({k:'Temperature',x:`Use ${nt>next.temp?'hotter':'slightly cooler'} water: ${nt} °C instead of ${next.temp} °C.`,s:`water of ${nt} °C.`,why,set:{temp:nt}})}
   // strength via ratio
   if(s!==0&&next.dose&&next.water){
-    const pct=s<0?(s<=-2?0.12:0.06):-(s>=2?0.12:0.06);
-    const nd=r5(next.dose*(1+pct));
-    out.push({k:s<0?'More coffee':'Less coffee',x:`${nd} g instead of ${next.dose} g (ratio 1:${RT(next.water/nd)}).`});
-    next.dose=nd;
-    if(s>0)out.push({k:'Water',x:`Or keep ${b.dose} g and add ${Math.round(next.water*Math.abs(pct)/(1+pct)/5)*5||5} ${WU(b.method)} more water.`});
+    const pct=s<0?(s<=-2?0.12:0.06):-(s>=2?0.12:0.06),nd=r5(next.dose*(1+pct)),d={k:s<0?'More coffee':'Less coffee',x:`Use ${nd} g of coffee instead of ${next.dose} g.`,s:`${nd} g of coffee.`,why:s<0?WHY.weak:WHY.strong,set:{dose:nd}};
+    // finer also makes a stronger cup and coarser a weaker one, so the grind goes first when that fits both
+    const both=(s<0&&dir==='finer')||(s>0&&dir==='coarser');
+    if(nd!==next.dose){if(Math.abs(s)>Math.abs(e)&&!both)c.unshift(d);else c.push(d)}
   }
-  if(!out.length)out.push({k:'Small tweak',x:'Nearly there. Change one thing at a time so you can tell what helped.'});
-  return{out,next,good:false};
+  if(dir&&b.cold)c.push({k:'Time',x:b.method==='frenchpress'?(dir==='finer'?'Leave it in the fridge a few hours longer.':'Take it out of the fridge a few hours sooner.'):(dir==='finer'?'Stir 20 seconds longer.':'Stir 20 seconds less.'),why:tw,set:{}});
+  else if(dir&&(b.method==='aeropress'||b.method==='frenchpress'))c.push({k:'Time',x:dir==='finer'?'Steep 30 to 60 seconds longer.':'Steep 30 seconds less.',why:tw,set:{}});
+  if(!c.length)return{out:[{k:'Small tweak',x:e<0?'Grind a touch finer.':e>0?'Grind a touch coarser.':'Nearly there. Change one small thing.',why:tw}],next,good:false};
+  Object.assign(next,c[0].set);
+  return{out:[{k:c[0].k,x:c[0].x,why:c[0].why},...(c[1]?[{k:c[1].k,x:c[1].s||c[1].x,then:1}]:[])],next,good:false};
 }
 
 /* ---------- drawings (style B: flat green and orange, no outlines) ---------- */
@@ -2145,9 +2195,12 @@ const app=$('#app');
 /* ---------- flow: pull up to reveal Next, pull again to go; swipe sideways between tabs ---------- */
 let flow=null,revealed=false;
 function setSteps(names,labels,cur,go,filled){flow=names?{names,labels,cur,go}:null;revealed=false;paintPull();
-  if(!names)return;const ci=names.indexOf(cur);
+  if(!names)return;const ci=names.indexOf(cur),bar=app.querySelector('.stages');
+  /* on Setup the next tab is the way on: orange, "Start brewing ›", until you have been there (Erwin, 23 Dec). Log a brew keeps its plain tabs */
+  if(ci>0)bar.dataset.on=1;const nudge=ci===0&&!filled&&!bar.dataset.on;bar.classList.toggle('nudge',nudge);
   app.querySelectorAll('.stages button').forEach(b=>{const i=names.indexOf(b.dataset.p);if(i<0)return;const done=i<ci&&(!filled||filled(b.dataset.p));
-    b.classList.toggle('done',done);b.classList.toggle('cur',i===ci);
+    b.classList.toggle('done',done);b.classList.toggle('cur',i===ci);const go=nudge&&i===1;b.classList.toggle('go',go);
+    if(go){b.innerHTML='<span>Start brewing ›</span>';b.setAttribute('aria-label',`Step 2: ${labels[b.dataset.p]}, start brewing`);return}
     b.innerHTML=`<span class="sn" aria-hidden="true">${done?'✓':i+1}</span><span>${esc(labels[b.dataset.p])}</span>`;
     b.setAttribute('aria-label',`Step ${i+1}: ${labels[b.dataset.p]}${done?', done':''}`)})}
 const stepAt=o=>{if(!flow)return null;const i=flow.names.indexOf(flow.cur)+o;return flow.names[i]||null};
@@ -2280,7 +2333,7 @@ function gearFind(text,from){if(!norm(text)||/nespresso|senseo|dolce ?gusto|tass
   Object.entries(MALIAS).forEach(([k,a])=>add('method',k,METHODS[k].name,[METHODS[k].name,...a],true));
   (S.prof.extra||[]).forEach(x=>add('extra',x,x,[x]));
   machList().forEach(i=>{const al=(i.sub==='Added by you'?'':i.sub).replace(/\(.*?\)/,'').split(' / ');add('machine',i.m,i.m,[i.m,...al,...(/ \/ /.test(i.m)?i.m.split(' / ').slice(0,1):[])],false,{item:i})});
-  allGrinders().filter(g=>!g.built).forEach(g=>add('grinder',g.name,g.name,[g.name]));
+  allGrinders().filter(g=>!g.built).forEach(g=>add('grinder',g.name,g.name,[g.name]));C.forEach(c=>{if(c.kind==='grinder'&&grinderBy(c.id)?.top)c.s-=0.04});/* "Comandante" is the C40, not the X25 */
   return C.sort((a,b)=>a.s-b.s)}
 function gearMatch(text,from){const [a,b]=gearFind(text,from);return a?{...a,sure:a.s<0.03||a.s<0.27&&(!b||b.s-a.s>0.02)}:null}
 async function setMachine(name,item,isNew){
@@ -2340,7 +2393,7 @@ function showWelcome(force){
      <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
      ${machHTML()}
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
-     <div class="wbt"><button type="button" class="btn" id="wsave">Save to my profile</button></div>
+     <div class="wbt"><button type="button" class="btn" id="wsave">Save to My equipment</button></div>
      <p class="in">You can change this any time in your profile.</p></div>`;
     o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     methodFieldWire(draw);grinderPickWire(draw);machWire(draw);
@@ -2393,7 +2446,7 @@ async function popNext(){const force=(/[?&]pop=(\w+)/.exec(location.search)||[])
 function popBox(html,wire,keep){return new Promise(res=>{const m=document.createElement('div');m.className='modal pop';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','poph');m.innerHTML=`<div class="mbox">${html}</div>`;
   const close=v=>{m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);res(v)},key=e=>{if(e.key==='Escape')close(false)},gone=()=>close(false);
   m.addEventListener('click',e=>{if(e.target===m&&!(keep&&keep()))close(false);else if(e.target.closest('[data-no]'))close(false)});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
-  document.body.appendChild(m);wire(m,close);m.querySelector('[data-no]').focus()})}
+  document.body.appendChild(m);wire(m,close);focusBox(m)})}
 /* The first step differs per iPhone (Erwin saw other buttons, 23 Dec): Safari 27 has three lines left of the address, Safari 26 has ••• right of it, both with Share inside;
    older ones, iPads and Chrome show Share itself. "Version/27" is the real Safari version, "OS 18_7" in the same text is frozen by Apple.
    On 26 and 27 people can also pick a layout with Share in the bar. We can't see which, hence the extra line. */
@@ -2534,11 +2587,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.19.5';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.20.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.20.0',d:'23 Dec 2026',big:['Tips now suggest one change at a time, and say why','28 more grinders, each with settings for your method'],list:['Used the tip from last time? One tap tells us if the cup was better','“Start brewing ›” shows the way from Setup to the brew','A quiet reminder when a brew is saved only on this phone','Coffees in stock are checked every week, where the shop allows it','Small orange text is easier to read, and pop-ups look calmer','Every recipe has its own web page, easy to share or find']},
  {v:'0.19.5',d:'23 Dec 2026',list:['A shorter menu: country and units, release notes and privacy are now under Settings','Settings: add Cupgrade to your home screen','The cup in the app icon and the opening animation sits a little more to the left']},
  {v:'0.19.4',d:'23 Dec 2026',list:['Cupgrade feels faster: buttons react at once, and it opens sooner on slow internet','Going back returns to where you were on the page','Smoother swipe back in the home-screen app on iPhone and iPad']},
  {v:'0.19.3',d:'23 Dec 2026',list:['Log in and Create account each have their own page, so your phone can fill in and save your login']},
@@ -2580,11 +2634,11 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   m.innerHTML=`<div class="mbox news"><p id="newsh">New since your last visit</p><ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="btn" id="newsok">Got it</button><button type="button" class="btn alt" id="newsall">See full list of changes</button></div>`;
   const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
-  document.body.appendChild(m);m.querySelector('#newsok').focus();track('news_seen',{n:L.length});return true}
+  document.body.appendChild(m);focusBox(m);track('news_seen',{n:L.length});return true}
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 23 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
-<h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
+<h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). Once a week we make a safety copy, which only we can open and which is deleted after 4 weeks. So if you delete your account, it is gone from the app at once and from the last copy within 4 weeks. We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
 <h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee, which pop-ups you saw, the 1 to 5 rating you give, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you suggest a roaster, your country goes with it. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
@@ -2771,11 +2825,13 @@ function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.c
     if(j.prof){const P=j.prof;S.prof.methods=[...new Set([...S.prof.methods,...(P.methods||[])])];S.prof.grinders=[...new Set([...S.prof.grinders,...(P.grinders||[])])];if(!S.prof.roast&&P.roast)S.prof.roast=P.roast;S.prof.done=1}
     await saveProf();toast(add.length?'Restored '+add.length+' brew'+(add.length>1?'s':'')+'.':'Nothing new: all brews were already here.');f.value='';redraw()};
 }
+/* a pop-up takes the focus itself, so no button opens with an orange frame; Tab goes to the first button */
+function focusBox(m){const x=m.querySelector('.mbox');x.tabIndex=-1;x.focus()}
 function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
   m.innerHTML=`<div class="mbox"><p>${esc(q)}</p>${sub?`<small>${esc(sub)}</small>`:''}<div class="row"><button class="btn alt" type="button" data-a="0">${esc(no)}</button><button class="btn" type="button" data-a="1">${esc(yes)}</button></div></div>`;
   const done=v=>{m.remove();document.removeEventListener('keydown',key);res(v)};const key=e=>{if(e.key==='Escape')done(false)};
   m.addEventListener('click',e=>{if(e.target===m)return done(false);const b=e.target.closest('button[data-a]');if(b)done(b.dataset.a==='1')});
-  document.addEventListener('keydown',key);document.body.appendChild(m);m.querySelector('[data-a="0"]').focus()})}
+  document.addEventListener('keydown',key);document.body.appendChild(m);focusBox(m)})}
 function renderProfile(){pmOpen=false;
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
@@ -3017,7 +3073,7 @@ function renderRecipe(key){
     if(!DB&&!SESS&&bkSince()>=10&&Date.now()-bkAt()>30*864e5)toast('Brew saved. Time to back up your brews?','My account',()=>location.hash='account');else toast(msg||'Brew saved.')}
   // taste
   function cur(){return{method:rc.method,rk:key,cold:!!rc.cold,dose,water,temp,roast,grind:myGrind||'',grinder}}
-  const applied=true;const saveHint=ch=>{const h=q('#savehint');if(h)h.textContent=ch?'Saves this brew. Next time starts with these changes.':'Saves this brew to My Brews.'};
+  const applied=true;const saveHint=ch=>{const h=q('#savehint');if(h)h.textContent=ch?'Saves this brew. Next time starts with this change.':'Saves this brew to My Brews.'};
   if(rc.mix){
     q('#mixl').onclick=e=>{const li=e.target.closest('li');if(!li)return;li.classList.toggle('ok');li.querySelector('.mk').textContent=li.classList.contains('ok')?'✓':+li.dataset.i+1};
     q('#torate').onclick=()=>setStage('result');
@@ -3068,6 +3124,9 @@ function espAdvise(b,t){
   if(yk&&((s<0&&yk.k==='Longer shot')||(s>0&&yk.k==='Shorter shot'))){out.splice(out.indexOf(yk),1);next.water=tg;grind(f<0?'finer':'coarser',f<0?' for a sweeter, fuller shot':' for a smoother, lighter shot')}
   else if(s<0&&!out.some(o=>o.k==='Shorter shot')){const ny=Math.round(next.water*0.9);out.push({k:'More body',x:`Stop a little sooner, at ${ny} g, for a thicker shot.`});next.water=ny}
   else if(s>0&&!out.some(o=>o.k==='Longer shot')){const ny=Math.round(next.water*1.1);out.push({k:'Lighter',x:`Let it run a little longer, to ${ny} g, for a lighter shot.`});next.water=ny}
+  // one change per shot: when both the grind and the yield would move, the yield waits
+  {const y=out.find(o=>o.k==='More body'||o.k==='Lighter');if(y&&out[0]!==y){y.then=1;if(out[0].k==='Grind')next.water=tg}}
+  if(out[0])out[0].why=f<0?WHY.sour:f>0?WHY.bitter:s<0?'A thin shot often has too much water for the coffee.':'A heavy shot often has too little water for the coffee.';
   const act=+b.water;if(tg&&act&&Math.abs(act-tg)>=3)out.push({k:'Weigh it',x:`You got ${act} g out. Stop the shot when the scale reads ${next.water} g.`});
   if(fast&&f>0)out.push({k:'Even it out',x:'Fast and bitter can mean the water found a channel. Break up clumps and tamp level.'});
   return{out,next,good:false}}
@@ -3204,7 +3263,7 @@ function renderEspresso(key){
   const cur=()=>({method:'espresso',rk:key,dose,water:out||Math.round(target),target:Math.round(target),shot,grind,grinder,roast,temp:''});
   const adv=()=>{if(!tasted){q('#adv').innerHTML='';return}const a=espAdvise(cur(),taste),n=a.next;
     q('#adv').innerHTML=a.good?`<div class="adv"><div class="first"><b>${esc(a.out[0].k)}</b><span>${esc(a.out[0].x)}</span></div></div>`:
-      nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),'','Next shot')+`<div class="adv tips">${a.out.map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
+      nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),'','Next shot',whyHTML(a.out))+`<div class="adv tips">${a.out.filter(o=>!o.then).map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
     const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost sm';q('#tolog').innerHTML=sw?'Save ›':'Finish';q('#savehint').textContent=sw?'Saved to My Brews. Next time starts from this shot.':'Both save this shot. Finish now and next time starts with these changes.'};
   tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
@@ -3270,15 +3329,18 @@ function tasteUI(box,taste,onch,SL=window.SL_){
   box.innerHTML=Object.entries(SL).map(([k,s])=>`<div class="sl"><div class="h"><b><label for="sl-${k}">${esc(s.q)}</label></b><span id="lb-${k}"></span></div><input type="range" id="sl-${k}" min="-2" max="2" step="1" value="${+taste[k]||0}"><div class="ends"><span>${s.e[0]}</span><span>${s.e[1]}</span><span>${s.e[2]}</span></div></div>`).join('');
   Object.keys(SL).forEach(k=>{const el=box.querySelector('#sl-'+k),lb=box.querySelector('#lb-'+k);const up=()=>{lb.textContent=SL[k].l[+el.value+2];lb.className=+el.value===0?'ok':'bad'};up();el.oninput=()=>{taste[k]=+el.value;up();onch()}});
 }
-function nextHTML(rows,btn,title='Next time'){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));if(!ch.length&&rows.every(r=>r.was!=null))return '';
-  return `<div class="nextbox"><div class="nh">${title}${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${btn}</div>`}
+function nextHTML(rows,btn,title='Next time',after=''){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));if(!ch.length&&!after&&rows.every(r=>r.was!=null))return '';
+  return `<div class="nextbox"><div class="nh">${title}${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${after}${btn}</div>`}
+/* the reason and the second change, inside the green box (one change at a time, Erwin 23 Dec) */
+const whyHTML=o=>{const w=(o||[]).find(x=>x.why),n=(o||[]).find(x=>x.then);return (w?`<p class="nwhy">${esc(w.why)}</p>`:'')+(n?`<p class="nthen"><b>If that isn’t enough:</b> ${esc(n.x)}</p>`:'')};
 function advHTML(a,method,max=3,btn='',cur=null){
   const n=a.next,m=METHODS[method]||METHODS.other;
   if(!a.good){const E=method==='espresso';const rows=[{l:E?'Dose in':'Coffee',was:cur?r1(+cur.dose)+' g':null,now:r1(+n.dose)+' g'},{l:E?'Yield out':'Water',was:cur?Math.round(E?espTarget(cur):+cur.water)+(E?' g':' '+WU(method)):null,now:Math.round(+n.water)+(E?' g':' '+WU(method))}];
     if(n.grind||cur?.grind)rows.push({l:'Grind',was:cur&&cur.grind?String(cur.grind):null,now:String(n.grind||cur.grind)});
     if(n.temp!=null&&n.temp!==''&&m.temp!=null)rows.push({l:'Water temp',was:cur&&cur.temp!=null&&cur.temp!==''?cur.temp+' °C':null,now:n.temp+' °C'});
-    if(cur&&!cur.grind&&!n.grind&&a.out.some(o=>/grind/i.test(o.k))){const gx=a.out.find(o=>/grind/i.test(o.k)).x;rows.push({l:'Grind',was:'',now:/finer/i.test(gx)?'a bit finer':/coarser/i.test(gx)?'a bit coarser':'adjust'})}
-    return nextHTML(rows,btn)}
+    if(cur&&!cur.grind&&!n.grind&&a.out.some(o=>/grind/i.test(o.k)&&!o.then)){const gx=a.out.find(o=>/grind/i.test(o.k)).x;rows.push({l:'Grind',was:'',now:/finer/i.test(gx)?'a bit finer':/coarser/i.test(gx)?'a bit coarser':'adjust'})}
+    {const o=a.out[0];if(o&&/^(Technique|Time|Small tweak)$/.test(o.k)&&o.why)rows.push({l:o.k==='Time'?'Time':'Do this',was:'',now:o.x})}
+    return nextHTML(rows,btn,'Next time',whyHTML(a.out))}
   return `<div class="adv">${a.out.slice(0,max).map((o,i)=>`<div class="${i===0&&!a.good?'first':''}"><b>${i===0&&!a.good?'Try first: ':''}${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>
   ${a.good?'':`<div class="nextbox">Next time: <b>${esc(n.dose)} g</b> coffee · <b>${esc(n.water)} ${WU(method)}</b> water${n.grind?` · grind <b>${esc(n.grind)}</b>`:''}${n.temp!=null&&m.temp!=null?` · <b>${esc(n.temp)} °C</b>`:''}${btn}</div>`}`;
 }
@@ -3471,7 +3533,7 @@ function renderMatchaRecipe(rk){
 function renderMatchaBrew(b){
   const rc=MATCHA[b.rk]||MATCHA.matcha,rk=MATCHA[b.rk]?b.rk:'matcha',v=b.per||{g:rc.g,t:rc.t,wh:30},just=JUST===b.id,good=b.mq==='good';
   app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,'')}
-   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon('matcha').replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(b.mat||rc.title)}</h1><p class="by">${esc([b.mat?rc.title:'',fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Make again${b.useNext&&JSON.stringify(b.next)!==JSON.stringify(v)?' with changes':''}</button>`}<div id="mtx"></div></div></section>
+   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon('matcha').replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(b.mat||rc.title)}</h1><p class="by">${esc([b.mat?rc.title:'',fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Make again${b.useNext&&JSON.stringify(b.next)!==JSON.stringify(v)?' with changes':''}</button>`}<div id="mtx"></div>${justLines(b)}</div></section>
   <section class="band"><div class="wrap"><div class="dl"><div><span>Matcha</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Temp</span><b>${esc(b.per?matT(b.per):b.temp)} °C</b></div>${b.milk?`<div><span>Milk</span><b>${esc(b.milk)} ml</b></div>`:''}${b.cups>1?`<div><span>Cups</span><b>${esc(b.cups)}</b></div>`:''}</div>
    ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste"><h2>How it tasted</h2><p class="mtsaid${good?' good':''}">${esc((MATT.find(x=>x[0]===b.mq)||['',''])[1])}</p><div class="eztip ${good?'good':'weak'}">${esc(matTip(rk,v,b.mq,b.tin,b.mat))}</div>${matBuy(b.mq,b.tin,b.mat)}</div></div></section>`;
@@ -3684,12 +3746,23 @@ const ezTaste=k=>({strength:k==='weak'?-1:0,flavor:k==='bitter'?1:0,finish:0});
 const ezNextDose=(dose,k)=>{const step=Math.max(1,Math.round(dose*0.08*2)/2);return k==='weak'?r1(dose+step):k==='bitter'?r1(Math.max(1,dose-step)):dose};
 const ezHowMuch=dd=>dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd);
 function ezTip(dose,k){if(k==='good')return 'Great. We’ll start from the same recipe next time.';const d=ezNextDose(dose,k),dd=Math.abs(d-dose);
-  return k==='weak'?`A bit weak? Use ${d} g of coffee next time (${ezHowMuch(dd)} more). Still weak after that? Grind a little finer.`
-    :`Too bitter? Use ${d} g of coffee next time (${ezHowMuch(dd)} less). Still bitter after that? Grind a little coarser.`}
+  return k==='weak'?`Weak often means too little coffee. Use ${d} g of coffee next time (${ezHowMuch(dd)} more). Still weak after that? Grind a little finer.`
+    :`Bitter is often just too strong. Use ${d} g of coffee next time (${ezHowMuch(dd)} less). Still bitter after that? Grind a little coarser.`}
 /* Erwin 22 Dec: Edit, Delete and Done are icons on the top line of a saved brew; e = edit link, or '' for a button that opens the panel */
 const SVI={edit:'<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',done:'<path d="M5 5l14 14M19 5L5 19"/>'};
 const svIcon=k=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SVI[k]}</svg>`;
 const svTop=(b,e)=>{const just=JUST===b.id;return `<div class="svt">${just?'<p class="savedok">✓ Saved in My Brews</p>':'<span></span>'}<span class="svi">${e?`<a href="${e}" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</a>`:`<button type="button" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</button>`}<button type="button" id="del" aria-label="Delete this brew">${svIcon('del')}</button><a href="${just?'#home':'#my-brews'}" id="bdone" aria-label="${just?'Done':'Close'}">${svIcon('done')}</a></span></div>`};
+/* did this brew use the change from the one before? (a change we have no number for, like "a bit coarser", counts as used) Then one question, right after saving (Erwin, 23 Dec) */
+const tgtOf=b=>isEsp(b)?espTarget(b):+b.water;
+function usedTip(b){const p=S.brews.filter(x=>x.id!==b.id&&x.ts<b.ts&&x.method===b.method&&(x.rk||'')===(b.rk||'')).sort((a,c)=>c.ts-a.ts)[0],n=p&&p.rated&&p.useNext&&p.next;if(!n)return false;
+  const F=[[+p.dose,n.dose,+b.dose],[tgtOf(p),n.water,tgtOf(b)],[p.temp,n.temp,b.temp],[p.grind,n.grind,b.grind],...(n.ex||[]).map((v,i)=>[(p.ex||[])[i],v,(b.ex||[])[i]])]
+    .map(r=>r.map(v=>v==null?'':typeof v==='number'?r1(v):String(v))).filter(([w,x])=>x!==''&&String(x)!==String(w));
+  return F.every(([,x,y])=>String(x)===String(y))}
+const BTR={yes:['Yes','Good, that change helped.'],same:['Same','Good to know: that change made no difference.'],no:['No','Good to know: that change didn’t help.']};
+const HERE=/iPad/.test(navigator.userAgent)||(IOS&&!/iP(hone|od)/.test(navigator.userAgent))?'tablet':/iP(hone|od)|Android.*Mobile/.test(navigator.userAgent)?'phone':/Android/.test(navigator.userAgent)?'tablet':'computer';
+const justLines=b=>JUST!==b.id?'':`${b.better?`<p class="btr" role="status">${BTR[b.better][1]}</p>`:usedTip(b)?`<div class="btr" role="group" aria-labelledby="btrq"><span id="btrq">Better than last time?</span>${Object.keys(BTR).map(k=>`<button type="button" data-better="${k}">${BTR[k][0]}</button>`).join('')}</div>`:''}${SB_ON&&!DB&&!SESS?`<p class="keep">Saved only on this ${HERE}. <a href="signup.html" data-keep>Keep it safe ›</a></p>`:''}`;
+app.addEventListener('click',async e=>{const k=e.target.closest('[data-better]')?.dataset.better;if(e.target.closest('[data-keep]'))return track('keep_tap',{});if(!k)return;
+  const b=S.brews.find(x=>x.id===JUST);if(!b||b.better)return;track('tip_better',{a:k,m:b.method,rk:b.rk||''});await putBrew({...b,better:k});const w=app.querySelector('.btr');if(w)w.outerHTML=`<p class="btr" role="status">${BTR[k][1]}</p>`});
 let JUST='';/* id of the brew just saved: its page has no Brew again, and × goes home (Erwin, 20 Dec) */
 function renderBrew(b){
   const just=JUST===b.id,ez=b.easy&&b.rated&&!b.mtaste;
@@ -3706,7 +3779,7 @@ function renderBrew(b){
     const tip=k==='good'?'Great. We’ll start from the same recipe next time.':((b.advice||[])[0]||{}).x||'';
     return `<h2>How it tasted</h2><p class="ezsaid ${k}"><em>${EZI[k]}</em><span><small>You said</small>${L}</span></p>${tip?`<div class="eztip ${k}">${esc(tip)}</div>`:''}`};
   app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,ez?'':'#edit-'+esc(b.id))}
-   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Brew again${b.useNext?' with changes':''}</button>`}<div id="ezx"></div></div></section>
+   <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:64px;height:64px;border-radius:16px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',m.name,fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Brew again${b.useNext?' with changes':''}</button>`}<div id="ezx"></div>${justLines(b)}</div></section>
   <section class="band"><div class="wrap">
    <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}
@@ -3831,6 +3904,11 @@ function coffeeRows(){
     const ro=roastInfo(r.name,name,origin).def;return{name,origin,r:r.name,city:r.city||RINFO[r.name]?.city||'',co:r.co,home:!homeFirst(r),roast:ro,shop:!!si,out:!!si?.out,checked:si?.checked||'',decaf:/decaf|no-caf|cafeïnevrij/i.test(name+' '+origin),blend:/blend/i.test(name+' '+origin),country:COUNTRY(origin)}}));
 }
 const roastShort=k=>ROAST[k]?ROAST[k].n:'';
+/* the weekly stock check (tools/stock.mjs, run by GitHub every Monday) lies over our own list: in or out of stock, and the date */
+let STOCKD=NL;
+function applyStock(j){let n=0,last='';ROASTERS.forEach(r=>{const x=j&&j.r&&j.r[r.name];if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.at))return;const i=new Set(x.in),o=new Set(x.out);
+    r.coffees.forEach(c=>{if(Array.isArray(c)&&(i.has(c[0])||o.has(c[0])))c[2]=i.has(c[0])?1:0});r.checked=new Date(x.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});n++;if(x.at>last){last=x.at;STOCKD=r.checked}});return n}
+if(/^https?:$/.test(location.protocol)&&SB_ON)fetch('data/stock.json').then(r=>r.ok?r.json():null).then(j=>{if(applyStock(j)&&/^(coffees|coffee|roaster)$/.test(view)&&!document.activeElement?.matches?.('input'))route()}).catch(()=>{});
 const shortDate=d=>String(d||'').replace(/ 20\d\d$/,'');
 function fcGroups(rows){
   const cnt=(f)=>{const c={};rows.forEach(x=>{const v=f(x);if(v)c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))};
@@ -3855,7 +3933,7 @@ function renderCoffees(){
   /* people outside the Netherlands get one hello (Erwin 23 Dec): it stays for this visit until they tap, and never comes back */
   const hello=helloNL();
   /* Erwin 21 Dec: title and search stay on top while the long list scrolls */
-  app.innerHTML=`<section class="band rhead fctop"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} roasters · checked ${esc(shortDate(NL))}</p>${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}</div></section>
+  app.innerHTML=`<section class="band rhead fctop"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} roasters · checked ${esc(shortDate(STOCKD))}</p>${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}</div></section>
    <section class="band fcbody"><div class="wrap">${hello?`<div class="fcs" id="fchi"><b>Hello from the Netherlands! 👋</b><span class="hint">Our coffee list is mostly Dutch for now, but the recipes and guides work anywhere. Which roaster near you should we add?</span><div class="row"><button type="button" class="btn sm" id="hi-s">Suggest a roaster</button><button type="button" class="btn alt sm" id="hi-x">Got it</button></div></div>`:''}
    <p class="fcn" id="fcn" role="status"></p><div class="fcl" id="fcl"></div>
    <div class="fcs"><b>Missing a roaster or coffee?</b><span class="hint">Tell us and we’ll add it for everyone.</span><div class="row"><button type="button" class="btn alt sm" id="sg-r">Suggest a roaster</button><button type="button" class="btn alt sm" id="sg-c">Suggest a coffee</button></div></div></div></section>`;

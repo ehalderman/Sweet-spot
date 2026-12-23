@@ -58,7 +58,7 @@ await p.click('.stages [data-p=result]');
 await p.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = -1; e.dispatchEvent(new Event('input')) });
 await p.click('#tolog'); await p.waitForTimeout(400);
 const sv = await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews.find(x => x.rk === 'wac2026'));
-ok(sv && sv.next && +sv.next.temp === 92, 'advice goes 2 °C up from the winner’s temperature: ' + sv?.next?.temp);
+ok(sv && sv.next && +sv.next.temp === 90 && /92 °C/.test(sv.advice.find(a => a.then)?.x), 'one change first; the second tip goes 2 °C up from the winner’s temperature: ' + sv?.advice?.map(a => a.x).join(' | '));
 await go('recipe-aeropress'); ok(/13 g/.test(await p.textContent('#uselast')) && !/33|34|35/.test(await p.textContent('#gt')), 'Standard AeroPress ignores championship brews');
 await go('recipe-wac2026'); ok(/19 g/.test(await p.textContent('#uselast').catch(() => '')), 'championship recipe remembers its own last brew');
 ok(!errs.length, 'no page errors ' + errs.join(' | '));

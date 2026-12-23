@@ -1,0 +1,41 @@
+# Every Monday: asks the roasters' webshops what is in stock and saves it in data/stock.json, which goes live on its own.
+# On a pull request that changes the tool it only shows what it would do.
+name: Weekly roaster stock
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths: [tools/stock.mjs, .github/workflows/stock.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the browser the tool reads the app with
+        run: |
+          sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
+          npm install --prefix /opt/node22/lib --no-save --no-audit --no-fund playwright@1.63.0
+          node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Ask the shops
+        run: node tools/stock.mjs ${{ github.event_name == 'pull_request' && '--dry' || '' }}
+      - name: Save and publish
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/stock.json)" ]; then echo 'Nothing changed'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/stock.json && git commit -m 'Weekly roaster stock' && git pull --rebase && git push
+          # a push made by a workflow does not rebuild GitHub Pages, so ask for it
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
