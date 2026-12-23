@@ -54,7 +54,7 @@ await Promise.all([0, 1, 2, 3].map(async () => { while (SEE.length) await see(..
 // what happens and what is counted
 { const p = await visitor({ v: 2, grinders: [] }); await shot(p, 'gear'); await p.click('.modal [data-a="1"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => location.hash === '#profile'), 'Add it opens My equipment');
   await p.fill('#pgs', 'niche zero'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok(names(p, 'pop_seen')[0]?.props.p === 'gear' && names(p, 'pop_tap').length === 1 && names(p, 'gear_added').length === 1, 'seen, tapped and really added are counted'); await p.context().close() }
-{ const p = await visitor({ v: 3, brews: 1 }); await p.click('.modal [data-a="1"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => location.hash === '#account' && /Create account/.test(document.querySelector('#ago').textContent)), 'Create account opens the form'); await p.context().close() }
+{ const p = await visitor({ v: 3, brews: 1 }); await p.click('.modal [data-a="1"]'); await p.waitForTimeout(200); ok(/\/signup\.html$/.test(p.url()), 'Create account opens its page'); await p.context().close() }
 { const p = await visitor({ v: 3, brews: 1 }); await p.click('.modal [data-a="0"]'); await p.waitForTimeout(100); ok(!names(p, 'pop_tap').length && !(await title(p)), 'Not now is not a yes'); await p.context().close() }
 { const p = await visitor({ v: 2, ua: 'iphone', w: 375, h: 667 }); await shot(p, 'home'); await p.click('#popy'); await p.context().close() }
 { const I = v => UA.iphone.replace('Version/26.0', v); Object.assign(UA, { ios27: I('Version/27.3'), ios18: I('Version/18.6'), chrome: I('CriOS/143.0'), ipad: I('Version/27.3').replace('iPhone; CPU iPhone OS', 'iPad; CPU OS') });
