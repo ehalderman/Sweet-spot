@@ -2286,7 +2286,7 @@ function showWelcome(force){
   const draw=()=>{const mm=myMethods(),ex=S.prof.extra||[];
     o.innerHTML=`<div class="mbox setup"><button type="button" class="wx" id="wskip" aria-label="Skip for now">×</button>
      <div class="ib">${CUP}<span>Welcome to Cupgrade</span></div>
-     <h2 id="welh">Let’s find <i>your</i> sweet spot</h2>
+     <h2 id="welh">Ready for a <i>Cupgrade</i>?</h2>
      <p class="tagl">Better cups, one brew at a time</p>
      <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
      <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
@@ -2403,11 +2403,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.17.3';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.17.4';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.17.4',d:'23 Dec 2026',list:['The app opens without internet again, once you have opened it online','Espresso: a shot that is just right now says “Dialled in!”','Backup files are now called cupgrade-backup']},
  {v:'0.17.3',d:'23 Dec 2026',list:['Signing in: the email box now works with the login saved on your phone','An eye in the password box shows or hides your password','Espresso recipes: the ratio and the arrow are on the same level']},
  {v:'0.17.2',d:'23 Dec 2026',list:['The cup in the logo and the app icon is now white']},
  {v:'0.17.1',d:'23 Dec 2026',list:['A bigger logo','The opening animation is smoother: the arrow fills the screen, then the app opens','All arrows in the app now have the shape of the arrow in the cup']},
@@ -2616,8 +2617,8 @@ const BK='mygrind.bk';const bkAt=()=>+localStorage.getItem(BK)||0;
 function bkSince(){const t=bkAt();return S.brews.filter(b=>(b.ts||0)>t).length}
 function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.claude){app.querySelector('#bks').parentNode.hidden=true;h.textContent=(S.brews.length?S.brews.length+' brews · ':'')+'saved to your Claude account';return}
   h.textContent=(S.brews.length?S.brews.length+(S.brews.length>1?' brews · ':' brew · '):'')+(t?'Last backup '+new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Not backed up yet');
-  app.querySelector('#bks').onclick=async()=>{const d=new Date(),name='sweet-spot-backup-'+d.toISOString().slice(0,10)+'.json';
-    const txt=JSON.stringify({app:'sweet-spot',v:1,at:d.toISOString(),brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof},null,1);
+  app.querySelector('#bks').onclick=async()=>{const d=new Date(),name='cupgrade-backup-'+d.toISOString().slice(0,10)+'.json';
+    /* app:'sweet-spot' is the old name: keep it, or backups people already have stop restoring */const txt=JSON.stringify({app:'sweet-spot',v:1,at:d.toISOString(),brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof},null,1);
     const file=new File([txt],name,{type:'application/json'});let ok=false;
     try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Cupgrade backup'});ok=true}}catch(e){if(e&&e.name==='AbortError')return}
     if(!ok){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
@@ -2921,7 +2922,7 @@ function espAdvise(b,t){
     out.push({k:'Grind',x})};
   const fast=sh&&sh<lo,slow=sh&&sh>hi,tx=sh?` (${sh} s)`:'';
   if(!f&&!s){if(fast||slow)out.push({k:'Keep it',x:`It ran ${fast?'fast':'slow'}${tx}, but taste wins. Pull it the same way next time.`});
-    else out.push({k:'Keep it',x:'That is your sweet spot. Pull it the same way next time.'});return{out,next,good:true}}
+    else out.push({k:'Keep it',x:'You’re dialled in. Pull it the same way next time.'});return{out,next,good:true}}
   if(f<0){if(fast||!sh)grind('finer',fast?`: it ran fast${tx}`:'');else{const ny=Math.round(tg*(f<=-2?1.15:1.1));next.water=ny;out.push({k:'Longer shot',x:`The time${tx} is fine, so let it run longer: stop at ${ny} g instead of ${tg} g.`})}}
   else if(f>0){if(slow||!sh)grind('coarser',slow?`: it ran slow${tx}`:'');else{const ny=Math.round(tg*(f>=2?0.85:0.9));next.water=ny;out.push({k:'Shorter shot',x:`The time${tx} is fine, so stop sooner: at ${ny} g instead of ${tg} g.`})}}
   // Taste and body asking for opposite yields (bitter + heavy, sour + thin): one grind change fixes both, keep the yield.
@@ -3020,7 +3021,7 @@ function renderEspresso(key){
     {const bt=q('#btemp');bt.innerHTML=`<span>Grind <b>${GB}</b></span><span>In <b>${r1(dose)} g</b> · Out <b>${Math.round(target)} g</b></span>`}
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${esc(p.replace('{D}',r1(dose)+' g'))}</li>`).join('');
     const d=q('#esdial'),sh=cfName?shotsOf({coffee:cfName,roaster:cfRoaster,grinder}):[];d.hidden=!sh.length;
-    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Sweet spot found':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`}
+    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Dialled in':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`}
     q('#tk1').textContent=lo+' s';q('#tk2').textContent=hi+' s';q('#tk1').style.left=(lo/TMAX*100)+'%';q('#tk2').style.left=(hi/TMAX*100)+'%';
     const win=q('#tbar .win');win.style.left=(lo/TMAX*100)+'%';win.style.width=((hi-lo)/TMAX*100)+'%';
     S.rs[key]={dose,target,grinder};saveLocal();paintShot();
@@ -3078,7 +3079,7 @@ function renderEspresso(key){
     if(go){if(nx){dose=a.next.dose;target=a.next.water;if(a.next.grind)grind=a.next.grind}
       fromPrev=b;shot=0;out=0;timed=false;shotSet=false;tasted=false;Object.assign(taste,{flavor:0,strength:0,finish:0});tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);t=0;
       WD.set(r1(dose));WY.set(Math.round(target));sync();setStage('shot');toast(nx?'Shot saved. Next shot uses the changes.':'Shot saved. Pull the next one.');return}
-    JUST=b.id;location.hash='brew-'+b.id;toast(b.sweet?'Saved. Sweet spot found!':nx?'Saved. Next time starts with the changes.':'Shot saved.')}
+    JUST=b.id;location.hash='brew-'+b.id;toast(b.sweet?'Saved. Dialled in!':nx?'Saved. Next time starts with the changes.':'Shot saved.')}
   q('#again2').onclick=()=>save(true);
   q('#tolog').onclick=()=>save(false);
   // 'Add a note first' left out for now (Erwin, 20 Dec)
@@ -3089,15 +3090,15 @@ function renderDial(b){
   const W=340,H=220,X=s=>24+(s-T0)/(T1-T0)*(W-36),Y=f=>18+(2-f)/4*(H-50);
   const pts=sh.map((x,i)=>({x:X(+x.shot||lo),y:Y(x.rated?+x.taste?.flavor||0:0),i:i+1,s:x.sweet,r:x.rated}));
   const found=sh.find(x=>x.sweet),best=found||sh[sh.length-1];
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${found?'Sweet spot':'Dialling in'}</h1><p class="by">${esc([b.coffee||'Your coffee',b.roaster,b.grinder].filter(Boolean).join(' · '))}</p></div></section>
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${found?'Dialled in!':'Dialling in'}</h1><p class="by">${esc([b.coffee||'Your coffee',b.roaster,b.grinder].filter(Boolean).join(' · '))}</p></div></section>
   <section class="band"><div class="wrap">
   <svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your shots: time against taste"><rect x="24" y="10" width="${W-36}" height="${H-42}" fill="#fafaf8" stroke="#111" stroke-width="2"/>
-   <rect x="${X(lo)}" y="${Y(.6)}" width="${X(hi)-X(lo)}" height="${Y(-.6)-Y(.6)}" fill="#dcebdf" stroke="#1f4d3a" stroke-width="2"/><text x="${(X(lo)+X(hi))/2}" y="${Y(.6)-5}" text-anchor="middle" font-size="12" font-weight="800" fill="#1f4d3a">sweet spot</text>
+   <rect x="${X(lo)}" y="${Y(.6)}" width="${X(hi)-X(lo)}" height="${Y(-.6)-Y(.6)}" fill="#dcebdf" stroke="#1f4d3a" stroke-width="2"/><text x="${(X(lo)+X(hi))/2}" y="${Y(.6)-5}" text-anchor="middle" font-size="12" font-weight="800" fill="#1f4d3a">just right</text>
    ${pts.length>1?`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#cf5a12" stroke-width="2" stroke-dasharray="4 4"/>`:''}
    ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="11" fill="${p.s?'#1f4d3a':p.r?'#cf5a12':'#999'}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${p.i}</text>`).join('')}
    <text x="28" y="24" font-size="11" fill="#666">bitter</text><text x="28" y="${H-38}" font-size="11" fill="#666">sour</text><text x="24" y="${H-18}" font-size="11" fill="#666">${T0} s</text><text x="${W-12}" y="${H-18}" text-anchor="end" font-size="11" fill="#666">${T1} s</text><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="#666">shot time</text></svg>
   <table class="shots"><tr><th>#</th><th>Day</th><th>Grind</th><th>In → out</th><th>Time</th><th>Taste</th></tr>${sh.map((x,i)=>{const f=x.rated?+x.taste?.flavor||0:null;return `<tr class="${x.sweet?'best':''}" data-id="${esc(x.id)}"><td>${i+1}</td><td>${esc(fmtShort(x.ts))}</td><td>${esc(x.grind||'–')}</td><td>${esc(r1(x.dose))} → ${esc(x.water)} g</td><td>${x.shot?esc(x.shot)+' s':'–'}</td><td class="${f==null?'':f===0?'okc':'bad'}">${f==null?'–':esc(ESL.flavor.l[f+2])}</td></tr>`}).join('')}</table>
-  ${found?`<div class="found"><b>Sweet spot found in ${sh.indexOf(found)+1} shot${sh.indexOf(found)?'s':''}.</b><span>${esc(r1(found.dose))} g in, ${esc(found.water)} g out${found.grind?', grind '+esc(found.grind):''}${found.shot?', '+esc(found.shot)+' s':''}</span></div>`:`<p class="hint" style="margin-top:12px">Pull the next shot whenever you like: Espresso remembers where you were with this coffee.</p>`}
+  ${found?`<div class="found"><b>Dialled in after ${sh.indexOf(found)+1} shot${sh.indexOf(found)?'s':''}!</b><span>${esc(r1(found.dose))} g in, ${esc(found.water)} g out${found.grind?', grind '+esc(found.grind):''}${found.shot?', '+esc(found.shot)+' s':''}</span></div>`:`<p class="hint" style="margin-top:12px">Pull the next shot whenever you like: Espresso remembers where you were with this coffee.</p>`}
   <div class="row" style="margin-top:16px"><button class="btn" type="button" id="dnext">${found?'Pull it again ›':'Pull the next shot ›'}</button></div></div></section>`;
   app.querySelectorAll('.shots tr[data-id]').forEach(r=>r.onclick=()=>location.hash='brew-'+r.dataset.id);
   q2('#dnext').onclick=()=>{const rk=RECIPES[best.rk]?.method==='espresso'?best.rk:'espresso';location.hash='recipe-'+rk};
@@ -3572,7 +3573,7 @@ function renderBrew(b){
    <div class="dl">${isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div><div><span>Grind</span><b>${esc(b.grind||'–')}</b></div><div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temp</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
    ${b.notes?`<p style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${b.easy&&b.rated&&!mrc?easySaid():mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,'',b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew</a>`}</div>
-   ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Sweet spot found':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`:''}
+   ${isEsp(b)?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Dialled in!':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`:''}
   </div></section>`;
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
   if(ez)$('#bedit').onclick=()=>{const x=$('#ezx');if(x.innerHTML){x.innerHTML='';return}
@@ -3882,7 +3883,7 @@ track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia(
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
 </script>
-<script>if('serviceWorker' in navigator&&/(github\.io|halderman\.eu|localhost)$/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+<script>if('serviceWorker' in navigator&&/(^|\.)(cupgrade\.app|github\.io|localhost)$/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  /* the offline copy was shown and a newer version has just been saved: offer it (Erwin 22 Dec) */
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='fresh'){toast('A new version of Cupgrade is ready.','Refresh',()=>location.reload());clearTimeout(tt)}})}</script>
 </body>

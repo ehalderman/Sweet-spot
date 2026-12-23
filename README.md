@@ -58,7 +58,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
 | shot, Next shot, Finish | Pull another shot, brew (for one espresso) | One espresso; Next shot saves it and sets up the next one, Finish saves and stops. |
-| Dialling in, Sweet spot | Calibrating | Changing one thing per shot until a coffee tastes right; the shot where it does. |
+| Dialling in, Dialled in | Calibrating, Sweet spot | Changing one thing per shot until a coffee tastes right; the shot where it does. |
 
 There are no favourites: Brew again and the Next time changes cover repeating a brew.
 
