@@ -26,6 +26,11 @@ Rules (Erwin, 22 Dec 2026):
 
 Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-grinder charts. The sources are listed in `GSRC` in `index.html` and linked in the app.
 
+## Countries and °F
+
+- A roaster in `ROASTERS` has `co`, its country code; left out means NL. A café outside Amsterdam's time zone needs its city in `SHOPTZ`.
+- Always write and store temperatures in °C, as “94 °C” or “90 to 96 °C”. The app turns that text into °F on screen for people who use it. Put `data-raw` on anything people typed themselves.
+
 ## Words we use
 
 Use these words in every screen, button and message, so the app says one thing one way.
@@ -51,6 +56,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list and the home block. |
 | My equipment | Profile, My profile | Your methods and grinders. |
 | Find coffee | Coffees, Shop | Searching coffees and roasters, with roaster and coffee pages. |
+| Country and units | Settings, Region | The menu page to change the country (guessed once from the phone's time zone) and °C or °F. |
+| Other countries | Abroad, Foreign | The heading in Find coffee for roasters outside your own country. |
 | ☰ menu | Tabs | Every page is in the menu; the top bar only has the logo, Feedback and ☰. |
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
