@@ -2386,11 +2386,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.15.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='22 Dec 2026';
+const APPV='0.16.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo')}catch(e){}/* the icon picker is a vote now (Erwin, 20 Dec): the app always uses the default icon */
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.16.0',d:'23 Dec 2026',big:['Made for iPad: bigger text, bigger timers, and two columns when you turn it sideways'],list:['Brew with guidance on an iPad: the buttons keep their place from the first step to the last','Fixed: Log a brew could show a different amount than the one it saved','Fixed: egg and coconut coffee showed a loose ratio box']},
  {v:'0.15.1',d:'22 Dec 2026',list:['Search boxes glide up smoothly, and only as far as needed','My equipment: “+ Add” sits behind your last method again once you have added one']},
  {v:'0.15.0',d:'22 Dec 2026',big:['11 more roasters, like Rush Rush, Caffènation and Wakuli','16 more matcha brands, also from the supermarket','Search lists: tap outside to cancel, and the list stays clear of the keyboard'],list:['Coffees added for La Cabra, The Barn, Coffee Collective, Tim Wendelboe, Flying Frog, Untitled Coffee and BRYG','The roast now comes from each coffee, not from the roaster','Matcha: better suggestions when yours tastes bitter, grassy or dull','A new matcha icon','My account is now only in the menu']},
  {v:'0.14.1',d:'22 Dec 2026',list:['Search lists stay above the keyboard, so you can reach the last option','Tapping twice no longer zooms in','Matcha: a more compact setup screen, and “Start the timer” is now a step','Brew with guidance: the buttons stay in the same place when you finish','Fixed: the menu could open twice']},
