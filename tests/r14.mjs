@@ -68,7 +68,7 @@ await go('release-notes'); ok((await txt('.rnp h2')).includes(await p.evaluate((
 await p.goto('http://app.test/?news#home'); await wait(300); const li = await p.$$('#news li'); ok(li.length >= 2 && li.length <= 4, 'pop-up with 2 to 4 changes'); await shot('news'); await p.click('#newsall'); await wait(); ok((await hash()) === '#release-notes' && !(await p.$('#news')), 'See full list of changes opens the page');
 // real conditions, without the test-browser flag
 p = await page(); await p.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false })); await go('home'); await wait(400); ok(!(await p.$('#news')), 'first visit: no pop-up');
-await p.evaluate(() => { localStorage.clear(); localStorage.setItem('ss.beta', '1'); localStorage.setItem('ss.nudge', '1'); localStorage.setItem('ss.visits', '5') }); await seed(); await p.reload(); await wait(400); ok(await p.$('#news'), 'coming back after an update: pop-up'); await p.click('#newsok'); await p.reload(); await wait(400); ok(!(await p.$('#news')), 'only once');
+await p.evaluate(() => { localStorage.clear(); localStorage.setItem('ss.beta', '1'); localStorage.setItem('ss.pops', '{"last":9e15}'); localStorage.setItem('ss.visits', '5') }); await seed(); await p.reload(); await wait(400); ok(await p.$('#news'), 'coming back after an update: pop-up'); await p.click('#newsok'); await p.reload(); await wait(400); ok(!(await p.$('#news')), 'only once');
 
 // back swipe: ours is off on iPhone, on elsewhere
 for (const [n, ua, want] of [['iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148', '#log'], ['Android', 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/140 Mobile', '#coffees']]) {

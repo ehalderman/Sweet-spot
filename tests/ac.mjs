@@ -19,7 +19,7 @@ await p.fill('#password','secret123');await p.click('#ago');await p.waitForTimeo
 console.log('signed in:',await p.evaluate(()=>document.querySelector('#app').innerText.replace(/\n+/g,' | ').slice(0,200)));
 console.log('local brews after sync:',await p.evaluate(()=>JSON.parse(localStorage.getItem('mygrind.v1')).brews.map(b=>b.coffee).join()),'remote now:',remote.brews.map(b=>b.coffee).join());
 await p.screenshot({path:'/tmp/t/ac-signed.png'});
-await p.click('#adm a');await p.waitForTimeout(500);await p.screenshot({path:'/tmp/t/ac-stats.png',fullPage:true});console.log('stats:',(await p.evaluate(()=>document.querySelector('#stb').innerText)).replace(/\n+/g,' | ').slice(0,300));
+await p.click('#mnb');await p.click('#menu a[href="#stats"]');await p.waitForTimeout(500);await p.screenshot({path:'/tmp/t/ac-stats.png',fullPage:true});console.log('stats:',(await p.evaluate(()=>document.querySelector('#stb').innerText)).replace(/\n+/g,' | ').slice(0,300));
 await p.goto(U+'my-brews');await p.waitForTimeout(200);await p.evaluate(async()=>{});
 // delete a brew -> tombstone synced
 await p.goto(U+'brew-r1');await p.waitForTimeout(200);await p.click('#del');await p.click('.modal [data-a="1"]');await p.waitForTimeout(3200);console.log('remote after delete:',remote.brews.map(b=>b.coffee).join(),'del:',Object.keys(remote.del||{}).join());

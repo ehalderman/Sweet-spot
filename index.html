@@ -736,6 +736,8 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .gtb.mttb{height:122px}.mtcu{gap:6px}.mtcu button{flex:none}.mtcu .mtn{min-width:46px!important}@media (max-width:340px){.mtcu .mtn{font-size:26px!important}.mtv .ezs{font-size:12px}.mtv .ezv{min-width:84px!important}}.mtcu .ezs{margin:0 0 0 4px;font-size:13px;line-height:1.25}.mtv{display:flex;align-items:baseline;gap:10px}.mtv .ezv{min-width:92px;white-space:nowrap}.mtn{min-width:52px!important}.mtbr{cursor:default;margin-top:20px!important}.mtbr .am a{color:var(--acc);font-weight:700}.mtbr .ab{border:0;cursor:pointer;min-height:44px}.ganim.mic{display:grid;place-items:center}.ganim.mic svg{width:64px;height:64px}
 .simp .mbox{max-width:420px}.simp .mbox p.hint{font-size:13px;font-weight:400}.simx{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#111;margin:-8px -10px 0 0;cursor:pointer;flex:none}.simp .why{color:var(--bean);font-weight:700}.wacl a{color:var(--acc);font-weight:700}
 .rnp h2{font-size:22px;margin:22px 0 6px}.rnp h2:first-child{margin-top:0}.rnp h2 small{font:600 14px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-left:6px}.rnp ul,.news ul{margin:0;padding-left:20px;font-size:16px;line-height:1.4}.rnp li,.news li{margin:0 0 6px}.news ul{margin:10px 0 16px;font-weight:600}.news .btn{width:100%}.news .btn+.btn{margin-top:10px}
+.pop ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.4;font-weight:600}.pop li{margin:0 0 6px}.rate5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}.rate5 button{min-height:48px;border:2px solid #111;border-radius:0;background:#fff;color:#111;font:900 20px "Inter Tight",sans-serif;cursor:pointer}.rate5 button[aria-pressed=true]{background:var(--bean);border-color:var(--bean);color:#fff}.ratel{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:4px 0 14px}.pop textarea{width:100%;border:2px solid #111;border-radius:0;padding:8px 10px;font-size:16px}.modal.pop .mbox .amsg{font-size:14px;font-weight:600;margin:6px 0;color:#b3261e}.pop .amsg:empty{display:none}.pop .row{margin-top:12px}.pop .btn:disabled{opacity:.45}
+.pops th{text-align:left;font-size:12px}.pops small{color:var(--mut)}
 .welp .mbox p.tagl{margin:-6px 0 0;font:800 clamp(18px,5.4vw,22px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#f5a673}
 .mtp{margin-bottom:10px}.mtc{position:relative;margin-top:4px}.mtp input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:0;padding:4px 40px 4px 12px;font-size:16px}.ezc button:disabled{opacity:.3}
 .mtq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtq button{min-height:52px;border:2px solid var(--ink);background:#fff;font:800 16px 'Inter Tight',sans-serif;color:var(--ink)}.mtq button:first-child{grid-column:1/-1}.mtq .on{background:var(--acc);border-color:var(--acc);color:#fff}.mtq .on.good{background:var(--bean);border-color:var(--bean)}
@@ -1600,7 +1602,7 @@ async function sbFetch(path,opt={},auth=true){
   if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message||j.error))||('Error '+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}
   return j}
 /* taste outcome for stats: good when every answer was in the middle */const tTag=b=>!b.rated?'none':Object.values(b.mtaste||b.taste||{}).every(v=>!+v)?'good':'off';
-function track(name,props={}){if(!SB_ON||navigator.webdriver)return;try{fetch(SB.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name,props,site:location.hostname.slice(0,20)})}).catch(()=>{})}catch(e){}}
+function track(name,props={}){countFin(name,props.rk);if(!SB_ON||navigator.webdriver)return;try{fetch(SB.url+'/rest/v1/events',{method:'POST',keepalive:true,headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:DEV,name,props,site:location.hostname.slice(0,20)})}).catch(()=>{})}catch(e){}}
 /* where in the app a "+ Add" happened (Erwin 21 Dec): welcome pop-up, or the page, e.g. log, recipe, coffees, roaster, profile */
 const sgFrom=()=>document.getElementById('welp')?'welcome':(location.hash.slice(1).split('-')[0]||'home');
 async function suggest(kind,text,extra={}){text=String(text||'').trim().slice(0,500);if(!text||!SB_ON)return false;extra={from:sgFrom(),...extra};
@@ -2159,7 +2161,7 @@ function route(){
   if(h==='log'){view='log';return renderLog(null)}
   if(h.startsWith('brew-')){const b=S.brews.find(x=>x.id===h.slice(5));view='brew';if(b)return b.method==='matcha'?renderMatchaBrew(b):renderBrew(b);return renderMy()}
   if(h.startsWith('edit-')){const b=S.brews.find(x=>x.id===h.slice(5));view='edit';if(b)return b.method==='matcha'?renderMatchaBrew(b):renderLog(b);return renderMy()}
-  view='home';renderHome();setTimeout(()=>{showWelcome(h==='welcome');whatsNew()||loginNudge()},0);
+  view='home';renderHome();setTimeout(()=>{showWelcome(h==='welcome');whatsNew()?popUsed():popNext()},0);
 }
 addEventListener('hashchange',()=>{SCROLLTO=0;route();app.scrollTop=SCROLLTO;SCROLLTO=0});
 let pendingDraft=null,againCtx=null,baseRet=null,baseBack=null;
@@ -2207,7 +2209,7 @@ function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c
 function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)return;const v=inp.value.trim();if(!v)return;
   const sm=gearMatch(v,'grinder');if(sm&&sm.sure&&sm.kind!=='extra'){inp.value='';if(sm.kind==='grinder')addGrinder(sm.id);else{addMethod(sm.kind==='method'?sm.id:'espresso');if(sm.kind==='machine')setMachine(sm.id,sm.item)}return}
   const all=allGrinders(),ex=all.find(g=>norm(g.name)===norm(v)),hits=all.filter(g=>norm(g.name).includes(norm(v))),name=ex?ex.name:hits.length===1?hits[0].name:v;
-  if(!S.prof.grinders.some(x=>norm(x)===norm(name)))S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
+  if(!S.prof.grinders.some(x=>norm(x)===norm(name)))gearAdded('grinder',name),S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
 function grinderPickWire(redraw){
   {const ga=pRoot().querySelector('#pgadd');if(ga){const i=pRoot().querySelector('#pgs'),w=i.closest('.gpick');ga.onclick=()=>{ga.hidden=true;w.hidden=false;i.focus()};addBack(i,ga,w)}}
   pRoot().querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
@@ -2242,15 +2244,16 @@ async function setMachine(name,item,isNew){
   if(item&&item.gr){const gn=machGrinder(name);if(!grinderBy(gn))await addGear('grinder',gn,{scale:{t:'free'},step:1,built:1,how:'Type the grind setting your machine shows.'});S.prof.grinders=[...S.prof.grinders,gn]}
   if(isNew){await addGear('machine',name,{});suggest('grinder',name,{machine:1})}
   S.prof.machine=item&&item.gr?'yes':'no';saveProf();track('machine_pick',{g:name.slice(0,60),n:isNew?1:0})}
-const addMethod=k=>{mRemoved(k,false);if(!S.prof.methods.includes(k))S.prof.methods=[...S.prof.methods,k];saveProf()};
-const addGrinder=n=>{if(!S.prof.grinders.some(x=>norm(x)===norm(n)))S.prof.grinders=[...S.prof.grinders,n];saveProf()};
+const gearAdded=(k,g)=>track('gear_added',{k,g:String(g).slice(0,60)});/* for the equipment pop-up in Usage stats; machines have machine_pick */
+const addMethod=k=>{if(!S.prof.methods.includes(k))gearAdded('method',k);mRemoved(k,false);if(!S.prof.methods.includes(k))S.prof.methods=[...S.prof.methods,k];saveProf()};
+const addGrinder=n=>{if(!S.prof.grinders.some(x=>norm(x)===norm(n)))gearAdded('grinder',n),S.prof.grinders=[...S.prof.grinders,n];saveProf()};
 /* put what was typed in the right place and say where it went. Returns what it became */
 async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)return null;
   let m=gearMatch(text,from);if(m&&!m.sure&&!await askConfirm('Did you mean '+m.label+'?','You typed “'+text+'”.','Yes','No, add as typed'))m=null;
   const old=JSON.parse(JSON.stringify(S.prof)),undo=()=>{S.prof=old;saveProf();redraw&&redraw()},moved=m&&m.kind!==from&&m.kind!=='extra';
   const say=t=>moved&&redraw?toast(t,'Undo',undo):toast(t);
   if(m)track('gear_match',{from,to:m.kind,g:m.label.slice(0,40)});
-  if(!m){if(from==='method'){S.prof.extra=[...new Set([...(S.prof.extra||[]),text])];saveProf();suggest('method',text);say(text+' added. We will look at adding it for everyone.')}
+  if(!m){if(from==='method'){S.prof.extra=[...new Set([...(S.prof.extra||[]),text])];saveProf();gearAdded('method',text);suggest('method',text);say(text+' added. We will look at adding it for everyone.')}
     else if(from==='machine'){await setMachine(text,null,true);say('Thanks! We will look up your machine.')}
     else{addGrinder(text);addGear('grinder',text);suggest('grinder',text);say('Grinder added. We will look up its settings.')}
     m={kind:from,id:text,label:text,isNew:true}}
@@ -2304,16 +2307,73 @@ function showWelcome(force){
     o.querySelector('#wsave').onclick=()=>fin('save');o.querySelector('#wskip').onclick=()=>fin('skip');
   };draw();
 }
-/* sign-in nudge (Erwin, 20 Dec): from the 3rd visit, once, if not signed in */
+/* Pop-ups for returning visitors (Erwin, 23 Dec). Only on home, one per visit, 3 days between two, each shown once, skipped when already done.
+   The welcome and "New since your last visit" go first and use up the visit. Order = POPS. Preview: ?pop=gear, home, save, acct, rate or share.
+   Usage stats counts per pop-up: seen (pop_seen), tapped yes (pop_tap) and really done within 7 days (sql/stats-v4-pops.sql). */
 function visitCount(){try{return +localStorage.getItem('ss.visits')||0}catch(e){return 0}}
 try{if(!sessionStorage.getItem('ss.vs')){sessionStorage.setItem('ss.vs','1');localStorage.setItem('ss.visits',visitCount()+1)}}catch(e){}
-async function loginNudge(){const force=/[?&]nudge\b/.test(location.search);
-  if(!force&&(!SB_ON||SESS||navigator.webdriver||visitCount()<3||needsSetup()))return;
-  try{if(!force&&localStorage.getItem('ss.nudge'))return}catch(e){}
-  if(view!=='home'||welcomeOpen()||document.querySelector('.beta,.modal'))return;
-  try{localStorage.setItem('ss.nudge','1')}catch(e){}
-  const yes=await askConfirm('Keep your brews safe?','Make a free account. Your brews are backed up and stay in sync on all your devices.','Create account','Not now');
-  track('login_nudge',{a:yes?'yes':'no',v:visitCount()});if(yes){acctMode='up';location.hash='account'}}
+const POPK='ss.pops',POPGAP=3*864e5;
+function popState(){let p={};try{p=JSON.parse(localStorage.getItem(POPK)||'{}')||{}}catch(e){}p.seen=p.seen||{};p.fin=p.fin||{};try{if(localStorage.getItem('ss.nudge')&&!p.seen.acct)p.seen.acct=1/* the old sign-in pop-up */}catch(e){}return p}
+function popSave(p){try{localStorage.setItem(POPK,JSON.stringify(p))}catch(e){}}
+/* finished brews per recipe, also for people who never save (called from track) */
+function countFin(name,rk){if(!/^(recipe_done|easy_done|matcha_done|shot_timed)$/.test(name)||!rk)return;const p=popState();p.fin[rk]=(p.fin[rk]||0)+1;popSave(p)}
+const popUsed=()=>{try{sessionStorage.setItem('ss.popv','1')}catch(e){}};
+const everSaved=()=>S.brews.length>0||Object.keys(S.del||{}).length>0;
+const isPWA=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let INSTALL=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e});addEventListener('appinstalled',()=>{INSTALL=null;track('installed')});
+const noMethods=()=>!S.prof.methods.length&&!(S.prof.extra||[]).length;
+const POPS={
+ gear:{when:v=>v>=2&&(!S.prof.grinders.length||noMethods()),
+  show:()=>askConfirm(S.prof.grinders.length?'What do you brew with?':'Which grinder do you use?',S.prof.grinders.length?'Add your brew methods, and we fill them in for you.':'Add it, and we suggest a grind setting for every recipe.',S.prof.grinders.length?'Add them':'Add it','Not now'),yes:()=>{location.hash='profile'}},
+ /* an iPhone home screen app starts empty, so people with saved brews get the account pop-up first and this one only when signed in */
+ home:{when:v=>v>=2&&!isPWA()&&(IOS||/Android/.test(navigator.userAgent))&&!/FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent)&&!(IOS&&everSaved()&&!SESS),show:popHome},
+ save:{when:()=>!everSaved()&&Object.values(popState().fin).reduce((a,n)=>a+n,0)>=2,
+  show:()=>askConfirm('Liked that brew?','Save it, and next time you start from what worked.','Log a brew','Not now'),yes:()=>{location.hash='log'}},
+ acct:{when:v=>v>=3&&!SESS&&S.brews.length>0,
+  show:()=>askConfirm('Keep your brews safe?','Make a free account. Your brews are backed up and stay in sync on all your devices.','Create account','Not now'),yes:()=>{acctMode='up';location.hash='account'}},
+ rate:{when:v=>v>=5,show:popRate}};
+async function popNext(){const force=(/[?&]pop=(\w+)/.exec(location.search)||[])[1];
+  if(view!=='home')return;if(force){if(document.querySelector('.modal'))return;if(force==='share')return popShare(true);const f=POPS[force];if(f&&await f.show(true)&&f.yes)f.yes();return}
+  if(!SB_ON||navigator.webdriver)return;
+  if(welcomeOpen()||document.querySelector('.beta'))return popUsed();
+  if(needsSetup()||document.querySelector('.modal,#menu,.fbo'))return;
+  try{if(sessionStorage.getItem('ss.popv'))return}catch(e){return}
+  const p=popState(),now=Date.now(),v=visitCount();if(now-(p.last||0)<POPGAP)return;
+  const k=Object.keys(POPS).find(k=>!p.seen[k]&&POPS[k].when(v));if(!k)return;
+  p.seen[k]=p.last=now;popSave(p);popUsed();track('pop_seen',{p:k,v});
+  if(await POPS[k].show()){track('pop_tap',{p:k,v});POPS[k].yes&&POPS[k].yes()}}
+/* a pop-up with its own content. wire(box, close) sets up the buttons; Escape, a tap outside and leaving the page close it (not when keep() says there is something to lose) */
+function popBox(html,wire,keep){return new Promise(res=>{const m=document.createElement('div');m.className='modal pop';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','poph');m.innerHTML=`<div class="mbox">${html}</div>`;
+  const close=v=>{m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);res(v)},key=e=>{if(e.key==='Escape')close(false)},gone=()=>close(false);
+  m.addEventListener('click',e=>{if(e.target===m&&!(keep&&keep()))close(false);else if(e.target.closest('[data-no]'))close(false)});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
+  document.body.appendChild(m);wire(m,close);m.querySelector('[data-no]').focus()})}
+function popHome(){const ua=navigator.userAgent,ask=INSTALL,steps=IOS?[/CriOS|FxiOS|EdgiOS/.test(ua)||/iPad|Macintosh/.test(ua)?'Tap the Share button':'Tap ••• next to the address bar, then Share','Scroll down and tap Add to Home Screen','Tap Add']:['Tap ⋮ in your browser','Tap Add to Home screen','Tap Install or Add'];
+  return popBox(`<p id="poph">Keep Cupgrade one tap away</p><small>Add it to your home screen. It opens like an app.</small>${ask?'':`<ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`}<div class="row"><button type="button" class="btn alt" data-no>Not now</button><button type="button" class="btn" id="popy">${ask?'Add':'Got it'}</button></div>`,
+   (m,close)=>{m.querySelector('#popy').onclick=()=>{if(ask){INSTALL=null;try{ask.prompt()}catch(e){}}close(true)}})}
+async function popRate(force){let n=0;
+  const sent=await popBox(`<p id="poph">How do you like Cupgrade so far?</p><div class="rate5" role="group" aria-labelledby="poph">${[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-pressed="false"${i===1?' aria-label="1, not for me"':i===5?' aria-label="5, love it"':''}>${i}</button>`).join('')}</div><div class="ratel" aria-hidden="true"><span>Not for me</span><span>Love it</span></div>
+   <label class="fl">What should we improve first? (optional)<textarea id="popt" rows="2" maxlength="1500"></textarea></label><p class="hint amsg" id="popm" role="status"></p><div class="row"><button type="button" class="btn alt" data-no>Not now</button><button type="button" class="btn" id="popy" disabled>Send</button></div>`,
+   (m,close)=>{const q=x=>m.querySelector(x),R=m.querySelectorAll('[data-r]');R.forEach(b=>b.onclick=()=>{n=+b.dataset.r;R.forEach(x=>x.setAttribute('aria-pressed',x===b));q('#popy').disabled=false});
+    q('#popy').onclick=async()=>{const note=q('#popt').value.trim();if(force)return close(true);q('#popy').disabled=true;q('#popm').textContent='';
+     try{const post=(t,b)=>sbFetch('/rest/v1/'+t,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(b)});
+      if(note&&!q('#popt').dataset.ok){await post('feedback',{device:DEV,name:(localStorage.getItem('mygrind.fbname')||'').slice(0,60)||null,note,page:'Rating pop-up',context:{v:APPV,rating:n,ua:navigator.userAgent.slice(0,160),w:innerWidth,h:innerHeight,pwa:isPWA(),brews:S.brews.length,acct:!!SESS}});q('#popt').dataset.ok=1}
+      await post('events',{device:DEV,name:'pop_rate',props:{r:n,t:note?1:0},site:location.hostname.slice(0,20)});close(true)}
+     catch(e){q('#popy').disabled=false;q('#popm').textContent=/fetch|network|load failed/i.test(e.message)?'No connection. Try again when you are online.':'Could not send. Try again later.'}}},()=>n||document.getElementById('popt').value.trim());
+  if(!sent)return false;if(n>=4)setTimeout(()=>popShare(force),0);else toast('Thanks! Your feedback was sent.');return true}
+/* right after a 4 or 5, so not an extra interruption */
+async function popShare(force){if(!force)track('pop_seen',{p:'share'});
+  if(!await askConfirm('Thanks! Know someone who would like it too?','Send them a link to Cupgrade.','Share','Not now'))return;
+  if(!force)track('pop_tap',{p:'share'});const url='https://cupgrade.app/?s=share';
+  try{if(navigator.share)return await navigator.share({title:'Cupgrade',text:'Better cups, one brew at a time.',url})}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('Link copied.')}catch(e){toast('Share this link: cupgrade.app')}}
+/* "Something new to try" on Recipe suggestions (Erwin, 23 Dec): after 5 brews with one method, a recipe of that method they haven't made. Iced or cold first */
+function tryNew(){const fin=popState().fin,did=new Set(Object.keys(fin)),n={};S.brews.forEach(b=>{const k=rkOf(b);if(k)did.add(k);n[b.method]=(n[b.method]||0)+1});
+  const f={};Object.entries(fin).forEach(([k,c])=>{const m=RECIPES[k]&&RECIPES[k].method;if(m)f[m]=(f[m]||0)+c});
+  const L=shownDevices().map(m=>({m,n:Math.max(n[m]||0,f[m]||0),ks:ORDER.filter(k=>RECIPES[k].method===m&&k!=='phinshot'&&!did.has(k))})).filter(x=>x.n>=5&&x.ks.length).sort((a,b)=>b.n-a.n);
+  if(!L.length)return null;const x=L[0],cold=k=>/iced|cold/i.test(RECIPES[k].short+RECIPES[k].desc)?0:1;return {m:x.m,n:x.n,rk:x.ks.sort((a,b)=>cold(a)-cold(b))[0]}}
+let tryShown='';
+function tryHTML(){const t=tryNew();if(!t)return '';if(tryShown!==t.rk){tryShown=t.rk;track('try_seen',{rk:t.rk})}
+  return `<a class="acct" id="trynew" href="#recipe-${t.rk}" data-rk="${t.rk}" style="margin-bottom:14px"><span><b>Something new? Try ${esc(RECIPES[t.rk].title)}</b><span class="hint">You’ve made ${t.n} brews with your ${esc(METHODS[t.m].name.replace(/^Espresso/,'espresso'))}</span></span>${CHEV}</a>`}
 let acctMode='';
 const AERR=m=>/invalid login/i.test(m)?'Email or password is wrong.':/already registered|already exists/i.test(m)?'That email already has an account. Sign in instead.':/not confirmed/i.test(m)?'Confirm your email first. Check your inbox.':/password/i.test(m)&&/(6|8|short|weak)/i.test(m)?'Choose a longer password (8 characters or more).':/fetch|network/i.test(m)?'No connection. Try again when you are online.':m;
 const RDR=()=>encodeURIComponent(location.origin+location.pathname);
@@ -2324,7 +2384,7 @@ function renderAccount(){
   let body='';
   if(!SB_ON)body=`<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, cupgrade.app.</p>`;
   else if(acctMode==='newpw')body=`<form id="af" class="af" action="#" method="post"><h2>Choose a new password</h2>${userF(SESS?.email||'',true)}${passF('New password','new-password','minlength="8" passwordrules="minlength: 8;"')}<button type="submit" class="btn" id="ago">Save password</button></form>`;
-  else if(SESS)body=`<div class="ast"><span class="aok${lastSync?'':' wait'}" id="ast">${lastSync?'✓ Synced '+ago(lastSync):'Syncing…'}</span><span class="hint">Signed in as <b>${esc(SESS.email||'…')}</b></span></div><div id="adm"></div><div class="row" style="gap:8px;margin-top:4px"><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><button type="button" class="lnk adel" id="adel">Delete my account</button>`;
+  else if(SESS)body=`<div class="ast"><span class="aok${lastSync?'':' wait'}" id="ast">${lastSync?'✓ Synced '+ago(lastSync):'Syncing…'}</span><span class="hint">Signed in as <b>${esc(SESS.email||'…')}</b></span></div><div class="row" style="gap:8px;margin-top:4px"><button type="button" class="btn ghost sm" id="aout">Sign out</button></div><button type="button" class="lnk adel" id="adel">Delete my account</button>`;
   else if(acctMode==='forgot')body=`<form id="af" class="af" action="#" method="post"><h2>Reset your password</h2>${userF()}<button type="submit" class="btn" id="ago">Send reset link</button></form><button type="button" class="lnk" id="aback">Back to sign in</button>`;
   else{const up=acctMode==='up';body=`<form id="af" class="af" action="#" method="post">${userF()}
     ${passF('Password',up?'new-password':'current-password',up?'minlength="8" passwordrules="minlength: 8;" placeholder="8 characters or more"':'')}
@@ -2339,7 +2399,6 @@ function renderAccount(){
   q('#aforgot')&&(q('#aforgot').onclick=()=>{acctMode='forgot';renderAccount()});q('#aback')&&(q('#aback').onclick=()=>{acctMode='';renderAccount()});
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please sign in again.')});
   q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Signed out. Your brews stay on this device.')});
-  if(SESS&&q('#adm'))sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{if(a===true&&q('#adm'))q('#adm').innerHTML='<a class="acct" href="#stats"><span><b>Usage stats</b><span class="hint">Only you see this</span></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>'}).catch(()=>{});
   q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this device stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
     q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email erwin@halderman.eu and it will be done by hand.')}}});
   const go=q('#ago'),af=q('#af');if(!go||!af)return;
@@ -2372,16 +2431,22 @@ async function renderStats(){
   const bars=(o,keep)=>{const e=Object.entries(o||{});if(!keep)e.sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div class="sbar"><span>${esc(k)}</span><i style="width:${Math.round(v/m*100)}%"></i><b>${v}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
   let fb=[],X={};try{fb=await sbFetch('/rest/v1/rpc/admin_feedback',{method:'POST',body:JSON.stringify({lim:50})})||[]}catch(e){}
   try{X=await sbFetch('/rest/v1/rpc/admin_stats_extra',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
+  let P={};try{P=await sbFetch('/rest/v1/rpc/admin_stats_pops',{method:'POST',body:JSON.stringify({days:statsDays})})||{}}catch(e){}
   if(view!=='stats')return;
   const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const funnelHTML=f=>{f=f||[];const top=Math.max(1,f[0]?.n||0);return f.length?f.map((x,i)=>`<div class="sbar fun"><span>${esc(x.k)}${i?' <small>'+pct(x.n,f[i-1].n)+'</small>':''}</span><i style="width:${Math.round(x.n/top*100)}%"></i><b>${x.n}</b></div>`).join(''):'<p class="hint">Nothing yet.</p>'};
+  const popsHTML=P=>{const N={gear:'Add equipment',home:'Add to home screen',save:'Save a brew',acct:'Make an account',rate:'Feedback',share:'Share with a friend',try:'Something new to try'},O=P.pops||{},R=P.rate||{};
+    return `<table class="stbl pops"><tr><th></th><th>Saw it</th><th>Tapped yes</th><th>Did it</th></tr>${Object.keys(N).map(k=>{const x=O[k]||{};return `<tr><td>${N[k]}</td><td>${x.seen||0}</td><td>${x.tap||0} <small>${pct(x.tap||0,x.seen)}</small></td><td>${x.done||0}${k==='share'?'':` <small>${pct(x.done||0,x.seen)}</small>`}</td></tr>`}).join('')}</table>
+    <p class="hint sx">Share: “did it” counts phones that opened a shared link. Home screen: iPhones can’t tell us, so only Android is counted. ${P.pwa||0} of ${P.phones||0} phones opened Cupgrade from the home screen.</p>
+    <p class="sx"><b>Average rating: ${R.n?(+R.avg).toFixed(1)+' of 5':'–'}</b> (${R.n||0} ${R.n===1?'person':'people'})</p>`};
   const tasteHTML=t=>{t=t||{};const all=(t.good||0)+(t.off||0);return all?`<div class="kpis"><div><b>${pct(t.good||0,all)}</b><span>Just right (${t.good||0} of ${all} rated brews)</span></div><div><b>${t.after_off?pct(t.fixed||0,t.after_off):'–'}</b><span>Next brew was just right after one that wasn't (${t.fixed||0} of ${t.after_off||0})</span></div></div>`:'<p class="hint">No rated brews yet.</p>'};
   const bysHTML=d=>{const V=d.recipe_view||{},B=d.bys||{},ks=Object.keys(V).sort((a,b)=>V[b]-V[a]);return ks.length?`<table class="stbl">${ks.map(k=>`<tr><td>${esc(rname(k))}</td><td>${B[k]||0} of ${V[k]}</td><td>${pct(B[k]||0,V[k])}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'};
   const guideHTML=d=>{const G=d.guide||{},ks=Object.keys(G);return ks.length?ks.map(k=>{const st=G[k],n=Math.max(...Object.keys(st).map(Number));return `<div class="gst"><b>${esc(rname(k))}</b><span class="hint">${(d.guide_open||{})[k]||0} opened · ${(d.guide_done||{})[k]||0} finished</span>${bars(Object.fromEntries(Array.from({length:n},(_,i)=>['Step '+(i+1),st[i+1]||0])),1)}</div>`}).join(''):'<p class="hint">No guide use yet.</p>'};
-  box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl">${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div><p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
+  box.innerHTML=`<h3 style="margin-top:0">Feedback from testers</h3><div id="fbl">${fb.length?fb.map(f=>`<div class="fbi ${f.status}" data-id="${f.id}"><div class="fbh"><b>${esc(f.name||'Someone')}</b><span>${esc(fmtDate(f.at))} · ${esc(f.page||'')}</span></div>${f.context?.rating?`<p><b>Rating: ${+f.context.rating} of 5</b></p>`:''}<p>${esc(f.note)}</p><p class="hint">${esc((f.context?.trail||[]).map(t=>t.h).slice(-6).join(' › '))}${f.context?.ua?' · '+esc(/iPhone|iPad|Android|Mac|Windows/.exec(f.context.ua)?.[0]||''):''}${f.context?.w?' · '+f.context.w+'×'+f.context.h:''}</p><div class="row" style="gap:6px">${f.has_shot?'<button type="button" class="btn alt sm" data-shot>Screenshot</button>':''}<button type="button" class="btn ghost sm" data-done>${f.status==='done'?'Reopen':'Mark done'}</button></div></div>`).join(''):'<p class="hint">No feedback yet.</p>'}</div>
    <div class="kpis" style="margin-top:18px">${kp.map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <div class="stset"><span>${d.start_date?'Counting from '+esc(fmtShort(d.start_date)):'Counting the last '+statsDays+' days'}${d.excluded?' · not counting your '+(d.excluded>1?d.excluded+' phones':'phone'):''}</span><button type="button" class="lnk" id="ststart">${d.start_date?'Start again from today':'Start counting from today'}</button></div>
    <h3>Where people drop out</h3><p class="hint sx">How many phones got to each step at least once. A big drop between two rows shows where people get stuck.</p>${funnelHTML(d.funnel)}
+   <h3>Pop-ups</h3><p class="hint sx">Phones that saw each one, tapped yes, and really did it within 7 days.</p>${popsHTML(P)}
    <h3>Coming back</h3><p class="hint sx">The best sign the app is useful: people who return on another day.</p><div class="kpis">${[['Opened on 2+ days',d.returning?.days2??0],['Saved brews on 2+ days',d.returning?.brew2??0],['Used Brew again',d.returning?.again??0]].map(([t,v])=>`<div><b>${esc(v)}</b><span>${esc(t)}</span></div>`).join('')}</div>
    <h3>How the coffee tasted</h3><p class="hint sx">Rated brews that were just right, and how often the advice fixed a brew that wasn't.</p>${tasteHTML(d.taste)}
    <h3>Beginner's guides</h3><p class="hint sx">Phones that reached each step. Where the number falls, the step may be unclear.</p>${guideHTML(d)}
@@ -2403,11 +2468,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.17.4';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.18.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.18.0',d:'23 Dec 2026',list:['Now and then a short question or tip on the home screen, never more than one per visit','Recipe suggestions: something new to try once you have made a few brews','Rate Cupgrade and share it with a friend']},
  {v:'0.17.4',d:'23 Dec 2026',list:['The app opens without internet again, once you have opened it online','Espresso: a shot that is just right now says “Dialled in!”','Back to Black: a link to their website and up-to-date coffees','Backup files are now called cupgrade-backup']},
  {v:'0.17.3',d:'23 Dec 2026',list:['Signing in: the email box now works with the login saved on your phone','An eye in the password box shows or hides your password','Espresso recipes: the ratio and the arrow are on the same level']},
  {v:'0.17.2',d:'23 Dec 2026',list:['The cup in the logo and the app icon is now white']},
@@ -2443,11 +2509,11 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
   document.body.appendChild(m);m.querySelector('#newsok').focus();track('news_seen',{n:L.length});return true}
-function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 21 December 2026</p></div></section><section class="band"><div class="wrap prose">
+function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 23 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
-<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page and what you search for in Find coffee. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
+<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page what you search for in Find coffee, which pop-ups you saw and the 1 to 5 rating you give. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
 <h3>Your rights</h3><p>You can save all your data as a file (Menu › My account › Save backup), delete your account and its online data (Menu › My account › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
@@ -2503,8 +2569,8 @@ function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 
 }
 function renderSuggestions(){
   const devs=shownDevices();
-  setTimeout(askWire,0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
-  <section class="band"><div class="wrap"><div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
+  setTimeout(()=>{askWire();const t=app.querySelector('#trynew');if(t)t.onclick=()=>track('try_tap',{rk:t.dataset.rk})},0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
+  <section class="band"><div class="wrap">${tryHTML()}<div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
    return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a></div>
    </div>${ASK}</section>`;
 }
@@ -3619,7 +3685,7 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
  ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
  ['release-notes','Release notes',h=>h==='release-notes'],
  ['privacy','Privacy',h=>h==='privacy'],
- ...(ADM?[['stats','Usage stats',h=>h==='stats']]:[])];
+ ...(ADM&&SESS?[['stats','Usage stats',h=>h==='stats']]:[])];
 function menuSec(h){return /^(recipe-|suggestions|method-|easy-|matcha|champion)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|log|brew-|edit-|dial-)/.test(h)?'m':''}
 function openMenu(){
   if(document.getElementById('menu'))return closeMenu();
@@ -3636,7 +3702,9 @@ function openMenu(){
     if(a.getAttribute('href')===location.hash||(a.getAttribute('href')==='#home'&&!location.hash)){e.preventDefault();closeMenu()}});
   m.querySelector('[aria-current]')?.focus({preventScroll:true});
   track('menu_open',{p:h.slice(0,20)});
-  if(SESS&&ADM===null)sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;/* add the row to the open menu; reopening it looked like a jump (Erwin 22 Dec) */if(ADM&&m.isConnected)m.querySelector('ul').insertAdjacentHTML('beforeend',row(MENU().at(-1)))}).catch(()=>{ADM=false});
+  /* owner check: a failed one (slow connection) is tried again while the menu is open, and at the next opening (Erwin 23 Dec). The row joins the open menu; reopening it looked like a jump (Erwin 22 Dec) */
+  if(!SESS)ADM=null;const chk=left=>sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;if(ADM&&SESS&&m.isConnected&&!m.querySelector('a[href="#stats"]'))m.querySelector('ul').insertAdjacentHTML('beforeend',row(MENU().at(-1)))}).catch(()=>{if(left&&m.isConnected)setTimeout(()=>m.isConnected&&SESS&&chk(left-1),1500)});
+  if(SESS&&ADM===null)chk(3);
 }
 function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu'))closeMenu()});
@@ -3879,6 +3947,7 @@ const RINFO={
 
 route();fbButton();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
+if(/[?&]s=share\b/.test(location.search)){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
 track('app_open',{acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
