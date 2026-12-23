@@ -14,8 +14,8 @@ await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=ne
 await p.goto(U+'home');await p.evaluate(()=>localStorage.setItem('mygrind.v1',JSON.stringify({brews:[{id:'l1',ts:9,method:'aeropress',coffee:'Local coffee',dose:11,water:200}],gear:[],rs:{},prof:{methods:['aeropress'],grinders:['Wilfa Svart'],done:1,ts:2}})));
 await p.goto(U+'profile');await p.reload();await p.waitForTimeout(300);console.log('no account row in My equipment (0.15.0):',await p.evaluate(()=>!document.querySelector('.acct')));await p.screenshot({path:'/tmp/t/ac-prof.png'});
 await p.goto(U+'account');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/t/ac-in.png'});
-await p.fill('#aem','me@test.nl');await p.fill('#apw','wrong');await p.click('#ago');await p.waitForTimeout(300);console.log('wrong pw:',await p.evaluate(()=>document.querySelector('#amsg').innerText));
-await p.fill('#apw','secret123');await p.click('#ago');await p.waitForTimeout(800);
+await p.fill('#username','me@test.nl');await p.fill('#password','wrong');await p.click('#ago');await p.waitForTimeout(300);console.log('wrong pw:',await p.evaluate(()=>document.querySelector('#amsg').innerText));
+await p.fill('#password','secret123');await p.click('#ago');await p.waitForTimeout(800);
 console.log('signed in:',await p.evaluate(()=>document.querySelector('#app').innerText.replace(/\n+/g,' | ').slice(0,200)));
 console.log('local brews after sync:',await p.evaluate(()=>JSON.parse(localStorage.getItem('mygrind.v1')).brews.map(b=>b.coffee).join()),'remote now:',remote.brews.map(b=>b.coffee).join());
 await p.screenshot({path:'/tmp/t/ac-signed.png'});
