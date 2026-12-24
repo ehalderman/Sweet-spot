@@ -5,7 +5,7 @@ Better cups, one brew at a time.
 A mobile web app that helps coffee lovers dial in and get guided through great recipes for every kind of coffee.
 
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
-- **My Brews**: every brew you saved.
+- **My Brews**: every brew you saved, by coffee (with what to brew today) or by date.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Chemex, Kalita Wave and Moka pot.
 - **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to My equipment).
 
@@ -82,7 +82,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Filter machine | Moccamaster (as the method), drip machine, coffee maker | The method for every electric filter coffee machine. People pick their own model; “Generic filter machine” is for all others. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
 | Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list and the home block. |
-| My equipment | Profile, My profile | Your methods and grinders. |
+| My equipment | Profile, My profile | Your methods, machines and grinders. |
 | Find coffee | Coffees, Shop | Searching coffees and roasters, with roaster and coffee pages. |
 | Country and units | Settings, Region | The menu page to change the country (guessed once from the phone's time zone) and °C or °F. |
 | Other countries | Abroad, Foreign | The heading in Find coffee for roasters outside your own country. |
@@ -93,6 +93,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Log in, Log out, Create account | Sign in, Sign out, Sign up | Each has its own page: `login.html` and `signup.html`, with `auth.js` and `auth.css`. |
 | My methods, My grinders | How I brew | Profile headings. |
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
+| Suggested change, Same as last time | 1 dot coarser, The same again | What to brew today, above the recipe. The change itself is in the recipe line, old value first: grind 11 > 12. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
 | shot, Next shot, Finish | Pull another shot, brew (for one espresso) | One espresso; Next shot saves it and sets up the next one, Finish saves and stops. |
 | Strength, In the cup, Next cup | Dose, Yield (for bean-to-cup) | Espresso from a bean-to-cup machine: a strength setting and ml, without dose, tamping or shot time. |

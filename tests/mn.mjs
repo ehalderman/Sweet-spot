@@ -43,7 +43,7 @@ const cname = await p.textContent('.rhead h1');
 await p.click('#cb-go'); await p.waitForTimeout(500);
 ok(/^#recipe-/.test(await p.evaluate(() => location.hash)) && (await p.inputValue('#in-cf')) === cname, 'Brew this fills the coffee in the recipe: ' + cname);
 // My Brews filter
-await p.goto(U + 'my-brews'); await p.waitForTimeout(300);
+await p.goto(U + 'my-brews'); await p.waitForTimeout(300); await p.click('.mby [data-by=date]'); await p.click('#mfind'); await p.waitForTimeout(100);
 ok(!(await p.$('#sf')) && await p.$('#sq-f'), 'My Brews has the filter icon, no chip row');
 await p.click('#sq-f'); await p.waitForTimeout(200); await p.click('.fsh [data-g=t] [data-v=good]'); await p.click('#fs-go'); await p.waitForTimeout(200);
 ok((await p.$$eval('#bl .item', a => a.length)) === 1, 'taste filter leaves 1 brew'); await shot('mybrews');

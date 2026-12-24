@@ -16,6 +16,6 @@ await p.click('#bedit');await p.click('#ezx .ezf [data-k=good]');await p.click('
 ok(/Just right/.test(await p.textContent('.ezsaid')),'answer changed to Just right');
 await p.screenshot({path:'/tmp/t/bd2.png',fullPage:true});
 await p.click('#bdone');await p.waitForTimeout(300);ok(await p.evaluate(()=>location.hash)==='#home','Done goes home');
-await p.goto(B+'#my-brews');await p.waitForTimeout(300);await p.click('a[href^="#brew-"], [data-id]');await p.waitForTimeout(300);
+await p.goto(B+'#my-brews');await p.waitForTimeout(300);await p.click('.mcard a');await p.click('.mtab a[href^="#brew-"]');await p.waitForTimeout(300);
 ok(await p.isVisible('#again')&&!(await p.$('.savedok')),'opened later: Brew again, no saved line');
 ok(!errs.length,'no errors '+errs.join(';'));await br.close();process.exit(fail);
