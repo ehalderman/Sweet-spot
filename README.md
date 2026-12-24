@@ -28,7 +28,7 @@ Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 
 ## Recipe pages and roaster stock
 
-- `recipes/` and `sitemap.xml` are made from the recipes in `index.html`, so Google can find them. After changing a recipe run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
+- `recipes/`, `grinders/`, `machines/` and `sitemap.xml` are made from the data in `index.html`, so Google can find them. After changing a recipe, grinder or machine run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
 - `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`.
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
 - `sql/limits-v1.sql`: how many suggestions, feedback messages and usage events the database accepts per hour and per day, against bots.

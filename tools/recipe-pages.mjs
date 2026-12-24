@@ -1,7 +1,7 @@
-// Makes one plain web page per recipe in recipes/, plus sitemap.xml, so Google can find them. The app is the only source: never edit recipes/ by hand.
-// Run after changing a recipe: node tools/recipe-pages.mjs      Only check that the pages are up to date: node tools/recipe-pages.mjs --check
+// Makes one plain web page per recipe in recipes/, per grinder in grinders/ and per machine in machines/, plus sitemap.xml, so Google can find them. The app is the only source: never edit these pages by hand.
+// Run after changing a recipe, grinder or machine: node tools/recipe-pages.mjs      Only check that the pages are up to date: node tools/recipe-pages.mjs --check
 // Left out: hidden methods and the championship recipes.
-import { createRequire } from 'module';
+import { createRequire } from 'module'; import { readSettings, settingPages } from './setting-pages.mjs';
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const require = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
@@ -12,7 +12,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
 const b = await chromium.launch(), p = await b.newPage();
-await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__R={RECIPES,METHODS,MATCHA,HIDDEN_M,extraAmt,WU};' + HOOK) }) : r.abort());
+await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__R={RECIPES,METHODS,MATCHA,HIDDEN_M,extraAmt,WU,GRINDERS,GSRC,scaleOf,FMX,FMG,fmRec,MACHDB,MACHX,MACHINES,machTemp,machWin,ESPTEMP,CUPML};' + HOOK) }) : r.abort());
 await p.goto('http://sweet.test/#home');
 const list = await p.evaluate(() => {
   const { RECIPES, METHODS, HIDDEN_M, extraAmt, WU } = __R, hidden = new Set(HIDDEN_M), r5 = x => Math.round(x * 2) / 2, mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
@@ -32,6 +32,7 @@ for (const [key, title, desc, g, w, t, milk] of await p.evaluate(() => Object.en
   const steps = await p.$$eval('#mt-ln li', l => l.map(x => x.lastElementChild.textContent.trim()));
   list.push({ key, link: 'matcha-' + key, method: 'Matcha', short: title, name: title, desc, by: '', facts: [['Matcha', g + ' g'], ['Water', w + ' ml'], ['Temperature', t + ' °C'], ...(milk ? [['Milk', milk + ' ml']] : [])], need: [], grind: '', temp: '', prep: [], steps: steps.map(s => ['', s]), after: [], sec: 0 });
 }
+const settings = await p.evaluate(readSettings);
 await b.close();
 
 const low = s => s.charAt(0).toLowerCase() + s.slice(1), dot = s => /[.!?]$/.test(s) ? s : s + '.';
@@ -52,7 +53,7 @@ const head = (title, desc, url, ld) => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}icons/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/icons/icon-64.png">
-<link rel="stylesheet" href="recipes.css">
+<link rel="stylesheet" href="/recipes/recipes.css?v=2">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <header><a href="/" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a></header>
@@ -67,7 +68,7 @@ for (const r of list) {
 <p class="lead">${esc(dot(r.desc))}${r.by ? ` ${esc(dot(r.by))}` : ''}</p>
 <dl>${r.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 <p><a class="btn" href="/#${r.link}">Brew it with a timer ›</a></p>
-${r.need.length ? `<h2>You also need</h2>\n<ul>${r.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul>\n` : ''}${r.grind ? `<h2>Grind</h2>\n<p>${esc(dot(r.grind))} The app shows the setting for your own grinder.</p>\n` : ''}${r.temp ? `<h2>Water temperature</h2>\n<p>${esc(r.temp)}</p>\n` : ''}${r.prep.length ? `<h2>Before you start</h2>\n<ol>${r.prep.map(x => `<li>${esc(x)}</li>`).join('')}</ol>\n` : ''}<h2>Steps</h2>
+${r.need.length ? `<h2>You also need</h2>\n<ul>${r.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul>\n` : ''}${r.grind ? `<h2>Grind</h2>\n<p>${esc(dot(r.grind))} See <a href="/grinders/">the setting for your grinder</a>.</p>\n` : ''}${r.temp ? `<h2>Water temperature</h2>\n<p>${esc(r.temp)}</p>\n` : ''}${r.prep.length ? `<h2>Before you start</h2>\n<ol>${r.prep.map(x => `<li>${esc(x)}</li>`).join('')}</ol>\n` : ''}<h2>Steps</h2>
 <ol${r.steps.some(s => s[0]) ? ' class="t"' : ''}>${r.steps.map(([t, x]) => `<li>${t ? `<b>${t}</b> ` : ''}${esc(x)}</li>`).join('')}</ol>
 ${r.after.map(x => `<p>${esc(x)}</p>\n`).join('')}<h2>Not quite right?</h2>
 <p>${r.method === 'Matcha' ? 'Tell Cupgrade how it tasted, and it says what to change next time.' : 'Sour often means too little was extracted: grind a little finer. Bitter often means too much: grind a little coarser. Change one thing at a time. Rate your cup in Cupgrade and it works out the next step for you.'}</p>
@@ -77,14 +78,16 @@ ${more.length ? `<h2>More ${esc({ Matcha: 'matcha', 'Espresso machine': 'espress
 const groups = [...new Set(list.map(r => r.method))];
 files['recipes/index.html'] = head('Coffee and matcha recipes, step by step | Cupgrade', 'Recipes for AeroPress, V60, French press, filter machines, espresso, Vietnamese phin and matcha, with amounts, times and steps.', SITE + 'recipes/') + `<h1>Coffee and matcha recipes</h1>
 <p class="lead">Better cups, one brew at a time. Each recipe has the amounts, the times and every step.</p>
-${groups.map(g => `<h2>${esc(g)}</h2>\n<ul>${list.filter(r => r.method === g).map(r => `<li><a href="${r.key}.html">${esc(r.name)}</a>: ${esc(low(dot(r.desc)).replace(/^hanoi/, 'Hanoi').replace(/^huế/, 'Huế'))}</li>`).join('')}</ul>\n`).join('')}<p><a class="btn" href="/">Open Cupgrade ›</a></p>
+${groups.map(g => `<h2>${esc(g)}</h2>\n<ul>${list.filter(r => r.method === g).map(r => `<li><a href="${r.key}.html">${esc(r.name)}</a>: ${esc(low(dot(r.desc)).replace(/^hanoi/, 'Hanoi').replace(/^huế/, 'Huế'))}</li>`).join('')}</ul>\n`).join('')}<h2>Settings for your gear</h2>\n<ul><li><a href="/grinders/">Coffee grinder settings</a></li><li><a href="/machines/">Coffee machine settings</a></li></ul>
+<p><a class="btn" href="/">Open Cupgrade ›</a></p>
 ` + foot;
-files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, SITE + 'recipes/', ...list.map(url)].map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+Object.assign(files, settingPages(settings, { root, SITE, esc, head, foot, recipes: list.map(r => r.key) }));
+files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...Object.keys(files).map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
 
-const dir = path.join(root, 'recipes'); fs.mkdirSync(dir, { recursive: true });
-const old = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !files['recipes/' + f]).map(f => 'recipes/' + f), stale = Object.keys(files).filter(f => { try { return fs.readFileSync(path.join(root, f), 'utf8') !== files[f] } catch (e) { return true } }).concat(old);
+const DIRS = ['recipes', 'grinders', 'machines']; for (const d of DIRS) fs.mkdirSync(path.join(root, d), { recursive: true });
+const old = DIRS.flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')).map(f => d + '/' + f)).filter(f => !files[f]), stale = Object.keys(files).filter(f => { try { return fs.readFileSync(path.join(root, f), 'utf8') !== files[f] } catch (e) { return true } }).concat(old);
 const holes = Object.entries(files).filter(([, t]) => /\{[A-Z]\d*\}|undefined|NaN/.test(t)).map(([f]) => f);
 if (holes.length) { console.log('FAIL a gap that was not filled in: ' + holes.join(' ')); process.exit(1) }
-if (check) { console.log(stale.length ? 'FAIL recipe pages are out of date, run node tools/recipe-pages.mjs: ' + stale.join(' ') : `ok   ${list.length} recipe pages are up to date`); process.exit(stale.length ? 1 : 0) }
+if (check) { console.log(stale.length ? 'FAIL recipe pages are out of date, run node tools/recipe-pages.mjs: ' + stale.join(' ') : `ok   ${Object.keys(files).length - 1} recipe, grinder and machine pages are up to date`); process.exit(stale.length ? 1 : 0) }
 for (const f of old) fs.unlinkSync(path.join(root, f)); for (const [f, t] of Object.entries(files)) fs.writeFileSync(path.join(root, f), t);
-console.log(`${list.length} recipe pages, ${stale.length} files changed`);
+console.log(`${Object.keys(files).length - 1} pages, ${stale.length} files changed`);
