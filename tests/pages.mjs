@@ -14,7 +14,7 @@ const shop = [{ n: 'Bombe – Ethiopia 250g', ok: true }, { n: 'EL PARAÍSO', ok
 ok(match('Bombe', shop).length === 1 && match('El Paraiso', shop).length === 1 && !match('Bomb', shop).length, 'names match without accents, capitals or extra words, but not half words');
 const c = compare([['Bombe', ''], ['El Paraiso', ''], ['House Blend', ''], ['Old one', '', 0]], shop); ok(c && c.in.join() === 'Bombe,House Blend' && c.out.join() === 'El Paraiso,Old one', 'in and out of stock');
 ok(compare([['A lot'], ['Of other'], ['Coffees'], ['House Blend']], shop) === null, 'a shop that shows something else changes nothing');
-// grinder and machine pages (0.22.1)
+// grinder and machine pages (0.22.3)
 for (const [d, n] of [['grinders', 50], ['machines', 35]]) { const l = fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')), t = l.map(f => read(d + '/' + f));
   ok(l.length > n && l.every(f => map.includes(`https://cupgrade.app/${d}/${f === 'index.html' ? '' : f}<`)), `${l.length} pages in ${d}/, all in the sitemap`);
   ok(new Set(t.map(x => /<title>(.*?)</.exec(x)[1])).size === l.length, d + ': every page has its own title');
