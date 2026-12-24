@@ -1,9 +1,9 @@
 // Pop-ups for returning visitors (0.18.0): who sees which one, when, never too many, and what is counted.
 // Run: node tests/pop.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
-const b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/', fs = require('fs'), HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), V = /APPV='([\d.]+)'/.exec(HTML)[1], DAY = 864e5;
+const b = await launch(), F = 'http://sweet.test/', fs = require('fs'), HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), V = /APPV='([\d.]+)'/.exec(HTML)[1], DAY = 864e5;
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${n}.png` }) };
 const UA = { iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile/15E148 Safari/604.1', android: 'Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36', desk: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/143.0' };

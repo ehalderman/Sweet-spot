@@ -1,6 +1,5 @@
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');
-const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await ctx.newPage();
+import { launch } from './lib/browser.mjs';
+const b=await launch();const ctx=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const U=new URL('../index.html',import.meta.url).href+'#';
 const drag=async(x0,y0,x1,y1)=>p.evaluate(([x0,y0,x1,y1])=>{const el=document.querySelector('#app h1')||document.querySelector('#app');const mk=(x,y)=>new Touch({identifier:1,target:el,clientX:x,clientY:y});

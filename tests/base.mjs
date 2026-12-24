@@ -1,6 +1,5 @@
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');
-const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const p=await b.newPage({viewport:{width:390,height:844}});
+import { launch } from './lib/browser.mjs';
+const b=await launch();const p=await b.newPage({viewport:{width:390,height:844}});
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('mygrind.v1',JSON.stringify({brews:[],prof:{methods:['phin','espresso'],grinders:['Comandante C40 MK4'],done:1,ts:Date.now()}}))}});
 const U=(process.env.U||new URL('../index.html',import.meta.url).href)+'#';

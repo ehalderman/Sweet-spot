@@ -1,9 +1,10 @@
 // Logging in: login.html and signup.html are plain pages that password apps recognise, and really leave the page. Plus the eye, resetting a password, offline, and the ratio level with the arrow.
 // Run: node tests/login.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), b = await chromium.launch({ args: ['--font-render-hinting=none'] });
+const fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), b = await launch();
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' }, asked = [];
 const srv = http.createServer((q, r) => { asked.push(q.method + ' ' + q.url); let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html';

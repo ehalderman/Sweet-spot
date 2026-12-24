@@ -1,6 +1,6 @@
 // Opening animation: the cup lands, its arrow grows until the screen is orange, then the app opens. Shown once per visit, a tap skips it, calm version for reduced motion.
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });
+import { launch } from './lib/browser.mjs';
+const b=await launch();
 const url=new URL('../index.html',import.meta.url).href+'?splash#home';let bad=0;const ok=(v,m)=>{console.log((v?'ok   ':'FAIL ')+m);if(!v)bad++};const errs=[];
 const open=async o=>{const p=await (await b.newContext({viewport:{width:390,height:844},...o})).newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(url);return p};
 const here=p=>p.evaluate(()=>!!document.getElementById('splash')),gone=(p,ms)=>p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:ms}).then(()=>true,()=>false);

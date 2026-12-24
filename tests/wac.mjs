@@ -1,11 +1,9 @@
 // AeroPress championships: list, winner pages, brew pages, grind estimates and history kept apart from everyday brews.
 // Run: node tests/wac.mjs   (exit code 1 on any failed check). Add -v to print every recipe and grind estimate.
-import { createRequire } from 'module';
+import { launch } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
-const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
 const V = process.argv.includes('-v');
-const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
+const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 // the app's code is private to the page, so serve a copy that also exposes the recipe data

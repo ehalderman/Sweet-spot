@@ -1,8 +1,6 @@
 // Matcha: recipe, whisk timer, taste tips, saved brew, and that it stays out of the coffee flows. Run: node tests/mt.mjs (exit code 1 on fail)
-import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
-const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
+import { launch } from './lib/browser.mjs';
+const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 await p.clock.install();
 const errs = []; p.on('pageerror', e => errs.push(e.message));

@@ -1,9 +1,7 @@
 // Release 0.14.1: menu row without reopening, lists above the keyboard, double tap, matcha setup layout, button positions at the end of a guided brew.
 // Run: node tests/r141.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
-import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
-const b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = new URL('../index.html', import.meta.url).href + '#';
+import { launch } from './lib/browser.mjs';
+const b = await launch(), F = new URL('../index.html', import.meta.url).href + '#';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${n}.png` }) };
 const SEED = { gear: [], rs: {}, prof: { methods: ['v60', 'aeropress'], grinders: ['Wilfa Svart'], done: 1, ts: 2 }, brews: [{ id: 'a', ts: 1, method: 'v60', coffee: 'Kii', roaster: 'Friedhats', dose: 15, water: 250, temp: 96 }] };

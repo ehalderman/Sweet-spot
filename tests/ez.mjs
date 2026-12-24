@@ -1,6 +1,5 @@
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');
-const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const p=await b.newPage({viewport:{width:375,height:667}});
+import { launch } from './lib/browser.mjs';
+const b=await launch();const p=await b.newPage({viewport:{width:375,height:667}});
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 for(const k of ['frenchpress','v60','aeropress','moccamaster','phin']){
 await p.goto(new URL('../index.html',import.meta.url).href+'#easy-'+k);await p.waitForTimeout(200);

@@ -1,9 +1,9 @@
 // Going back: returns to the same spot. In the iPhone home-screen app our own swipe replaces the phone's: one page back, taps and scrolling at the edge still work.
 // Also: pressed buttons fade, and the saved copy opens after 2 s. Run: node tests/back.mjs   (exit code 1 on any failed check)
+import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
-const fs = require('fs'), b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/#', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const IP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
 async function page(home, ua = IP) {
