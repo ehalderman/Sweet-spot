@@ -29,7 +29,7 @@ async function drag(p, x0, y0, x1, y1) { const c = await p.context().newCDPSessi
   await top(p, 0); await drag(p, 8, 500, 12, 400); const s = await at(p); ok(s[0] === '#method-aeropress' && s[1] > 60, 'scrolling from the edge works: ' + s);
   await go(p, 'suggestions'); await p.evaluate(() => { const i = document.querySelector('#app .item'); i.id = 'tp'; Object.assign(i.style, { position: 'fixed', left: 0, top: '300px', zIndex: 99, background: '#fff' }) }); await p.touchscreen.tap(10, 320); await p.waitForTimeout(250);
   ok((await at(p))[0] !== '#suggestions', 'a tap at the edge still works: ' + await at(p));
-  await go(p, 'settings'); ok(!(await p.$('#st-home')) && (await p.$$('.list a')).length === 3, 'Settings: nothing to add when opened from the home screen');
+  await go(p, 'settings'); ok(!(await p.$('#st-home')) && (await p.$$('.list a')).length === 4, 'Settings: nothing to add when opened from the home screen'); ok(await p.$eval('.list a[href="/recipes/"]', a => a.textContent.includes('Recipes and grinder settings')), 'Settings: link to the web pages'); await go(p, 'home'); ok((await p.$$('#app a')).length === 3, 'home: only the three big buttons'); await go(p, 'settings');
   // the coffee list keeps its spot, also after another page
   await go(p, 'coffees'); await top(p, 900); await p.waitForTimeout(150); await go(p, 'profile'); await p.evaluate(() => history.back()); await p.waitForTimeout(300); ok(Math.abs((await at(p))[1] - 900) < 5, 'Find coffee returns to the same spot: ' + await at(p));
   await go(p, 'log'); await go(p, 'coffees'); ok((await at(p))[1] === 0, 'opened anew it starts at the top');
