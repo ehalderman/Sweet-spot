@@ -40,6 +40,10 @@ One change per brew, so people learn what helped. `advise()` returns that change
 
 Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-grinder charts. The sources are listed in `GSRC` in `index.html` and linked in the app.
 
+## Espresso machines
+
+`MACHX` in `index.html` holds what the espresso screens say per machine: heating up, temperature per roast, dose, how to save a shot. Only put in facts from the maker's manual, with the source in `data/espresso-machines.json`; a machine without an entry gets the general advice. Bean-to-cup machines (`super` in `MACHDB`) use `renderCup()` and `cupAdvise()`, and their brews have `cup: 1`, `mach`, `str` and ml in `water`.
+
 ## Countries and °F
 
 - A roaster in `ROASTERS` has `co`, its country code; left out means NL. A café outside Amsterdam's time zone needs its city in `SHOPTZ`.
@@ -85,6 +89,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | Clicks, Dots, Dial | (a bare number range) | Unit before a grind range, from the grinder's own scale. |
 | Dose in, Yield out | Coffee, Water (for espresso) | Grams of ground coffee in the basket, grams of espresso in the cup. |
 | shot, Next shot, Finish | Pull another shot, brew (for one espresso) | One espresso; Next shot saves it and sets up the next one, Finish saves and stops. |
+| Strength, In the cup, Next cup | Dose, Yield (for bean-to-cup) | Espresso from a bean-to-cup machine: a strength setting and ml, without dose, tamping or shot time. |
+| Save it on your machine | Program your button | The box with the steps to store a good shot under the machine's own button. |
 | Dialling in, Dialled in | Calibrating, Sweet spot | Changing one thing per shot until a coffee tastes right; the shot where it does. |
 
 There are no favourites: Brew again and the Next time changes cover repeating a brew.
