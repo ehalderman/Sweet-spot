@@ -76,7 +76,7 @@ await pickM('moccamaster'); await p.waitForTimeout(200); await p.click('.stages 
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).prof.methods.includes('moccamaster')), 'logging a brew adds its method to My methods');
 await p.goto(U + 'home'); await p.waitForTimeout(200);
 ok(await p.$$eval('.home .hb .tp', a => a.every(x => !x.textContent.trim())) && /Log a/.test(await p.textContent('#hb-log')), 'nothing above the home titles, first is Log a brew');
-await p.goto(U + 'my-brews'); await p.waitForTimeout(250);
+await p.goto(U + 'my-brews'); await p.waitForTimeout(250); await p.click('#mfind');
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.sbar .search')).borderRightWidth) === '2px', 'search bar keeps its right line');
 await p.goto(U + 'coffees'); await p.waitForTimeout(300); await p.click('#fq-f'); await p.waitForTimeout(200);
 ok(await p.evaluate(() => { const f = document.querySelector('.fsb'); return getComputedStyle(f).overflowY === 'auto' && f.getBoundingClientRect().bottom <= innerHeight }), 'filter sheet scrolls inside the screen');

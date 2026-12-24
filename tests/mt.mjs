@@ -52,7 +52,7 @@ ok((await saved())[0].mat === 'Oma <b>Tea' && !(await p.$('main h1 b')), 'own ma
 await p.click('#bedit'); await p.click('#mtq2 [data-k=thin]'); await p.click('#mtaok'); await w(); s = (await saved())[0]; ok(s.mq === 'thin' && s.next.g === 3.5, 'answer can be changed');
 
 // My Brews and the coffee flows
-await p.goto(U + 'my-brews'); await w(); ok((await p.$$('#bl .item')).length === 3, 'matcha shows in My Brews'); await p.fill('#sq', 'hug the'); await w(); ok((await p.$$('#bl .item')).length === 1, 'search finds the matcha'); await shot('mybrews');
+await p.goto(U + 'my-brews'); await w(); await p.click('.mby [data-by=date]'); await p.click('#mfind'); ok((await p.$$('#bl .item')).length === 3, 'matcha shows in My Brews'); await p.fill('#sq', 'hug the'); await w(); ok((await p.$$('#bl .item')).length === 1, 'search finds the matcha'); await shot('mybrews');
 await p.goto(U + 'log'); await w(); ok(/Kenya Kii/.test(await txt()) && !/matcha/i.test(await txt()), 'Log a brew stays coffee only');
 await p.goto(U + 'profile'); await w(); ok(!/matcha/i.test(await p.textContent('#pm')), 'My equipment has no matcha');
 await p.goto(U + 'coffees'); await w(); ok(!/hug the tea|oma <b>/i.test(await txt()), 'Find coffee has no matcha');
