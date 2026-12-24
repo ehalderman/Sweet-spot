@@ -42,7 +42,7 @@ const n = (p, name, k, v) => p.ev.filter(e => e.name === name && e.props[k] === 
   const g = await p.evaluate(() => { const h = [...document.querySelectorAll('#stb h3')].find(x => x.textContent === 'Methods and recipes'), out = []; for (let e = h?.nextElementSibling; e && e.tagName !== 'H3'; e = e.nextElementSibling) if (e.matches('.gsd')) out.push([...e.querySelectorAll('b,.gsd>.hint,tr')].map(x => [...(x.cells || [x])].map(c => c.textContent.trim()).join(' '))); return out });
   const names = g.map(x => x[1].trim().replace(/ \d+$/, ''));
   ok(names.slice(0, 4).join() === 'AeroPress,Espresso machine,Matcha,Cold brew', 'most opened method first: ' + names);
-  ok(['V60', 'Moccamaster', 'French press', 'Phin'].every(m => names.some(x => x.toLowerCase().includes(m.toLowerCase()))) && !names.includes('Moka pot'), 'methods nobody opened are listed too, parked ones are not');
+  ok(['V60', 'Filter machine', 'French press', 'Phin'].every(m => names.some(x => x.toLowerCase().includes(m.toLowerCase()))) && !names.includes('Moka pot'), 'methods nobody opened are listed too, parked ones are not');
   ok(g[0].length > 8 && g.every(x => x.length > 3 || x[1].startsWith('Cold brew')), 'every method shows its recipes: ' + g.map(x => x.length - 3));
   ok(g[0]?.[0].trim() === 'Opened Finished' && g[0]?.[1].trim() === 'AeroPress 10', 'the method shows just its total: ' + g[0]?.slice(0, 2));
   ok(g[0]?.slice(2, 5).join('; ') === 'Beginner’s guide 3 30% 2 67%; Standard 2 20% 1 50%; 2023 champion 1 10% 0 0%', 'recipes under AeroPress: ' + g[0]?.slice(2, 5).join('; '));
