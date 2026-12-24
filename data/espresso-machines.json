@@ -277,21 +277,86 @@
    "strength": "Mild, medium, strong",
    "shot": "Espresso 40 ml, 20-180. Hold the drink button until it flashes fast, press again to stop and save",
    "note": "Magnifica Evo; the Magnifica S was not read"
+  },
+  "meticulous-meticulous": {
+   "by": "maker",
+   "source": "https://meticuloushome.com/pages/quick-start-guide",
+   "facts": "18 g. Wait 3 to 5 min after it shows brew temperature. Dark 84 C, medium 86-88 C, light 90-92 C. Stops at target weight itself. Save: turn dial to Save and press"
+  },
+  "delonghi-la-specialista-maestro": {
+   "by": "maker's manual",
+   "source": [
+    "https://www.manualslib.com/guide/3337307/delonghi-la-specialista-maestro-ec9665m-espresso-machine-cappuccino-maker-manual.html",
+    "https://manualmachine.com/delonghi/ec9665m/26779150-user-manual",
+    "https://dls.delonghigroup.com/files/docs/5/EN-5713246942.pdf",
+    "https://content.abt.com/documents/137368/EC9665M-QSG.pdf"
+   ],
+   "facts": "EC9665 chart: light grind 3 temp 5, medium 4/4, medium dark 4/3, dark 5/2 (temp 1-5 = 90,92,94,96,98 C). 8 grind levels. Built-in tamping lever: pull down fully. Save: My, OK to start, OK at amount, My",
+   "open": "Factory grind 3 or 5 differs per version: leave out"
+  },
+  "ascaso-baby-t-plus": {
+   "by": "maker's manual",
+   "source": "https://cdn.shopify.com/s/files/1/0707/1304/9407/files/baby-t-plus-user-manual.pdf",
+   "facts": "Ready after 20-22 min. Save: hold XL 5-6 s until it flashes, press the cup button to start, again at the amount, then XL"
+  },
+  "ascaso-steel-duo-pid": {
+   "by": "maker's manual",
+   "source": "https://www.maxicoffee.com/images/pdf/MAN.38 V8 - MANUAL STEEL-STEEL PID 2022.pdf",
+   "facts": "Temperature on the display (PrG). Save: hold the coffee switch, let go at the amount"
+  },
+  "decent-de1": {
+   "by": "maker",
+   "source": "https://decentespresso.com/doc/quickstart/",
+   "facts": "Wait for Ready on the tablet. 18 g for an 18 g basket. Light roast hotter, medium or dark cooler; edit in Settings"
+  },
+  "ecm-synchronika": {
+   "by": "maker's manual",
+   "source": "https://wiki.wholelattelove.com/images/5/58/SYNCHRONIKA_Machine_Manual.pdf",
+   "facts": "About 15 min. Hot water through the clamped-in filter holder first. Temperature: + and - together, then t1"
+  },
+  "profitec-pro-600-/-pro-700": {
+   "by": "maker's manual",
+   "source": [
+    "https://cdn.shopify.com/s/files/1/0076/9064/9652/files/ba-pro600.pdf",
+    "https://cdn.shopify.com/s/files/1/0076/9064/9652/files/ba-pro700.pdf"
+   ],
+   "facts": "About 15 min. Factory 93 C. Temperature: + and - together, then t1. Leave the filter holder in"
+  },
+  "la-marzocco-gs3": {
+   "by": "maker's manual",
+   "source": "https://au.lamarzoccohome.com/wp-content/uploads/2024/02/GS3-Manual.pdf",
+   "facts": "Ready when all button lights are on. Hot water through the empty filter holder for a few seconds. AV: save in programming mode; MP: by hand with the paddle"
+  },
+  "flair-neo-flex": {
+   "by": "maker's manual",
+   "source": "https://cdn.shopify.com/s/files/1/0983/8097/2334/files/neo_flex_2024_manual_feb_2024_v7_web.pdf",
+   "facts": "Preheat 30 s with boiling water, just boiled water, 15 g, 20-25 s"
+  },
+  "flair-pro-3": {
+   "by": "maker's manual",
+   "source": "https://cdn.shopify.com/s/files/1/0983/8097/2334/files/pro_3_2024_manual_july_2024_v4_web.pdf",
+   "facts": "No preheat needed (only for light roast), just boiled water, 15-17 g, 6-9 bar, 35-45 s",
+   "open": "The same manual also says 30-40 s in one place"
+  },
+  "flair-signature": {
+   "by": "maker's guide for the Signature PRO 2",
+   "source": "https://cdn.shopify.com/s/files/1/0487/2015/0691/files/flair_signaturepro2_brew_guide_1.pdf",
+   "facts": "Preheat at least 30 s, 90-96 C, slow to 2 bar and hold 5-10 s, then 6-9 bar, 35-45 s",
+   "open": "Dose 16 or 20 g in the same guide; Classic guide of a seller says 12-18 g: leave out"
+  },
+  "rok-espresso-gc": {
+   "by": "maker's help page",
+   "source": "https://rok.coffee/en-gb/pages/help",
+   "facts": "No chamber preheat; filter holder 15 s in boiled water; fresh boiled water; 20 s between lifting and pressing when the pressure is too low; 5-10 bar"
+  },
+  "rocket-appartamento": {
+   "by": "seller, plus Rocket's manual for sister models",
+   "source": [
+    "https://www.seattlecoffeegear.com/pages/product-resources/rocket-espresso-appartamento-espresso-machine-product-guide",
+    "https://www.seattlecoffeegear.com/cdn/shop/files/Rocket-espresso-instruction-manual_4339b73a-a436-4c99-ac8f-bda315ff3e2a.pdf"
+   ],
+   "facts": "15-18 min (sister models: same, from Rocket). Seller: run 2-4 s of water first after 10+ min idle"
   }
  },
- "not_checked": [
-  "ascaso-baby-t-plus",
-  "ascaso-steel-duo-pid",
-  "decent-de1",
-  "delonghi-la-specialista-maestro",
-  "ecm-synchronika",
-  "flair-neo-flex",
-  "flair-pro-3",
-  "flair-signature",
-  "la-marzocco-gs3",
-  "meticulous-meticulous",
-  "profitec-pro-600-/-pro-700",
-  "rocket-appartamento",
-  "rok-espresso-gc"
- ]
+ "not_checked": []
 }
