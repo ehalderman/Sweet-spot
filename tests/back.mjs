@@ -7,7 +7,7 @@ const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#', HTML = 
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const IP = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
 async function page(home, ua = IP) {
-  const p = await (await b.newContext({ viewport: { width: 390, height: 700 }, hasTouch: true, isMobile: true, userAgent: ua })).newPage(); p.on('pageerror', e => errs.push(e.message));
+  const p = await (await b.newContext({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true, userAgent: ua })).newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: HTML }) : r.abort());
   await p.addInitScript(home => { if (home) Object.defineProperty(navigator, 'standalone', { get: () => true });
     localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Wilfa Svart'], done: 1, ts: 2 }, brews: [] })) }, home);
