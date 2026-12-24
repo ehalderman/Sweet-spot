@@ -6,7 +6,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved.
-- **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
+- **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Chemex, Kalita Wave and Moka pot.
 - **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to My equipment).
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
@@ -45,6 +45,10 @@ Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-
 
 `MACHX` in `index.html` holds what the espresso screens say per machine: heating up, temperature per roast, dose, how to save a shot. Only put in facts from the maker's manual, with the source in `data/espresso-machines.json`; a machine without an entry gets the general advice. Bean-to-cup machines (`super` in `MACHDB`) use `renderCup()` and `cupAdvise()`, and their brews have `cup: 1`, `mach`, `str` and ml in `water`.
 
+## Filter machines
+
+The method key is still `moccamaster`, because saved brews use it; people see “Filter machine”. `FMX` in `index.html` holds the prep, steps and second tip per machine, and `fmRec()` puts them into the recipe. Sources go in `data/filter-machines.json`. The user's machine is `S.prof.fmach`, a brew's own machine is `fmach`; brews without it are from before 0.22.0 and were made with a Moccamaster. `node tests/fm.mjs` checks every machine.
+
 ## Countries and °F
 
 - A roaster in `ROASTERS` has `co`, its country code; left out means NL. A café outside Amsterdam's time zone needs its city in `SHOPTZ`.
@@ -68,13 +72,14 @@ Use these words in every screen, button and message, so the app says one thing o
 | Start brew › | Next, Go | The orange middle tab on Setup, the way on to the brew. |
 | Saved only on this phone. Keep it safe › | Not backed up | The quiet line after saving without an account (or tablet, computer). |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
-| g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |
+| g, ml | | Water in grams for everything you weigh; ml only for filter machines and the moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
 | Championships, champion | WAC, winners | The World AeroPress Championship pages at the bottom of the AeroPress list. A recipe there is “2024 winning AeroPress”, “inspired by” the winner. |
 | More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
 | Standard AeroPress, Iced V60… | Simple AeroPress, Hot, One-cup | A recipe's name. The method page shows the short word (Standard, Iced, Diluted…); the recipe itself shows that word plus the method. Each method's main hot recipe is “Standard”. |
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |
 | How was it? | Rate your cup, Rate your drink | Title of every taste screen. |
+| Filter machine | Moccamaster (as the method), drip machine, coffee maker | The method for every electric filter coffee machine. People pick their own model; “Generic filter machine” is for all others. |
 | method | device, brewer | V60, AeroPress, phin and so on. |
 | Recipe suggestions | Recipes, Brew suggestions | The menu item for the recipe list and the home block. |
 | My equipment | Profile, My profile | Your methods and grinders. |
@@ -101,3 +106,9 @@ Buttons: the one main action on a screen is orange, everything else is a black o
 ## Release notes
 
 With every version bump (`APPV`), add an entry on top of `RELNOTES` in `index.html`. Put the 0 to 4 changes worth a pop-up in `big`; a release without `big` shows no pop-up.
+
+## Copyright
+
+© 2026 Erwin Halderman. All rights reserved.
+
+There is no open-source licence. Please don't copy or reuse the code, texts or drawings without permission.

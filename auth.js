@@ -1,3 +1,4 @@
+// © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
 // Log in and Create account: checks the login with Supabase, stores the session where the app reads it, then really leaves the page.
 (function(){
   const SB={url:'https://gjpvibbsuyjriwpzpejz.supabase.co',key:'sb_publishable_xoek-GZvshDhY0LWvHAmbg_xA9l4nCH'};// the same public key as in index.html

@@ -57,7 +57,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <body>
 <header><a href="/" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a></header>
 <main>
-`, foot = '</main>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
+`, foot = '<p>© 2026 Erwin Halderman. All rights reserved.</p>\n</main>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
 for (const r of list) {
   const h1 = r.name + ' recipe', amounts = r.facts.slice(0, 2).map(([k, v]) => v + ' ' + (k === 'Out' ? 'out' : k.toLowerCase())).join(', '), desc = `${dot(r.desc)} ${amounts}, with every step and time.`.replace(', with every step and time', r.steps.some(s => s[0]) ? ', with every step and time' : ', step by step');
   const ld = { '@context': 'https://schema.org', '@type': 'Recipe', name: h1, description: desc, image: [SITE + 'icons/share.png'], author: { '@type': 'Organization', name: 'Cupgrade', url: SITE }, recipeCategory: 'Drink', recipeYield: '1', ...(r.sec ? { totalTime: `PT${Math.floor(r.sec / 60)}M${r.sec % 60}S` } : {}),
@@ -75,7 +75,7 @@ ${more.length ? `<h2>More ${esc({ Matcha: 'matcha', 'Espresso machine': 'espress
 ` + foot;
 }
 const groups = [...new Set(list.map(r => r.method))];
-files['recipes/index.html'] = head('Coffee and matcha recipes, step by step | Cupgrade', 'Recipes for AeroPress, V60, French press, Moccamaster, espresso, Vietnamese phin and matcha, with amounts, times and steps.', SITE + 'recipes/') + `<h1>Coffee and matcha recipes</h1>
+files['recipes/index.html'] = head('Coffee and matcha recipes, step by step | Cupgrade', 'Recipes for AeroPress, V60, French press, filter machines, espresso, Vietnamese phin and matcha, with amounts, times and steps.', SITE + 'recipes/') + `<h1>Coffee and matcha recipes</h1>
 <p class="lead">Better cups, one brew at a time. Each recipe has the amounts, the times and every step.</p>
 ${groups.map(g => `<h2>${esc(g)}</h2>\n<ul>${list.filter(r => r.method === g).map(r => `<li><a href="${r.key}.html">${esc(r.name)}</a>: ${esc(low(dot(r.desc)).replace(/^hanoi/, 'Hanoi').replace(/^huế/, 'Huế'))}</li>`).join('')}</ul>\n`).join('')}<p><a class="btn" href="/">Open Cupgrade ›</a></p>
 ` + foot;

@@ -99,7 +99,7 @@ await p.evaluate(() => document.querySelector('#app').scrollTop = 4000); await p
 ok(await p.$$eval('#fcl a.fci', a => a.length) > 40, 'more rows load while scrolling');
 const y0 = await p.evaluate(() => document.querySelector('#app').scrollTop);
 await p.evaluate(() => document.querySelectorAll('#fcl a.fci')[45].click()); await p.waitForTimeout(300);
-ok(/Espresso machine,V60,AeroPress,Moccamaster/.test((await p.$$eval('#cb-m button', a => a.map(x => x.textContent))).join()), 'Brew this coffee offers espresso machine, V60, AeroPress, Moccamaster');
+ok(/Espresso machine,V60,AeroPress,Filter machine/.test((await p.$$eval('#cb-m button', a => a.map(x => x.textContent))).join()), 'Brew this coffee offers espresso machine, V60, AeroPress, Filter machine');
 await p.goBack(); await p.waitForTimeout(400);
 ok(Math.abs(await p.evaluate(() => document.querySelector('#app').scrollTop) - y0) < 60, 'back from a coffee returns to the same spot in the list');
 await p.fill('#fq', 'ethiopia'); await p.waitForTimeout(300);

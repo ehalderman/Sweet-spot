@@ -1,0 +1,37 @@
+{
+ "about": "Filter machine facts behind FMX in index.html, read 24 Dec 2026. Numbers come from the makers unless a note says otherwise. A machine that is not listed gets the generic recipe.",
+ "machines": {
+  "Moccamaster": {
+   "sources": ["https://www.williams-sonoma.com/netstorage/pdf/Technivorm-Moccamaster-KBG-Select-Manual.pdf"],
+   "facts": "Smallest pot in the 8 to 10 cup models is about 0.5 L. Brews at 91 to 96 °C. Descale at least every 3 months.",
+   "notes": "The steps, with one stir after the first water, are the app's own and follow James Hoffmann's batch brew tips."
+  },
+  "Moccamaster KBG Select": {
+   "sources": ["https://www.williams-sonoma.com/netstorage/pdf/Technivorm-Moccamaster-KBG-Select-Manual.pdf", "https://workshopcoffee.com/blogs/journal/the-moccamaster-kbg-select-overview-brewing-tips"],
+   "facts": "Switch: 4 to 6 cups or 8 to 10 cups. Half pot is for up to 750 ml (Workshop Coffee)."
+  },
+  "Fellow Aiden": {
+   "sources": ["https://www.manualslib.com/manual/3660104/Fellow-Aiden.html", "https://www.seattlecoffeegear.com/pages/product-resources/fellow-aiden-coffee-maker-product-guide"],
+   "facts": "Up to 450 ml: green basket, cone filter, one green dot. More: blue basket, flat filter, three blue dots. Defaults: 96 °C, bloom 1:2 for 30 s, 3 pulses for a single serve and 1 for a batch. At most 82.5 g in the blue basket."
+  },
+  "Sage Luxe Brewer": {
+   "sources": ["https://assets.sageappliances.com/BDC465/SDC415_465_EU_UG8_B26_LR.pdf"],
+   "facts": "Also sold as Breville. CUSTOM: bloom time 30 to 60 s, flow slow, medium (default) or fast. Cone insert for 2 to 8 cups (1.2 L), flat basket above. Too bitter: shorter bloom. Sour: longer bloom."
+  },
+  "Sage Precision Brewer": {
+   "sources": ["https://libble.eu/sage-bdc450/online-manual-899207/?page=0010", "https://www.sageappliances.com/eu/en/products/coffee/bdc450.html"],
+   "facts": "Also sold as Breville. MY BREW: bloom time 30 to 60 s, three flow rates. Comes with a cone and a flat basket.",
+   "notes": "The bloom tips for sour and bitter are in the Luxe Brewer's manual; not found for this machine. How much fits the cone basket was not found, so the app gives no number."
+  },
+  "Wilfa Performance": {
+   "sources": ["https://support.wilfa.com/en/articles/800413-wsp-2a-wsp-1-precision", "https://wilfa.com/cdn/shop/files/CM9B-T125_CM9T-T125_20_05.pdf", "https://coffeegeek.com/reviews/firstlooks/wilfa-performance-first-look/"],
+   "facts": "Flow dial marks 0.25, 0.5, 0.75, 1 and 1.25 L: set it to the amount of water. 60 g per litre. Descale at least every 3 months.",
+   "notes": "The dial marks are from Wilfa's page for the Precision. Closing the dial for the first 30 seconds is CoffeeGeek's tip, not Wilfa's."
+  },
+  "Generic filter machine": {
+   "sources": ["https://www.seattlecoffeegear.com/blogs/learning-center/how-to-dial-in-drip-coffee-maker"],
+   "facts": "About 60 g per litre, medium grind, rinse the filter, level the bed, small pots run through too fast and taste weak, a hot plate makes coffee bitter within about half an hour.",
+   "notes": "A cup on the machine: 125 ml on a Moccamaster (10 cups = 1.25 L), 150 ml on a Sage (12 cups = 1.8 L)."
+  }
+ }
+}
