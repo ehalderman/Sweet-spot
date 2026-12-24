@@ -60,7 +60,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | If that isn’t enough | Also, Try too | The second tip in the Next time box. We only ever change one thing per brew. |
 | Better than last time? | Did it help? | The one-tap question (Yes, Same, No) after a brew that used the tip. |
-| Start brewing › | Next, Go | The orange middle tab on Setup, the way on to the brew. |
+| Start brew › | Next, Go | The orange middle tab on Setup, the way on to the brew. |
 | Saved only on this phone. Keep it safe › | Not backed up | The quiet line after saving without an account (or tablet, computer). |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
 | g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |

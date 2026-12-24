@@ -1,4 +1,4 @@
-// 0.20.0: one change per brew with a reason, "Better than last time?", "Saved only on this phone", Start brewing, more grinders, calm pop-ups, darker small orange, weekly stock.
+// 0.20.0: one change per brew with a reason, "Better than last time?", "Saved only on this phone", Start brew, more grinders, calm pop-ups, darker small orange, weekly stock.
 // Run: node tests/r20.mjs   (exit code 1 on any failed check)
 import { createRequire } from 'module'; import fs from 'fs';
 const require = createRequire('/opt/node22/lib/node_modules/'); const { chromium } = require('playwright');
@@ -9,7 +9,7 @@ async function open({ brews = [], sess, stock, w = 390, h = 844, visits } = {}) 
   const x = await b.newContext({ viewport: { width: w, height: h }, userAgent: IPHONE }), p = await x.newPage(); p.ev = []; p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => { const q = r.request(), u = q.url(), H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' };
     if (u === F + 'data/stock.json') return stock ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(stock) }) : r.fulfill({ status: 404, body: '' });
-    if (u.startsWith(F)) return r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={advise,espAdvise,GRINDERS,scaleOf,usedTip,askConfirm,S,ROASTERS};' + HOOK) });
+    if (u.startsWith(F)) return r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={RECIPES,advise,espAdvise,GRINDERS,scaleOf,usedTip,askConfirm,S,ROASTERS};' + HOOK) });
     if (!/supabase/.test(u)) return r.abort(); if (q.method() === 'POST' && /\/events/.test(u)) p.ev.push(q.postDataJSON()); return r.fulfill({ headers: H, contentType: 'application/json', body: '[]' }) });
   await p.addInitScript(({ brews, sess }) => { Object.defineProperty(navigator, 'webdriver', { value: false }); if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); if (sess) localStorage.setItem('mygrind.sess', JSON.stringify({ access_token: 'x', refresh_token: 'y', email: 't@t.nl', uid: 'u', expires_at: 4e9 }));
     localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Niche Zero'], done: 1, ts: 2 }, brews })) }, { brews, sess });
@@ -36,9 +36,14 @@ await go(p, 'recipe-v60'); await p.selectOption('#in-g', 'KitchenAid Burr Grinde
 
 // 1: the way from Setup to the brew
 await go(p, 'home'); await go(p, 'recipe-v60'); const tab = () => p.$eval('.stages [data-p=brew]', e => e.innerText.replace(/\s+/g, ' ').trim() + (e.classList.contains('go') ? ' [orange]' : ''));
-ok(await tab() === 'Start brewing › [orange]', 'Setup: Start brewing ›'); await p.click('.stages [data-p=brew]'); await p.waitForTimeout(150); await p.click('.stages [data-p=setup]'); ok(!/orange/.test(await tab()), 'a normal tab once you have been there: ' + await tab());
-for (const [h, w] of [['recipe-espresso', 390], ['matcha-matcha', 390], ['recipe-phinegg', 390], ['recipe-phinegg', 320], ['recipe-v60', 320]]) { await p.setViewportSize({ width: w, height: 667 }); await go(p, 'home'); await go(p, h); ok(await p.evaluate(() => { const e = document.querySelector('.stages .go'); return !!e && [...document.querySelectorAll('.stages button')].every(b => b.scrollWidth <= b.clientWidth) && e.offsetHeight < 80 }), `${h} at ${w}: Start brewing fits`) }
-await p.setViewportSize({ width: 390, height: 844 }); await go(p, 'log'); ok(!await p.$('.stages .go'), 'Log a brew keeps its plain tabs');
+ok(await tab() === 'Start brew › [orange]', 'Setup: Start brew ›'); await p.click('.stages [data-p=brew]'); await p.waitForTimeout(150); await p.click('.stages [data-p=setup]'); ok(!/orange/.test(await tab()), 'a normal tab once you have been there: ' + await tab());
+for (const [h, w] of [['recipe-espresso', 390], ['matcha-matcha', 390], ['recipe-phinegg', 390], ['recipe-phinegg', 320], ['recipe-v60', 320]]) { await p.setViewportSize({ width: w, height: 667 }); await go(p, 'home'); await go(p, h); ok(await p.evaluate(() => { const e = document.querySelector('.stages .go'); return !!e && [...document.querySelectorAll('.stages button')].every(b => b.scrollWidth <= b.clientWidth) && e.offsetHeight < 80 }), `${h} at ${w}: Start brew fits`) }
+// 0.20.1: the tabs keep their place, also at the narrowest phones and with four tabs (no recipe has four now); Log a brew has the button too, editing does not
+const spots = () => p.$$eval('.stages button', l => l.map(b => Math.round(b.getBoundingClientRect().left)).join());
+const four = await p.evaluate(() => Object.keys(T.RECIPES).find(k => T.RECIPES[k].mix && !T.RECIPES[k].base));
+for (const w of [320, 390]) for (const h of ['recipe-v60', 'recipe-espresso', 'matcha-matcha', ...(four ? ['recipe-' + four] : [])]) { await p.setViewportSize({ width: w, height: 844 }); await go(p, 'home'); await go(p, h); const a = await spots(), fits = await p.$eval('.stages .go', b => b.scrollWidth <= b.clientWidth && b.firstElementChild.getBoundingClientRect().width <= b.clientWidth - 4); await p.click('.stages .go'); await p.waitForTimeout(100); await p.click('.stages button'); await p.waitForTimeout(100); ok(fits && a === await spots(), `${h} at ${w}: fits and the tabs stay in place (${a})`) }
+await p.setViewportSize({ width: 390, height: 844 }); await go(p, 'log'); if (await p.$('#lg-new')) await p.click('#lg-new'); await p.waitForTimeout(150);
+ok(await tab() === 'Brew › [orange]', 'Log a brew: ' + await tab()); await p.click('.stages .go'); await p.waitForTimeout(100); ok(await p.isVisible('#w-dose') && !await p.$('.stages .go'), 'it opens the amounts'); await p.click('.stages button'); await p.waitForTimeout(100); ok(!/orange/.test(await tab()), 'then a normal tab');
 
 // 5 and 6: after saving
 await go(p, 'recipe-v60'); await p.click('.stages [data-p=result]'); await slide(p, 'flavor', 1); const box = await p.textContent('.nextbox'); ok(/change this/.test(box) && /Bitter often means/.test(box) && /If that isn’t enough/.test(box), 'Result: the change, the reason and the second tip');
