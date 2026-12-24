@@ -836,7 +836,7 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .stages button{color:#555}.stages button.cur,.stages button[aria-pressed=true]{color:#111;font-weight:900;box-shadow:inset 0 4px var(--acc)}
 .stages .sn,.stages button.cur .sn{border:0;width:auto;height:auto;background:none;color:inherit;font:900 15px/1 'Inter Tight',sans-serif}
 .stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
-.stages.nudge{grid-template-columns:1fr 1.45fr 1fr}.stages.s4.nudge{grid-template-columns:1fr 1.7fr 1fr 1fr}.stages button.go{background:var(--acc);color:#fff;font-weight:900;white-space:nowrap}
+.stages button.go{background:var(--acc);color:#fff;font-weight:900;white-space:nowrap}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
 #fbk{margin-left:auto!important}
@@ -2196,13 +2196,14 @@ let view='home',timer=null,beepCtx=null;
 const app=$('#app');
 /* ---------- flow: pull up to reveal Next, pull again to go; swipe sideways between tabs ---------- */
 let flow=null,revealed=false;
-function setSteps(names,labels,cur,go,filled){flow=names?{names,labels,cur,go}:null;revealed=false;paintPull();
+function setSteps(names,labels,cur,go,filled,way='Start brew'){flow=names?{names,labels,cur,go}:null;revealed=false;paintPull();
   if(!names)return;const ci=names.indexOf(cur),bar=app.querySelector('.stages');
-  /* on Setup the next tab is the way on: orange, "Start brewing ›", until you have been there (Erwin, 23 Dec). Log a brew keeps its plain tabs */
-  if(ci>0)bar.dataset.on=1;const nudge=ci===0&&!filled&&!bar.dataset.on;bar.classList.toggle('nudge',nudge);
+  /* on Setup the next tab is the way on: orange, "Start brew ›", until you have been there (Erwin, 23 Dec). The tabs keep their width, so nothing moves.
+     Log a brew says "Brew ›", because nothing starts there; editing a brew keeps plain tabs (Erwin, 24 Dec) */
+  if(ci>0)bar.dataset.on=1;const nudge=ci===0&&way&&!bar.dataset.on;
   app.querySelectorAll('.stages button').forEach(b=>{const i=names.indexOf(b.dataset.p);if(i<0)return;const done=i<ci&&(!filled||filled(b.dataset.p));
     b.classList.toggle('done',done);b.classList.toggle('cur',i===ci);const go=nudge&&i===1;b.classList.toggle('go',go);
-    if(go){b.innerHTML='<span>Start brewing ›</span>';b.setAttribute('aria-label',`Step 2: ${labels[b.dataset.p]}, start brewing`);return}
+    if(go){b.innerHTML='<span>'+way+' ›</span>';b.setAttribute('aria-label',`Step 2: ${labels[b.dataset.p]}${way===labels[b.dataset.p]?'':', '+way.toLowerCase()}`);return}
     b.innerHTML=`<span class="sn" aria-hidden="true">${done?'✓':i+1}</span><span>${esc(labels[b.dataset.p])}</span>`;
     b.setAttribute('aria-label',`Step ${i+1}: ${labels[b.dataset.p]}${done?', done':''}`)})}
 const stepAt=o=>{if(!flow)return null;const i=flow.names.indexOf(flow.cur)+o;return flow.names[i]||null};
@@ -2594,11 +2595,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.20.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='23 Dec 2026';
+const APPV='0.20.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='24 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.20.1',d:'24 Dec 2026',list:['The orange button now says “Start brew ›”, and the tabs stay in the same place','Log a brew has the same orange button to go from Setup to Brew']},
  {v:'0.20.0',d:'23 Dec 2026',big:['Tips now suggest one change at a time, and say why','28 more grinders, each with settings for your method'],list:['Used the tip from last time? One tap tells us if the cup was better','“Start brewing ›” shows the way from Setup to the brew','A quiet reminder when a brew is saved only on this phone','Coffees in stock are checked every week, where the shop allows it','Small orange text is easier to read, and pop-ups look calmer','Every recipe has its own web page, easy to share or find']},
  {v:'0.19.6',d:'23 Dec 2026',list:['Recipe suggestions: you can close the “Something new?” line, and it shows up less often']},
  {v:'0.19.5',d:'23 Dec 2026',list:['A shorter menu: country and units, release notes and privacy are now under Settings','Settings: add Cupgrade to your home screen','The cup in the app icon and the opening animation sits a little more to the left']},
@@ -2859,7 +2861,7 @@ function renderProfile(){pmOpen=false;
   };draw();
 }
 const BATCH=['moccamaster','frenchpress','chemex'];
-const readyTxt=rc=>'Ready when you are. Tap Start brewing '+({moccamaster:'as you switch it on.',moka:'as you put it on the heat.'}[rc.method]||'as you pour.');
+const readyTxt=rc=>'Ready when you are. Tap Start brew '+({moccamaster:'as you switch it on.',moka:'as you put it on the heat.'}[rc.method]||'as you pour.');
 function renderRecipe(key){
   const rc=RECIPES[key],m=METHODS[rc.method],W=rc.wy?wacOf(rc.wy):null;
   /* championship recipes keep the winner's temperature and have their own history, so they never mix with the everyday AeroPress */
@@ -2884,7 +2886,7 @@ function renderRecipe(key){
   const STG=rc.base?['setup','prep','result']:rc.mix?['setup','brew','prep','result']:['setup','brew','result'],STL={setup:'Setup',brew:'Brew',prep:'Prepare',result:'Result'};
   app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap">
    <h1>${esc(rc.title)}</h1><p class="by${ag||br?' ag':''}">${br?'For your '+esc(RECIPES[br.key].title):ag?'Brewing again: '+esc([ag.b.coffee,ag.b.roaster].filter(Boolean).join(', ')||'your last brew'):esc(rc.by)}</p></div></section>
-  <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn" id="agstart">Start brewing ›</button><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
+  <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn" id="agstart">Start brew ›</button><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
    ${rc.base?'<div class="need" id="need"></div>':''}
    ${W?`<div class="esnote wacn"><p><b>Coffee to look for</b> ${esc(W.look)}</p><p><b>Winner’s grind</b> ${esc(W.grind||'Not published')}</p></div>`:''}
    <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div><label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false,rc.method)}</select></label></div>
@@ -3023,7 +3025,7 @@ function renderRecipe(key){
     /* Erwin 21 Dec: no ticks; a done step's time turns green, the current step is orange */
     const li=(cls,tm,tx)=>`<li class="${cls}"><span class="tm">${tm}</span><span>${tx}</span></li>`;
     const rows=li(pre?'on':'dn','0:00','Start the timer')+M.steps.map((s,k)=>!pre&&k<i?li('dn',mmss(s.at),fillTxt(s.text)):!pre&&k===i?li('on',mmss(s.at),fillTxt(s.text)):li('',mmss(s.at),fillTxt(s.text))).join('')+(rc.finish?li('',mmss(M.T),fillTxt(rc.finish)):'');
-    gb.innerHTML=`<div class="gtb" id="gtb">${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brewing','Tap Start'))}</p></div>`
+    gb.innerHTML=`<div class="gtb" id="gtb">${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brew','Tap Start'))}</p></div>`
        :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}</div>
       <ol class="gls">${rows}</ol>`;
     q('#gtb').appendChild(row);row.classList.add('in');/* Erwin 21 Dec: Back/Next sit with the timer, always in view */
@@ -3641,8 +3643,8 @@ function renderLog(edit){
   /* Erwin 22 Dec: Setup = method, coffee, roast, grinder, grind; the Brew tab holds the wheels */
   const LST=['setup','brew','result'],LSL={setup:'Setup',brew:'Brew',result:'Result'};
   const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='brew'?!!(v('#f-dose')&&v('#f-water')):true};
-  const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled)};
-  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'setup',lstep,logFilled);
+  const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled,edit?'':'Brew')};
+  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'setup',lstep,logFilled,edit?'':'Brew');
   {const $a=app.querySelector('#addn');$a.onclick=()=>{$a.hidden=true;app.querySelector('#nbox').hidden=false;app.querySelector('#f-notes').focus()}}
   const q=s=>app.querySelector(s);let method=mk,stars=d.stars||0,useNext=edit?!!d.useNext:d.useNext!==false,grindVal=d.grind||'',roast=d.roast||'',roastSet=!!d.roast;
   refreshLists();

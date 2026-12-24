@@ -30,7 +30,7 @@ await p.goto(U + 'matcha-matcha'); await w();
 ok(!/tin/i.test(await txt()), 'no question about the tin at the start'); await shot('setup'); ok(!(await over()), 'setup fits the width');
 await p.click('#mt-in'); await p.fill('#mt-in', 'hug'); await w(); await shot('picker'); await p.click('.cbx button:has-text("Ceremonial A")'); await w();
 ok(/2 g/.test(await txt()) && /60 ml, 75–80 °C/.test(await txt()), 'classic is 2 g, 60 ml, 75–80 °C');
-ok(/Make max 2/.test(await txt()) && (await p.$$eval('.stages button', a => a.map(x => x.textContent.trim()).join())).replace(/[\d\s]/g, '') === 'Setup,Startbrewing›,Result', 'max 2 cups text and three tabs');
+ok(/Make max 2/.test(await txt()) && (await p.$$eval('.stages button', a => a.map(x => x.textContent.trim()).join())).replace(/[\d\s]/g, '') === 'Setup,Startbrew›,Result', 'max 2 cups text and three tabs');
 ok(/What Hug the Tea suggests/.test(await txt('#mt-br')) && /1 g · 50 ml/.test(await txt('#mt-br')), 'brand recipe below ours'); await shot('setup2');
 await p.click('#mt-use'); await w(50); ok((await p.$$eval('.ezv', a => a[0].textContent)) === '1 g' && /50 ml, 75–80/.test(await txt()) && !(await p.$('#mt-br')) && /recipe from Hug the Tea/.test(await txt()), 'Use takes the brand recipe and hides its box'); await shot('brand'); await p.click('#mt-or'); await w(50); ok(await p.$('#mt-br'), 'brand box is back with our recipe'); ok(/^60 ml/.test(await p.$$eval('.ezv', a => a[1].textContent)), 'back to our recipe');
 await make('matcha'); ok(await p.$('#mt-q'), 'reaches the result'); ok(await p.$eval('#mt-sv', e => e.disabled), 'save waits for an answer');
