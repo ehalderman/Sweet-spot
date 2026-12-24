@@ -1,0 +1,32 @@
+# Runs every test for every change (pull request), and again on main.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the test browser
+        # the tests load Playwright from this folder, the same place as on Claude's machine
+        run: |
+          sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
+          npm install --prefix /opt/node22/lib --no-save --no-audit --no-fund playwright@1.63.0
+          node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Install the Inter font
+        # some tests measure the layout with the system font, and on Claude's machine that is Inter
+        run: |
+          sudo apt-get install -y fonts-inter
+          mkdir -p ~/.config/fontconfig
+          echo '<?xml version="1.0"?><fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
+          fc-cache -f && fc-match sans-serif
+      - name: Run all tests
+        run: node tests/all.mjs

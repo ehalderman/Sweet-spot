@@ -3,7 +3,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const fs = require('fs'), b = await chromium.launch(), F = 'http://sweet.test/#';
+const fs = require('fs'), b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/#';
 // the app keeps its functions to itself: serve a copy that also hands them to this test
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace('route();fbButton();', () => 'window.T_={get S(){return S},allRoasters,roastInfo,MATTYPES,matName,MATREC,matBuy,matTip};route();fbButton();');
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

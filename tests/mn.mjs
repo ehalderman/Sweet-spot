@@ -2,7 +2,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
 const W = +(process.env.W || 390), H = +(process.env.H || 844);
 const p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));

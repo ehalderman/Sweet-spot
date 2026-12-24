@@ -1,6 +1,6 @@
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
 const {chromium}=require('playwright');
-const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});
+const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const p=await b.newPage({viewport:{width:390,height:844}});
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const U=new URL('../index.html',import.meta.url).href+'#';
 for(const k of ['v60','v60iced','aeropress','apiced','apconc','apcold','moccamaster','frenchpress','fpcold','chemex','kalita','moka']){

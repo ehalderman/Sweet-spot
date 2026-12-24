@@ -1,6 +1,6 @@
-// welcome pop-up (20 Dec): methods + grinder, then "Save to my profile" (one button)
+// welcome pop-up (20 Dec): methods + grinder, then "Save to My equipment" (one button)
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch();
+const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });
 const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await ctx.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const B=process.env.U||'http://localhost:8766/index.html';const O=process.env.O||'/tmp/t/wb-';

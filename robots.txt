@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cupgrade.app/sitemap.xml

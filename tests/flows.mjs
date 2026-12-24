@@ -3,7 +3,7 @@
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
-const b = await chromium.launch(), U = new URL('../index.html', import.meta.url).href + '#';
+const b = await chromium.launch({ args: ['--font-render-hinting=none'] }), U = new URL('../index.html', import.meta.url).href + '#';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const prof = { methods: ['v60', 'aeropress', 'espresso', 'phin'], grinders: ['Wilfa Svart', 'Niche Zero'], done: 1, ts: 2 };
 async function start(brews = []) {

@@ -1,6 +1,6 @@
 // brew page after saving a beginner brew (20 Dec): Saved line + Done, Add a note, Change my answer, quiet delete link
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const br=await chromium.launch();
+const {chromium}=require('playwright');const br=await chromium.launch({ args: ['--font-render-hinting=none'] });
 const p=await (await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:2})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 let fail=0;const ok=(c,m)=>{console.log((c?'ok ':'FAIL ')+m);if(!c)fail=1};
 const B=process.env.U||'http://localhost:8766/index.html';

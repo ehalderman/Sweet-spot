@@ -7,7 +7,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, Moccamaster, French press, Chemex, Kalita Wave and Moka pot.
-- **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to my profile).
+- **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to My equipment).
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
@@ -21,6 +21,20 @@ Rules (Erwin, 22 Dec 2026):
 - When a change makes a test outdated, the same pull request updates or removes that test.
 - After a failure, fix it and run only the tests that failed.
 - New behaviour gets a check that prints `ok` or `FAIL` and ends with exit code 1 on a failure. Older scripts that only print values still catch crashes and page errors; give them real checks when you touch them.
+
+Start the browser with `--font-render-hinting=none`, as every script does: hinting makes text a few pixels wider, and phones don't do it.
+
+Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
+
+## Recipe pages and roaster stock
+
+- `recipes/` and `sitemap.xml` are made from the recipes in `index.html`, so Google can find them. After changing a recipe run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
+- `data/stock.json` is written every Monday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`.
+- `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
+
+## Advice
+
+One change per brew, so people learn what helped. `advise()` returns that change first, with a short reason (`why`), and the next best one marked `then`, shown as “If that isn’t enough”. `next` only holds the first change.
 
 ## Grinder data
 
@@ -44,6 +58,10 @@ Use these words in every screen, button and message, so the app says one thing o
 | Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
 | What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
+| If that isn’t enough | Also, Try too | The second tip in the Next time box. We only ever change one thing per brew. |
+| Better than last time? | Did it help? | The one-tap question (Yes, Same, No) after a brew that used the tip. |
+| Start brewing › | Next, Go | The orange middle tab on Setup, the way on to the brew. |
+| Saved only on this phone. Keep it safe › | Not backed up | The quiet line after saving without an account (or tablet, computer). |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
 | g, ml | | Water in grams for everything you weigh; ml only for the Moccamaster and moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
