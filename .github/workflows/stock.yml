@@ -1,9 +1,9 @@
-# Every Monday: asks the roasters' webshops what is in stock and saves it in data/stock.json, which goes live on its own.
+# Every Sunday evening in Vietnam (12:43 UTC), before the weekly catalog check at 20:37 there: asks the roasters' webshops what is in stock and saves it in data/stock.json, which goes live on its own.
 # On a pull request that changes the tool it only shows what it would do.
 name: Weekly roaster stock
 on:
   schedule:
-    - cron: '17 4 * * 1'
+    - cron: '43 12 * * 0'
   workflow_dispatch:
   pull_request:
     paths: [tools/stock.mjs, .github/workflows/stock.yml]

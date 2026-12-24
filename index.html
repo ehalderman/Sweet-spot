@@ -3914,7 +3914,7 @@ function coffeeRows(){
     const ro=roastInfo(r.name,name,origin).def;return{name,origin,r:r.name,city:r.city||RINFO[r.name]?.city||'',co:r.co,home:!homeFirst(r),roast:ro,shop:!!si,out:!!si?.out,checked:si?.checked||'',decaf:/decaf|no-caf|cafeïnevrij/i.test(name+' '+origin),blend:/blend/i.test(name+' '+origin),country:COUNTRY(origin)}}));
 }
 const roastShort=k=>ROAST[k]?ROAST[k].n:'';
-/* the weekly stock check (tools/stock.mjs, run by GitHub every Monday) lies over our own list: in or out of stock, and the date */
+/* the weekly stock check (tools/stock.mjs, run by GitHub every Sunday) lies over our own list: in or out of stock, and the date */
 let STOCKD=NL;
 function applyStock(j){let n=0,last='';ROASTERS.forEach(r=>{const x=j&&j.r&&j.r[r.name];if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.at))return;const i=new Set(x.in),o=new Set(x.out);
     r.coffees.forEach(c=>{if(Array.isArray(c)&&(i.has(c[0])||o.has(c[0])))c[2]=i.has(c[0])?1:0});r.checked=new Date(x.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});n++;if(x.at>last){last=x.at;STOCKD=r.checked}});return n}
