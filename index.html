@@ -549,7 +549,7 @@ body.is-home{min-height:0}body.is-home main{display:flex;flex-direction:column}
 .pullhint.ready{color:var(--acct)}
 /* revealed Next button */
 .pullhint.open{height:52px;bottom:calc(56px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;font:900 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
-main#app:has(.pullhint.open){padding-bottom:112px}
+main#app:has(.pullhint.open){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}/* tabs 56 + bar 52 + 16 */
 /* recipes: methods, then options */
 .wacl{margin:0;border-top:2px solid #111}.wacl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #111}.wacl dt{font-weight:700;color:var(--mut)}.wacl dd{margin:0;font-weight:600}.wach{font-size:20px;margin:20px 0 4px}.wacn{margin:4px 0 12px}.wacn p{margin:0}.wacn p+p{margin-top:6px}.item.opt.off .t{color:var(--mut)}
 .item .chev{width:16px;height:26px;display:block}.item.dev .r,.item.opt .r{align-self:center}
@@ -801,7 +801,8 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 /* ---------- Brew tab with guidance (Erwin, 21 Dec) ---------- */
 .gdgo{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:72px;padding:12px 18px;border:0;background:var(--acc);color:#fff;text-align:left;cursor:pointer;font-family:inherit}
 .gdgo span{display:flex;flex-direction:column;gap:3px}.gdgo b{font:900 22px/1.1 'Inter Tight',sans-serif}.gdgo small{font:700 13px/1.2 'Inter Tight',sans-serif;color:#ffe9dc}.gdgo i{font:900 36px/1 'Inter Tight',sans-serif;font-style:normal}
-.insh{margin:20px 0 0;padding-top:10px;border-top:2px solid #111;font:900 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.gdgo[hidden]{display:none}#p-brew .gdgo{position:sticky;z-index:3;box-shadow:0 -40px 0 #fff,0 10px 0 #fff}main#app:has(#p-brew:not([hidden]) #bw-ov:not([hidden])) #rtitle{position:sticky;top:0;z-index:4;background:#fff}
+#fmbox .cx{display:none}.insh{margin:20px 0 0;padding-top:10px;border-top:2px solid #111;font:900 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .ins3{margin:14px 0 4px;font:800 12px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bean)}
 ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;line-height:1.4}
 .gtop{display:flex;justify-content:space-between;align-items:center;font:800 13px 'Inter Tight',sans-serif;color:#555}.gtop .gx{color:#555;font-weight:800;font-size:14px;text-decoration:none;padding:6px 0}
@@ -948,7 +949,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  .hint,.note,.status{font-size:16px}.mut{font-size:17px}.sm{font-size:16px}
  .band.rhead h1{font-size:46px}.band.rhead.mini h1{font-size:28px}.rhead .by,.rhead.mini .by.ag{font-size:17px}h3{font-size:22px}
  .stages button{font-size:19px;min-height:calc(64px + env(safe-area-inset-bottom,0px))}.stages .sn,.stages button.cur .sn,.stages button.done .sn{font-size:18px}
- .pullhint{font-size:15px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}.pullhint.open{height:60px;font-size:22px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}main#app:has(.stages){padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}main#app:has(.pullhint.open){padding-bottom:128px}
+ .pullhint{font-size:15px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}.pullhint.open{height:60px;font-size:22px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}main#app:has(.stages){padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}main#app:has(.pullhint.open){padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
  .toast,body:has(.stages) .toast{font-size:17px;padding-block:14px}
  .search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input{font-size:18px;min-height:56px}label.fl,.fld label{font-size:17px}.fld input{font-size:18px;min-height:56px}
  .fbtn{width:58px}.seg button,.seg#pm button,.seg#pg button,.welcome .seg button{font-size:17px;min-height:48px;padding-inline:16px}
@@ -1266,7 +1267,7 @@ const RECIPES={
    {at:130,end:200,type:'drain',text:'Let it drain, done by 3:00 to 3:30.'}],
   finish:'Done. A flat bed means an even brew.'},
  /* filter machines: this is the generic one; fmRec() puts in the prep, steps and texts of the user's own machine. The key stays 'moccamaster', saved brews use it */
- moccamaster:{method:'moccamaster',desc:'A better pot from any machine, for 2 to 4 cups',short:'Standard',title:'Standard filter coffee',by:'Inspired by James Hoffmann’s batch brew tips',dose:30,water:500,
+ moccamaster:{method:'moccamaster',desc:'A better pot for 2 to 4 cups',short:'Standard',title:'Standard filter coffee',by:'Inspired by James Hoffmann’s batch brew tips',dose:30,water:500,
   tempNote:'The machine heats the water for you.',grindNote:'Medium. Slightly coarser than for a V60.',
   prep:['Fill the tank with {W} of fresh cold water. Go by ml: a “cup” on the machine is often only 125 to 150 ml.','Put a paper filter in the basket. Rinse it if you like.','Add the coffee and shake the basket level.'],
   steps:[
@@ -1607,7 +1608,7 @@ function renderChamp(w){
 }
 const ORDER=['v60','v60iced','aeropress','apiced','apconc','apcold','moccamaster','frenchpress','fpcold','chemex','kalita','moka','phin','phinshot','phinsua','phinegg','phincoco','phinsalt','espresso','ristretto','lungo'];
 const DEVICES=['espresso','v60','aeropress','moccamaster','frenchpress','phin','chemex','kalita','moka'];/* order set by Erwin 21 Dec */
-const MDESC={espresso:'Dial in a shot, then milk drinks'};
+/* the line under a method in Recipe suggestions, short enough for one line on an iPhone (Erwin, 24 Dec) */const MDESC={espresso:'A shot, then milk drinks',aeropress:'A quick 3-minute steep',frenchpress:'Clean and sludge-free',phin:'Strong, drop by drop'};
 const DRAWAS={chemex:'v60',kalita:'v60'};
 /* Methods parked for now (Erwin, 19 Dec): hidden until someone asks for one, then added to their methods. */
 const HIDDEN_M=['chemex','kalita','moka','coldbrew'];/* cold brew is a drink, not a method (Erwin, 23 Dec): only found by typing it */
@@ -1826,12 +1827,13 @@ function glide(to,done){glStop();const from=app.scrollTop,h=location.hash,g=GL={
   if(reduced||Math.abs(to-from)<2){app.scrollTop=to;return glStop()}
   let t0=0;const step=t=>{if(GL!==g)return;if(location.hash!==h)return glStop();t0=t0||t;const k=Math.min(1,(t-t0)/320);app.scrollTop=from+(to-from)*(k<.5?2*k*k:1-2*(1-k)*(1-k));if(k<1)g.f=requestAnimationFrame(step);else glStop()};g.f=requestAnimationFrame(step)}
 for(const e of ['touchstart','wheel'])$('#app').addEventListener(e,glStop,{passive:true});
-function combo(input,items,onPick,addWord){
+/* fresh: tapping the field starts an empty search; leaving without a choice puts the old text back (Erwin, 24 Dec) */
+function combo(input,items,onPick,addWord,fresh){
   const box=document.createElement('div');box.className='cbx';box.hidden=true;box.setAttribute('role','listbox');input.after(box);
   const x=document.createElement('button');x.type='button';x.className='cx';x.setAttribute('aria-label','Clear');x.textContent='×';input.after(x);
   const sx=()=>{x.hidden=!input.value};sx();input.addEventListener('input',sx);input.addEventListener('change',sx);
   x.addEventListener('mousedown',e=>e.preventDefault());
-  x.onclick=()=>{input.value=was='';sx();input.dispatchEvent(new Event('input'));input.dispatchEvent(new Event('change'));onPick('',false,null);input.focus()};
+  x.onclick=()=>{if(fresh&&document.activeElement===input){input.value='';sx();act=-1;open();return}/* while searching, × only wipes what you typed */input.value=was='';sx();input.dispatchEvent(new Event('input'));input.dispatchEvent(new Event('change'));onPick('',false,null);input.focus()};
   input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('autocomplete','off');
   let act=-1,list=[];
   function open(){const q=norm(input.value.trim()),all=items(q);list=(q?all.filter(i=>i.hit||norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
@@ -1855,7 +1857,7 @@ function combo(input,items,onPick,addWord){
   function settle(){if(!box.isConnected)return fit();if(document.activeElement!==input||box.hidden)return;if(TOUCH&&app.contains(input)&&(window.scrollY>0||vv?.offsetTop>0))window.scrollTo(0,0);lift();fit()}
   /* the room added under the page goes away again, gliding back down if needed */
   const calm=()=>{const pad=app.style.paddingBottom;if(!pad)return;const now=parseFloat(pad);app.style.paddingBottom='';const max=app.scrollHeight-app.clientHeight;app.style.paddingBottom=now+'px';if(app.scrollTop<=max+1)app.style.paddingBottom='';else glide(max,()=>{app.style.paddingBottom=''})};
-  input.addEventListener('focus',()=>{was=input.value;unfit();vv?.addEventListener('resize',settle);vv?.addEventListener('scroll',fit);app.addEventListener('scroll',fit,{passive:true});ts=[0,120,350,700,1100].map(t=>setTimeout(settle,t))});
+  input.addEventListener('focus',()=>{was=input.value;if(fresh){input.value='';sx()}unfit();vv?.addEventListener('resize',settle);vv?.addEventListener('scroll',fit);app.addEventListener('scroll',fit,{passive:true});ts=[0,120,350,700,1100].map(t=>setTimeout(settle,t))});
   input.addEventListener('blur',()=>{unfit();setTimeout(()=>{const a=document.activeElement;if(!app.contains(a)||!a.matches('[role=combobox]'))calm()},150)});
   /* Erwin 22 Dec: a tap outside cancels what you typed and only closes the list. Scrolling the page doesn't. */
   const outside=e=>{if(!box.isConnected)watch(false);return !box.hidden&&box.isConnected&&!input.contains(e.target)&&!box.contains(e.target)&&!x.contains(e.target)};
@@ -1870,7 +1872,7 @@ function combo(input,items,onPick,addWord){
   input.addEventListener('keydown',e=>{if(box.hidden)return;if(e.key==='ArrowDown'){act=Math.min(list.length-1,act+1);open();e.preventDefault()}else if(e.key==='ArrowUp'){act=Math.max(0,act-1);open();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(act>=0)pick(list[act].v,false,list[act]);else if(input.value.trim())pick(input.value.trim(),!list.some(i=>norm(i.v)===norm(input.value.trim())))}else if(e.key==='Escape'){box.hidden=true}});
   box.addEventListener('mousedown',e=>e.preventDefault());
   box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add)pick(input.value.trim(),true);else pick(list[+b.dataset.k].v,false,list[+b.dataset.k])});
-  input.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true},150));
+  input.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true;if(fresh&&document.activeElement!==input){input.value=was;sx()}},150));
   function pick(v,isNew,item){input.value=was=v;x.hidden=!v;box.hidden=true;act=-1;onPick(v,isNew,item);input.dispatchEvent(new Event('change'))}
 }
 function allGrinders(){
@@ -2215,10 +2217,12 @@ function setSteps(names,labels,cur,go,filled,way='Start brew'){flow=names?{names
     b.innerHTML=`<span class="sn" aria-hidden="true">${done?'✓':i+1}</span><span>${esc(labels[b.dataset.p])}</span>`;
     b.setAttribute('aria-label',`Step ${i+1}: ${labels[b.dataset.p]}${done?', done':''}`)})}
 const stepAt=o=>{if(!flow)return null;const i=flow.names.indexOf(flow.cur)+o;return flow.names[i]||null};
+/* the guided steps have their own Back and Next, so no Next bar there (Erwin, 24 Dec) */
+const guiding=()=>{const g=app.querySelector('#bw-g');return !!g&&!g.hidden&&flow?.cur==='brew'};
 function paintPull(){
   let h=app.querySelector('#pullhint');
   if(!h){h=document.createElement('button');h.type='button';h.id='pullhint';h.className='pullhint';app.appendChild(h)}
-  const n=stepAt(1);if(!n||!revealed){h.hidden=true;h.classList.remove('open');return}
+  const n=stepAt(1);if(guiding())revealed=false;if(!n||!revealed){h.hidden=true;h.classList.remove('open');return}
   h.hidden=false;h.classList.toggle('open',revealed);h.style.transform='';
   h.innerHTML=revealed?`Next: ${esc(flow.labels[n])} <span aria-hidden="true">›</span>`:`<span class="pa" aria-hidden="true">↑</span>Pull up for the next step`;
   h.setAttribute('aria-label','Next: '+flow.labels[n]);
@@ -2232,7 +2236,7 @@ function paintPull(){
    const h=app.querySelector('#pullhint');if(h&&!h.hidden&&Math.abs(dy)>Math.abs(dx))h.style.transform=`translateY(${-Math.min(14,Math.max(0,dy)/6)}px)`},{passive:true});
  app.addEventListener('touchend',()=>{if(x0==null)return;x0=null;const h=app.querySelector('#pullhint');if(h)h.style.transform='';
    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=stepAt(dx<0?1:-1);if(n)flow.go(n);return}
-   if(armed&&dy>70&&stepAt(1)){if(!revealed){revealed=true;paintPull()}else flow.go(stepAt(1))}},{passive:true});
+   if(armed&&dy>70&&stepAt(1)&&!guiding()){if(!revealed){revealed=true;paintPull();app.scrollTop=app.scrollHeight/* the last line moves up above the bar */}else flow.go(stepAt(1))}},{passive:true});
 }
 
 function route(){
@@ -2411,7 +2415,10 @@ const fmList=()=>Object.keys(FMX).map(n=>({v:n,sub:n===FMG?'Any other machine, a
 function fmHTML(){if(!myMethods().includes('moccamaster'))return '';
   return `<div class="mach" id="fmbox"><h3>Your filter machine</h3><span class="cw"><input id="fmi" value="${esc(myFM())}" placeholder="Search your machine" aria-label="Your filter machine"></span><p class="hint">Descale it about every three months, more often if your water is hard.</p></div>`}
 function fmWire(redraw){const i=pRoot().querySelector('#fmi');if(!i)return;
-  combo(i,fmList,async(v,isNew)=>{v=String(v||'').trim();if(!v)return;if(isNew){await smartAdd(v,'fm',redraw);return}setFM(v);redraw()},'filter machine')}
+  combo(i,fmList,async(v,isNew)=>{v=String(v||'').trim();if(!v)return;if(isNew){await smartAdd(v,'fm',redraw);return}setFM(v);redraw()},'filter machine',1)}
+/* a machine method was just added and no machine is known yet: open its search straight away. Ask before adding, open after the redraw, all within the tap, or the iPhone keeps its keyboard closed */
+const needMach=k=>!S.prof.methods.includes(k)&&(k==='espresso'?!myMach():k==='moccamaster'&&(!S.prof.fmach||S.prof.fmach===FMG));
+const openMach=k=>pRoot().querySelector(k==='espresso'?'#mchi':'#fmi')?.focus();
 const machX=n=>MACHX[Object.keys(MACHX).find(k=>norm(k)===norm(n||''))]||null,machT=n=>(MACHDB.find(r=>norm(r[0])===norm(n||''))||[])[2]||'';
 /* bean-to-cup machines have no dose, tamping or basket: strength, amount in the cup and grind instead */
 const CUPML={espresso:40,ristretto:25,lungo:60},isCup=n=>machT(n)==='super',cupS=n=>(machX(n)||{}).cup||{s:MMS};
@@ -2433,7 +2440,7 @@ function machHTML(){if(!myMethods().includes('espresso'))return '';const n=myMac
 function machWire(redraw){const r=pRoot(),i=r.querySelector('#mchi');if(!i)return;
   combo(i,machList,async(v,isNew,item)=>{const name=String(v||'').replace(MSUF,'').trim();
     if(isNew&&name){await smartAdd(name,'machine',redraw);return}
-    await setMachine(name,item||machList().find(x=>norm(x.m)===norm(name)));redraw()},'machine')}
+    await setMachine(name,item||machList().find(x=>norm(x.m)===norm(name)));redraw()},'machine',1)}
 function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c=compact&&mg.length;return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}${c?'<button type="button" class="add" id="pgadd">+ Add</button>':''}</div>
   <span class="cw gpick"${c?' hidden':''}><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
 function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)return;const v=inp.value.trim();if(!v)return;
@@ -2480,7 +2487,7 @@ const addMethod=k=>{fmKeep(k);if(!S.prof.methods.includes(k))gearAdded('method',
 const addGrinder=n=>{if(!S.prof.grinders.some(x=>norm(x)===norm(n)))gearAdded('grinder',n),S.prof.grinders=[...S.prof.grinders,n];saveProf()};
 /* put what was typed in the right place and say where it went. Returns what it became */
 async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)return null;
-  let m=gearMatch(text,from);if(m&&!m.sure&&!await askConfirm('Did you mean '+m.label+'?','You typed “'+text+'”.','Yes','No, add as typed'))m=null;
+  let m=gearMatch(text,from);if(m&&!m.sure&&!await askConfirm('Did you mean '+m.label+'?','You typed “'+text+'”.','Yes','No, add as typed'))m=null;let open='';
   const old=JSON.parse(JSON.stringify(S.prof)),undo=()=>{S.prof=old;saveProf();redraw&&redraw()},moved=m&&m.kind!==from&&m.kind!=='extra';
   const say=t=>moved&&redraw?toast(t,'Undo',undo):toast(t);
   if(m)track('gear_match',{from,to:m.kind,g:m.label.slice(0,40)});
@@ -2490,11 +2497,11 @@ async function smartAdd(text,from,redraw){text=String(text||'').trim();if(!text)
     else{addGrinder(text);addGear('grinder',text);suggest('grinder',text);say('Grinder added. We will look up its settings.')}
     m={kind:from,id:text,label:text,isNew:true}}
   else if(m.kind==='extra')say(m.label+' is already in your methods.');
-  else if(m.kind==='method'){const had=S.prof.methods.includes(m.id);if(!had&&HIDDEN_M.includes(m.id))suggest('method',text,{unlocked:m.id});addMethod(m.id);say(had?m.label+' is already in your methods.':m.label+' added to your methods.')}
+  else if(m.kind==='method'){const had=S.prof.methods.includes(m.id),nm=needMach(m.id);if(!had&&HIDDEN_M.includes(m.id))suggest('method',text,{unlocked:m.id});addMethod(m.id);if(nm)open=m.id;say(had?m.label+' is already in your methods.':m.label+' added to your methods.')}
   else if(m.kind==='fm'){addMethod('moccamaster');setFM(m.id);say(m.id+' is set as your filter machine.')}
   else if(m.kind==='machine'){addMethod('espresso');await setMachine(m.id,m.item);say(m.id+' is set as your espresso machine.')}
   else{addGrinder(m.id);say(m.id+' added to your grinders.')}
-  redraw&&redraw();return m}
+  redraw&&redraw();if(open&&redraw)openMach(open);return m}
 /* the list under the methods field: methods you don't have yet; while typing also close matches, machines and grinders */
 const methodItems=q=>{const mm=myMethods(),L=LOGM().filter(([k])=>k!=='other'&&k!=='coldbrew'&&!mm.includes(k)).map(([k,m])=>({v:m.name,id:k,kind:'method'}));if(!q)return L;
   const hits=gearFind(q,'method').filter(c=>c.kind!=='extra'),of=(k,g,n)=>hits.filter(c=>c.kind===k).slice(0,n).map(c=>({v:c.label,id:c.id,kind:k,item:c.item,hit:1,...(k==='method'&&mm.includes(c.id)?{sub:'Already in your methods'}:{}),...(g?{g}:{})}));
@@ -2506,7 +2513,7 @@ function methodFieldHTML(open){return `<button type="button" class="add" id="pma
 function methodFieldWire(redraw){const r=pRoot(),i=r.querySelector('#pmi'),b=r.querySelector('#pmadd');if(!i)return;
   b.onclick=()=>{pmOpen=true;b.hidden=true;r.querySelector('.pmw').hidden=false;i.focus()};if(myMethods().length||(S.prof.extra||[]).length)addBack(i,b,r.querySelector('.pmw'));
   combo(i,methodItems,async(v,isNew,item)=>{v=String(v||'').trim();if(!v)return;pmOpen=false;
-    if(item&&item.kind==='method'){if(HIDDEN_M.includes(item.id))suggest('method',item.v,{unlocked:item.id});addMethod(item.id);redraw();return}
+    if(item&&item.kind==='method'){if(HIDDEN_M.includes(item.id))suggest('method',item.v,{unlocked:item.id});const nm=needMach(item.id);addMethod(item.id);redraw();if(nm)openMach(item.id);return}
     await smartAdd(v,'method',redraw)},'method')}
 /* welcome = one personal pop-up over home (Erwin, 20 Dec, after user research): methods + grinder, then Save or Brew now */
 const CUP='<svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg>';
@@ -2531,7 +2538,7 @@ function showWelcome(force){
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
      <div class="wbt"><button type="button" class="btn" id="wsave">Save to My equipment</button></div>
      <p class="in">You can change this any time in your profile.</p></div>`;
-    o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k);if(!on)fmKeep(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'||k==='moccamaster'){draw();return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
+    o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k),nm=needMach(k);if(!on)fmKeep(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'||k==='moccamaster'){draw();if(nm)openMach(k);return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     methodFieldWire(draw);grinderPickWire(draw);machWire(draw);fmWire(draw);
     {const pa=o.querySelector('#pmadd');if(pa&&!wMore&&o.querySelector('#pm [data-m][hidden]')){const orig=pa.onclick;pa.onclick=()=>{wMore=true;o.querySelectorAll('#pm [data-m][hidden]').forEach(x=>x.hidden=false);orig()}}}
     const fin=how=>{if(how!=='skip')grinderCommitTyped();S.prof.done=1;saveProf();close();
@@ -2728,11 +2735,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.22.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='24 Dec 2026';
+const APPV='0.22.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='24 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.22.2',d:'24 Dec 2026',list:['Espresso machine and Filter machine: the search opens straight away, so you can start typing','Brew: “Brew with guidance” stays in view while you scroll the instructions','Fixed: the “Next” bar covered the last line of the instructions, and stayed on screen during the guided steps']},
  {v:'0.22.0',d:'24 Dec 2026',big:['Filter machines: pick yours, like a Moccamaster, Fellow Aiden, Sage or Wilfa, and get steps and tips that fit it','A basic filter machine? Choose “Generic filter machine” to get more out of it'],list:['Moccamaster is now called Filter machine. Your saved brews stay the same','A copyright notice under Menu › Settings']},
  {v:'0.21.1',d:'24 Dec 2026',list:['Advice for 13 more espresso machines, such as Flair, ROK, Ascaso, Profitec and Meticulous']},
  {v:'0.21.0',d:'24 Dec 2026',big:['Espresso advice that fits your machine: how to heat it up, where to set the temperature and how to save your shot','Bean-to-cup machines have their own simple steps: strength, amount and grind'],list:['Starting grinds for built-in Sage grinders now follow the maker','Set your machine in My equipment to see its advice','Your espresso machine is now remembered after you close the app']},
@@ -3041,8 +3049,8 @@ function renderRecipe(key){
   </div></section>
   </div>
   <div id="p-brew" class="panel" hidden><section class="band"><div class="wrap">
+   <button type="button" class="gdgo" id="gdgo"><span><b>Brew with guidance</b><small id="gdsub"></small></span><i aria-hidden="true">›</i></button>
    <div id="bw-ov">
-    <button type="button" class="gdgo" id="gdgo"><span><b>Brew with guidance</b><small id="gdsub"></small></span><i aria-hidden="true">›</i></button>
     <h2 class="insh">Instructions</h2>
     <div ${(rc.prep||[]).length?'':'hidden'}><h3 class="ins3">Before you start</h3><ol class="insp" id="prep"></ol></div>
     <h3 class="ins3">Brew</h3><ol class="steps" id="steps"></ol>
@@ -3140,8 +3148,11 @@ function renderRecipe(key){
   const NS=()=>M.steps.length;
   const gStep=()=>{if(!running&&t===0)return 0;const st=M.stepAt(t);return st?M.steps.indexOf(st):NS()-1};
   const tAmt=st=>st&&st.toF!=null&&st.type==='pour'?Math.round(M.pour(st.end)*water):0;
-  function gOpen(n){q('#bw-ov').hidden=true;q('#bw-g').hidden=false;gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
-  function gClose(){q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0}
+  function gOpen(n){q('#gdgo').hidden=q('#bw-ov').hidden=true;q('#bw-g').hidden=false;paintPull();gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
+  function gClose(){q('#gdgo').hidden=q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0;gStick()}
+  /* title and button keep their place while the instructions scroll away under them (Erwin, 24 Dec) */
+  function gStick(){const g=q('#gdgo');if(!g||!g.offsetHeight||!app.contains(g))return;g.style.position='static';g.style.top=g.getBoundingClientRect().top-app.getBoundingClientRect().top+app.scrollTop+'px';g.style.position=''}
+  if(window.ResizeObserver)new ResizeObserver(gStick).observe(q('#p-brew'))
   function gSeg(cur,all){q('#gseg').innerHTML=Array.from({length:all},(_,k)=>`<i class="${k<cur?'dn':k===cur?'on':''}"></i>`).join('')}
   function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx'),row=bk.parentNode;q('#bw-g').appendChild(row);row.classList.remove('in');bk.hidden=false;nx.hidden=false;nx.className='btn';gb.style.minHeight='';
     if(gi===0){q('#gn').textContent=`Step 1 of ${all}`;gSeg(0,all);const g=grinderBy(grinder);

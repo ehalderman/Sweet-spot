@@ -59,7 +59,7 @@ for (let i = 0; i < 12 && !(await p.$('.ezf')); i++) { if (await p.isVisible('#e
 
 // My equipment and the search
 p = await open({ methods: [] }); await go(p, 'profile'); ok(!(await p.$('#fmi')), 'no machine field without the method');
-await p.fill('#pmi', 'filter machine'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok((await prof(p)).methods.join() === 'moccamaster' && await p.inputValue('#fmi') === 'Generic filter machine', 'new user: Filter machine starts as generic');
+await p.fill('#pmi', 'filter machine'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok((await prof(p)).methods.join() === 'moccamaster' && await p.inputValue('#fmi') === '', 'new user: Filter machine opens an empty search'); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250); ok(await p.inputValue('#fmi') === 'Generic filter machine', 'new user: Filter machine starts as generic');
 const pick = async t => { await p.fill('#fmi', t); await p.keyboard.press('Enter'); await p.waitForTimeout(300) };
 await pick('breville luxe brewer'); ok((await prof(p)).fmach === 'Sage Luxe Brewer', 'Breville name finds the Sage');
 await pick('Melitta Epour'); ok((await prof(p)).fmach === 'Melitta Epour' && /look up your machine/.test(await txt(p, '#toast')), 'an unknown machine can be added');
