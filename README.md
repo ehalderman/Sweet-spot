@@ -13,7 +13,7 @@ The whole app is one file, `index.html`. Outside Claude, brews are saved in the 
 
 ## Tests
 
-`node tests/all.mjs` runs every script in `tests/` (about two minutes) and lists what failed. `node tests/all.mjs smoke r15` runs only those. Each script opens the app with Playwright, mostly at a 390×844 phone size. Pictures go to `/tmp/t/`, never into the repo. Playwright must be installed; adjust the `createRequire` path at the top of each script to your setup.
+`node tests/all.mjs` runs every script in `tests/` (about two minutes) and lists what failed. `node tests/all.mjs smoke r15` runs only those. Each script opens the app with Playwright, mostly at a 390×844 phone size. Pictures go to `/tmp/t/`, never into the repo. Playwright must be installed; adjust its path in `tests/lib/browser.mjs` to your setup.
 
 Rules (Erwin, 22 Dec 2026):
 
@@ -22,7 +22,7 @@ Rules (Erwin, 22 Dec 2026):
 - After a failure, fix it and run only the tests that failed.
 - New behaviour gets a check that prints `ok` or `FAIL` and ends with exit code 1 on a failure. Older scripts that only print values still catch crashes and page errors; give them real checks when you touch them.
 
-Start the browser with `--font-render-hinting=none`, as every script does: hinting makes text a few pixels wider, and phones don't do it.
+Start the browser with `launch()` from `tests/lib/browser.mjs`, as every script does; `tests/net.mjs` fails otherwise. That browser can't reach the internet, so a test never writes to the real database. It also turns off font hinting, which makes text a few pixels wider and which phones don't do.
 
 Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 
@@ -31,6 +31,7 @@ Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 - `recipes/` and `sitemap.xml` are made from the recipes in `index.html`, so Google can find them. After changing a recipe run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
 - `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`.
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
+- `sql/limits-v1.sql`: how many suggestions, feedback messages and usage events the database accepts per hour and per day, against bots.
 
 ## Advice
 

@@ -1,5 +1,5 @@
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const p=await (await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})).newPage();
+import { launch } from './lib/browser.mjs';
+const b=await launch();const p=await (await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true})).newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));const U=new URL('../index.html',import.meta.url).href+'#';
 const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
 const st=()=>p.evaluate(()=>({d:document.querySelector('#in-d').value,w:document.querySelector('#in-w')?.value,r:document.querySelector('#in-r').value,rt:document.querySelector('#rt').textContent}));

@@ -1,9 +1,7 @@
 // Smoke test for the main flows (replaces the old d, g, r, t, s, mg and pu scripts, 20 Dec 2026).
 // Run: node tests/smoke.mjs   (exit code 1 on any failed check)
-import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
-const b = await chromium.launch({ args: ['--font-render-hinting=none'] });
+import { launch } from './lib/browser.mjs';
+const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 const U = new URL('../index.html', import.meta.url).href + '#';

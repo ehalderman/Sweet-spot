@@ -1,5 +1,6 @@
+import { launch } from './lib/browser.mjs';
 import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
-const {chromium}=require('playwright');const b=await chromium.launch({ args: ['--font-render-hinting=none'] });const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});const p=await c.newPage();
+const b=await launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});const p=await c.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text())});
 const U='http://localhost:8766/index.html#';let sent=null;
 await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=new URL(r.request().url());const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});

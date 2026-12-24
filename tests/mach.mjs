@@ -1,8 +1,8 @@
 // 0.21.0: espresso advice per machine: facts per machine, bean-to-cup flow, temperature tips, saving the shot on the machine.
 // Run: node tests/mach.mjs   (exit code 1 on any failed check)
-import { createRequire } from 'module'; import fs from 'fs';
-const require = createRequire('/opt/node22/lib/node_modules/'); const { chromium } = require('playwright');
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await chromium.launch({ args: ['--font-render-hinting=none'] }), F = 'http://sweet.test/';
+import { launch } from './lib/browser.mjs';
+import fs from 'fs';
+const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 async function open(mach, { grinders = ['Niche Zero'], w = 390, brews = [] } = {}) {
   const x = await b.newContext({ viewport: { width: w, height: 844 } }), p = await x.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(mach + ': ' + e.message));
