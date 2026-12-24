@@ -14,4 +14,12 @@ const shop = [{ n: 'Bombe – Ethiopia 250g', ok: true }, { n: 'EL PARAÍSO', ok
 ok(match('Bombe', shop).length === 1 && match('El Paraiso', shop).length === 1 && !match('Bomb', shop).length, 'names match without accents, capitals or extra words, but not half words');
 const c = compare([['Bombe', ''], ['El Paraiso', ''], ['House Blend', ''], ['Old one', '', 0]], shop); ok(c && c.in.join() === 'Bombe,House Blend' && c.out.join() === 'El Paraiso,Old one', 'in and out of stock');
 ok(compare([['A lot'], ['Of other'], ['Coffees'], ['House Blend']], shop) === null, 'a shop that shows something else changes nothing');
+// grinder and machine pages (0.22.1)
+for (const [d, n] of [['grinders', 50], ['machines', 35]]) { const l = fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html')), t = l.map(f => read(d + '/' + f));
+  ok(l.length > n && l.every(f => map.includes(`https://cupgrade.app/${d}/${f === 'index.html' ? '' : f}<`)), `${l.length} pages in ${d}/, all in the sitemap`);
+  ok(new Set(t.map(x => /<title>(.*?)</.exec(x)[1])).size === l.length, d + ': every page has its own title');
+  ok(l.every((f, i) => f === 'index.html' || /Sources: <a href="https?:/.test(t[i])), d + ': every page names its source') }
+{ const bad = []; for (const d of ['recipes', 'grinders', 'machines']) for (const f of fs.readdirSync(path.join(root, d)).filter(f => f.endsWith('.html'))) for (const [, h] of read(d + '/' + f).matchAll(/href="([^"#?]+)/g)) { if (/^https?:/.test(h)) continue; const to = h.startsWith('/') ? h.slice(1) : path.join(d, h); if (!fs.existsSync(path.join(root, /(^|\/)$/.test(to) || to === '.' ? path.join(to, 'index.html') : to))) bad.push(d + '/' + f + ' to ' + h) } ok(!bad.length, 'no broken links between the pages ' + bad.slice(0, 5).join(', ')) }
+{ const s = read('grinders/wilfa-svart.html'); ok(/dots 10 to 13 \(AEROPRESS\)/.test(s) && /did not measure/.test(s), 'the Wilfa Svart page has the app’s V60 setting and says it is a starting point') }
+ok(/href="\/recipes\/"/.test(read('index.html')) && /\(recipes\|grinders\|machines\)/.test(read('sw.js')), 'the app links to the pages, and never saves one of them as the app');
 process.exit(fail ? 1 : 0);
