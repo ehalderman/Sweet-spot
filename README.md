@@ -58,7 +58,7 @@ The method key is still `moccamaster`, because saved brews use it; people see �
 
 The café part (`cafe.html`, `cafe/`) is a page of its own, so people at home never download it. It shares only the login and the names of grinders and machines: after adding one of those, run `node tools/cafe-gear.mjs`. It is hidden: the owner switches it on in Settings.
 
-- Tables and access rules are in `sql/cafe-v1.sql`. The page only hides buttons; the database decides who may see and change what. After changing a rule, run `sql/cafe-v1-test.sql` on an empty Postgres of your own.
+- Tables and access rules are in `sql/cafe-v1.sql`, then `sql/cafe-v2.sql` (filter coffee, what the team does). The page only hides buttons; the database decides who may see and change what. After changing a rule, run `sql/cafe-test.sql` on an empty Postgres of your own.
 - Colours are swapped: orange bar, green buttons. No green on orange, except “up” in the logo.
 - Machines and grinders: `cafe/machines.js` has the café ones, with versions, how a shot stops, the basics and a link to the manual; `gear.js` adds those of the app at home. Only facts from the maker, and nothing advanced: programming stays behind the manual link. The bar’s machine is saved as name plus version (“La Marzocco Linea PB ABR”). A grinder without a clear scale gets “a little finer” and which way to turn, never a made-up number.
 - Every store gets one bar by itself; the screens don’t mention bars unless a store has more than one.
@@ -68,7 +68,10 @@ The café part (`cafe.html`, `cafe/`) is a page of its own, so people at home ne
 - Brew guide: the advice is in `cafe/guide.js`; recipes, drawings and QR codes come from `index.html` through `node tools/cafe-guide.mjs`, so run that after changing one of those recipes. A QR code opens `cupgrade.app/?s=cafe#recipe-…`, which skips the message for testers and counts as “a café (QR code)” in Usage stats.
 - How a machine or grinder works is on Equipment (baristas, read only) and Store (managers), not between the shots.
 - Shots are a table like My Brews; a row opens the shot, where you set the recipe or delete it.
-- Never show who didn’t taste or who is working (Erwin). `cafe_shifts` is no longer used and can go with a later database change.
+- Never show who didn’t taste or who is working (Erwin). `cafe_shifts` is gone since `cafe-v2.sql`.
+- Espresso, batch brew and hand filter: `kind` (and `method`) on a recipe. For filter, `yield` is the water, and a brew also says how strong it was. The store fills in its batch brewer (`brewers` in `cafe/machines.js`) and hand filter methods (`HAND` in `cafe.js`); only what it has can be chosen when adding a coffee.
+- Filter tips (`adviseF`): sour = finer, bitter = coarser, only weak or strong = more or less coffee. Sour with strong or bitter with weak also changes the coffee, because that helps both. One change at a time.
+- What the team does with a coffee (`task`): “Taste every day”, “Find the recipe” or “Not on Today”. Empty = by itself: find it until there is a recipe, then taste it. Only a manager may change it; the database checks that.
 - Privacy: everyone on the team sees the same things. No totals, scores or rankings per person. Names disappear from shots after 90 days.
 - After changing `cafe.js`, `cafe.css`, `cupping.js`, `guide.js`, `recipes.js`, `machines.js` or `gear.js`, raise its `?v=` number in `cafe.html`, or phones keep the old one.
 
