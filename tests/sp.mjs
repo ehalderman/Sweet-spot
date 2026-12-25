@@ -10,6 +10,8 @@ ok(await p.evaluate(()=>document.querySelectorAll('#splash .sp-cup path').length
 ok(await p.evaluate(()=>new Promise(r=>{const sp=document.getElementById('splash'),el=sp.querySelector('.sp-ar');let covered=false;const f=()=>{if(+(sp.style.opacity||1)<1){r(covered);return}
  if(sp.isConnected){const m=el.getScreenCTM().inverse(),W=innerWidth,H=innerHeight;covered=[[1,1],[W-1,1],[1,H-1],[W-1,H-1],[W/2,H/2],[W/2,H-1]].every(([x,y])=>el.isPointInStroke(new DOMPoint(x,y).matrixTransform(m)))}requestAnimationFrame(f)};f();setTimeout(()=>r(false),8000)})),'the arrow fills the whole screen before the app opens');
 ok(await gone(p,8000),'goes away by itself');ok(await p.evaluate(()=>!document.body.style.background&&!document.documentElement.style.background),'page background is back to normal');
+// Safari paints the area above the logo bar with the page colour, and pulled the whole frame down (Erwin, 25 Dec)
+ok(await p.evaluate(()=>{const c=(e,k)=>getComputedStyle(e)[k],h=document.documentElement;return c(h,'backgroundColor')==='rgb(31, 77, 58)'&&c(document.body,'backgroundColor')==='rgba(0, 0, 0, 0)'&&c(document.querySelector('#app'),'backgroundColor')==='rgb(255, 255, 255)'&&c(h,'overscrollBehaviorY')==='none'}),'green page behind a white app, and it can not be pulled down');
 ok(await p.evaluate(()=>/Log a/.test(document.querySelector('#app').innerText)),'the app is behind it');
 await p.reload();ok(!await here(p),'does not show again in the same visit');
 p=await open({});await p.evaluate(()=>document.getElementById('splash')?.click());ok(await gone(p,1200),'a tap skips it');

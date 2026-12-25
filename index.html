@@ -539,9 +539,11 @@ body.is-home .home{flex:1}
 
 /* app shell: the page scrolls inside #app */
 html,body{height:100%}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+/* Erwin, 25 Dec, tried out on an iPhone: Safari paints the area above the logo bar with the page colour, so that is green and #app is white. Without overscroll-behavior the whole frame, logo bar included, can be pulled down */
+html{background:var(--bean)}html,body{overscroll-behavior-y:none}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:none}
 header.top{position:relative;flex:none}
-main#app{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+main#app{flex:1 1 auto;min-height:0;background:var(--bg);overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
 body:has(.stages){padding-bottom:0}main#app:has(.stages){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.stages{padding-bottom:0}.stages button{min-height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 body.is-home{min-height:0}body.is-home main{display:flex;flex-direction:column}
 .pullhint{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:7;height:24px;border:0;background:#fff;color:var(--mut);font:700 12px "Inter Tight",sans-serif;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,color .15s;cursor:pointer}
@@ -2810,11 +2812,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.24.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
+const APPV='0.24.3';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.24.3',d:'25 Dec 2026',list:['The area above the logo bar is green in Safari, no longer white','The logo bar stays in place when you pull the page down']},
  {v:'0.24.2',d:'25 Dec 2026',list:['The cup in the app icon is a bit larger and better centred. To see it on your home screen, add the app again']},
  {v:'0.24.1',d:'25 Dec 2026',list:['Beginner’s guides: coffee is always in whole grams','My equipment: the machine you chose is black, like your methods']},
  {v:'0.24.0',d:'25 Dec 2026',list:['21 more espresso machines with one group, such as Slayer, Synesso, Sanremo and Victoria Arduino','Your phone no longer “corrects” names of coffees, grinders and machines while you search']},
