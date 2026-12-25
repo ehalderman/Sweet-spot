@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Cupping in Cupgrade Café: an intro page and a guide with a timer. Nothing goes to the database; the phone only remembers the set-up and a cupping that is going on.
+// Cupping in Cupgrade Cafe: an intro page and a guide with a timer. Nothing goes to the database; the phone only remembers the set-up and a cupping that is going on.
 // Rules: SCA Standard 102-2024 (sample preparation and tasting mechanics), told in our own words. It gives no minutes for tasting: 8 to 10 minutes is from the older (2004) rules.
 (function(){
 const RULES='https://sca.coffee/research/coffee-standards',KEY='ss.cafe.cup';
@@ -47,7 +47,7 @@ function intro(app){
   stop();const seg=(id,L,v)=>`<div class="seg" id="${id}">${L.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
   app.innerHTML=`<h1>Cupping</h1><p class="hint">Taste coffees side by side, all made in the same simple way: ground coffee, hot water and a spoon.</p>
    ${going()?`<div class="box"><b class="k">You have a cupping going</b><div class="big">${STEPS()[S.step].h}</div><a class="btn" href="#cupping-guide">Go on</a></div>`:''}
-   <div class="two"><section><h2>Why do it?</h2><ul class="dots"><li>No machine and no barista skill in between, so you taste the coffee itself.</li><li>Roasters use it to choose coffees and check their roasts.</li><li>In a café it helps you get to know a new coffee, tell guests about it, and learn to taste together.</li></ul>
+   <div class="two"><section><h2>Why do it?</h2><ul class="dots"><li>No machine and no barista skill in between, so you taste the coffee itself.</li><li>Roasters use it to choose coffees and check their roasts.</li><li>In a cafe it helps you get to know a new coffee, tell guests about it, and learn to taste together.</li></ul>
     <h2>What you need</h2><ul class="dots"><li><b>Bowls, all the same.</b> Officially: glass or ceramic, 200 to 350 ml, and 75 to 90 mm wide at the top. Cupping bowls are made for this and usually hold 200 to 220 ml, for example from Loveramics or Rhino.</li><li>No cupping bowls? For practice, any cups will do, if they’re all the same.</li><li>Scale, grinder and kettle</li><li><b>A thermometer.</b> You taste three times: at 70 °C, at 55 °C and below 37 °C.</li><li>A spoon for each person, and a glass of hot water to rinse it</li><li>A cup to spit in</li></ul>
     <p class="hint">Tasting with others? The cleanest way is to spoon some coffee into your own small cup and taste from that.</p></section>
    <section><h2>Set up</h2><span class="lb" id="cnl">How many coffees?</span>${seg('cn',[1,2,3,4,5,6].map(x=>[x,x]),S.n)}

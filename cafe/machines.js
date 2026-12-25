@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Café espresso machines and grinders for Cupgrade Café, on top of the ones the app at home knows (cafe/gear.js).
+// Cafe espresso machines and grinders for Cupgrade Cafe, on top of the ones the app at home knows (cafe/gear.js).
 // Rules (Erwin, 25 Dec 2026): baristas only see the basics; programming doses or temperature stays out, the manual link covers that. Facts come from the linked manual or catalogue.
 // Nothing found = leave it out, never guess. After a change, raise ?v= in cafe.html.
 (function(){

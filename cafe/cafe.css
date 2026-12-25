@@ -1,4 +1,4 @@
-/* Cupgrade Café: the app's look with orange and green swapped (Erwin, 25 Dec 2026). No green on orange, except "up" in the logo: text on orange is white. */
+/* Cupgrade Cafe: the app's look with orange and green swapped (Erwin, 25 Dec 2026). No green on orange, except "up" in the logo: text on orange is white. */
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/Inter-latin.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/Inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(../fonts/InterTight-latin.woff2) format('woff2')}
@@ -12,7 +12,7 @@ body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;over
 header.top{background:var(--o);color:#fff;padding-top:env(safe-area-inset-top)}
 header.top .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:900;font-size:26px;letter-spacing:-.045em;white-space:nowrap}
-.logo svg{width:38.7px;height:30.5px;margin-right:9px;flex:none}.logo b{font-weight:inherit;color:var(--g)}.logo i{font-style:normal;font-weight:300;letter-spacing:-.02em}
+.logo svg{width:38.7px;height:30.5px;margin-right:9px;flex:none}.logo b{font-weight:inherit;color:var(--g)}.logo i{font-style:normal;font-weight:700;letter-spacing:-.045em}
 #mnb{flex:none;width:48px;height:56px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer;margin-right:-12px}#mnb[aria-expanded=true]{box-shadow:inset 0 -4px #fff}
 #as .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}#as{background:#111;color:#fff}#as:empty{display:none}
 #as span{font-size:14px;font-weight:700}#as .seg{flex:1;min-width:230px}#as .seg button{background:#111;color:#fff;border-color:#fff}#as .seg button[aria-pressed=true]{background:#fff;color:#111}#as select{width:100%;min-height:44px}

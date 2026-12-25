@@ -1,4 +1,4 @@
-// Makes cafe/recipes.js for the Brew guide of Cupgrade Café: per method the drawing and the starting recipe from index.html, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
+// Makes cafe/recipes.js for the Brew guide of Cupgrade Cafe: per method the drawing and the starting recipe from index.html, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
 // Run after changing one of these recipes: node tools/cafe-guide.mjs      Only check: node tools/cafe-guide.mjs --check
 // QR codes: tools/lib/qrcode.cjs (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence). Phones never download it, only the finished codes.
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';

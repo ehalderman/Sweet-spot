@@ -1,4 +1,4 @@
-// Cupgrade Café, part two: filter coffee, the Brew guide with its QR codes, and cupping. Run: node tests/cafe2.mjs   SHOTS=dir saves pictures.
+// Cupgrade Cafe, part two: filter coffee, the Brew guide with its QR codes, and cupping. Run: node tests/cafe2.mjs   SHOTS=dir saves pictures.
 import { execFileSync } from 'child_process'; import fs from 'fs'; import path from 'path';
 import { root, b, errs, ok, U, seed, open, txt, wait, shot, go, pages, fits, finish } from './lib/cafe.mjs';
 { // filter coffee: the store's brewers, adding, logging, tips, and what the team does (needs sql/cafe-v2.sql)
