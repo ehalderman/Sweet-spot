@@ -2709,7 +2709,7 @@ function renderAccount(){
   q('#asy')&&(q('#asy').onclick=async()=>{msg('Syncing…');await syncNow();msg(SESS?'Synced.':'Please log in again.')});
   q('#aout')&&(q('#aout').onclick=async()=>{try{await sbFetch('/auth/v1/logout',{method:'POST'})}catch(e){}setSess(null);acctMode='';renderAccount();toast('Logged out. Your brews stay on this device.')});
   q('#adel')&&(q('#adel').onclick=()=>{const c=q('#adel');c.outerHTML='<div class="confirm"><p>Delete your account and the brews stored online? The brews on this device stay.</p><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="adely">Delete account</button><button type="button" class="btn alt sm" id="adeln">Keep it</button></div></div>';
-    q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email erwin@halderman.eu and it will be done by hand.')}}});
+    q('#adeln').onclick=()=>renderAccount();q('#adely').onclick=async()=>{try{await sbFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});setSess(null);track('account_deleted');renderAccount();toast('Account deleted.')}catch(e){msg('Could not delete the account. Email hello@cupgrade.app and it will be done by hand.')}}});
   const go=q('#ago'),af=q('#af');if(!go||!af)return;
   const eye=on=>{const i=q('#password'),b=q('#pweye');if(!i||!b)return;i.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Hide password':'Show password')};
   const eb=q('#pweye');if(eb){eb.onpointerdown=e=>e.preventDefault();/* keeps the keyboard open */eb.onclick=()=>eye(q('#password').type==='password')}
@@ -2799,11 +2799,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.25.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
+const APPV='0.25.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.25.1',d:'25 Dec 2026',list:['Seven more matcha brands to pick from: Chun, Matcha Next Door, MICHI, MOMO, Namacha, SHIN and Unmatched','New contact address: hello@cupgrade.app']},
  {v:'0.25.0',d:'25 Dec 2026',big:['Brewing is clearer: the steps are on top, and the button to go on is always at the bottom right','Share Cupgrade, in the menu: show a QR code or send the link to a friend'],list:['Beginner’s guides and Brew with guidance have Back and Next in the same place','Pulling the page up no longer opens the next step; use the button or swipe sideways']},
  {v:'0.24.3',d:'25 Dec 2026',list:['The area above the logo bar is green in Safari, no longer white','The logo bar stays in place when you pull the page down']},
  {v:'0.24.2',d:'25 Dec 2026',list:['The cup in the app icon is a bit larger and better centred. To see it on your home screen, add the app again']},
@@ -2863,7 +2864,7 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
   document.body.appendChild(m);focusBox(m);track('news_seen',{n:L.length});return true}
 function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 25 December 2026</p></div></section><section class="band"><div class="wrap prose">
-<p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
+<p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:hello@cupgrade.app">hello@cupgrade.app</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
 <h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee, which pop-ups you saw, the 1 to 5 rating you give, your type of device (such as iPhone or computer), the name of the website you came from (or that you opened a shared link or scanned a QR code), whether you shared the app, whether you tapped something, errors in the app, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
@@ -3684,7 +3685,7 @@ const MATCHA={
  matcha:{short:'Classic',title:'Matcha',desc:'Matcha and hot water, whisked to a foam',g:2,w:60,t:80},
  matchalatte:{short:'Latte',title:'Matcha latte',desc:'With warm or foamed milk',g:3,w:100,t:80,milk:100},
  matchaiced:{short:'Iced latte',title:'Iced matcha latte',desc:'Over cold milk and ice',g:3,w:100,t:80,milk:100,ice:1}};
-/* Matcha sold in the Netherlands, read from the shops 22 Dec 2026. tag: sweet = suggested when too grassy, first = first harvest, suggested when too earthy. from = back in stock on that date.
+/* Matcha sold in the Netherlands, read from the shops 22 Dec 2026. Chun, Matcha Next Door, MICHI, MOMO, Namacha, SHIN and Unmatched: 25 Dec 2026, without a tag because most don't show their stock, so we never suggest them. tag: sweet = suggested when too grassy, first = first harvest, suggested when too earthy. from = back in stock on that date.
    gen = supermarket or drugstore matcha (Erwin 22 Dec): people can pick it, we never suggest it, and when the taste is off we suggest a better one straight away. */
 const MATTYPES=[
  {b:'Hug the Tea',n:'Ceremonial A (drinking grade)',s:'Grassy, creamy, full-bodied',tag:'first',u:'https://hugthetea.com/products/matcha-thee-kopen'},
@@ -3696,6 +3697,8 @@ const MATTYPES=[
  {b:'ASA',n:'Ceremonial Organic Uji',s:'Smooth and creamy, hardly bitter',tag:'sweet',u:'https://asa-matcha.com/products/ceremonial-matcha-organic-uji-30g-tin'},
  {b:'Barú',n:'Premium Barista',s:'From Japan, for lattes',gen:1},
  {b:'BioToday',n:'Premium Grade',s:'',gen:1},
+ {b:'Chun',n:'Ceremonial',s:'First harvest, creamy, naturally sweet'},
+ {b:'Chun',n:'Premium',s:'Gently bitter, for lattes'},
  {b:'Fairtrade Original',n:'Ceremonial Grade',s:'Soft, creamy, fresh, lightly sweet',gen:1},
  {b:'Hey Matcha',n:'Uji Ceremonial',s:'Umami, hints of cacao'},
  {b:'Hey Matcha',n:'Latte Sakura Silk',s:'For lattes'},
@@ -3706,10 +3709,22 @@ const MATTYPES=[
  {b:'Kusa',n:'Ceremonial',s:'Creamy, lightly sweet umami',tag:'sweet',u:'https://kusamatcha.com'},
  {b:'KYŌ-KLUB',n:'Ceremonial Grade',s:'Umami, creamy, sweet',tag:'sweet',u:'https://kyoklub.com/shop/matcha-ceremonial'},
  {b:'MAT31',n:'Ceremonial',s:'Soft, creamy, naturally sweet',tag:'sweet',u:'https://mat31.nl/'},
+ {b:'Matcha Next Door',n:'Mountain Green',s:'First harvest, creamy, nutty, foresty'},
+ {b:'Matcha Next Door',n:'Spring Green',s:'First harvest, fresh, grassy, floral'},
+ {b:'Matcha Next Door',n:'Star Green',s:'First harvest, umami, bright and sweet'},
  {b:'Matcha Oishii',n:'Premium Ceremonial',s:'First harvest, smooth, naturally sweet',tag:'sweet first',u:'https://matchaoishii.com/products/premium-organic-ceremonial-grade-matcha'},
  {b:'Matcha Oishii',n:'Premium Classic',s:'Full, for lattes and baking'},
  {b:'Matchicas',n:'Premium Ceremonial',s:'First harvest, soft and creamy',tag:'first',u:'https://matchicas.com/'},
  {b:'Megami',n:'Ceremonial',s:'Naturally sweet, smooth, umami',tag:'sweet',u:'https://megamimatcha.com'},
+ {b:'MICHI',n:'Haru',s:'First harvest, umami, fresh, jasmine'},
+ {b:'MICHI',n:'Hiro',s:'Artichoke, cream, apricot'},
+ {b:'MICHI',n:'Jaku',s:'Basil, peony, butter'},
+ {b:'MICHI',n:'Kai',s:'Raspberry jam, cashew butter'},
+ {b:'MICHI',n:'Kaze',s:'Umami, butter, asparagus'},
+ {b:'MICHI',n:'Mizu',s:'Pear, bright green, fennel'},
+ {b:'MICHI',n:'Tomo',s:'Pistachio, marzipan, nougat'},
+ {b:'MICHI',n:'Yasu',s:'Strong and toasty, for lattes'},
+ {b:'MOMO',n:'Uji Signature',s:'First harvest, soft, creamy, lightly sweet'},
  {b:'Mori Matcha',n:'Shizuku',s:'Deep umami, for lattes'},
  {b:'Mori Matcha',n:'Kasumi',s:'First harvest, extra smooth',tag:'first',u:'https://morimatcha.eu/collections/matcha'},
  {b:'Mori Matcha',n:'Hikari',s:'Delicate and complex'},
@@ -3725,10 +3740,14 @@ const MATTYPES=[
  {b:'Moychay',n:'Shirakawado Premium',s:'Smooth and mellow, for lattes'},
  {b:'Moychay',n:'Shirakawado Superior',s:'First harvest, gentle, softly sweet',tag:'first',u:'https://moychay.nl/collections/matcha'},
  {b:'Mr. Matcha',n:'Ceremonial A-grade',s:'First harvest, soft and round',tag:'first',u:'https://mrmatcha.nl/products/ceremoniele-matcha-a-grade-30gr-cannister'},
+ {b:'Namacha',n:'Ceremonial',s:'First harvest, smooth, deep umami'},
+ {b:'Namacha',n:'Okumidori',s:'First harvest, umami, soft floral finish'},
  {b:'PerfectTed',n:'Ceremonial Grade',s:'Strong with water, softer with milk',gen:1},
  {b:'Purasana',n:'Classic',s:'From Japan',gen:1},
  {b:'Purasana',n:'Premium',s:'From Japan',gen:1},
  {b:'Roppongi',n:'Top Grade Okumidori',s:'Slightly sweet, floral, a hint of grass'},
+ {b:'SHIN',n:'Premium',s:'Soft umami, lightly sweet'},
+ {b:'SHIN',n:'Super Premium',s:'First harvest, deep umami, creamy'},
  {b:'Simon Lévelt',n:'Miyazaki Okumidori',s:'Umami and sweet, soft creamy finish',tag:'sweet',top:1,u:'https://www.simonlevelt.nl/nl/matcha-miyazaki-okumidori/19379-M.html'},
  {b:'The Matcha League',n:'Morning Rise',s:''},
  {b:'The Matcha League',n:'Signature',s:'From Uji'},
@@ -3737,6 +3756,7 @@ const MATTYPES=[
  {b:'The Matcha Man',n:'High Grade',s:'From Uji'},
  {b:'The Matcha Man',n:'Top Grade',s:'From Uji'},
  {b:'The Matcha Man',n:'Supreme',s:'From Uji'},
+ {b:'Unmatched',n:'Ceremonial',s:'First harvest, soft, round, slightly sweet'},
  {b:'Yumesai',n:'Yumesai Matcha',s:'Lightly sweet and nutty',tag:'sweet',u:'https://www.yumesai.nl/collections/shop',from:'2027-01-02'}];
 /* what the brands themselves suggest for a plain matcha, per cup, read from their own sites 22 Dec 2026 (Erwin: shown under our recipe, only when the brand has one).
    g, w, t, wh = what "Use" fills in (wh = seconds per whisk half); d = their own words in short, tl = their temperature. n = only this product. */
@@ -3752,7 +3772,12 @@ const MATREC=[
  {b:'Simon Lévelt',g:2,w:60,t:70,d:'1 to 4 teaspoons · 60 ml · 70 °C',u:'https://www.simonlevelt.nl/nl/matcha-miyazaki-okumidori/19379-M.html'},
  {b:'Kaaoichi',g:2,w:70,t:75,tl:'70–80',wh:10,d:'2 g · 70 ml · 70–80 °C · whisk 15 to 20 s',u:'https://kaaoichi.nl'},
  {b:'MAT31',g:1.5,w:75,t:80,tl:'80',d:'1 to 2 g · 70–80 ml · 80 °C',u:'https://mat31.nl/'},
- {b:'Moychay',n:/Japanese Superior/,g:2,w:70,t:80,tl:'80',d:'2 g · 70 ml · 80 °C',u:'https://moychay.nl/collections/matcha'}];
+ {b:'Moychay',n:/Japanese Superior/,g:2,w:70,t:80,tl:'80',d:'2 g · 70 ml · 80 °C',u:'https://moychay.nl/collections/matcha'},
+ /* read 25 Dec 2026 */
+ {b:'MICHI',g:2,w:65,t:80,tl:'80',d:'2 g · 65 ml · 80 °C',u:'https://michitea.nl/products/haru-matcha'},
+ {b:'MOMO',g:1.5,w:65,t:70,d:'1.5 g · 60–70 ml · 70 °C',u:'https://www.momomatcha.nl/products/uji-signature-matcha'},
+ {b:'Namacha',g:2,w:70,t:75,tl:'70–80',d:'2 g · 60–80 ml · 70–80 °C',u:'https://namachamatcha.com/en/products/okumidorimatcha'},
+ {b:'Unmatched',g:1.5,w:50,t:75,tl:'70–80',d:'1.5 g · 40–60 ml · 70–80 °C',u:'https://unmatched-matcha.com/en/products/unmatched-ceremonial-matcha'}];
 const matRec=mat=>{const x=MATTYPES.find(y=>norm(matName(y))===norm(mat));return x?MATREC.find(r=>r.b===x.b&&(!r.n||r.n.test(x.n))):null};
 /* 80 °C is shown as 75–80 (Erwin 22 Dec): that is the range the tea houses give */
 const matT=v=>v.tl||(+v.t>=80?'75–80':v.t);
