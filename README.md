@@ -33,6 +33,10 @@ Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
 - `sql/limits-v1.sql`: how many suggestions, feedback messages and usage events the database accepts per hour and per day, against bots.
 
+## Sharing
+
+Links tell us where people come from: `?s=share` is a shared link, `?s=qr` the QR code on Share Cupgrade (`node tools/share-qr.mjs` prints it for `SHAREQR`), `?s=cafe` a QR code in Cupgrade Café. Usage stats shows them under Sharing once `sql/stats-v10-share.sql` has run.
+
 ## Advice
 
 One change per brew, so people learn what helped. `advise()` returns that change first, with a short reason (`why`), and the next best one marked `then`, shown as “If that isn’t enough”. `next` only holds the first change.
@@ -91,7 +95,9 @@ Use these words in every screen, button and message, so the app says one thing o
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | If that isn’t enough | Also, Try too | The second tip in the Next time box. We only ever change one thing per brew. |
 | Better than last time? | Did it help? | The one-tap question (Yes, Same, No) after a brew that used the tip. |
-| Start brew › | Next, Go | The orange middle tab on Setup, the way on to the brew. |
+| Start brew › | Next, Go, Let’s brew | The button at the bottom right on Setup, the way on to the brew. |
+| Rate it › | How was it? (as a button), How did it taste? | The button that goes from the brew to the taste questions. |
+| Share Cupgrade | Invite, Tell a friend | The menu page with a QR code and Share link ›. |
 | Saved only on this phone. Keep it safe › | Not backed up | The quiet line after saving without an account (or tablet, computer). |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
 | g, ml | | Water in grams for everything you weigh; ml only for filter machines and the moka pot, which you fill by volume. |
@@ -125,6 +131,8 @@ Use these words in every screen, button and message, so the app says one thing o
 There are no favourites: Brew again and the Next time changes cover repeating a brew.
 
 Buttons: the one main action on a screen is orange, everything else is a black outline.
+
+Screens with steps: the steps are on top under the title, with the current one green; `bbar()` makes the bar at the bottom, with ‹ back on the left and the way on at the right. Orange is only for buttons, never for “you are here”.
 
 ## Release notes
 

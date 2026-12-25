@@ -6,7 +6,7 @@ const drag=async(x0,y0,x1,y1)=>p.evaluate(([x0,y0,x1,y1])=>{const el=document.qu
  el.dispatchEvent(new TouchEvent('touchstart',{touches:[mk(x0,y0)],changedTouches:[mk(x0,y0)],bubbles:true}));
  for(let i=1;i<=5;i++){const x=x0+(x1-x0)*i/5,y=y0+(y1-y0)*i/5;el.dispatchEvent(new TouchEvent('touchmove',{touches:[mk(x,y)],changedTouches:[mk(x,y)],bubbles:true}))}
  el.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[mk(x1,y1)],bubbles:true}));},[x0,y0,x1,y1]);
-const st=()=>p.evaluate(()=>({h:location.hash,on:document.querySelector('.stages [aria-pressed=true]')?.textContent,hint:document.querySelector('#pullhint')?.hidden?'(none)':document.querySelector('#pullhint')?.textContent,open:document.querySelector('#pullhint')?.classList.contains('open')}));
+const st=()=>p.evaluate(()=>({h:location.hash,on:document.querySelector('.stages [aria-pressed=true]')?.textContent}));
 const H=()=>p.evaluate(()=>document.querySelector('header').offsetHeight+document.querySelector('#app').scrollHeight);
 await p.goto(U+'log');await p.waitForTimeout(400);console.log('start',await st());
 await drag(200,600,200,480);await p.waitForTimeout(200);console.log('pull1',await st(),'H',await H());

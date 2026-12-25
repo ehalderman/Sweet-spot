@@ -32,12 +32,12 @@ async function page(w, h, init) {
 // 4-6, 9. matcha setup: text beside the numbers, nothing moves, button in view
 for (const [w, h] of [[390, 844], [393, 660], [375, 667], [320, 568]]) { const p = await page(w, h);
   for (const k of ['matcha', 'matchalatte', 'matchaiced']) { await p.goto(F + 'matcha-' + k); await p.waitForTimeout(150);
-    const g = () => p.evaluate(() => { const R = e => e.getBoundingClientRect(), rows = [...document.querySelectorAll('.mtv')].map(m => [R(m.querySelector('.ezv')), R(m.querySelector('.ezs'))]), pl = R(document.getElementById('mt-pl')), t = R(document.querySelector('.mtcu .ezs')); return { beside: rows.every(([a, c]) => c.left >= a.right && c.top < a.bottom) && t.left > pl.right && t.top < pl.bottom, x: rows.map(r => r[1].left).join() + '|' + pl.left + '|' + R(document.getElementById('mt-go')).top, go: R(document.getElementById('mt-go')).bottom, nav: R(document.querySelector('.stages')).top, wide: document.documentElement.scrollWidth > innerWidth || app.scrollWidth > app.clientWidth } });
+    const g = () => p.evaluate(() => { const R = e => e.getBoundingClientRect(), rows = [...document.querySelectorAll('.mtv')].map(m => [R(m.querySelector('.ezv')), R(m.querySelector('.ezs'))]), pl = R(document.getElementById('mt-pl')), t = R(document.querySelector('.mtcu .ezs')); return { beside: rows.every(([a, c]) => c.left >= a.right && c.top < a.bottom) && t.left > pl.right && t.top < pl.bottom, x: rows.map(r => r[1].left).join() + '|' + pl.left + '|' + R(document.getElementById('mt-go')).top, go: R(document.getElementById('mt-go')).bottom, nav: innerHeight, wide: document.documentElement.scrollWidth > innerWidth || app.scrollWidth > app.clientWidth } });
     const a = await g(); await p.click('#mt-pl'); const c = await g(); await p.click('#mt-pl'); const d = await g(); await shot(p, `${k}-${w}x${h}`);
     ok(a.beside && c.beside && !a.wide && !d.wide, `${w}x${h} ${k}: texts beside the numbers`); ok(a.x === c.x && c.x === d.x, `${w}x${h} ${k}: nothing moves between 1, 1.5 and 2 cups ${a.x} ${c.x} ${d.x}`); if (w > 340 || k === 'matcha') ok(d.go <= d.nav, `${w}x${h} ${k}: button in view (${Math.round(d.go)} of ${Math.round(d.nav)})`) }
   await p.context().close() }
 
-// 8. Back / How did it taste where Back / Done were, also when the list was scrolled
+// 8. Back / Rate it where Back / Done were, also when the list was scrolled
 for (const [w, h] of [[390, 844], [375, 560]]) { const p = await page(w, h);
   for (const k of ['v60', 'aeropress', 'frenchpress', 'moccamaster', 'phinegg']) for (const sc of [0, 1]) { await p.goto(F + 'home'); await p.goto(F + 'recipe-' + k); await p.waitForTimeout(150); if (!(await p.$('.stages [data-p=brew]'))) continue;
     await p.click('.stages [data-p=brew]'); await p.click('#gdgo'); await p.click('#gnx'); await p.click('#gstart'); for (let i = 0; i < 12 && !/Done/.test(await p.textContent('#gnx')); i++) await p.click('#gnx');

@@ -1,5 +1,6 @@
 // Pop-ups for returning visitors (0.18.0): who sees which one, when, never too many, and what is counted.
 // Run: node tests/pop.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { execFileSync } from 'child_process';
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire('/opt/node22/lib/node_modules/');
@@ -16,6 +17,7 @@ async function visitor(o = {}) {
     if (q.method() === 'POST') { if (/\/events/.test(u)) { if (o.noNet && /pop_rate/.test(q.postData())) return r.abort(); p.ev.push(q.postDataJSON()) } if (/\/feedback/.test(u)) p.fb.push(q.postDataJSON());
       if (/is_admin/.test(u)) { p.adminCalls++; if (p.adminCalls <= (o.adminFails || 0)) return r.abort(); return r.fulfill({ headers: H, contentType: 'application/json', body: 'true' }) }
       if (/admin_stats_pops/.test(u)) return r.fulfill({ headers: H, contentType: 'application/json', body: JSON.stringify({ pops: { gear: { seen: 8, tap: 4, done: 2 }, share: { seen: 3, tap: 2, done: 5 }, try: { seen: 8, tap: 1, done: 1, close: 2 } }, rate: { n: 4, avg: 4.25 }, pwa: 3, phones: 9 }) });
+      if (/admin_stats_share/.test(u)) return r.fulfill({ headers: H, contentType: 'application/json', body: '{"page":7,"tap":4,"sent":3,"copy":0,"link":2,"qr":5,"cafe":1}' });
       if (/admin_stats_people/.test(u)) return r.fulfill({ headers: H, contentType: 'application/json', body: '{"people":9,"countries":{"NL":6,"DE":3}}' });
       if (/admin_stats/.test(u)) return r.fulfill({ headers: H, contentType: 'application/json', body: '{"devices":9,"events":{}}' }) }
     return r.fulfill({ headers: H, contentType: 'application/json', body: '[]' }) });
@@ -67,6 +69,14 @@ await Promise.all([0, 1, 2, 3].map(async () => { while (SEE.length) await see(..
 { const p = await visitor({ v: 5 }); await p.click('[data-r="2"]'); await p.click('#popy'); await p.waitForTimeout(400); ok(!(await title(p)) && !p.fb.length && names(p, 'pop_rate').length === 1, 'a 2 without a note: no Share, no empty feedback'); await p.context().close() }
 { const p = await visitor({ v: 5, noNet: true }); await p.click('[data-r="4"]'); await p.click('#popy'); await p.waitForTimeout(400); ok(/connection/i.test(await p.textContent('#popm')) && !(await p.isDisabled('#popy')), 'offline: says so and keeps the rating'); await p.context().close() }
 { const p = await visitor({ q: '?s=share' }); ok(names(p, 'share_open').length === 1 && !(await p.evaluate(() => location.search)), 'opening a shared link is counted once'); await p.context().close() }
+
+// Share Cupgrade (0.25.0)
+{ const p = await visitor({}); await p.click('#mnb'); ok(await p.$$eval('#menu a', a => a.at(-1).textContent.trim()) === 'Share Cupgrade', 'Share Cupgrade is the last item of the menu'); await p.click('#menu a[href="#share"]'); await p.waitForTimeout(300); await shot(p, 'share-page');
+  ok(await p.isVisible('.shpg svg') && await p.$$eval('.shpg svg path', a => a[1].getAttribute('d')) === JSON.parse(execFileSync(process.execPath, [new URL('../tools/share-qr.mjs', import.meta.url).pathname], { encoding: 'utf8' }))[1], 'the QR code is the one from tools/share-qr.mjs');
+  await p.click('#shgo'); await p.waitForTimeout(200); ok(await p.evaluate(() => SHARED[0]?.url === 'https://cupgrade.app/?s=share') && ['share_page', 'share_tap', 'share_sent'].every(n => names(p, n).length === 1), 'opening the page, the tap and the share are counted');
+  await p.context().close() }
+for (const [q, from] of [['?s=qr', 'Share Cupgrade (QR code)'], ['?s=share', 'a shared link'], ['?s=cafe', 'a café (QR code)']]) { const p = await visitor({ q }); ok(names(p, 'app_open')[0]?.props.from === from && !(await p.evaluate(() => location.search)), q + ' counts as ' + from); await p.context().close() }
+{ const p = await visitor({ sess: 1, at: 'stats' }); await p.waitForTimeout(500); const t = (await p.textContent('#stb')).replace(/\s+/g, ' '); ok(/Tapped Share ?4/.test(t) && /QR code on Share Cupgrade ?5/.test(t) && /QR code in a café ?1/.test(t), 'Usage stats: Sharing'); await p.context().close() }
 
 // something new to try
 { const p = await visitor({ brews: 5, at: 'suggestions' }); ok(/Iced V60/.test(await p.textContent('#trynew')) && /5 brews with your V60/.test(await p.textContent('#trynew')), '5 V60 brews: try the iced one'); await shot(p, 'try'); await p.click('#trynew'); await p.waitForTimeout(200); ok(await p.evaluate(() => location.hash === '#recipe-v60iced') && names(p, 'try_seen').length === 1 && names(p, 'try_tap').length === 1, 'opens it and counts the tap');

@@ -442,11 +442,6 @@ html body *{font-variant-numeric:tabular-nums!important}/* every digit the same 
 .cbx{overscroll-behavior:contain}.cbx .none{font-size:14px;color:var(--mut);padding:10px;margin:0}
 .home{min-height:calc(100vh - 64px);display:flex;align-items:center}.home .wrap{width:100%}
 .big2 a{min-height:180px}
-.stages{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
-.stages button{min-height:48px;border-radius:999px;border:0;background:var(--card);font-weight:600;font-size:16px}
-.stages button[aria-pressed=true]{background:var(--bean);color:var(--onbean)}
-.panel .band{padding-block:12px}
-.stages.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.stages.s4 button{font-size:15px}
 .lp{display:grid;gap:12px}
 .wheels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
 .wheel{position:relative;height:180px;background:var(--card);border-radius:16px;margin-top:6px;overflow:hidden}
@@ -459,8 +454,6 @@ html body *{font-variant-numeric:tabular-nums!important}/* every digit the same 
 .wsel{position:absolute;left:6px;right:6px;top:72px;height:36px;border-radius:10px;border:2px solid var(--acc);pointer-events:none}
 .wna{margin:0;height:100%;display:grid;place-items:center;color:var(--mut);font-size:14px}.lh{font-size:14px;font-weight:600}.lnk{justify-self:start;background:none;border:0;padding:8px 0;color:var(--acct);font-weight:600;font-size:15px;cursor:pointer}
 .g2.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-body:has(.stages){padding-bottom:84px}
-body:has(.stages) .toast{bottom:96px}
 .confirm{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:10px}
 /* ===== Theme C: Swiss grid ===== */
 :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--card:#f3f3f1;--line:#111;--soft:#d9d9d6;--bean:#1f4d3a;--onbean:#fff;--acc:#cf5a12;--acct:#b84b0b;--glass:#eef1f3}
@@ -506,10 +499,6 @@ label.fl input,label.fl select,label.fl textarea,.gfree,.search{border-radius:0;
 label.fl{font-weight:800}.lh{font-weight:800}
 .seg button{border-radius:0;border:2px solid #111;background:#fff;font-weight:700}.seg button.on{background:#111;color:#fff;border-color:#111}.seg button.av{border-color:var(--acc);color:var(--acct)}
 .cbx{border-radius:0;border:2px solid #111;box-shadow:0 12px 30px rgba(0,0,0,.14)}.cbx button{border-radius:0}.cx{border-radius:0}
-.stages{border-top:2px solid #111;gap:0;padding:0 0 env(safe-area-inset-bottom,0px)}
-.stages button{border-radius:0;background:#fff;min-height:56px;font-weight:800;border-left:1px solid #111}.stages button:first-child{border-left:0}
-.stages button[aria-pressed=true]{background:var(--bean);color:#fff}
-body:has(.stages){padding-bottom:64px}body:has(.stages) .toast{bottom:76px}
 .wheel{border-radius:0;background:var(--card)}.wsel{border-radius:0;border-color:#111}.wi.on{font:900 22px "Inter Tight",sans-serif}.wi.ok.top,.wi.ok.bot{border-radius:0}
 .gauge,.dialw,.addg{border-radius:0}.gread b,.gnum b{font-family:"Inter Tight",sans-serif;font-weight:900}
 .dl div{border-radius:0;background:#fff;border-top:2px solid #111;padding:8px 0}.dl b{font:900 22px "Inter Tight",sans-serif;letter-spacing:-.03em}
@@ -544,14 +533,7 @@ html{background:var(--bean)}html,body{overscroll-behavior-y:none}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:none}
 header.top{position:relative;flex:none}
 main#app{flex:1 1 auto;min-height:0;background:var(--bg);overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
-body:has(.stages){padding-bottom:0}main#app:has(.stages){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.stages{padding-bottom:0}.stages button{min-height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
 body.is-home{min-height:0}body.is-home main{display:flex;flex-direction:column}
-.pullhint{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:7;height:24px;border:0;background:#fff;color:var(--mut);font:700 12px "Inter Tight",sans-serif;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,color .15s;cursor:pointer}
-.pullhint .pa{display:inline-block;font-size:14px;color:var(--acct)}
-.pullhint.ready{color:var(--acct)}
-/* revealed Next button */
-.pullhint.open{height:52px;bottom:calc(56px + env(safe-area-inset-bottom,0px));background:var(--acc);color:#fff;font:900 18px "Inter Tight",sans-serif;letter-spacing:-.02em}
-main#app:has(.pullhint.open){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}/* tabs 56 + bar 52 + 16 */
 /* recipes: methods, then options */
 .wacl{margin:0;border-top:2px solid #111}.wacl div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #111}.wacl dt{font-weight:700;color:var(--mut)}.wacl dd{margin:0;font-weight:600}.wach{font-size:20px;margin:20px 0 4px}.wacn{margin:4px 0 12px}.wacn p{margin:0}.wacn p+p{margin-top:6px}.item.opt.off .t{color:var(--mut)}
 .item .chev{width:16px;height:26px;display:block}.item.dev .r,.item.opt .r{align-self:center}
@@ -600,13 +582,27 @@ main#app:has(.pullhint.open){padding-bottom:calc(124px + env(safe-area-inset-bot
 #p-brew.live #steps{display:none}
 #p-brew.live .next{color:var(--mut);border-top:2px solid #111;padding-top:10px}
 #p-brew.live .next:empty{display:none}
-/* numbered step tabs */
-.stages button{display:flex;align-items:center;justify-content:center;gap:7px}
-.stages .sn{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid currentColor;font:900 12px/1 "Inter Tight",sans-serif;flex:none}
-.stages button.cur .sn{background:#fff;color:var(--bean);border-color:#fff}
-.stages button.done{background:#f2f2f2;color:#8a8a8a}
-.stages button.done .sn{border-color:#1f7a45;background:#1f7a45;color:#fff}
-.stages.s4 button{gap:5px;padding-left:4px;padding-right:4px}.stages.s4 .sn{width:20px;height:20px}
+/* steps on top, under the title; back and the way on in a bar at the bottom (Erwin, 25 Dec). Orange is only for buttons, so the current step is green */
+.rhead:has(.stages){padding-bottom:0!important;border-bottom:1px solid #ccc!important}
+.stages{display:flex;align-items:center;gap:10px;max-width:960px;margin:8px auto 0;position:relative}
+.stages::before{content:"";position:absolute;top:0;left:-50vw;right:-50vw;border-top:2px solid #111}
+.rhead:has(.stages){overflow-x:clip}
+.stages button{display:flex;align-items:center;gap:7px;min-height:46px;padding:2px 0 0;border:0;background:none;color:#555;font:700 15px "Inter Tight",sans-serif;white-space:nowrap;cursor:pointer}
+.stages .sl2{flex:1;min-width:6px;height:2px;margin-top:2px;background:#ccc}.stages .sl2.dn{background:var(--bean)}
+.stages .sn{display:grid;place-items:center;width:24px;height:24px;box-sizing:border-box;border:2px solid #888;border-radius:50%;font:900 13px/1 "Inter Tight",sans-serif;flex:none}
+.stages button.cur{color:#111;font-weight:900}.stages button.cur .sn{background:var(--bean);border-color:var(--bean);color:#fff}
+.stages button.done .sn{border-color:var(--bean);color:var(--bean)}
+.stages.s4{gap:6px}.stages.s4 button{gap:5px;font-size:14px}.stages.s4 .sn{width:21px;height:21px;font-size:12px}
+@media (max-width:359px){.stages.s4{gap:4px}.stages.s4 button{font-size:13px;gap:3px}.stages.s4 .sn{width:18px;height:18px;font-size:11px}}
+main#app:has(#p-brew:not([hidden]) #bw-g:not([hidden])) .stages,.panel:has(#bw-g:not([hidden]))>.bbar{display:none}
+main#app:has(#p-brew:not([hidden]) #bw-g:not([hidden])) .rhead:has(.stages){padding-bottom:10px!important}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:2px solid #111;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:960px;margin:0 auto}
+.bbar .bba{display:flex;gap:8px;margin-left:auto}#gnx,#ez-nx{min-width:104px}.bbar .btn{min-height:50px;padding:0 20px;font:800 17px "Inter Tight",sans-serif;white-space:nowrap}
+.bbar .bbk{min-height:50px;padding:0 10px 0 0;border:0;background:none;color:#111;font:800 17px "Inter Tight",sans-serif;white-space:nowrap;cursor:pointer}
+.bbar .btn:disabled{opacity:.35}.bbar [hidden]{display:none}
+main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media (max-width:359px){.bbar .btn{padding:0 13px;font-size:16px}.bbar .bbk{font-size:16px;padding-right:4px}.bbar .bba{gap:6px}}
 /* brew again summary */
 .agsum{padding-top:18px}
 .agsum dl{border-top:2px solid #111}
@@ -615,10 +611,11 @@ main#app:has(.pullhint.open){padding-bottom:calc(124px + env(safe-area-inset-bot
 .agsum dd{margin:0;text-align:right;font:900 30px/1.05 "Inter Tight",sans-serif;letter-spacing:-.035em}
 .agsum dd small{display:block;font:600 13px "Inter Tight",sans-serif;letter-spacing:0;color:var(--mut)}
 .agsum .ch dd{color:#1f7a45}.agsum .ch dd small:last-child{color:#1f7a45}
-.agsum .row{margin-top:20px;flex-wrap:nowrap}.agsum #agstart{flex:1;min-height:60px;font-size:19px}.agsum #agedit{min-height:60px}
+.agsum .row{margin-top:20px}
 /* opening animation: the cup lands, its arrow grows until the screen is orange, then the app opens (script next to #splash) */
 #splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#1f4d3a;}
 #splash.out{opacity:0;transition:opacity .28s ease}#splash svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shpg .wrap{text-align:center}.shpg p{margin:0;font-size:17px}.shpg svg{display:block;width:min(100%,300px,46dvh);margin:16px auto 10px;border:2px solid #111}.shpg b{display:block;font:900 24px "Inter Tight",sans-serif;margin-bottom:22px}.shpg .btn{margin-top:12px;min-width:200px;min-height:56px;font-size:18px}
 /* prepare stage for mixed drinks */
 .mixl{list-style:none;margin:12px 0 0;padding:0;border-top:2px solid #111}
 .mixl li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #111}
@@ -715,7 +712,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 .unx{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px "Inter Tight",sans-serif;cursor:pointer;color:#fff}.unx input{width:22px;height:22px;margin:0;accent-color:#cf5a12;flex:none}
 .adv.tips{margin-top:8px}
 .meter>span:first-child{display:grid;line-height:1.2}.meter small{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.meter{grid-template-columns:110px minmax(0,1fr)}
-.toast,body:has(.stages) .toast{top:calc(env(safe-area-inset-top) + 56px);bottom:auto;left:0;right:0;transform:none;max-width:none;justify-content:center;padding:10px 16px;font-size:14px;background:#cf5a12;color:#fff}.toast button{color:#fff;text-decoration:underline}
+.toast{top:calc(env(safe-area-inset-top) + 56px);bottom:auto;left:0;right:0;transform:none;max-width:none;justify-content:center;padding:10px 16px;font-size:14px;background:#cf5a12;color:#fff}.toast button{color:#fff;text-decoration:underline}
 .seg .brk{display:none}.setup .seg .brk{display:block;flex-basis:100%;height:0;margin-top:-6px}.setup h3 small{font:600 14px Inter,sans-serif;color:#cfdcd3;letter-spacing:0}
 .af.wq{display:grid;gap:8px;margin-top:10px}.af.wq input{min-height:44px;border:0;padding:0 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.setup .wmsg{color:#ffd2b8;margin:6px 0 0}
 .scaler.two{grid-template-columns:1fr 1fr}
@@ -735,8 +732,8 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezl2{list-style:none;margin:4px 0 0;padding:0}.ezl2 li{font:700 19px/1.3 'Inter Tight',sans-serif;padding:10px 0 10px 26px;border-top:1px solid var(--soft);position:relative}.ezl2 li:before{content:'';position:absolute;left:4px;top:18px;width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}
 .ezl2 li.on{font-weight:900}.ezl2 li.on:before{background:var(--acc);border-color:var(--acc)}.ezl2 li.dn:before{background:var(--bean);border-color:var(--bean)}/* Erwin 20 Dec: done steps stay readable, no grey */
 .ezdone{font:800 18px/1.3 'Inter Tight',sans-serif;color:var(--bean);margin:4px 0 18px}
-.ezbk{flex:0 0 auto!important;padding-inline:16px}.ezl2 li.op{font-weight:500;font-size:15px;color:var(--mut)}.ezl2 li.op:before{border-style:dashed}.ezl2.big li{font-size:22px;font-weight:900}
-.ezsv{margin-top:40px;padding-top:18px;border-top:2px solid var(--ink)}.ezsv .lnk{display:block;margin:16px auto 0}.ezadj{background:#fdf0e6;padding:8px 10px}.ezadj .lnk{color:var(--acct);font-weight:700;text-decoration:underline;padding:0;display:inline}
+.ezl2 li.op{font-weight:500;font-size:15px;color:var(--mut)}.ezl2 li.op:before{border-style:dashed}.ezl2.big li{font-size:22px;font-weight:900}
+.ezadj{background:#fdf0e6;padding:8px 10px}.ezadj .lnk{color:var(--acct);font-weight:700;text-decoration:underline;padding:0;display:inline}
 .ezmore{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:6px 0 0}
 .ezk{color:var(--acct);font-weight:800;font-size:14px;margin:2px 0 0}
 .ez .wrap{padding-top:0}.ez .lab{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
@@ -746,7 +743,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .btn.ezgo{width:100%;background:var(--acc);font-size:18px;min-height:56px}.btn.ezgo:disabled{opacity:.35}
 .ezb{display:flex;flex-direction:column}.ezclk{font:900 clamp(72px,24vw,110px)/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
 .ezs1{font:800 clamp(24px,7vw,30px)/1.15 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:12px 0 18px}.ezs2{font-size:16px;margin:4px 0 0}
-.ezb .pbar{margin:0 0 22px}.ezr{margin-top:26px;gap:10px;flex-wrap:nowrap}.ezr .btn{flex:1;min-height:56px;font-size:18px}
+.ezb .pbar{margin:0 0 22px}
 .ezh{font-size:30px;margin:6px 0 14px}.ezf{display:flex;gap:10px}.ezf button{flex:1;border:2px solid var(--ink);background:#fff;padding:16px 4px;font:800 15px 'Inter Tight',sans-serif;color:var(--ink)}.ezf em{display:block;font-style:normal;font-size:30px;line-height:0;margin-bottom:8px}.ezf em svg{display:inline-block}
 .ezf button.on.good{background:var(--bean);border-color:var(--bean);color:#fff}.ezf button.on.weak,.ezf button.on.bitter{background:var(--acc);border-color:var(--acc);color:#fff}
 .eztip{background:var(--card);border-left:5px solid var(--bean);padding:12px 14px;margin:14px 0 4px;font-size:15px;line-height:1.4}.eztip.weak,.eztip.bitter{border-color:var(--acc)}
@@ -822,7 +819,7 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ins3{margin:14px 0 4px;font:800 12px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bean)}
 ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;line-height:1.4}
 .gtop{display:flex;justify-content:space-between;align-items:center;font:800 13px 'Inter Tight',sans-serif;color:#555}.gtop .gx{color:#555;font-weight:800;font-size:14px;text-decoration:none;padding:6px 0}
-.gseg{display:flex;gap:3px;margin:6px 0 0}.gseg i{flex:1;height:5px;background:#e2e2e2}.gseg i.dn{background:var(--bean)}.gseg i.on{background:var(--acc)}
+.gseg{display:flex;gap:3px;margin:6px 0 0}.gseg i{flex:1;height:5px;background:#e2e2e2}.gseg i.dn{background:var(--bean)}.gseg i.on{background:var(--bean);outline:2px solid var(--bean)}
 .gk{margin:18px 0 0;font:800 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bean)}
 .gh{margin:4px 0 0;font:900 clamp(24px,7.5vw,30px)/1.12 'Inter Tight',sans-serif;letter-spacing:-.01em}.gh b{color:var(--acc)}
 .gp{margin:8px 0 0;font-size:17px;font-weight:600;line-height:1.35}.gnote{margin:16px 0 0;padding-top:12px;border-top:2px solid #111;font-size:14px;line-height:1.4;color:#444}
@@ -842,20 +839,15 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .ezb.gd .pbar i{background:var(--acc)}
 /* Start and the running clock take the same space, so the step list never moves (Erwin, 21 Dec) */
 .ezhd{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:center}.ezhd .ezclk{margin:0}.ezb .ezhd .pbar{margin:8px 0 0}
-.gtb{height:206px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:space-between}.gtb .gst,.gtb .gclk{height:auto!important;margin:0!important}.gtb .gr.in{margin:0!important}.gtb .gr.in .btn{min-height:50px;font-size:17px}
+.gtb{height:150px;margin:14px 0 0;display:flex;flex-direction:column;justify-content:space-between}.gtb .gst,.gtb .gclk{height:auto!important;margin:0!important}
 .gst,.gclk{height:150px;margin:14px 0 0!important;box-sizing:border-box}.gst{justify-content:center}.gclk{grid-template-columns:96px minmax(0,1fr)}.ganim{width:96px;height:116px;aspect-ratio:auto}
 /* Erwin 21 Dec: timer and Back/Next take less height and stay on top while the step list scrolls under them */
-.gtb{height:178px;margin:10px 0 0;position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:8px;box-sizing:content-box}
+.gtb{height:118px;margin:10px 0 0;position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:8px;box-sizing:content-box}
 .gtb .gst,.gtb .gclk{height:118px!important}.gtb .gclk{grid-template-columns:80px minmax(0,1fr)}.gtb .ganim{width:80px;height:96px}
-.gtb .gclk .clock{font-size:clamp(56px,18vw,80px)}.gtb .gstart{height:80px;font-size:34px}.gtb .gr.in .btn{min-height:46px}
+.gtb .gclk .clock{font-size:clamp(56px,18vw,80px)}.gtb .gstart{height:80px;font-size:34px}
 .gh1{margin-top:16px}.gprep{margin-top:16px!important}.gprep .tm{color:#555}
-.gr{margin-top:24px!important;gap:10px;flex-wrap:nowrap}.gr .btn{flex:1;min-height:56px;font-size:18px}.gr #gbk{flex:0 0 110px}
+
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
-.stages button,.stages button[aria-pressed=true],.stages button.done{background:#fff;border-left:0}
-.stages button{color:#555}.stages button.cur,.stages button[aria-pressed=true]{color:#111;font-weight:900;box-shadow:inset 0 4px var(--acc)}
-.stages .sn,.stages button.cur .sn{border:0;width:auto;height:auto;background:none;color:inherit;font:900 15px/1 'Inter Tight',sans-serif}
-.stages button.done .sn{background:none;border:0;color:var(--bean);font-size:16px}
-.stages button.go{background:var(--acc);color:#fff;font-weight:900;white-space:nowrap}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
 #fbk{margin-left:auto!important}
@@ -956,7 +948,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .rhead a.back{color:var(--acct);font-weight:800}
 .fsh .mbox>.row:last-child{position:sticky;bottom:-20px;background:#fff;padding:10px 0 0;margin-top:-4px}
 /* ===== iPad (Erwin, 22 Dec): bigger text and controls from 700 px wide; two columns in landscape. Phones and split screen keep the phone layout.
-   Rule: a button keeps its place. Guided brew, beginner's guide and matcha: main buttons right under the timer block (height --gh), on the left in landscape. */
+   Rule: a button keeps its place. Every step screen has its main buttons in the bar at the bottom (.bbar). */
 .ask{max-width:960px;margin-inline:auto}
 @media (min-width:700px) and (min-height:600px){
  body{--gh:300px;--gb:68px;font-size:18px}
@@ -964,9 +956,9 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  .btn{font-size:19px;min-height:56px;padding-inline:24px}.btn.sm{font-size:17px;min-height:50px}
  .hint,.note,.status{font-size:16px}.mut{font-size:17px}.sm{font-size:16px}
  .band.rhead h1{font-size:46px}.band.rhead.mini h1{font-size:28px}.rhead .by,.rhead.mini .by.ag{font-size:17px}h3{font-size:22px}
- .stages button{font-size:19px;min-height:calc(64px + env(safe-area-inset-bottom,0px))}.stages .sn,.stages button.cur .sn,.stages button.done .sn{font-size:18px}
- .pullhint{font-size:15px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}.pullhint.open{height:60px;font-size:22px;bottom:calc(64px + env(safe-area-inset-bottom,0px))}main#app:has(.stages){padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}main#app:has(.pullhint.open){padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
- .toast,body:has(.stages) .toast{font-size:17px;padding-block:14px}
+ .stages{gap:16px;margin-top:12px}.stages button,.stages.s4 button{font-size:19px;min-height:58px;gap:10px}.stages .sn,.stages.s4 .sn{width:30px;height:30px;font-size:16px}
+ .bbar .btn{min-height:60px;font-size:20px;padding-inline:28px}#gnx,#ez-nx{min-width:140px}.bbar .bbk{min-height:60px;font-size:20px}main#app:has(.bbar){padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ .toast{font-size:17px;padding-block:14px}
  .search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input{font-size:18px;min-height:56px}label.fl,.fld label{font-size:17px}.fld input{font-size:18px;min-height:56px}
  .fbtn{width:58px}.seg button,.seg#pm button,.seg#pg button,.welcome .seg button{font-size:17px;min-height:48px;padding-inline:16px}
  .cbx button{font-size:18px;min-height:50px;align-items:center}.cbx button span{font-size:15px}.cbx .cgh{font-size:14px}
@@ -1001,19 +993,16 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  .gtop,.gtop .gx{font-size:18px}.gseg i{height:8px}.gseg{gap:4px}
  .gls li{font-size:21px;grid-template-columns:76px minmax(0,1fr);padding:8px 0}.gls li.on{font-size:26px}.gh{font-size:38px}.gp{font-size:21px}.gnote{font-size:18px}
  .gtl b{font-size:34px}.gtl span{font-size:16px}.gsm{font-size:19px}.gfix{font-size:18px;min-height:52px;max-width:none}.gfw{width:220px}
- .gr .btn,.gtb .gr.in .btn,.gtb .gr .btn,.ezr .btn{min-height:var(--gb);font-size:22px}.gr #gbk,.ezr .ezbk{flex:0 0 150px!important}
- .gtb{height:var(--gh);margin-top:16px}.gtb .gst,.gtb .gclk,.gtb .gdone{height:calc(var(--gh) - var(--gb) - 18px)!important}.gtb.mttb{height:calc(var(--gh) - var(--gb) - 18px)}.gtb.mttb .gst,.gtb.mttb .gclk{height:100%!important}
+ .gtb,.gtb.mttb{height:calc(var(--gh) - var(--gb) - 18px);margin-top:16px}.gtb .gst,.gtb .gclk,.gtb .gdone{height:100%!important}
  .gtb .gclk{grid-template-columns:170px minmax(0,1fr);gap:28px}.gtb .ganim{width:170px;height:204px}.gtb .ganim.mic svg{width:130px;height:130px}.gtb .gclk .clock{font-size:140px}.gclk .pbar{height:10px}
  .gtb .gstart{height:120px;width:min(100%,420px);font-size:50px}.gtb .gdone>b{font-size:88px}.gtb .gdone>b.gdt{font-size:48px}.gdone>span{font-size:15px}.gdone em{font-size:19px}
- /* step 1 of the guided brew: Back/Next in the spot they keep during the timer */
- #bw-g:has(.gprep){display:grid;grid-template-rows:auto auto 16px auto 1fr var(--gb) auto}
+ #bw-g:has(.gprep){display:grid;grid-template-rows:auto auto 16px auto auto 1fr}
  #bw-g:has(.gprep)>#gbody{display:contents}#bw-g:has(.gprep) .gtop{grid-row:1}#bw-g:has(.gprep) .gseg{grid-row:2}
  #bw-g:has(.gprep) .gh1{grid-row:4;margin:0;height:58px}#bw-g:has(.gprep) .gtl{grid-row:5;margin:0;height:calc(var(--gh) - var(--gb) - 76px);align-items:center}
  #bw-g:has(.gprep) .gtl div{height:100%;display:grid;align-content:center}
- #bw-g:has(.gprep) .gr{grid-row:6;margin:18px 0 0!important;align-self:start}#bw-g:has(.gprep) .gprep{grid-row:7;margin-top:34px!important}
- /* beginner's guide: Back/Next at one height on every step */
- .ezb.gd{min-height:min(620px,calc(100dvh - 220px))}.ezb .ezr{margin-top:auto!important}
- #p-brew .wrap:has(>.mttb){display:flex;flex-direction:column}.mttb~.gls{order:2;margin-top:26px}.mttb~.ezgo{margin-top:18px!important}
+ #bw-g:has(.gprep) .gprep{grid-row:6;margin-top:24px!important}
+ /* matcha: the timer above the steps */
+ #p-brew .wrap:has(>.mttb){display:flex;flex-direction:column}.mttb~.gls{margin-top:26px}
  .ezhd{height:230px}.ezclk{text-align:center}.ezclk{font-size:170px}.ezb .gst .gstart{height:140px;font-size:54px;width:min(100%,420px)}.ezb .gst{height:230px}.ezl2 li{font-size:25px;padding-left:34px}.ezl2 li:before{top:22px;width:12px;height:12px}.ezl2.big li{font-size:30px}.ezl2.big li:before{top:24px}.ezl2 li.op{font-size:19px}
  .ezh{font-size:40px}.ezf button{font-size:20px;padding-block:26px}.ezdone{font-size:23px}.mtq button{min-height:66px;font-size:20px}.ezsaid,.mtsaid{font-size:28px}
  #p-shot .now{font-size:28px}#p-shot .row .btn{min-height:var(--gb);font-size:22px}#p-shot .clock{font-size:140px}#p-shot .stage{grid-template-columns:190px minmax(0,1fr);gap:28px}.btemp{font-size:18px}.btemp b{font-size:23px}.tbar .tk{font-size:15px}
@@ -1054,12 +1043,12 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  #gbody>.gtb{grid-column:1;grid-row:1/7;align-self:start;margin-bottom:0!important;padding-bottom:0;top:120px}#gbody:has(>.gtb)>:not(.gtb){grid-column:2}#gbody>.gls{margin-top:12px}#gbody>.gfix{margin-top:16px}
  .gtb .gclk{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px}.gtb .ganim{flex:1 1 0;min-height:0;width:auto;height:auto;padding:4px 0}.gtb .gclk .clock{font-size:min(140px,18dvh);line-height:.95}
  .gls li{font-size:19px;padding-block:8px}.gls li.on{font-size:24px}
- #bw-g:has(.gprep){grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 16px auto auto auto 1fr}#bw-g:has(.gprep) .gtop,#bw-g:has(.gprep) .gseg{grid-column:1/-1}#bw-g:has(.gprep) .gprep{grid-column:2;grid-row:4/8;margin-top:-4px!important}
+ #bw-g:has(.gprep){grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 16px auto auto 1fr}#bw-g:has(.gprep) .gtop,#bw-g:has(.gprep) .gseg{grid-column:1/-1}#bw-g:has(.gprep) .gprep{grid-column:2;grid-row:4/7;margin-top:-4px!important}
  /* beginner's guide and matcha: the same split */
- .ezb.gd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto calc(var(--gh) - var(--gb) - 18px) auto 1fr;min-height:0}
- .ezb.gd>*{grid-column:1}.ezb.gd>.gtop,.ezb.gd>.gseg{grid-column:1/-1}.ezb.gd>.gh1,.ezb.gd>.ezhd,.ezb.gd>.gst{grid-row:3;margin:16px 0 0;height:auto}.ezb.gd>.ezr{grid-row:4;margin:34px 0 0!important}
- .ezb.gd>ol,.ezb.gd>ul{grid-column:2;grid-row:3/6;margin:12px 0 0!important}.ezb.gd>ul.big{grid-column:1/-1;grid-row:3}.ezclk{font-size:min(190px,24dvh)}.ezl2:not(.big) li{font-size:23px}
- #p-brew .wrap:has(>.mttb){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 1fr}#p-brew .wrap>.mttb{padding-bottom:0}.mttb~.gls{grid-column:2;grid-row:1/4}.mttb~.ezgo{grid-column:1;grid-row:2;margin-top:18px!important}
+ .ezb.gd{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto calc(var(--gh) - var(--gb) - 18px) 1fr;min-height:0}
+ .ezb.gd>*{grid-column:1}.ezb.gd>.gtop,.ezb.gd>.gseg{grid-column:1/-1}.ezb.gd>.gh1,.ezb.gd>.ezhd,.ezb.gd>.gst{grid-row:3;margin:16px 0 0;height:auto}
+ .ezb.gd>ol,.ezb.gd>ul{grid-column:2;grid-row:3/5;margin:12px 0 0!important}.ezb.gd>ul.big{grid-column:1/-1;grid-row:3}.ezclk{font-size:min(190px,24dvh)}.ezl2:not(.big) li{font-size:23px}
+ #p-brew .wrap:has(>.mttb){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto 1fr}#p-brew .wrap>.mttb{padding-bottom:0}.mttb~.gls{grid-column:2;grid-row:1/4}
  /* amounts side by side in the beginner's guide and matcha */
  .ez .wrap:has(>.ezt){display:flex;flex-wrap:wrap;gap:14px}.ez .wrap:has(>.ezt)>*{flex:1 1 100%;margin:0!important}.ez .wrap>.ezt{flex:1 1 280px}.ez .wrap>.ezt:has(.ezc){flex-basis:100%}.ezt .ezv{font-size:33px}
  #p-shot .wrap{columns:2;column-gap:48px}#p-shot .insh{break-before:column;margin-top:0}#p-shot .stage{grid-template-columns:150px minmax(0,1fr)}#p-shot .clock{font-size:min(120px,17dvh)}
@@ -1681,9 +1670,9 @@ function track(name,props={}){countFin(name,props.rk);if(!SB_ON||navigator.webdr
 /* ---------- what we count about a visit (Erwin 24 Dec): type of device, the site people came from, whether they tapped something, and errors in the app ---------- */
 const UA=navigator.userAgent,DEVT=IPAD()?'ipad':/iP(hone|od)/.test(UA)?'iphone':/Android/.test(UA)?(/Mobile/.test(UA)?'android':'android_tablet'):'computer';
 function IPAD(){return /iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1}
-/* a guest who scanned the QR code of the Brew guide in a café (cafe/guide.js): straight to the recipe, without the message for testers */const QRCAFE=/[?&]s=cafe\b/.test(location.search);
+/* a guest who scanned the QR code of the Brew guide in a café (cafe/guide.js): straight to the recipe, without the message for testers */const QRCAFE=/[?&]s=cafe\b/.test(location.search);/* someone who scanned the code on Share Cupgrade, or opened a shared link */const QRSHARE=/[?&]s=qr\b/.test(location.search),SHARED_LINK=/[?&]s=share\b/.test(location.search);
 /* only the name of the site, never the page. Some apps don't pass it on, but say who they are themselves */
-function cameFrom(){if(QRCAFE)return 'a café (QR code)';const app=/Instagram|WhatsApp|FBAN|FBAV|\bLine\//.exec(UA);if(app)return {Instagram:'instagram.com',WhatsApp:'whatsapp.com'}[app[0]]||(/^FB/.test(app[0])?'facebook.com':'line.me');
+function cameFrom(){if(QRCAFE)return 'a café (QR code)';if(QRSHARE)return 'Share Cupgrade (QR code)';if(SHARED_LINK)return 'a shared link';const app=/Instagram|WhatsApp|FBAN|FBAV|\bLine\//.exec(UA);if(app)return {Instagram:'instagram.com',WhatsApp:'whatsapp.com'}[app[0]]||(/^FB/.test(app[0])?'facebook.com':'line.me');
   try{const u=new URL(document.referrer);if(u.hostname!==location.hostname)return u.hostname.replace(/^(www|l|lm|m|out)\./,'').slice(0,40);return (/^\/(recipes|grinders|machines)\//.exec(u.pathname)||[])[1]?'our own pages':''}catch(e){return ''}}
 {let tapped=false;const tap=e=>{if(tapped||!e.isTrusted)return;tapped=true;track('first_tap')};['pointerdown','keydown'].forEach(n=>addEventListener(n,tap,{capture:true,passive:true}));
   /* 5 seconds on screen without a tap: somebody looked, which bots and link previews don't do */let t=0;const look=setInterval(()=>{if(tapped)return clearInterval(look);if(document.visibilityState==='visible'&&++t>=5){clearInterval(look);track('first_look')}},1000);
@@ -2240,52 +2229,39 @@ const steps=(M,type)=>M.steps.find(s=>s.type===type);
 /* ---------- router ---------- */
 let view='home',timer=null,beepCtx=null;
 const app=$('#app');
-/* ---------- flow: pull up to reveal Next, pull again to go; swipe sideways between tabs ---------- */
-let flow=null,revealed=false;
-function setSteps(names,labels,cur,go,filled,way='Start brew'){flow=names?{names,labels,cur,go}:null;revealed=false;paintPull();
-  if(!names)return;const ci=names.indexOf(cur),bar=app.querySelector('.stages');
-  /* on Setup the next tab is the way on: orange, "Start brew ›", until you have been there (Erwin, 23 Dec). The tabs keep their width, so nothing moves.
-     Log a brew says "Brew ›", because nothing starts there; editing a brew keeps plain tabs (Erwin, 24 Dec) */
-  if(ci>0)bar.dataset.on=1;const nudge=ci===0&&way&&!bar.dataset.on;
-  app.querySelectorAll('.stages button').forEach(b=>{const i=names.indexOf(b.dataset.p);if(i<0)return;const done=i<ci&&(!filled||filled(b.dataset.p));
-    b.classList.toggle('done',done);b.classList.toggle('cur',i===ci);const go=nudge&&i===1;b.classList.toggle('go',go);
-    if(go){b.innerHTML='<span>'+way+' ›</span>';b.setAttribute('aria-label',`Step 2: ${labels[b.dataset.p]}${way===labels[b.dataset.p]?'':', '+way.toLowerCase()}`);return}
+/* ---------- flow: steps on top, a bar with back and the way on at the bottom (Erwin, 25 Dec); swipe sideways between steps ---------- */
+let flow=null;
+/* the bar: back = [step, label], or ['', label, id] for a button that does its own thing. Its buttons sit in the panel they belong to, so they come and go with it */
+const bbar=(back,act)=>`<div class="bbar"><div>${back?`<button type="button" class="bbk"${back[0]?` data-go="${back[0]}"`:''}${back[2]?` id="${back[2]}"`:''}>‹ ${back[1]}</button>`:''}<span class="bba">${act}</span></div></div>`;
+/* quiet = black outline, for a page that already has its own orange button */
+const goBtn=(to,l,quiet)=>`<button type="button" class="btn${quiet?' ghost':''}" data-go="${to}">${l} ›</button>`;
+function setSteps(names,labels,cur,go,filled){flow=names?{names,labels,cur,go}:null;
+  if(!names)return;const ci=names.indexOf(cur),bar=app.querySelector('.stages'),hd=app.querySelector('.rhead');if(bar.parentNode!==hd){hd.appendChild(bar);bar.querySelectorAll('button+button').forEach(b=>b.insertAdjacentHTML('beforebegin','<i class="sl2" aria-hidden="true"></i>'))}
+  bar.querySelectorAll('.sl2').forEach((l,i)=>l.classList.toggle('dn',i<ci));
+  bar.querySelectorAll('button').forEach(b=>{const i=names.indexOf(b.dataset.p);if(i<0)return;const done=i<ci&&(!filled||filled(b.dataset.p));
+    b.classList.toggle('done',done);b.classList.toggle('cur',i===ci);
     b.innerHTML=`<span class="sn" aria-hidden="true">${done?'✓':i+1}</span><span>${esc(labels[b.dataset.p])}</span>`;
     b.setAttribute('aria-label',`Step ${i+1}: ${labels[b.dataset.p]}${done?', done':''}`)})}
 const stepAt=o=>{if(!flow)return null;const i=flow.names.indexOf(flow.cur)+o;return flow.names[i]||null};
-/* the guided steps have their own Back and Next, so no Next bar there (Erwin, 24 Dec) */
-const guiding=()=>{const g=app.querySelector('#bw-g');return !!g&&!g.hidden&&flow?.cur==='brew'};
-function paintPull(){
-  let h=app.querySelector('#pullhint');
-  if(!h){h=document.createElement('button');h.type='button';h.id='pullhint';h.className='pullhint';app.appendChild(h)}
-  const n=stepAt(1);if(guiding())revealed=false;if(!n||!revealed){h.hidden=true;h.classList.remove('open');return}
-  h.hidden=false;h.classList.toggle('open',revealed);h.style.transform='';
-  h.innerHTML=revealed?`Next: ${esc(flow.labels[n])} <span aria-hidden="true">›</span>`:`<span class="pa" aria-hidden="true">↑</span>Pull up for the next step`;
-  h.setAttribute('aria-label','Next: '+flow.labels[n]);
-  h.onclick=()=>flow&&flow.go(n);
-}
-{let x0=null,y0=0,dx=0,dy=0,armed=false;
- const atBottom=()=>app.scrollTop+app.clientHeight>=app.scrollHeight-4;
- app.addEventListener('touchstart',e=>{dx=dy=0;const t=e.touches[0];if(!flow||t.clientX<28||e.target.closest('.wheel,.strip,input,textarea,select,.cbx,.stages,.gauge,.wheels')){x0=null;return}x0=t.clientX;y0=t.clientY;armed=atBottom()},{passive:true});
- app.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0];dx=t.clientX-x0;const ny=y0-t.clientY;
-   if(!atBottom()){y0=t.clientY;armed=false;dy=0;return}if(!armed){armed=true;y0=t.clientY;dy=0;return}dy=ny;
-   const h=app.querySelector('#pullhint');if(h&&!h.hidden&&Math.abs(dy)>Math.abs(dx))h.style.transform=`translateY(${-Math.min(14,Math.max(0,dy)/6)}px)`},{passive:true});
- app.addEventListener('touchend',()=>{if(x0==null)return;x0=null;const h=app.querySelector('#pullhint');if(h)h.style.transform='';
-   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=stepAt(dx<0?1:-1);if(n)flow.go(n);return}
-   if(armed&&dy>70&&stepAt(1)&&!guiding()){if(!revealed){revealed=true;paintPull();app.scrollTop=app.scrollHeight/* the last line moves up above the bar */}else flow.go(stepAt(1))}},{passive:true});
+app.addEventListener('click',e=>{const b=e.target.closest('.bbar [data-go]');if(b&&flow)flow.go(b.dataset.go)});
+{let x0=null,y0=0,dx=0,dy=0;
+ app.addEventListener('touchstart',e=>{dx=dy=0;const t=e.touches[0];if(!flow||t.clientX<28||e.target.closest('.wheel,.strip,input,textarea,select,.cbx,.stages,.bbar,.gauge,.wheels')){x0=null;return}x0=t.clientX;y0=t.clientY},{passive:true});
+ app.addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0];dx=t.clientX-x0;dy=y0-t.clientY},{passive:true});
+ app.addEventListener('touchend',()=>{if(x0==null)return;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){const n=stepAt(dx<0?1:-1);if(n)flow.go(n)}},{passive:true});
 }
 
 function route(){
   if(location.hash!=='#brew-'+JUST)JUST='';
   stopTimer(true);flow=null;trailPush();document.body.classList.remove('wel');
   const h=(location.hash||'#home').slice(1);
-  const sec=menuSec(h)||(/^(profile|account|stats|settings|privacy|release-notes|country)$/.test(h)?'p':'');
+  const sec=menuSec(h)||(/^(profile|account|stats|settings|privacy|release-notes|country|share)$/.test(h)?'p':'');
   document.body.classList.toggle('is-home',!sec);
   
   if(h!=='home'&&h!=='welcome'&&welcomeOpen()){document.getElementById('welp').remove();document.body.classList.remove('welon')}
   if(h==='account'){view='account';return renderAccount()}
   if(h==='settings'){view='settings';return renderSettings()}
   if(h==='country'){view='country';return renderCountry()}
+  if(h==='share'){view='share';return renderShare()}
   if(h==='privacy'){view='privacy';return renderPrivacy()}
   if(h==='release-notes'){view='notes';return renderNotes()}
   if(h==='stats'){view='stats';return renderStats()}
@@ -2677,9 +2653,19 @@ async function popRate(force){let n=0;
 /* right after a 4 or 5, so not an extra interruption */
 async function popShare(force){if(!force)track('pop_seen',{p:'share'});
   if(!await askConfirm('Thanks! Know someone who would like it too?','Send them a link to Cupgrade.','Share','Not now'))return;
-  if(!force)track('pop_tap',{p:'share'});const url='https://cupgrade.app/?s=share';
-  try{if(navigator.share)return await navigator.share({title:'Cupgrade',text:'Better cups, one brew at a time.',url})}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);toast('Link copied.')}catch(e){toast('Share this link: cupgrade.app')}}
+  if(!force)track('pop_tap',{p:'share'});shareApp(force?'':'pop')}
+/* the phone's own share menu, else the link is copied. We count the tap and that the phone handed it over; which app it went to, the phone never says. from '' = preview, not counted */
+async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cupgrade.app/?s=share';n('share_tap');
+  try{if(navigator.share){await navigator.share({title:'Cupgrade',text:'Better cups, one brew at a time.',url});n('share_sent');return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);n('share_copy');toast('Link copied.')}catch(e){toast('Share this link: cupgrade.app')}}
+/* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the café's. Made by tools/share-qr.mjs */
+const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
+function renderShare(){track('share_page');
+  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Share Cupgrade</h1></div></section>
+   <section class="band shpg"><div class="wrap"><p>Let a friend scan this code with their camera.</p>
+   <svg viewBox="0 0 ${SHAREQR[0]} ${SHAREQR[0]}" role="img" aria-label="QR code that opens cupgrade.app" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${SHAREQR[0]}v${SHAREQR[0]}H0z"/><path fill="#111" d="${SHAREQR[1]}"/></svg>
+   <b>cupgrade.app</b><p>Not together? Send them the link.</p><button type="button" class="btn" id="shgo">${navigator.share?'Share link':'Copy link'} ›</button></div></section>`;
+  $('#shgo').onclick=()=>shareApp('page')}
 /* "Something new to try" on Recipe suggestions (Erwin, 23 Dec): after 5 brews with one method, a recipe of that method they haven't made. Iced or cold first.
    It stayed until you made the recipe, which annoyed Erwin. So once closed or opened, that recipe never comes back, and another one waits 4 weeks and 5 more brews */
 const TRYGAP=28*864e5,madeN=p=>Math.max(S.brews.length,Object.values(p.fin).reduce((a,n)=>a+n,0));
@@ -2745,7 +2731,7 @@ async function renderStats(){
   /* the settings go first (they leave out this phone), then everything at once instead of one after another */
   const ask=(f,b,or)=>sbFetch('/rest/v1/rpc/'+f,{method:'POST',body:JSON.stringify(b)}).then(x=>x||or,()=>or),dy={days:statsDays};
   const rmap={};Object.keys(RECIPES).forEach(k=>rmap[k]=RECIPES[k].method);Object.keys(MATCHA).forEach(k=>rmap[k]='matcha');
-  const [d,fb,X,H,Q,P]=await Promise.all([ask('admin_stats',dy,null),ask('admin_feedback',{lim:50},[]),ask('admin_stats_extra',dy,{}),ask('admin_stats_people',dy,null),ask('admin_stats_paths',{...dy,map:rmap},null),ask('admin_stats_pops',dy,{})]);
+  const [d,fb,X,H,Q,P,Z]=await Promise.all([ask('admin_stats',dy,null),ask('admin_feedback',{lim:50},[]),ask('admin_stats_extra',dy,{}),ask('admin_stats_people',dy,null),ask('admin_stats_paths',{...dy,map:rmap},null),ask('admin_stats_pops',dy,{}),ask('admin_stats_share',dy,null)]);
   if(view!=='stats')return;
   if(!d){box.innerHTML='<p>Only the app owner can see this page.</p>';return}
   const E=d.events||{},n=k=>+E[k]||0,rname=k=>RECIPES[k]?(METHODS[RECIPES[k].method]?.name+' · '+RECIPES[k].short):k||'?';
@@ -2795,6 +2781,7 @@ async function renderStats(){
    <h3>How the coffee tasted</h3>${tasteHTML(d.taste)}
    <h3>Methods and recipes</h3>${hint('Counted in phones. Finished means the timer ran to the end, the shot was timed or the matcha was made.')}${pathHTML(Q)}
    <h3>Devices and where people come from</h3><h4>Devices</h4>${bars(named(H?.devices,k=>DN[k]||k))}${N>devN?`<p class="hint">${ppl(N-devN)} came before we recorded this.</p>`:''}<h4>Came from</h4>${hint('Many apps and typed addresses don’t tell us, so this is only a part.')}${bars(H?.from)}
+   ${Z?`<h3>Sharing</h3>${hint('Times people shared the app. “Handed over” means the phone passed the link to an app such as WhatsApp; we can’t see which app, or whether the message was sent.')}${bars({'Opened Share Cupgrade':Z.page||0,'Tapped Share':Z.tap||0,'Handed over':Z.sent||0,'Copied the link':Z.copy||0},1)}<h4>Phones that came in</h4>${bars({'Through a shared link':Z.link||0,'QR code on Share Cupgrade':Z.qr||0,'QR code in a café':Z.cafe||0},1)}`:''}
    <h3>More details</h3>
    ${fold('errors','Errors',(H?.errors||[]).length?`<table class="stbl">${H.errors.map(x=>`<tr><td>${esc(ppl(x.people))}</td><td style="overflow-wrap:anywhere">${esc(x.m)}</td><td>${esc(x.v||'')}</td></tr>`).join('')}</table>`:'<p class="hint">None recorded.</p>')}
    ${fold('pops','Pop-ups',hint('Phones that saw each one, tapped yes, and really did it within 7 days.')+popsHTML(P))}
@@ -2812,11 +2799,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.24.3';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
+const APPV='0.25.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.25.0',d:'25 Dec 2026',big:['Brewing is clearer: the steps are on top, and the button to go on is always at the bottom right','Share Cupgrade, in the menu: show a QR code or send the link to a friend'],list:['Beginner’s guides and Brew with guidance have Back and Next in the same place','Pulling the page up no longer opens the next step; use the button or swipe sideways']},
  {v:'0.24.3',d:'25 Dec 2026',list:['The area above the logo bar is green in Safari, no longer white','The logo bar stays in place when you pull the page down']},
  {v:'0.24.2',d:'25 Dec 2026',list:['The cup in the app icon is a bit larger and better centred. To see it on your home screen, add the app again']},
  {v:'0.24.1',d:'25 Dec 2026',list:['Beginner’s guides: coffee is always in whole grams','My equipment: the machine you chose is black, like your methods']},
@@ -2874,11 +2862,11 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
   document.body.appendChild(m);focusBox(m);track('news_seen',{n:L.length});return true}
-function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 23 December 2026</p></div></section><section class="band"><div class="wrap prose">
+function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 25 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:erwin@halderman.eu">erwin@halderman.eu</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
-<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee, which pop-ups you saw, the 1 to 5 rating you give, your type of device (such as iPhone or computer), the name of the website you came from (or that you scanned a code in a café), whether you tapped something, errors in the app, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
+<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee, which pop-ups you saw, the 1 to 5 rating you give, your type of device (such as iPhone or computer), the name of the website you came from (or that you opened a shared link or scanned a QR code), whether you shared the app, whether you tapped something, errors in the app, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you suggest a roaster, your country goes with it. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
 <h3>Your rights</h3><p>You can save all your data as a file (Menu › My account › Save backup), delete your account and its online data (Menu › My account › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
@@ -2996,9 +2984,8 @@ function renderEasy(key){
      <div class="ezt"><span class="lab">Water</span><b class="ezv">${Math.round(water)} ${WU(rc.method)}</b><span class="ezs">${esc(easyWater(rc,m))}</span></div>
      ${FM?`<div class="ezt rgs"><label class="rg" for="ez-fm">Machine <select id="ez-fm">${fmOptions(fm)}</select></label></div>`:''}
      <p class="ezn">Takes about ${mins} minute${mins===1?'':'s'}. We tell you each step.</p>
-     <button type="button" class="btn ezgo" id="ez-go">Let’s brew ›</button>
      ${adjusted?`<p class="ezn ezadj">Adjusted after your last brew (the recipe uses ${std} g). <button type="button" class="lnk" id="ez-orig">Back to the original recipe</button></p>`:''}
-     </div>`;
+     </div>${bbar(null,'<button type="button" class="btn" id="ez-go">Start brew ›</button>')}`;
     if(batch){const c=v=>{const n=Math.max(1,Math.min(m.maxCups||6,Math.round(water/m.serving)+v));water=n*m.serving;dose=Math.round(water/ratio);setup()};q('#ez-m').onclick=()=>c(-1);q('#ez-p').onclick=()=>c(1)}
     if(FM)q('#ez-fm').onchange=e=>{fm=e.target.value;setFM(fm);setup()};
     const og=q('#ez-orig');if(og)og.onclick=()=>{easySet(key,null);track('easy_original',{rk:key});renderEasy(key)};
@@ -3017,7 +3004,7 @@ function renderEasy(key){
       :`${pre?`<div class="gst"><button type="button" class="gstart" id="ez-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">Tap Start and begin straight away.</p></div>`
         :timed?`<div class="ezhd"><div class="ezclk" id="ez-clk">${mmss(Math.ceil(left))}</div><div class="pbar"><i id="ez-pb"></i></div></div>`:''}
      <ul class="ezl2${timed?'':' big'}" id="ez-ln">${pre?'<li class="on">Start the timer</li>':''}${s.lines.map(l=>l.text).map((t,j)=>`<li class="${pre?'':timed?(j<cur?'dn':j===cur?'on':''):/^Optional:/.test(t)?'op':''}">${esc(fillT(t))}</li>`).join('')}</ul>`}
-     <div class="row ezr gr"><button type="button" class="btn ghost ezbk" id="ez-bk">‹ Back</button><button type="button" class="btn ezgo" id="ez-nx" ${pre?'hidden':''}>${s.prep?'Next ›':i<L.length-1?'Next ›':'Done ›'}</button></div></div>`;
+     </div>${bbar(['','Back','ez-bk'],`<button type="button" class="btn" id="ez-nx" ${pre?'hidden':''}>${s.prep||i<L.length-1?'Next ›':'Done ›'}</button>`)}`;
     box.querySelectorAll('.gck button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ticks.has(k)?ticks.delete(k):ticks.add(k);brew()});
     {const st=q('#ez-st');if(st)st.onclick=()=>{started=true;enter(i)}}
     const go=()=>{cancelAnimationFrame(raf);if(i<L.length-1){if(timed)beep();enter(i+1)}else{running=false;stage='result';try{wl?.release()}catch(e){}wl=null;beep();track('easy_done',{rk:key});result()}};
@@ -3035,7 +3022,7 @@ function renderEasy(key){
   function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
      <div class="ezf">${[['weak',EZI.weak,'Too weak'],['good',EZI.good,'Just right'],['bitter',EZI.bitter,'Too bitter']].map(([k,e,l])=>`<button type="button" data-k="${k}" class="${pick===k?'on '+k:''}"><em>${e}</em>${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
-     <div class="ezsv"><button type="button" class="btn ezgo" id="ez-sv" ${pick?'':'disabled'}>Save to My Brews</button><button type="button" class="lnk" id="ez-rb">‹ Back to the last step</button></div></div>`;
+     </div>${bbar(['','Back','ez-rb'],`<button type="button" class="btn" id="ez-sv" ${pick?'':'disabled'}>Save to My Brews ›</button>`)}`;
     box.querySelectorAll('.ezf button').forEach(b=>b.onclick=()=>{pick=b.dataset.k;result()});
     q('#ez-rb').onclick=()=>{stage='brew';const L=list();i=L.length-1;running=false;left=0;brew()};
     q('#ez-sv').onclick=async()=>{if(!pick)return;
@@ -3119,7 +3106,7 @@ function renderRecipe(key){
   const STG=rc.base?['setup','prep','result']:rc.mix?['setup','brew','prep','result']:['setup','brew','result'],STL={setup:'Setup',brew:'Brew',prep:'Prepare',result:'Result'};
   app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap">
    <h1>${esc(rc.title)}</h1><p class="by${ag||br?' ag':''}">${br?'For your '+esc(RECIPES[br.key].title):ag?'Brewing again: '+esc([ag.b.coffee,ag.b.roaster].filter(Boolean).join(', ')||'your last brew'):esc(rc.by)}</p></div></section>
-  <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn" id="agstart">Start brew ›</button><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
+  <div id="p-setup" class="panel">${ag?`<section class="band agsum" id="agsum"><div class="wrap"><dl id="agl"></dl><div class="row"><button type="button" class="btn ghost" id="agedit">Adjust</button></div></div></section>`:''}<section class="band rhead" style="padding-top:4px" id="setfull" ${ag?"hidden":""}><div class="wrap">
    ${rc.base?'<div class="need" id="need"></div>':''}
    ${W?`<div class="esnote wacn"><p><b>Coffee to look for</b> ${esc(W.look)}</p><p><b>Winner’s grind</b> ${esc(W.grind||'Not published')}</p></div>`:''}
    <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div>${FM?`<label class="rg" for="in-fm">Machine <select id="in-fm">${fmOptions(fm)}</select></label>`:''}<label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}" ${k===roast?'selected':''}>${ROAST[k].n}</option>`).join('')}</select></label><label class="rg" for="in-g">Grinder <select id="in-g">${grinderOptions(grinder,false,rc.method)}</select></label></div>
@@ -3131,7 +3118,7 @@ function renderRecipe(key){
    <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
-  </div>
+  ${bbar(null,ag?'<button type="button" class="btn" id="agstart">Start brew ›</button>':rc.base?goBtn('prep','Prepare',1):goBtn('brew','Start brew'))}</div>
   <div id="p-brew" class="panel" hidden><section class="band"><div class="wrap">
    <button type="button" class="gdgo" id="gdgo"><span><b>Brew with guidance</b><small id="gdsub"></small></span><i aria-hidden="true">›</i></button>
    <div id="bw-ov">
@@ -3144,14 +3131,13 @@ function renderRecipe(key){
     <div class="gtop"><button type="button" class="lnk gx" id="gx">× Instructions</button><span id="gn"></span></div>
     <div class="gseg" id="gseg"></div>
     <div id="gbody"></div>
-    <div class="row gr"><button type="button" class="btn ghost" id="gbk">‹ Back</button><button type="button" class="btn" id="gnx">Next ›</button></div>
+    ${bbar(['','Back','gbk'],'<button type="button" class="btn" id="gnx">Next ›</button>')}
    </div>
-  </div></section></div>
-  ${rc.mix?`<div id="p-prep" class="panel" hidden><section class="band"><div class="wrap"><h2>Prepare your drink</h2><ol class="mixl" id="mixl"></ol><div class="row" style="margin-top:16px"><button type="button" class="btn" id="torate">How was it? ›</button></div></div></section></div>`:''}
+  </div></section>${bbar(['setup','Setup'],rc.mix?goBtn('prep','Prepare',1):goBtn('result','Rate it',1))}</div>
+  ${rc.mix?`<div id="p-prep" class="panel" hidden><section class="band"><div class="wrap"><h2>Prepare your drink</h2><ol class="mixl" id="mixl"></ol></div></section>${bbar(rc.base?['setup','Setup']:['brew','Brew'],'<button type="button" class="btn" id="torate">Rate it ›</button>')}</div>`:''}
   <div id="p-result" class="panel" hidden><section class="band"><div class="wrap">
-   <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center"><button type="button" class="btn" id="tolog">Save to My Brews ›</button></div></div>
-  </div></section></div>
+   <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div></div>
+  </div></section>${bbar(rc.mix||rc.base?['prep','Prepare']:['brew','Brew'],'<button type="button" class="btn" id="tolog">Save to My Brews ›</button>')}</div>
   <nav class="stages${STG.length>3?' s4':''}" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{app.querySelector('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
@@ -3225,20 +3211,20 @@ function renderRecipe(key){
   /* Brew tab (Erwin, 21 Dec): "Brew with guidance" on top, instructions below. Guided = one screen per step inside the Brew tab:
      Get ready (ticks), then the steps; the first step has a big Start in place of the clock, then one clock runs through the whole brew.
      The last step waits for Done; the done screen shows the total time, which can be corrected, and it is saved with the brew. */
-  let gi=-1,gHold=null,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
+  let gi=-1,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
   /* the total time only means something where the drawdown sets it (Erwin 21 Dec): pour-overs and phin */
   const TIMEM=['v60','chemex','kalita','phin'].includes(rc.method);
   const fillTxt=s=>fill(esc(s));
   const NS=()=>M.steps.length;
   const gStep=()=>{if(!running&&t===0)return 0;const st=M.stepAt(t);return st?M.steps.indexOf(st):NS()-1};
   const tAmt=st=>st&&st.toF!=null&&st.type==='pour'?Math.round(M.pour(st.end)*water):0;
-  function gOpen(n){q('#gdgo').hidden=q('#bw-ov').hidden=true;q('#bw-g').hidden=false;paintPull();gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
+  function gOpen(n){q('#gdgo').hidden=q('#bw-ov').hidden=true;q('#bw-g').hidden=false;gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
   function gClose(){q('#gdgo').hidden=q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0;gStick()}
   /* title and button keep their place while the instructions scroll away under them (Erwin, 24 Dec) */
   function gStick(){const g=q('#gdgo');if(!g||!g.offsetHeight||!app.contains(g))return;g.style.position='static';g.style.top=g.getBoundingClientRect().top-app.getBoundingClientRect().top+app.scrollTop+'px';g.style.position=''}
   if(window.ResizeObserver)new ResizeObserver(gStick).observe(q('#p-brew'))
   function gSeg(cur,all){q('#gseg').innerHTML=Array.from({length:all},(_,k)=>`<i class="${k<cur?'dn':k===cur?'on':''}"></i>`).join('')}
-  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx'),row=bk.parentNode;q('#bw-g').appendChild(row);row.classList.remove('in');bk.hidden=false;nx.hidden=false;nx.className='btn';gb.style.minHeight='';
+  function gRender(){const N=NS(),all=N+1,gb=q('#gbody'),bk=q('#gbk'),nx=q('#gnx');nx.hidden=false;
     if(gi===0){q('#gn').textContent=`Step 1 of ${all}`;gSeg(0,all);const g=grinderBy(grinder);
       const hot=temp!=null&&!rc.cold&&METHODS[rc.method].temp!=null,known=hot&&(W||ROAST[roast])&&!rc.tempText,gs=startOf(g),gw=myGrind||(gs?gs.replace(/ \([^)]*\)/g,''):'');
       const tiles=[[r1(dose)+' g','coffee'],[Math.round(water)+' '+WU(rc.method),'water'],...(known?[[temp+' °C','kettle']]:rc.cold?[['Cold','water']]:[])];
@@ -3248,14 +3234,12 @@ function renderRecipe(key){
        <ol class="gls gprep">${items.map((x,k)=>`<li><span class="tm">${k+1}</span><span>${x}</span></li>`).join('')}</ol>`;
       nx.innerHTML='Next ›';return}
     if(gi>N){q('#gn').textContent='Done';gSeg(all,all);const tg=M.T,dif=tEnd-tg,ok=Math.abs(dif)<=Math.max(20,tg*0.12);
-      /* Erwin 22 Dec: same block as the timer, so Back / How did it taste sit exactly where Back / Done were */
       gb.innerHTML=`<div class="gtb" id="gtb">${TIMEM?`<div class="gdone"><span>Total brew time</span><b id="gtt">${mmss(tEnd)}</b><em>${ok?'✓ Right on time (planned '+mmss(tg)+')':dif<0?'Faster than planned ('+mmss(tg)+')':'Slower than planned ('+mmss(tg)+')'}</em></div>`:'<div class="gdone"><b class="gdt">Done. Enjoy!</b></div>'}</div>
        ${TIMEM?`<button type="button" class="gfix" id="gfix" aria-expanded="${gEditing}">✎ Forgot to stop? Change the time</button><div class="gfw" id="gfw" ${gEditing?'':'hidden'}><div class="wheel sm" id="wh-t"></div></div><h2 class="gh">Done. Enjoy!</h2>`:''}${rc.finish?`<p class="gp">${fillTxt(rc.finish.replace(/^Done[.!]\s*/,''))}</p>`:''}
        ${TIMEM?'<p class="gnote">The time is saved with your brew. If the taste is off, it helps the advice: a fast brew that tastes sour usually wants a finer grind, a slow one that tastes bitter a coarser grind.</p>':''}`;
-      q('#gtb').appendChild(row);row.classList.add('in');if(gHold){q('#gtb').style.marginBottom=gHold.d+14+'px';gb.style.minHeight=gHold.h+'px'}
-      if(TIMEM)q('#gfix').onclick=()=>{gEditing=!gEditing;gRender()};
+            if(TIMEM)q('#gfix').onclick=()=>{gEditing=!gEditing;gRender()};
       if(gEditing){const vals=[];for(let s=5;s<=Math.max(tg*3,tEnd+60);s+=5)vals.push(s);const cur=Math.max(5,Math.round(tEnd/5)*5);wheel(q('#wh-t'),vals,cur,v=>mmss(v),v=>{tEnd=v;const b=q('#gtt');if(b)b.textContent=mmss(v)})}
-      nx.innerHTML=br?`Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›`:rc.mix?'Prepare your drink ›':'How did it taste? ›';return}
+      nx.innerHTML=br?`Back to ${esc(RECIPES[br.key].short.toLowerCase())} coffee ›`:rc.mix?'Prepare ›':'Rate it ›';return}
     const i=gi-1,st=M.steps[i],pre=!running&&t===0,last=i===N-1,amt=tAmt(st);
     q('#gn').textContent=`Step ${gi+1} of ${all}`;gSeg(gi,all);
     /* Erwin 21 Dec: no big step text and no 'Up next': the whole list, 'Start the timer' first, the current step in orange */
@@ -3265,12 +3249,11 @@ function renderRecipe(key){
     gb.innerHTML=`<div class="gtb" id="gtb">${pre?`<div class="gst"><button type="button" class="gstart" id="gstart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Start</button><p class="gsm">${esc(readyTxt(rc).replace('Ready when you are. Tap Start brew','Tap Start'))}</p></div>`
        :`<div class="gclk"><div class="ganim" id="anim">${SVG[rc.method]()}</div><div><div class="clock" id="clk">${mmss(t)}</div><div class="pbar"><i id="pb"></i></div><p class="gsm" id="gun">${last?'Tap Done when it has finished.':'This step until '+mmss(st.end)}</p></div></div>`}</div>
       <ol class="gls">${rows}</ol>`;
-    q('#gtb').appendChild(row);row.classList.add('in');/* Erwin 21 Dec: Back/Next sit with the timer, always in view */
     if(pre){q('#gstart').onclick=gStart;nx.hidden=true}else nx.innerHTML=last?'Done ›':'Next ›';
     tick(true);gFollow()}
   /* long lists: keep the current and the next step in view, unless the user scrolled in the last few seconds (Erwin 21 Dec) */
   let gUser=0;['touchstart','wheel'].forEach(ev=>app.addEventListener(ev,()=>{gUser=Date.now()},{passive:true}));
-  function gFollow(){if(Date.now()-gUser<4000)return;const on=q('#gbody .gls li.on');if(!on)return;const nx=on.nextElementSibling||on,top=q('#gtb'),st=document.querySelector('.stages');
+  function gFollow(){if(Date.now()-gUser<4000)return;const on=q('#gbody .gls li.on');if(!on)return;const nx=on.nextElementSibling||on,top=q('#gtb'),st=q('#bw-g .bbar');
     const vTop=(top&&getComputedStyle(q('#gbody')).display!=='grid'?top.getBoundingClientRect().bottom:app.getBoundingClientRect().top),vBot=(st?st.getBoundingClientRect().top:app.getBoundingClientRect().bottom)-8;
     const a=on.getBoundingClientRect().top,b=nx.getBoundingClientRect().bottom;let d=0;if(b>vBot)d=b-vBot;if(a-d<vTop)d=a-vTop;if(Math.abs(d)>2)app.scrollBy({top:d,behavior:reduced?'auto':'smooth'})}
   async function gStart(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -3279,8 +3262,7 @@ function renderRecipe(key){
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(q('#gbody'))){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
     gRender();cancelAnimationFrame(timer);timer=requestAnimationFrame(()=>tick())}
   function gFinish(){running=false;cancelAnimationFrame(timer);tEnd=Math.round(t);try{wl?.release()}catch(e){}beep();track('recipe_done',{rk:key,s:tEnd});gEditing=false;
-    /* a scrolled list keeps its scroll position, so the buttons under the thumb don't move */const g=q('#gtb'),B=q('#gbody'),y=app.scrollTop;gHold=g?{d:Math.max(0,Math.round(g.getBoundingClientRect().top-B.getBoundingClientRect().top)-10),h:B.offsetHeight}:null;
-    gi=NS()+1;gRender();app.scrollTop=y}
+    gi=NS()+1;gRender();app.scrollTop=0}
   function tick(force){
     if(!app.contains(q('#gbody')))return;
     if(running)t=base+(performance.now()-start)/1000;
@@ -3460,7 +3442,7 @@ function renderEspresso(key){
    <p class="eswarn" id="eswarn" hidden></p>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
   </div></section>
-  </div>
+  ${bbar(null,goBtn('shot','Start brew'))}</div>
   <div id="p-shot" class="panel" hidden><section class="band"><div class="wrap">
    <div class="stage"><div class="anim" id="anim">${espSVG()}</div><div><div class="btemp" id="btemp"></div><div class="clock" id="clk">0:00</div></div></div>
    <div class="tbar" id="tbar"><div class="win"></div><div class="fill" id="tfill"></div><span class="tk" id="tk1"></span><span class="tk" id="tk2"></span></div>
@@ -3468,15 +3450,14 @@ function renderEspresso(key){
    <div class="row" style="margin-top:14px"><button type="button" class="btn" id="go">Start shot</button><button type="button" class="btn ghost" id="rs" hidden>Reset</button></div>
    <p class="hint" style="margin-top:14px"><button type="button" class="lnk" id="ownt">Timing it on your machine? Enter the time yourself ›</button></p>
    <h2 class="insh">Instructions</h2><h3 class="ins3">Before you start</h3><ol class="insp" id="prep"></ol><p class="hint" style="margin-top:8px">${esc(rc.note||'')}</p>
-  </div></section></div>
+  </div></section>${bbar(['setup','Setup'],goBtn('result','Rate it',1))}</div>
   <div id="p-result" class="panel" hidden><section class="band"><div class="wrap">
    <div id="milk"></div>
    <div class="scaler two"><div class="num wn"><span class="lb">Shot time</span><div class="wheel sm" id="wh-t"></div></div><div class="num wn"><span class="lb">Out on the scale</span><div class="wheel sm" id="wh-o"></div></div></div>
    <p class="hint" id="thint" style="margin:6px 0 10px"></p>
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Next shot ›</button><button type="button" class="btn ghost sm" id="tolog">Finish</button></div>
     <p class="hint" id="savehint" style="margin-top:6px">Both save this shot. Finish now and next time starts with these changes.</p></div>
-  </div></section></div>
+  </div></section>${bbar(['shot','Shot'],'<button type="button" class="btn ghost" id="tolog">Finish</button><button type="button" class="btn" id="again2">Next shot ›</button>')}</div>
   <nav class="stages" aria-label="Shot stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage=n=>{STG.forEach(k=>{q('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage);if(n==='result')resWheels()};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
@@ -3544,7 +3525,7 @@ function renderEspresso(key){
   const adv=()=>{if(!tasted){q('#adv').innerHTML='';return}const a=espAdvise(cur(),taste),n=a.next;
     q('#adv').innerHTML=a.good?`<div class="adv"><div class="first"><b>${esc(a.out[0].k)}</b><span>${esc(a.out[0].x)}</span></div></div>`:
       nextHTML([{l:'Dose in',was:r1(dose)+' g',now:r1(n.dose)+' g'},{l:'Yield out',was:Math.round(target)+' g',now:Math.round(n.water)+' g'},{l:'Grind',was:grind||'',now:n.grind||grind||''}].filter(r=>r.now!==''),'','Next shot',whyHTML(a.out))+`<div class="adv tips">${a.out.filter(o=>!o.then).map(o=>`<div><b>${esc(o.k)}</b><span>${esc(o.x)}</span></div>`).join('')}</div>`;
-    const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost sm';q('#tolog').innerHTML=sw?'Save ›':'Finish';q('#savehint').textContent=sw?'Saved to My Brews. Next time starts from this shot.':'Both save this shot. Finish now and next time starts with these changes.'};
+    const sw=!!a.good;q('#again2').hidden=sw;q('#tolog').className=sw?'btn':'btn ghost';q('#tolog').innerHTML=sw?'Save ›':'Finish';q('#savehint').textContent=sw?'Saved to My Brews. Next time starts from this shot.':'Both save this shot. Finish now and next time starts with these changes.'};
   tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
   async function save(go){
@@ -3585,18 +3566,16 @@ function renderCup(key,ag){
    <div class="sclr"><div class="scaler two"><div class="num wn"><span class="lb">Strength</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">In the cup</span><div class="wheel sm" id="wh-y"></div></div></div>
    <div class="rside"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
    <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
-  </div></section></div>
+  </div></section>${bbar(null,goBtn('shot','Start brew'))}</div>
   <div id="p-shot" class="panel" hidden><section class="band"><div class="wrap">
    <div class="stage"><div class="anim">${espSVG()}</div><div><div class="btemp" id="btemp"></div></div></div>
    <h2 class="insh">Instructions</h2><ol class="insp" id="prep"></ol>
-   <div class="row" style="margin-top:14px"><button type="button" class="btn" id="cdone">How was it? ›</button></div>
-  </div></section></div>
+  </div></section>${bbar(['setup','Setup'],'<button type="button" class="btn" id="cdone">Rate it ›</button>')}</div>
   <div id="p-result" class="panel" hidden><section class="band"><div class="wrap">
    ${MK.milk?`<div class="milk"><b>${esc(MK.milkT)}</b><span>${esc(MK.milk)}</span></div>`:''}
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div>
-    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="again2">Next cup ›</button><button type="button" class="btn ghost sm" id="tolog">Finish</button></div>
     <p class="hint" id="savehint" style="margin-top:6px"></p></div>
-  </div></section></div>
+  </div></section>${bbar(['shot','Brew'],'<button type="button" class="btn ghost" id="tolog">Finish</button><button type="button" class="btn" id="again2">Next cup ›</button>')}</div>
   <nav class="stages" aria-label="Brew stages">${STG.map((k,i)=>`<button type="button" data-p="${k}" aria-pressed="${i===0}">${STL[k]}</button>`).join('')}</nav>`;
   let started=false;const setStage=n=>{STG.forEach(k=>{q('#p-'+k).hidden=k!==n});app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage);if(n==='shot'&&!started){started=true;track('recipe_start',{rk:key})}};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
@@ -3611,7 +3590,7 @@ function renderCup(key,ag){
   const cur=()=>({method:'espresso',cup:1,mach,rk:key,dose:'',water:ml,str,shot:'',grind,grinder,roast,temp:''});
   function adv(){const a=tasted?cupAdvise(cur(),taste):null,ok=!!a?.good;
     q('#adv').innerHTML=!a?'':ok?`<div class="adv"><div class="first"><b>${esc(a.out[0].k)}</b><span>${esc(a.out[0].x)}</span></div></div>`:cupBox(cur(),a,'Next cup');
-    q('#again2').hidden=ok;q('#tolog').className=ok?'btn':'btn ghost sm';q('#tolog').innerHTML=ok?'Save ›':'Finish';q('#savehint').textContent=ok?'Saved to My Brews. Next time starts from this cup.':'Both save this cup. Finish now and next time starts with these changes.'}
+    q('#again2').hidden=ok;q('#tolog').className=ok?'btn':'btn ghost';q('#tolog').innerHTML=ok?'Save ›':'Finish';q('#savehint').textContent=ok?'Saved to My Brews. Next time starts from this cup.':'Both save this cup. Finish now and next time starts with these changes.'}
   const tUI=()=>tasteUI(q('#tq'),taste,()=>{tasted=true;adv()},ESL);tUI();
   WS=wheel(q('#wh-d'),C.s.map((_,i)=>i),str,i=>C.s[i],v=>{str=v;sync()});WM=wheel(q('#wh-y'),mls,ml,v=>v+' ml',v=>{ml=v;sync()});
   q('#reset').onclick=()=>{str=D.str;ml=D.water;sync()};q('#cdone').onclick=()=>setStage('result');
@@ -3844,8 +3823,7 @@ function renderMatchaRecipe(rk){
      <div class="ezt"><span class="lab">Water</span><b class="ezv">${W()} ml, ${matT(v)} °C</b><span class="ezs">${v.t<80?'Boiled, then left to cool for a few minutes':'Boiled, then poured into a cup first to cool'}</span></div>
      ${rc.milk?`<div class="ezt"><span class="lab">Milk</span><div class="mtv"><b class="ezv">${MK()} ml</b><span class="ezs">${rc.ice?'any milk, cold with ice':'any milk, warm or foamed'}</span></div></div>`:''}
      ${adj?`<p class="ezn ezadj">${inB?'This is the recipe from '+esc(br.b)+'.':'Based on your last cup.'} <button type="button" class="lnk" id="mt-or">Back to our standard recipe</button></p>`:''}
-     <button type="button" class="btn ezgo" id="mt-go">Let’s make it ›</button>
-     ${br&&!inB?`<div class="again sm mtbr"id="mt-br"><span class="al">What ${esc(br.b)} suggests</span><span class="ad">${esc(br.d)}</span><span class="am">For 1 cup · <a href="${esc(br.u)}" target="_blank" rel="noopener">their website</a></span><button type="button" class="ab" id="mt-use">Use</button></div>`:''}`;
+     ${br&&!inB?`<div class="again sm mtbr"id="mt-br"><span class="al">What ${esc(br.b)} suggests</span><span class="ad">${esc(br.d)}</span><span class="am">For 1 cup · <a href="${esc(br.u)}" target="_blank" rel="noopener">their website</a></span><button type="button" class="ab" id="mt-use">Use</button></div>`:''}${bbar(null,'<button type="button" class="btn" id="mt-go">Start brew ›</button>')}`;
     const inp=q('#mt-in'),set=x=>{x=x.trim();if(x===mat)return;mat=x;use='last';load();setTimeout(()=>{if(app.contains(inp))setup()},0)};
     combo(inp,matItems,(x,isNew)=>{if(isNew&&x)suggest('other',x,{what:'matcha'});set(x)},'matcha');
     q('#mt-m').onclick=()=>{cups=MATCUPS[ci-1];setup()};q('#mt-pl').onclick=()=>{cups=MATCUPS[ci+1];setup()};
@@ -3861,8 +3839,7 @@ function renderMatchaRecipe(rk){
     [`Lift the whisk slightly and go a bit slower for ${v.wh} seconds, still in a W, to build the foam.`,1],
     ...(rc.ice?[[`Fill a glass with ice and ${MK()} ml of cold milk.`],['Pour the matcha on top.']]:rc.milk?[[`Warm or foam ${MK()} ml of milk.`],['Pour it into the matcha.']]:[])];
   function brew(){
-    box('brew').innerHTML=`<div class="gtb mttb" id="mt-tb"></div><ol class="gls" id="mt-ln">${steps().map(([t,h],i)=>`<li${h!=null?` data-h="${h}"`:''}><span class="tm">${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>
-     <button type="button" class="btn ezgo" id="mt-nx" style="margin-top:20px">How was it? ›</button>`;
+    box('brew').innerHTML=`<div class="gtb mttb" id="mt-tb"></div><ol class="gls" id="mt-ln">${steps().map(([t,h],i)=>`<li${h!=null?` data-h="${h}"`:''}><span class="tm">${i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>${bbar(['setup','Setup'],'<button type="button" class="btn ghost" id="mt-nx">Rate it ›</button>')}`;
     q('#mt-nx').onclick=()=>setStage('result');
     const tb=q('#mt-tb'),li=[...app.querySelectorAll('#mt-ln li')],half=[0,1].map(h=>li.find(x=>x.dataset.h===String(h))),sec=v.wh*2;
     const mark=cur=>li.forEach((x,i)=>{const c=li.indexOf(cur);x.className=cur===true||i<c?'dn':x===cur?'on':''});
@@ -3876,7 +3853,7 @@ function renderMatchaRecipe(rk){
     idle(false)}
   function result(){
     box('result').innerHTML=`<p class="ezdone">Your matcha is ready. Enjoy!</p><h2 class="ezh">How was it?</h2><div id="mt-q"></div>
-     <div class="ezsv"><button type="button" class="btn ezgo" id="mt-sv" disabled>Save to My Brews</button></div>`;
+     ${bbar(['brew','Brew'],'<button type="button" class="btn" id="mt-sv" disabled>Save to My Brews ›</button>')}`;
     const sv=q('#mt-sv'),up=()=>{sv.disabled=!st.k||(st.k==='earthy'&&!st.tin)};matAsk(q('#mt-q'),rk,v,mat,st,up);up();
     sv.onclick=async()=>{sv.disabled=true;const b={id:uid(),ts:Date.now(),method:'matcha',rk,mat,cups,dose:G(),water:W(),temp:v.t,milk:rc.milk?MK():0,per:{...v},coffee:'',roaster:'',grinder:'',grind:'',roast:'',notes:'',stars:0,...matRated(rk,v,st)};
       await putBrew(b);track('brew_saved',{m:'matcha',rk,rated:true,mat,mq:st.k,t:st.k==='good'?'good':'off'});JUST=b.id;location.hash='brew-'+b.id}}
@@ -4027,6 +4004,7 @@ function renderLog(edit){
      <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
      <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
     <div class="fl lgg"><span class="lh">Grind setting</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div>
+    ${bbar(null,goBtn('brew','Brew'))}
    </div>
    <div class="lp f" data-p="brew" hidden>
     <p class="hint lgt" id="psrc"></p>
@@ -4036,20 +4014,21 @@ function renderLog(edit){
     <div class="sclr lgw"><div class="scaler two"><div class="num wn" id="n-time"><span class="lb" id="lh-s">Brew time</span><div class="wheel sm" id="w-time"></div></div><div class="num wn" id="n-temp"><span class="lb">Temp</span><div class="wheel sm" id="w-temp"></div></div></div>
      <div class="rside" id="tmh"></div></div>
     <input type="hidden" id="f-dose" value="${esc(d.dose)}"><input type="hidden" id="f-water" value="${esc(d.water)}"><input type="hidden" id="f-temp" value="${esc(d.temp??'')}"><input type="hidden" id="f-str" value="${esc(d.str??'')}"><input type="hidden" id="f-shot" value="${esc(d.shot||'')}"><input type="hidden" id="f-btime" value="${esc(d.btime||'')}">
+    ${bbar(['setup','Setup'],goBtn('result','Rate it'))}
    </div>
    <div class="lp f" data-p="result" hidden>
    <div class="taste"><input type="checkbox" id="f-rated" ${d.rated?'checked':''} hidden>
     <div id="tbox"><div id="tq"></div><div id="adv"></div></div></div>
    <button type="button" class="lnk" id="addn" ${(d.notes||d.note)?'hidden':''}>+ Add a note (optional)</button>
    <label class="fl" id="nbox" ${(d.notes||d.note)?'':'hidden'}><textarea id="f-notes" aria-label="Note" placeholder="Brew time, filter, anything to remember">${esc(d.notes||d.note||'')}</textarea></label>
-   <div class="row"><button class="btn" type="submit" id="sv">Save to My Brews</button></div></div>
+   ${bbar(['brew','Brew'],`<button class="btn" type="submit" id="sv">${edit?'Save changes':'Save to My Brews ›'}</button>`)}</div>
   </form></div></section>
   <nav class="stages" aria-label="Brew log steps"><button type="button" data-p="setup" aria-pressed="true">Setup</button><button type="button" data-p="brew">Brew</button><button type="button" data-p="result">Result</button></nav>`;
   /* Erwin 22 Dec: Setup = method, coffee, roast, grinder, grind; the Brew tab holds the wheels */
   const LST=['setup','brew','result'],LSL={setup:'Setup',brew:'Brew',result:'Result'};
   const logFilled=k=>{const v=x=>(app.querySelector(x)?.value||'').trim();return k==='brew'?!!((v('#f-dose')||cupM())&&v('#f-water')):true};
-  const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled,edit?'':'Brew')};
-  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'setup',lstep,logFilled,edit?'':'Brew');
+  const lstep=n=>{if(n==='result'){const r=app.querySelector('#f-rated');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change'))}}app.querySelectorAll('.lp').forEach(e=>e.hidden=e.dataset.p!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(LST,LSL,n,lstep,logFilled)};
+  app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>lstep(b.dataset.p));setSteps(LST,LSL,'setup',lstep,logFilled);
   {const $a=app.querySelector('#addn');$a.onclick=()=>{$a.hidden=true;app.querySelector('#nbox').hidden=false;app.querySelector('#f-notes').focus()}}
   const q=s=>app.querySelector(s);let method=mk,stars=d.stars||0,useNext=edit?!!d.useNext:d.useNext!==false,grindVal=d.grind||'',roast=d.roast||'',roastSet=!!d.roast;
   refreshLists();
@@ -4267,6 +4246,7 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
  ...(SB_ON?[['account',SESS?'My account':'Log in / Sign up',h=>h==='account']]:[]),
  ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
  ['settings','Settings',h=>/^(settings|country|release-notes|privacy)$/.test(h)],/* Erwin 23 Dec: the menu got crowded, so what people rarely need has its own page */
+ ['share','Share Cupgrade',h=>h==='share'],
  ...ownRows()];
 /* only for the owner: usage stats, and the café part (cafe.html, a page of its own) once it is switched on in Settings (Erwin, 25 Dec: hidden from everyone else for now) */
 const cafeOn=()=>{try{return localStorage.getItem('ss.cafe')==='1'}catch(e){return false}};
@@ -4547,8 +4527,8 @@ const RINFO={
 HID=history.state?.id||0;if(!HID)hNew();
 afterLogin();route();fbButton();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
-if(QRCAFE)history.replaceState(null,'',location.pathname+location.hash);
-if(/[?&]s=share\b/.test(location.search)){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
+if(QRCAFE||QRSHARE)history.replaceState(null,'',location.pathname+location.hash);
+if(SHARED_LINK){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
 track('app_open',{...(CO?{co:CO}:{}),dev:DEVT,...(cameFrom()?{from:cameFrom()}:{}),acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }

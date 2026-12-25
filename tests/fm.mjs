@@ -49,7 +49,7 @@ await go(p, 'recipe-moccamaster'); ok(await txt(p, 'h1') === 'Standard filter co
 await p.selectOption('#in-fm', 'Fellow Aiden'); await p.waitForTimeout(150); ok(await txt(p, 'h1') === 'Fellow Aiden' && /96/.test(await txt(p, '#facts')) && /brew profile/.test(await txt(p, '#facts')), 'Fellow Aiden: its temperature shows');
 await p.click('.stages [data-p=brew]'); ok(/Fellow’s own/.test(await txt(p, '#bw-by')) && /dial to start/.test(await txt(p, '#steps')) && !/[Ss]tir/.test(await txt(p, '#steps')), 'its own steps');
 await p.click('#gdgo'); ok(!/kettle/i.test(await txt(p, '#gbody')) && /brew profile/.test(await txt(p, '#gbody')), 'guided: its settings, no kettle'); await p.click('#gnx'); await p.click('#gstart'); await p.waitForTimeout(150); ok(await p.isVisible('#anim svg'), 'the timer runs');
-await p.click('.stages [data-p=result]'); await slide(p, 'flavor', 1); ok(/coarser/i.test(await txt(p, '#adv')) && /a little lower/.test(await txt(p, '#adv')), 'too bitter: coarser first, then a lower temperature');
+await p.click('#gx'); await p.click('.stages [data-p=result]'); await slide(p, 'flavor', 1); ok(/coarser/i.test(await txt(p, '#adv')) && /a little lower/.test(await txt(p, '#adv')), 'too bitter: coarser first, then a lower temperature');
 await p.click('#tolog'); await p.waitForTimeout(300); const l = await last(p); ok(l.fmach === 'Fellow Aiden' && l.method === 'moccamaster', 'the brew remembers the machine'); ok(/Fellow Aiden/.test(await txt(p, 'h1')), 'and is called after it');
 await go(p, 'edit-' + l.id); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(300); ok((await last(p)).fmach === 'Fellow Aiden', 'editing keeps the machine');
 
