@@ -26,7 +26,8 @@ async function open({ admin = false, uid = 'me', sess = true, at = 'cafe.html', 
     if (!admin && uid !== 'noor') return J([]); return J(t === 'shots' ? [...T[t]].sort((a, z) => z.ts.localeCompare(a.ts)) : T[t]) });
   await c.addInitScript(([s, uid]) => { localStorage.setItem('ss.beta', '1'); sessionStorage.setItem('ss.splash', '1'); if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['v60'], grinders: [], done: 1, ts: 2 }, brews: [] })); if (s) localStorage.setItem('mygrind.sess', JSON.stringify({ access_token: 'a', refresh_token: 'r', expires_at: 9e9, email: 'x@test.nl', uid })) }, [sess, uid]);
   await p.goto(U + at); await p.waitForTimeout(400); return p }
-const txt = (p, s = '#app') => p.innerText(s), wait = async p => { do await p.waitForTimeout(250); while (Date.now() - p.busy < 200) }, // on a slow computer: until the database has been quiet for a moment
+const txt = (p, s = '#app') => p.innerText(s), // on a slow computer: until the database has been quiet for a moment, and the page itself has caught up without asking it for more
+   wait = async p => { for (let was; was !== p.busy;) { do await p.waitForTimeout(250); while (Date.now() - p.busy < 200); was = p.busy; await p.evaluate(() => new Promise(r => { let n = 5; const f = () => n-- ? requestAnimationFrame(() => setTimeout(f)) : r(); f() })) } },
    shot = async (p, f) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${f}.png`, fullPage: true }) };
 const go = async (p, h) => { await p.click('#mnb'); await p.click(`#menu a[href="#${h}"]`); await wait(p) }, pages = async p => { await p.click('#mnb'); const L = await p.$$eval('#menu a', a => a.map(x => x.textContent)); await p.click('#mnx'); return L.join() }, fits = p => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
