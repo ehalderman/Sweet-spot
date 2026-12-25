@@ -70,7 +70,7 @@ The cafe part (`cafe.html`, `cafe/`) is a page of its own, so people at home nev
 - All pages are in the ☰ menu. From 1000 px wide (iPad in landscape) `.two` puts a page in two columns.
 - Coffees: On the bar, In stock and Coming up are the store’s own list (`cafe_stock`), only for the team; it has nothing to do with Find coffee. Every shot names its bag: roast date, batch or both.
 - Cupping (`cafe/cupping.js`): an intro and a guide with a timer, for everyone, also without a store. It follows SCA Standard 102-2024 in our own words (the text is copyrighted, so never copy it). Practice is our own: 2 cups per coffee instead of 5. The minutes for rounds 2 and 3 are calculated (see the note at the top of the file); SCA gives only temperatures. Nothing goes to the database; the phone remembers a cupping that is going on for two hours.
-- Brew guide: the advice is in `cafe/guide.js`; recipes, drawings and QR codes come from `index.html` through `node tools/cafe-guide.mjs`, so run that after changing one of those recipes. A QR code opens `cupgrade.app/?s=cafe#recipe-…`, which skips the message for testers and counts as “a cafe (QR code)” in Usage stats.
+- Brew school (`school/`): how each method works and how to fix the taste, for baristas and for people at home (`#school`, loaded when they open it). The lessons are in `school/school.js`; recipes, drawings and QR codes come from `index.html` through `node tools/school.mjs`, so run that after changing one of those recipes. Special brewers are in `school/brewers.js`: only ones Erwin approved, facts from the maker, no prices. Suggestions arrive in Usage stats. After a change in `school/`, raise its `?v=` in `cafe.html` and in `SCHOOLJS` in `index.html`. A QR code opens `cupgrade.app/?s=cafe#recipe-…`, which skips the message for testers and counts as “a cafe (QR code)” in Usage stats.
 - How a machine or grinder works is on Equipment (baristas, read only) and Store (managers), not between the shots.
 - Shots are a table like My Brews; a row opens the shot, where you set the recipe or delete it.
 - Never show who didn’t taste or who is working (Erwin). `cafe_shifts` is gone since `cafe-v2.sql`.
@@ -78,7 +78,7 @@ The cafe part (`cafe.html`, `cafe/`) is a page of its own, so people at home nev
 - Filter tips (`adviseF`): sour = finer, bitter = coarser, only weak or strong = more or less coffee. Sour with strong or bitter with weak also changes the coffee, because that helps both. One change at a time.
 - What the team does with a coffee (`task`): “Taste every day”, “Find the recipe” or “Not on Today”. Empty = by itself: find it until there is a recipe, then taste it. Only a manager may change it; the database checks that.
 - Privacy: everyone on the team sees the same things. No totals, scores or rankings per person. Names disappear from shots after 90 days.
-- After changing `cafe.js`, `cafe.css`, `cupping.js`, `guide.js`, `recipes.js`, `machines.js` or `gear.js`, raise its `?v=` number in `cafe.html`, or phones keep the old one.
+- After changing `cafe.js`, `cafe.css`, `cupping.js`, `machines.js` or `gear.js`, raise its `?v=` number in `cafe.html`, or phones keep the old one.
 
 ## Words we use
 
@@ -103,6 +103,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | g, ml | | Water in grams for everything you weigh; ml only for filter machines and the moka pot, which you fill by volume. |
 | Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
 | Championships, champion | WAC, winners | The World AeroPress Championship pages at the bottom of the AeroPress list. A recipe there is “2024 winning AeroPress”, “inspired by” the winner. |
+| Brew school | Brew guide, course, training | The lessons per method, in the menu of both apps. |
+| Special brewers | More, other | The part of Brew school with less common brewers. |
 | More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
 | Standard AeroPress, Iced V60… | Simple AeroPress, Hot, One-cup | A recipe's name. The method page shows the short word (Standard, Iced, Diluted…); the recipe itself shows that word plus the method. Each method's main hot recipe is “Standard”. |
 | Brew again | Repeat | Open a guided brew with the settings of an earlier brew. |

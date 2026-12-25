@@ -1,5 +1,5 @@
 // Cupgrade Cafe (cafe.html) with a made-up database: who sees what, dialling in, tasting, the manager's pages, and the hidden switch in Settings.
-// Run: node tests/cafe.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures. Filter coffee, the Brew guide and cupping are in cafe2.mjs.
+// Run: node tests/cafe.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures. Filter coffee, the Brew school and cupping are in cafe2.mjs.
 import { root, b, errs, ok, U, seed, ago, open, txt, wait, shot, go, pages, fits, finish } from './lib/cafe.mjs';
 { let p = await open({ sess: false }); ok(/Log in first/.test(await txt(p)), 'no login: asks to log in'); p = await open(); ok(/Not open yet/.test(await txt(p)) && !(await p.$('#as button')) && !(await p.$('#menu')), 'someone else: closed, no View as'); p = await open({ admin: true, missing: true }); ok(/Not ready yet/.test(await txt(p)), 'tables missing: says so') }
 { // the owner
@@ -9,7 +9,7 @@ import { root, b, errs, ok, U, seed, ago, open, txt, wait, shot, go, pages, fits
   await p.click('.back'); await wait(p); await p.click('#nob'); ok(/Fill in a name/.test(await txt(p, '#toast')), 'an empty name is refused'); await p.fill('#no', '<b>Beans</b>'); await p.click('#nob'); await wait(p); ok((await txt(p, 'h1')) === '<b>Beans</b>', 'adds a cafe, names stay plain text');
   await p.click('#rm'); await p.click('dialog .btn:not(.alt)'); await wait(p); ok(p.T.orgs.length === 1 && /Cafes/.test(await txt(p, 'h1')), 'deletes a cafe after asking') }
 { // view as barista: today, log, dial in
-  const p = await open({ admin: true }); await p.click('[data-role=barista]'); await wait(p); ok(/Noor/.test(await txt(p, '#aswho')) && (await pages(p)) === 'Today,Overview,Coffees,Cupping,Brew guide,Equipment,Go to Cupgrade', 'barista menu: with Brew guide and Equipment, no Store'); const t = await txt(p);
+  const p = await open({ admin: true }); await p.click('[data-role=barista]'); await wait(p); ok(/Noor/.test(await txt(p, '#aswho')) && (await pages(p)) === 'Today,Overview,Coffees,Cupping,Brew school,Equipment,Go to Cupgrade', 'barista menu: with Brew school and Equipment, no Store'); const t = await txt(p);
   ok(/House blend/.test(t) && /1 tasting today/.test(t) && /Try next: grind 2\.4 > 2\.3/.test(t), 'today: the recipe, what was logged, and the suggested change'); ok(/Colombia, new[\s\S]*grind 2 > 1\.8/.test(t), 'a new coffee needs a recipe; very sour moves two steps'); await shot(p, 'today');
   await p.selectOption('#aswho', { label: 'Sam, Test Cafe' }); await wait(p); ok(!/working|tasted|Not yet/i.test(await txt(p)), 'nothing about who is in or who didn’t taste');
   await p.click('text=Colombia, new'); await wait(p); ok(/no recipe yet/i.test(await txt(p)) , 'coffee page'); await p.click('.stab tbody tr'); await wait(p); ok((await txt(p, 'h1')) === 'Very sour' && /Noor/.test(await txt(p)) && !(await p.$('#dels')) && await p.isVisible('#setr'), 'a shot opens; Sam can’t delete Noor’s'); await p.click('.back'); await wait(p); await p.click('text=Log a shot'); await wait(p);

@@ -1,5 +1,5 @@
-// Makes cafe/recipes.js for the Brew guide of Cupgrade Cafe: per method the drawing and the starting recipe from index.html, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
-// Run after changing one of these recipes: node tools/cafe-guide.mjs      Only check: node tools/cafe-guide.mjs --check
+// Makes school/recipes.js for Brew school: per method the drawing and the starting recipe from index.html, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
+// Run after changing one of these recipes: node tools/school.mjs      Only check: node tools/school.mjs --check
 // QR codes: tools/lib/qrcode.cjs (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence). Phones never download it, only the finished codes.
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/')('playwright'), qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs');
@@ -26,6 +26,6 @@ for (const x of Object.values(o)) {
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) { let w = 1; while (c + w < n && q.isDark(r, c + w)) w++; d += `M${c + 4} ${r + 4}h${w}v1h-${w}z`; c += w - 1 }
   x.qr = [n + 8, d];
 }
-const out = `// Made by tools/cafe-guide.mjs from index.html. Don't edit by hand.\nwindow.BREW=${JSON.stringify(o)};\n`, f = path.join(root, 'cafe/recipes.js');
-if (process.argv.includes('--check')) { const same = fs.existsSync(f) && fs.readFileSync(f, 'utf8') === out; console.log(same ? 'ok cafe/recipes.js is up to date' : 'cafe/recipes.js is out of date: run node tools/cafe-guide.mjs'); process.exit(same ? 0 : 1) }
+const out = `// Made by tools/school.mjs from index.html. Don't edit by hand.\nwindow.BREW=${JSON.stringify(o)};\n`, f = path.join(root, 'school/recipes.js');
+if (process.argv.includes('--check')) { const same = fs.existsSync(f) && fs.readFileSync(f, 'utf8') === out; console.log(same ? 'ok school/recipes.js is up to date' : 'school/recipes.js is out of date: run node tools/school.mjs'); process.exit(same ? 0 : 1) }
 fs.writeFileSync(f, out); console.log(Object.keys(o).length + ' methods, ' + out.length + ' bytes');

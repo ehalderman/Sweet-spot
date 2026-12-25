@@ -25,8 +25,8 @@ const turn=(g,finer)=>{const f=grOf(g.name)?.f;return f?((f==='cw')===finer?'clo
 const grInfo=g=>{const k=grOf(g.name);if(!k)return `<p>A ${g.low_fine?'lower':'higher'} number is finer.</p>`;return `<p>${[k.s?`A ${k.high?'higher':'lower'} number is finer`:k.f?`Finer is ${turn(g,true)}`:'',k.by?`Doses ${k.by}`:''].filter(Boolean).join('. ')}${k.s||k.f||k.by?'.':''}</p>${link(k.m)}`};
 /* ---------- espresso, batch brew and hand filter (Erwin, 25 Dec). In the database "yield" is the water when it is filter ---------- */
 const KIND={espresso:'Espresso',batch:'Batch brew',hand:'Hand filter'},filt=r=>r.kind==='batch'||r.kind==='hand',kindOf=r=>r.kind==='hand'?r.method||KIND.hand:KIND[r.kind]||KIND.espresso;
-/* name: [page in the Brew guide, first guess: coffee, water, seconds] */
-const HAND={'V60':['v60',15,250,200],'Kalita Wave':['kalita',15,250,200],'Origami':['',15,250,200],'Chemex':['chemex',30,500,270],'AeroPress':['aeropress',13,235,190],'Clever Dripper':['',15,250,210],'French press':['frenchpress',30,500,590],'Siphon':['',20,300,180],'Marco SP9':['',15,250,200],'Poursteady':['',15,250,200]};
+/* name: [page in Brew school, first guess: coffee, water, seconds] */
+const HAND={'V60':['v60',15,250,200],'Kalita Wave':['kalita',15,250,200],'Origami':['',15,250,200],'Chemex':['chemex',30,500,270],'AeroPress':['aeropress',13,235,190],'Clever Dripper':['b-clever',15,250,210],'French press':['frenchpress',30,500,590],'Siphon':['b-siphon',20,300,180],'Marco SP9':['',15,250,200],'Poursteady':['',15,250,200]};
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'),secsT=(r,s)=>filt(r)?mmss(s):s+' s',outT=(r,y)=>r.kind==='batch'?(y>=1000?y/1000+' l':y+' ml'):y+' g';
 /* what the team does with it. Empty in the database = by itself; only a manager may choose something else */
 const TASKS=[['taste','Taste every day'],['find','Find the recipe'],['off','Not on Today']],taskOf=r=>r.task||(r.set_at?'taste':'find');
@@ -111,7 +111,7 @@ function frame(m,h){
     const L=m.role==='owner'||!m.org?[]:D.members.filter(x=>x.org_id===m.org.id&&x.role===m.role);
     a.innerHTML=`<div class="wrap"><span id="asl">View as</span><div class="seg" role="group" aria-labelledby="asl">${[['owner','Owner'],['manager','Manager'],['barista','Barista']].map(([k,n])=>`<button type="button" data-role="${k}" aria-pressed="${m.role===k}"${m.org||k==='owner'?'':' disabled'}>${n}</button>`).join('')}</div>${L.length?`<select id="aswho" aria-label="Who are you?">${L.map(x=>`<option value="${x.id}"${x.id===m.who?.id?' selected':''}>${esc(x.name)}, ${esc(m.org.name)}</option>`).join('')}</select>`:''}</div>`;
     on('#as [data-role]',d=>{setV({role:d.role,who:null});go(d.role==='owner'?'cafes':'today')});const w=$('#aswho');if(w)w.onchange=()=>{setV({who:w.value});go('today')}}
-  PAGES=m.role==='owner'?[['cafes','Cafes'],['cupping','Cupping'],['guide','Brew guide']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],['cupping','Cupping'],['guide','Brew guide'],m.boss?['store','Store']:['equipment','Equipment']];HERE=/^(cupping|guide)/.exec(h)?.[1]||(m.role==='owner'?'cafes':/^(overview|store|coffees|equipment)/.exec(h)?.[1]||'today')}
+  PAGES=m.role==='owner'?[['cafes','Cafes'],['cupping','Cupping'],['school','Brew school']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],['cupping','Cupping'],['school','Brew school'],m.boss?['store','Store']:['equipment','Equipment']];HERE=/^(cupping|school)/.exec(h)?.[1]||(m.role==='owner'?'cafes':/^(overview|store|coffees|equipment)/.exec(h)?.[1]||'today')}
 /* ☰ like the app at home: every page lives in the menu (Erwin, 25 Dec) */
 let PAGES=[],HERE='';const MNB=$('#mnb');
 function closeMenu(){const m=$('#menu');if(!m)return;m.remove();MNB.setAttribute('aria-expanded','false');MNB.focus({preventScroll:true})}
@@ -334,8 +334,8 @@ function vStore(m){
 /* what a barista sees of it: nothing to change */
 function vEquip(m){
   if(!m.st)return noStore(m,'Equipment');if(m.boss)return go('store');const many=m.bars.length>1,any=m.bars.some(b=>b.machine||b.batch||(b.hand||[]).length||of('grinders','bar_id',b.id).length);
-  app.innerHTML=`<h1>Equipment</h1>${pick({...m,bars:[]})}${any?`<p class="hint">Tap one to see how it works.</p><div class="two">${m.bars.map(b=>{const L=of('grinders','bar_id',b.id);return`<section>${many?`<h2>${esc(b.name)}</h2>`:''}${b.machine?`<span class="lb">Espresso machine</span>${how(esc(b.machine),machInfo(b.machine))}`:''}${L.length?`<span class="lb">${L.length>1?'Grinders':'Grinder'}</span>${L.map(g=>how(esc(g.name),grInfo(g))).join('')}`:''}${b.batch?`<span class="lb">Batch brewer</span>${how(esc(b.batch),machInfo(b.batch,EQ.brewers))}`:''}${(b.hand||[]).length?`<span class="lb">Hand filter</span><div class="list" style="margin-top:0">${b.hand.map(h=>HAND[h]?.[0]?`<a class="item" href="#guide-${HAND[h][0]}"><span class="t">${esc(h)}</span>${CH}</a>`:`<div class="item"><span class="t">${esc(h)}</span></div>`).join('')}</div>`:''}</section>`}).join('')}</div>`:'<p class="hint">Your manager still has to add the machine and grinders.</p>'}
-   <p class="hint">Does a guest ask about brewing at home? See the <a class="ml" href="#guide">Brew guide ›</a></p>`;wirePick()}
+  app.innerHTML=`<h1>Equipment</h1>${pick({...m,bars:[]})}${any?`<p class="hint">Tap one to see how it works.</p><div class="two">${m.bars.map(b=>{const L=of('grinders','bar_id',b.id);return`<section>${many?`<h2>${esc(b.name)}</h2>`:''}${b.machine?`<span class="lb">Espresso machine</span>${how(esc(b.machine),machInfo(b.machine))}`:''}${L.length?`<span class="lb">${L.length>1?'Grinders':'Grinder'}</span>${L.map(g=>how(esc(g.name),grInfo(g))).join('')}`:''}${b.batch?`<span class="lb">Batch brewer</span>${how(esc(b.batch),machInfo(b.batch,EQ.brewers))}`:''}${(b.hand||[]).length?`<span class="lb">Hand filter</span><div class="list" style="margin-top:0">${b.hand.map(h=>HAND[h]?.[0]?`<a class="item" href="#school-${HAND[h][0]}"><span class="t">${esc(h)}</span>${CH}</a>`:`<div class="item"><span class="t">${esc(h)}</span></div>`).join('')}</div>`:''}</section>`}).join('')}</div>`:'<p class="hint">Your manager still has to add the machine and grinders.</p>'}
+   <p class="hint">Does a guest ask about brewing at home? See <a class="ml" href="#school">Brew school ›</a></p>`;wirePick()}
 /* only for a grinder we don't know: how its dial works (Erwin, 25 Dec) */
 let NEWG='';
 function vGrinder(m,id){
@@ -366,12 +366,16 @@ function vOrg(m,id){
   on('[data-dp]',async d=>{if(await ask(`Remove ${person(d.dp)}?`,'Their shots stay, without a name.','Remove'))act(()=>del('members','id=eq.'+d.dp),'Removed')});
   $('#rm').onclick=async()=>{if(await ask(`Delete ${o.name}?`,'All its stores, people, recipes and shots are deleted. This can’t be undone.','Delete'))act(()=>del('orgs','id=eq.'+id),'Deleted','cafes')}}
 
+/* a suggestion from Brew school goes to the same list as those of the app at home (Usage stats), without a name. The same text is sent once */
+async function tellErwin(text){let seen=[],dev='x';try{seen=JSON.parse(localStorage.getItem('ss.schoolsg')||'[]');dev=localStorage.getItem('mygrind.dev')||dev}catch(e){}if(seen.includes(plain(text)))return true;
+  try{const r=await fetch(SB.url+'/rest/v1/suggestions',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:'other',text:text.slice(0,500),extra:{from:'school',what:'Brew school',cafe:1},device:dev})});if(!r.ok)return false;try{localStorage.setItem('ss.schoolsg',JSON.stringify([...seen,plain(text)].slice(-50)))}catch(e){}return true}catch(e){return false}}
+
 /* ---------- router ---------- */
 let last='';
 function draw(){
   if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){EDIT=null;closeMenu();if(!h.startsWith('overview'))OD=0;last=h;$('#pg').scrollTo(0,0)}
   frame(m,h);const x=/^(coffee|shot|log|org|add|store-grinder)-(.+)$/.exec(h);
-  /* cupping is for everyone, also without a store */if(h==='cupping')return CUPPING.intro(app);if(h==='cupping-guide')return CUPPING.guide(app);if(h==='guide')return GUIDE.list(app);if(h.startsWith('guide-'))return GUIDE.one(app,h.slice(6));
+  /* cupping is for everyone, also without a store */if(h==='cupping')return CUPPING.intro(app);if(h==='cupping-guide')return CUPPING.guide(app);if(/^guide\b/.test(h))return location.replace('#'+h.replace('guide','school'));/* its first name */if(/^school(-|$)/.test(h))return SCHOOL.open(app,h,{cafe:true,send:tellErwin,found:n=>tellErwin(n)});
   if(m.role==='owner')return x&&x[1]==='org'?vOrg(m,x[2]):vCafes();
   if(x)return({coffee:vCoffee,shot:vShot,log:vLog,add:vAdd,'store-grinder':vGrinder}[x[1]]||vToday)(m,x[2]);
   ({overview:vOver,store:vStore,equipment:vEquip,coffees:vCoffees,add:vAdd}[h]||vToday)(m)}
