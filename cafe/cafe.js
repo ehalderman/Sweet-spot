@@ -95,7 +95,7 @@ function frame(m,h){
     const L=m.role==='owner'||!m.org?[]:D.members.filter(x=>x.org_id===m.org.id&&x.role===m.role);
     a.innerHTML=`<div class="wrap"><span id="asl">View as</span><div class="seg" role="group" aria-labelledby="asl">${[['owner','Owner'],['manager','Manager'],['barista','Barista']].map(([k,n])=>`<button type="button" data-role="${k}" aria-pressed="${m.role===k}"${m.org||k==='owner'?'':' disabled'}>${n}</button>`).join('')}</div>${L.length?`<select id="aswho" aria-label="Who are you?">${L.map(x=>`<option value="${x.id}"${x.id===m.who?.id?' selected':''}>${esc(x.name)}, ${esc(m.org.name)}</option>`).join('')}</select>`:''}</div>`;
     on('#as [data-role]',d=>{setV({role:d.role,who:null});go(d.role==='owner'?'cafes':'today')});const w=$('#aswho');if(w)w.onchange=()=>{setV({who:w.value});go('today')}}
-  PAGES=m.role==='owner'?[['cafes','Cafés']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],...(m.boss?[['store','Store']]:[])];HERE=m.role==='owner'?'cafes':/^(overview|store|coffees)/.exec(h)?.[1]||'today'}
+  PAGES=m.role==='owner'?[['cafes','Cafés'],['cupping','Cupping']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],['cupping','Cupping'],...(m.boss?[['store','Store']]:[])];HERE=/^cupping/.test(h)?'cupping':m.role==='owner'?'cafes':/^(overview|store|coffees)/.exec(h)?.[1]||'today'}
 /* ☰ like the app at home: every page lives in the menu (Erwin, 25 Dec) */
 let PAGES=[],HERE='';const MNB=$('#mnb');
 function closeMenu(){const m=$('#menu');if(!m)return;m.remove();MNB.setAttribute('aria-expanded','false');MNB.focus({preventScroll:true})}
@@ -306,6 +306,7 @@ let last='';
 function draw(){
   if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){EDIT=null;closeMenu();if(!h.startsWith('overview'))OD=0;last=h;scrollTo(0,0)}
   frame(m,h);const x=/^(coffee|log|org|add|store-grinder)-(.+)$/.exec(h);
+  /* cupping is for everyone, also without a store */if(h==='cupping')return CUPPING.intro(app);if(h==='cupping-guide')return CUPPING.guide(app);
   if(m.role==='owner')return x&&x[1]==='org'?vOrg(m,x[2]):vCafes();
   if(x)return({coffee:vCoffee,log:vLog,add:vAdd,'store-grinder':vGrinder}[x[1]]||vToday)(m,x[2]);
   ({overview:vOver,store:vStore,coffees:vCoffees,add:vAdd}[h]||vToday)(m)}
