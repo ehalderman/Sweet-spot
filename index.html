@@ -904,7 +904,7 @@ body.mnon{overflow:hidden}
 /* Log a brew (Erwin 21 Dec): like a recipe's Setup */
 .band.lgbody{padding-top:4px}#fm .lp[data-p=setup]{display:grid;gap:10px}#fm .lp[data-p=setup][hidden]{display:none}
 .lgm .seg{gap:6px}.lgm .seg button{min-height:38px;padding:0 11px;font-size:14px}
-.lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}/* each tip keeps its own place, so nothing jumps (Erwin 22 Dec) */.lgt{margin:0;font-size:13px;line-height:20px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* plain, like the temperature in a recipe: no box, no colour (Erwin 25 Dec) */#tmh{border:0;padding:6px 0;gap:3px;text-align:center;font-size:12.5px;line-height:1.3;color:#444}#tmh .lb{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;line-height:1.2}#tmh b{font-size:16px;line-height:1.1;white-space:nowrap;color:#111}#tmh[hidden]{display:none}.lgw .scaler.one{grid-template-columns:1fr!important}.lgg{margin-top:2px}
+.lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}/* each tip keeps its own place, so nothing jumps (Erwin 22 Dec) */.lgt{margin:0;font-size:13px;line-height:20px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* plain, like the temperature in a recipe: no box, no colour (Erwin 25 Dec) */#tmh{border:0;padding:6px 0;gap:3px;text-align:center;font-size:12.5px;line-height:1.3;color:#444}#tmh .tl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;line-height:1.2}#tmh b{font-size:16px;line-height:1.1;white-space:nowrap;color:#111}#tmh[hidden]{display:none}.lgw .scaler.one{grid-template-columns:1fr!important}.lgg{margin-top:2px}
 .band.rhead.fctop{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:10px;box-shadow:0 1px 0 #e3e3e3}.fctop .sbar{margin-top:12px}.band.fcbody{padding-top:2px}
 .fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
 .fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -996,7 +996,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  .esdial b{font-size:20px}.esdial small{font-size:16px}
  .agsum dt{font-size:19px}.agsum dd{font-size:36px}.agsum dd small{font-size:16px}
  .ezt{padding:16px 20px;margin-bottom:14px}.ez .lab{font-size:15px}.ezv{font-size:38px}.ezs,.ezc .mut,.mtcu .ezs{font-size:18px}.ezn{font-size:18px}.ezc button{width:58px;height:58px;font-size:30px}.ezc b,.mtcu .mtn{font-size:42px;min-width:64px!important}.btn.ezgo{min-height:var(--gb);font-size:22px}.ezk{font-size:18px}.mtv .ezv{min-width:120px}
- #tmh b{font-size:23px!important}#tmh .lb{font-size:15px}.dchart{max-width:600px}.sclr .scaler:not(.two)>.num:nth-child(3){padding:8px 12px}.sclr .scaler:not(.two)>.num:nth-child(3) .st button{width:48px;min-height:48px;font-size:24px}
+ #tmh b{font-size:23px!important}#tmh .tl{font-size:15px}.dchart{max-width:600px}.sclr .scaler:not(.two)>.num:nth-child(3){padding:8px 12px}.sclr .scaler:not(.two)>.num:nth-child(3) .st button{width:48px;min-height:48px;font-size:24px}
  /* Brew */
  .gdgo{min-height:92px;padding-inline:24px}.gdgo b{font-size:29px}.gdgo small{font-size:18px}.insh{font-size:15px}.ins3{font-size:15px}ol.insp{font-size:19px;gap:8px}ol.steps li{font-size:19px;grid-template-columns:60px minmax(0,1fr);padding-block:8px}
  .mixl li>div>b{font-size:24px}.mixl li>div>span{font-size:19px}.mixl .mk{width:42px;height:42px}
@@ -4114,7 +4114,7 @@ function renderLog(edit){
     q('#f-ro').value=ROAST[roast]?roast:'';
     q('#roh').textContent=!q('#f-coffee').value.trim()&&!q('#f-roaster').value.trim()?'':ri.opts.length>1?`Sold as ${ri.opts.map(k=>ROAST[k].n.toLowerCase()).join(' or ')} roast. Which is yours?`:'';
     const th=ROAST[roast],mt=METHODS[method].temp,no=mt==null||method==='espresso',[lo,hi]=no?[]:th?th.t:[mt-4,Math.min(100,mt+1)];
-    q('#tmh').hidden=no;q('#tmh').innerHTML=no?'':`<span class="lb">${th?th.n+' roast':'Usual'}</span><b>${lo}–${hi} °C</b><span><span class="bkey"></span> suggested</span>`;
+    q('#tmh').hidden=no;q('#tmh').innerHTML=no?'':`<span class="tl">${th?th.n+' roast':'Usual'}</span><b>${lo}–${hi} °C</b><span><span class="bkey"></span> suggested</span>`;
   }
   q('#f-ro').onchange=()=>{roast=q('#f-ro').value;roastSet=true;roastUI();
     if(!tempTouched&&METHODS[method].temp!=null&&roast)q('#f-temp').value=roastTemp(method,roast);wheels();hints();adv()};
