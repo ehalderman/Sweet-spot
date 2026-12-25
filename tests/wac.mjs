@@ -52,7 +52,7 @@ await p.selectOption('#in-ro', 'light'); ok(/90 °C/.test(await txt('#facts')), 
 // guided brew, then save a sour cup
 await p.click('.stages [data-p=brew]'); await p.click('#gdgo'); ok(/90 °C/.test(await txt('#gbody')), 'guide shows the temperature');
 await p.click('#gnx'); await p.click('#gbody .gst button'); await p.waitForTimeout(1300); ok(/0:01/.test(await txt('#clk')) && !(await txt('#gbody')).includes('{'), 'guide runs');
-await p.click('.stages [data-p=result]');
+await p.click('#gx');await p.click('.stages [data-p=result]');
 await p.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = -1; e.dispatchEvent(new Event('input')) });
 await p.click('#tolog'); await p.waitForTimeout(400);
 const sv = await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews.find(x => x.rk === 'wac2026'));

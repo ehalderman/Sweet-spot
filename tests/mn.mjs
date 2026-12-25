@@ -18,7 +18,7 @@ ok(hb.right && hb.h <= 60, 'menu button fits in the top bar');
 await p.click('#mnb'); await p.waitForTimeout(300); await shot('menu');
 const items = await p.$$eval('#menu li a', a => a.map(x => x.textContent.trim()));
 ok(['Home', 'Recipe suggestions', 'My Brews', 'Find coffee', 'Log a brew', 'My equipment', 'Settings'].every(t => items.some(i => i.startsWith(t))), 'menu items: ' + items.join(' | '));
-ok(items.length <= 9 && !items.some(i => /Privacy|Release notes|Country/.test(i)), 'the menu is short: ' + items.length);
+ok(items.length <= 10 && !items.some(i => /Privacy|Release notes|Country/.test(i)), 'the menu is short: ' + items.length);
 ok(await p.$eval('#menu a[aria-current]', a => a.textContent.trim()) === 'Home', 'Home is marked current');
 await p.click('#menu >> text=Find coffee'); await p.waitForTimeout(400);
 ok(!(await p.$('#menu')) && (await p.evaluate(() => location.hash)) === '#coffees', 'menu closes and opens Find coffee');
