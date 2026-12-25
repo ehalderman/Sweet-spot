@@ -77,4 +77,20 @@ const grinders=[
  ...all(['Ceado E37J','Ceado E37S','Ceado E37T'],{by:T,m:CE}),{n:'Rancilio Kryo 65 OD',by:T,f:'ccw',m:'https://manualmachine.com/rancilio/kryo65od/5995428-owners-manual/'},
  ...all(['Sanremo SR 64 OD','Sanremo SR 83 OD'],{by:T}),{n:'Sanremo X-One',by:G},...all(['Dalla Corte DC One','Dalla Corte DC Two','Dalla Corte Max'],{}),{n:'La Marzocco Swan'},
 ];
-window.CAFE={machines,grinders}})();
+/* batch brewers. l = a full batch in litres, only when the maker says so; the rest as with machines */
+const ONE=l=>`One batch at a time, up to ${l} litres`,TWO=l=>`Two batches at a time, up to ${l} litres each`,TB3='Thermos under the brewer, paper filter and coffee in the basket, and make the coffee level. Put the basket back, choose the recipe and start.';
+const FB='Paper filter and coffee in the basket, slide it all the way in, and an empty thermos under it. Touch the batch you want, then START. Leave the basket in until it stops dripping.',WS='https://argo.webstaurantstore.com/documents/pdf/',FE=[WS+'fetco_22312_user_guide.pdf',WS+'e2241us-1a115-ma011_manual.pdf',S+'0895/0582/5064/files/USER_GUIDE_2251.pdf'];
+const MB='Fill the water tank, put a paper filter with coffee in the basket and the jug or thermos under it, then switch it on.',CB='Paper filter and coffee in the container, water arm over it. Check that the container is empty, choose the amount and press OK. The stop button stops it.';
+const brewers=[
+ {n:'3TEMP Hipster',a:'3 temp',b:TB3,l:2.5,v:[['1 group',ONE(3.8),'','https://3temp.online/documents/ManualHispter1Grp.pdf',3.8],['2 group',TWO(2.5),'','',2.5],['UC','Under the counter, up to 3.8 litres','','',3.8],['Wall','On the wall','','https://manuals.online/3temp/brewing-system/hipster-wall/user-manual/14j8t'],['PULS','Up to 3.8 litres','','https://manuals.online/3temp/coffee-maker/hipster-puls/user-manual/1cmdw',3.8],['KOBRA','','','https://manuals.online/3temp/coffee-maker/hipster-kobra/user-manual/1bbao']]},
+ ...[['2231',0,ONE,3.8],['2232',0,TWO,3.8],['2241',1,ONE,3.8],['2242',1,TWO,3.8],['2251',2,ONE,6],['2252',2,TWO,6]].map(([k,i,w,l])=>({n:'Fetco CBS-'+k,d:w(l),b:FB,m:FE[i],l})),
+ {n:'Fetco CBS-1221',m:S+'1566/4409/files/CBS-1221_P194_Oct_23.pdf'},{n:'Fetco CBS-2130 XTS',a:'2131 2132'},{n:'Fetco CBS-2140 XTS',a:'2141 2142',m:S+'1204/5544/files/P130_CBS-2140_XTS_UG.pdf'},{n:'Fetco CBS-2150 XTS',a:'2151 2152',m:S+'1204/5544/files/XTS_2150_User_Guide.pdf'},
+ {n:'Marco Jet 6',d:ONE(6),l:6,m:'https://assets.catering-appliance.com/content/product-docs/20/00/jet-6-1000850-manual.pdf'},{n:'Marco Jet Twin',d:'Two batches at a time'},{n:'Marco Bru F45M'},{n:'Marco Bru F60M'},
+ {n:'Moccamaster CDT Grand',a:'Technivorm',d:'1.8 litres, into a thermos',l:1.8,b:MB},{n:'Moccamaster CD Grand',a:'Technivorm',d:'1.8 litres',l:1.8,b:MB},{n:'Moccamaster KBG',a:'Technivorm',d:'1.25 litres, into a glass jug',l:1.25,b:MB},{n:'Moccamaster KBGT',a:'Technivorm',d:'1.25 litres, into a thermos',l:1.25,b:MB},
+ {n:'Bunn Infusion ICB',m:'https://www.webstaurantstore.com/documents/pdf/bunn_icb_manual.pdf',v:[['Single','One batch at a time'],['Twin','Two batches at a time']],b:'Paper filter and coffee in the funnel, slide it in, and an empty thermos under it. Switch that side on, choose the size and press BREW. After you stop it, water keeps running until the funnel is empty.'},
+ {n:'Bunn Single SH DBC',d:ONE(5.7),l:3.8},{n:'Bunn Dual SH DBC',d:'Two batches at a time'},{n:'Bunn Axiom'},
+ {n:'Curtis G4',v:[['Single','One batch at a time'],['Twin','Two batches at a time']]},{n:'Curtis G3',v:[['Single','One batch at a time'],['Twin','Two batches at a time']]},
+ {n:'Bravilor Bonamat Mondo',d:'1.7 litres per jug',l:1.7},{n:'Bravilor Bonamat Matic',d:'1.7 litres per jug',l:1.7},...['Novo','TH','B5','B10','B20','B40'].map(k=>({n:'Bravilor Bonamat '+k})),
+ ...[5,10,20,40].map(l=>({n:'Animo ComBi-line CB'+l,a:'CB '+l,d:`Up to ${l} litres in a container`,l:Math.min(l,20),b:CB})),{n:'Animo Excelso'},{n:'Animo M-line'},
+];
+window.CAFE={machines,grinders,brewers}})();
