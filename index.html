@@ -848,6 +848,16 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .gh1{margin-top:16px}.gprep{margin-top:16px!important}.gprep .tm{color:#555}
 
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
+/* Brew school (school/school.js) */
+.sch p{margin:10px 0 0}.sch h2{font-size:24px;margin:30px 0 10px}.sch .gh{display:flex;align-items:center;gap:12px}.sch .gh .mi{flex:none;width:52px;height:62px}.sch .gh .mi svg{width:100%;height:100%}.sch .hint{color:var(--mut)}
+.sch .dots{list-style:none;padding:0;margin:12px 0 0}.sch .dots li{position:relative;padding:5px 0 5px 20px}.sch .dots li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;background:#cf5a12}
+.sch .fix{margin:0;border-top:2px solid #111}.sch .fix div{padding:10px 0;border-bottom:1px solid #ccc}.sch .fix dt{font-weight:800}.sch .fix dd{margin:2px 0 0}
+.sch .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sch .facts div{border:2px solid #111;padding:8px 12px}.sch .facts small{display:block;font-weight:700;color:var(--mut);font-size:14px}.sch .facts b{font-weight:900;font-size:20px;letter-spacing:-.03em}
+.sch .help{margin-top:16px;border:2px solid #111;padding:0 14px}.sch .help summary{font-weight:800;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.sch .help summary::-webkit-details-marker{display:none}.sch .help summary::after{content:'+';font-size:24px;font-weight:900;color:#cf5a12}.sch .help[open] summary::after{content:'−'}.sch .help ol{margin:0 0 12px;padding-left:24px}.sch .help li{padding:4px 0}
+.sch .btn{margin-top:16px}.sch .sug{margin-top:26px;padding:16px;background:#f3f3f1}.sch .sug label{display:block;font-weight:800;margin-bottom:8px}.sch .sug textarea{display:block;width:100%;border:2px solid #111;border-radius:0;background:#fff;color:#111;padding:10px 12px;font-size:16px;font-family:inherit;resize:vertical}.sch .sug p{margin:0}.sch .sug .err{margin-top:10px;font-weight:700}
+.sch .new{display:inline-block;background:#1f4d3a;color:#fff;font-size:13px;font-weight:800;letter-spacing:0;padding:2px 7px;vertical-align:middle}.sch .ml{color:inherit;font-weight:800}.sch .list[hidden]{display:none}.sch #bq{border-radius:0;border:2px solid #111;margin-bottom:14px}
+.sch .two>section:first-child>h2:first-child{margin-top:0}
+@media (min-width:1000px){.sch .two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.sch .two>section{min-width:0}.sch .two>section>h2:first-child{margin-top:0}}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
 #fbk{margin-left:auto!important}
@@ -1670,7 +1680,7 @@ function track(name,props={}){countFin(name,props.rk);if(!SB_ON||navigator.webdr
 /* ---------- what we count about a visit (Erwin 24 Dec): type of device, the site people came from, whether they tapped something, and errors in the app ---------- */
 const UA=navigator.userAgent,DEVT=IPAD()?'ipad':/iP(hone|od)/.test(UA)?'iphone':/Android/.test(UA)?(/Mobile/.test(UA)?'android':'android_tablet'):'computer';
 function IPAD(){return /iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1}
-/* a guest who scanned the QR code of the Brew guide in a cafe (cafe/guide.js): straight to the recipe, without the message for testers */const QRCAFE=/[?&]s=cafe\b/.test(location.search);/* someone who scanned the code on Share Cupgrade, or opened a shared link */const QRSHARE=/[?&]s=qr\b/.test(location.search),SHARED_LINK=/[?&]s=share\b/.test(location.search);
+/* a guest who scanned the QR code of the Brew school in a cafe (school/school.js): straight to the recipe, without the message for testers */const QRCAFE=/[?&]s=cafe\b/.test(location.search);/* someone who scanned the code on Share Cupgrade, or opened a shared link */const QRSHARE=/[?&]s=qr\b/.test(location.search),SHARED_LINK=/[?&]s=share\b/.test(location.search);
 /* only the name of the site, never the page. Some apps don't pass it on, but say who they are themselves */
 function cameFrom(){if(QRCAFE)return 'a café (QR code)' /* with é: sql/stats-v10-share.sql counts this text */;if(QRSHARE)return 'Share Cupgrade (QR code)';if(SHARED_LINK)return 'a shared link';const app=/Instagram|WhatsApp|FBAN|FBAV|\bLine\//.exec(UA);if(app)return {Instagram:'instagram.com',WhatsApp:'whatsapp.com'}[app[0]]||(/^FB/.test(app[0])?'facebook.com':'line.me');
   try{const u=new URL(document.referrer);if(u.hostname!==location.hostname)return u.hostname.replace(/^(www|l|lm|m|out)\./,'').slice(0,40);return (/^\/(recipes|grinders|machines)\//.exec(u.pathname)||[])[1]?'our own pages':''}catch(e){return ''}}
@@ -2254,7 +2264,7 @@ function route(){
   if(location.hash!=='#brew-'+JUST)JUST='';
   stopTimer(true);flow=null;trailPush();document.body.classList.remove('wel');
   const h=(location.hash||'#home').slice(1);
-  const sec=menuSec(h)||(/^(profile|account|stats|settings|privacy|release-notes|country|share)$/.test(h)?'p':'');
+  const sec=menuSec(h)||(/^(profile|account|stats|settings|privacy|release-notes|country|share|school.*)$/.test(h)?'p':'');
   document.body.classList.toggle('is-home',!sec);
   
   if(h!=='home'&&h!=='welcome'&&welcomeOpen()){document.getElementById('welp').remove();document.body.classList.remove('welon')}
@@ -2262,6 +2272,7 @@ function route(){
   if(h==='settings'){view='settings';return renderSettings()}
   if(h==='country'){view='country';return renderCountry()}
   if(h==='share'){view='share';return renderShare()}
+  if(/^school(-|$)/.test(h)){view='school';return renderSchool(h)}
   if(h==='privacy'){view='privacy';return renderPrivacy()}
   if(h==='release-notes'){view='notes';return renderNotes()}
   if(h==='stats'){view='stats';return renderStats()}
@@ -2660,6 +2671,13 @@ async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cu
   try{await navigator.clipboard.writeText(url);n('share_copy');toast('Link copied.')}catch(e){toast('Share this link: cupgrade.app')}}
 /* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the cafe's. Made by tools/share-qr.mjs */
 const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
+/* Brew school (Erwin, 25 Dec): the same lessons as in Cupgrade Cafe, from school/. They load when someone opens them, so the app itself stays small. Raise ?v= here and in cafe.html after a change there */
+const SCHOOLJS=['recipes.js?v=1','brewers.js?v=1','school.js?v=1'];let schoolP=null;
+const loadSchool=()=>schoolP=schoolP||SCHOOLJS.reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='school/'+f;s.onload=ok;s.onerror=no;document.head.append(s)})),Promise.resolve()).catch(e=>{schoolP=null;throw e});
+function renderSchool(h){const go=()=>SCHOOL.open(app,h,{send:t=>suggest('other',t,{what:'Brew school'}),found:n=>suggest('other',n,{what:'Brew school search'}),seen:k=>track('school_open',{p:k.slice(0,30)})});
+  if(window.SCHOOL)return go();
+  app.innerHTML='<section class="band rhead"><div class="wrap"><h1>Brew school</h1></div></section><section class="band"><div class="wrap sch"><p class="hint" role="status">Loading…</p></div></section>';
+  const here=()=>location.hash.slice(1)===h;loadSchool().then(()=>{if(here())go()},()=>{if(!here())return;const t=app.querySelector('.hint');t.textContent='Brew school needs a connection the first time you open it.';t.insertAdjacentHTML('afterend','<button type="button" class="btn">Try again</button>');app.querySelector('.btn').onclick=()=>renderSchool(h)})}
 function renderShare(){track('share_page');
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Share Cupgrade</h1></div></section>
    <section class="band shpg"><div class="wrap"><p>Let a friend scan this code with their camera.</p>
@@ -2790,7 +2808,7 @@ async function renderStats(){
    ${fold('countries','Countries',hint('People per country, guessed from their time zone or picked in the menu.')+bars(named(H?.countries,coName)))}
    ${fold('gear','Saved brews and grinders','<h4>Saved brews by method</h4>'+bars(named(d.methods,k=>METHODS[k]?.name||k))+'<h4>Phones per grinder</h4>'+bars(d.grinders))}
    ${fold('find','Find coffee and roasters',hint('Phones that did each thing at least once.')+bars(Object.fromEntries([['Opened Find coffee',(X.find||{}).open],['Searched',(X.find||{}).search],['Used the filter',(X.find||{}).filter],['Opened a roaster',(X.find||{}).roaster_view],['Opened a coffee',(X.find||{}).coffee_view],['Tapped Brew this coffee',(X.find||{}).brew_this]].map(([k,n])=>[k,+n||0])),1)+'<h4>Roaster links tapped</h4>'+bars(Object.fromEntries(Object.entries(X.links||{}).map(([k,v])=>[{addr:'Cafe address (Maps)',hours:'Opening hours',web:'Website',ig:'Instagram',webshop:'Webshop',buy:'Buy at roaster'}[k]||k,v])))+`${(X.link_roasters||[]).length?`<p class="hint sx" style="margin-top:8px">Roasters whose links were tapped most</p>${bars(Object.fromEntries(X.link_roasters.map(x=>[x.r,x.n])))}`:''}`+'<h4>Roasters opened</h4>'+bars(Object.fromEntries((X.roasters||[]).map(x=>[x.r,x.n])))+'<h4>Searched for</h4>'+bars(Object.fromEntries((X.searches||[]).map(x=>[x.q,x.n]))))}
-   ${fold('adds','Added by people',hint('Things the app didn’t have, by kind and by the place in the app.')+((X.adds||[]).length?`<table class="stbl">${X.adds.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc({welcome:'Welcome pop-up',log:'Log a brew',profile:'My equipment',recipe:'Recipe',coffees:'Find coffee',roaster:'Roaster page',coffee:'Coffee page',suggestions:'Recipe suggestions',method:'Method page',find:'Find coffee'}[x.from]||x.from)}</td><td>${x.n}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'))}
+   ${fold('adds','Added by people',hint('Things the app didn’t have, by kind and by the place in the app.')+((X.adds||[]).length?`<table class="stbl">${X.adds.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc({welcome:'Welcome pop-up',log:'Log a brew',profile:'My equipment',recipe:'Recipe',coffees:'Find coffee',roaster:'Roaster page',coffee:'Coffee page',suggestions:'Recipe suggestions',method:'Method page',find:'Find coffee',school:'Brew school'}[x.from]||x.from)}</td><td>${x.n}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'))}
    ${fold('done','Handled feedback and suggestions',(fbD.length?`<div class="fbl" data-raw>${fbD.map(fbi).join('')}</div>`:'')+(sgD.length?sgt(sgD):'')||'<p class="hint">Nothing yet.</p>')}
    ${fold('all','All actions',hint('Every action the app counts, how many times.')+bars(E))}`;
   box.querySelectorAll('.ufold').forEach(x=>x.addEventListener('toggle',()=>x.open?statsOpen.add(x.dataset.k):statsOpen.delete(x.dataset.k)));
@@ -2799,11 +2817,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.25.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
+const APPV='0.26.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='25 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.26.0',d:'25 Dec 2026',big:['Brew school, in the menu: how each method works, and how to fix the taste','Special brewers: from the siphon and the 9Barista to new inventions like muq.'],list:['Brew school has a box for your suggestions']},
  {v:'0.25.1',d:'25 Dec 2026',list:['Seven more matcha brands to pick from: Chun, Matcha Next Door, MICHI, MOMO, Namacha, SHIN and Unmatched','New contact address: hello@cupgrade.app']},
  {v:'0.25.0',d:'25 Dec 2026',big:['Brewing is clearer: the steps are on top, and the button to go on is always at the bottom right','Share Cupgrade, in the menu: show a QR code or send the link to a friend'],list:['Beginner’s guides and Brew with guidance have Back and Next in the same place','Pulling the page up no longer opens the next step; use the button or swipe sideways']},
  {v:'0.24.3',d:'25 Dec 2026',list:['The area above the logo bar is green in Safari, no longer white','The logo bar stays in place when you pull the page down']},
@@ -4266,6 +4285,7 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
  ['suggestions','Recipe suggestions',(h,s)=>s==='s'],
  ['my-brews','My Brews',(h,s)=>s==='m'&&h!=='log'],
  null,
+ ['school','Brew school',h=>/^school(-|$)/.test(h)],
  ['coffees','Find coffee',(h,s)=>s==='c'],
  ['profile','My equipment',h=>h==='profile'],
  ...(SB_ON?[['account',SESS?'My account':'Log in / Sign up',h=>h==='account']]:[]),

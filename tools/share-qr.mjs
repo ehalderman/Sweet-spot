@@ -1,4 +1,4 @@
-// Prints the QR code on the page Share Cupgrade: SHAREQR in index.html ([size, path], as in cafe/recipes.js). Run: node tools/share-qr.mjs
+// Prints the QR code on the page Share Cupgrade: SHAREQR in index.html ([size, path], as in school/recipes.js). Run: node tools/share-qr.mjs
 import { createRequire } from 'module';
 const qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs'), q = qrcode(0, 'M'); q.addData('https://cupgrade.app/?s=qr'); q.make();
 const n = q.getModuleCount(); let d = '';
