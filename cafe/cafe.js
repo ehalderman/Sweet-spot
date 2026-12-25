@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Cupgrade Café: a team keeps its espressos on recipe and dials in new coffees together. Tables and access rules: sql/cafe-v1.sql and cafe-v2.sql.
+// Cupgrade Cafe: a team keeps its espressos on recipe and dials in new coffees together. Tables and access rules: sql/cafe-v1.sql and cafe-v2.sql.
 // The owner can "View as" owner, manager or barista to try things; everyone else only has their own role, which the database checks.
 (function(){
 const SB={url:'https://gjpvibbsuyjriwpzpejz.supabase.co',key:'sb_publishable_xoek-GZvshDhY0LWvHAmbg_xA9l4nCH'};// the same public key as in index.html
@@ -10,7 +10,7 @@ const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth
 const when=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),n=dayOf(t);return n===today()?h:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+h};
 const TASTE=['Very sour','A bit sour','Balanced','A bit bitter','Very bitter'],tw=t=>TASTE[t+2];
 const ROASTS=[['','Not sure'],['light','Light'],['omni','Omni'],['medium','Medium'],['dark','Dark']];
-/* ---------- machines and grinders we know: cafe/machines.js (café) and cafe/gear.js (the app at home) ---------- */
+/* ---------- machines and grinders we know: cafe/machines.js (cafe) and cafe/gear.js (the app at home) ---------- */
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9µ]+/g,' ').trim(),same=(a,b)=>plain(a)===plain(b);
 const EQ=(()=>{const c=window.CAFE||{machines:[],grinders:[],brewers:[]},g=window.GEAR||{machines:[],grinders:[]},x=L=>L.sort((a,b)=>a.n.localeCompare(b.n));
   return{brewers:x([...c.brewers]),machines:x([...c.machines,...g.machines.filter(n=>!c.machines.some(m=>same(m.n,n))).map(n=>({n}))]),grinders:x([...c.grinders,...g.grinders.filter(([n])=>!c.grinders.some(m=>same(m.n,n))).map(([n,s,low])=>({n,s,high:s&&!low?1:0}))])}})();
@@ -57,7 +57,7 @@ const by=(t,id)=>D[t].find(x=>x.id===id),of=(t,k,v)=>D[t].filter(x=>x[k]===v);
 async function load(){
   const ago=n=>new Date(Date.now()-n*864e5).toISOString(),T={orgs:'order=created_at',stores:'order=created_at',bars:'order=created_at',grinders:'order=created_at',members:'order=name',member_stores:'',coffees:'order=name',stock:'',recipes:'order=created_at',shots:'order=ts.desc&limit=1000&ts=gte.'+ago(90)};
   const k=Object.keys(T),r=await Promise.all(k.map(t=>api(`cafe_${t}?select=*${T[t]&&'&'+T[t]}`)));D=Object.fromEntries(k.map((t,i)=>[t,(r[i]||[]).map(x=>t==='recipes'||t==='shots'?{...x,dose:+x.dose,yield:+x.yield,secs:x.secs==null?null:+x.secs,grind:x.grind==null?null:+x.grind}:t==='grinders'?{...x,step:+x.step}:x)]))}
-/* who am I now, and which café, store and bar am I looking at? Always ends on something that exists */
+/* who am I now, and which cafe, store and bar am I looking at? Always ends on something that exists */
 function me(){
   const mine=D.members.find(m=>m.user_id&&m.user_id===SESS?.uid);let role=ADMIN?(V.role||'owner'):mine?mine.role:null;
   const org=ADMIN?by('orgs',V.org)||D.orgs[0]:by('orgs',mine?.org_id);if(ADMIN&&!org)role='owner';
@@ -96,7 +96,7 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('in')
 const CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
 const back=(h,t)=>`<a class="back" href="#${h}">‹ ${esc(t)}</a>`;
 const ask=(t,x,yes)=>new Promise(done=>{const d=document.createElement('dialog');d.innerHTML=`<h2>${esc(t)}</h2><p>${esc(x)}</p><button class="btn" value="1">${esc(yes)}</button><button class="btn alt">Cancel</button>`;document.body.append(d);d.onclick=e=>{const b=e.target.closest('button');if(b)d.close(b.value)};d.onclose=()=>{d.remove();done(d.returnValue==='1')};d.showModal()});
-/* run a change, load the café again, draw. A failed change keeps the screen as it is */
+/* run a change, load the cafe again, draw. A failed change keeps the screen as it is */
 let working=false;
 async function act(f,done,to){if(working)return;working=true;$$('main .btn').forEach(b=>b.disabled=true);
   try{const r=await f();await load();if(done)toast(done);const h=typeof to==='function'?to(r):to;if(h&&location.hash!=='#'+h)location.hash=h;else draw()}
@@ -111,7 +111,7 @@ function frame(m,h){
     const L=m.role==='owner'||!m.org?[]:D.members.filter(x=>x.org_id===m.org.id&&x.role===m.role);
     a.innerHTML=`<div class="wrap"><span id="asl">View as</span><div class="seg" role="group" aria-labelledby="asl">${[['owner','Owner'],['manager','Manager'],['barista','Barista']].map(([k,n])=>`<button type="button" data-role="${k}" aria-pressed="${m.role===k}"${m.org||k==='owner'?'':' disabled'}>${n}</button>`).join('')}</div>${L.length?`<select id="aswho" aria-label="Who are you?">${L.map(x=>`<option value="${x.id}"${x.id===m.who?.id?' selected':''}>${esc(x.name)}, ${esc(m.org.name)}</option>`).join('')}</select>`:''}</div>`;
     on('#as [data-role]',d=>{setV({role:d.role,who:null});go(d.role==='owner'?'cafes':'today')});const w=$('#aswho');if(w)w.onchange=()=>{setV({who:w.value});go('today')}}
-  PAGES=m.role==='owner'?[['cafes','Cafés'],['cupping','Cupping'],['guide','Brew guide']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],['cupping','Cupping'],['guide','Brew guide'],m.boss?['store','Store']:['equipment','Equipment']];HERE=/^(cupping|guide)/.exec(h)?.[1]||(m.role==='owner'?'cafes':/^(overview|store|coffees|equipment)/.exec(h)?.[1]||'today')}
+  PAGES=m.role==='owner'?[['cafes','Cafes'],['cupping','Cupping'],['guide','Brew guide']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],['cupping','Cupping'],['guide','Brew guide'],m.boss?['store','Store']:['equipment','Equipment']];HERE=/^(cupping|guide)/.exec(h)?.[1]||(m.role==='owner'?'cafes':/^(overview|store|coffees|equipment)/.exec(h)?.[1]||'today')}
 /* ☰ like the app at home: every page lives in the menu (Erwin, 25 Dec) */
 let PAGES=[],HERE='';const MNB=$('#mnb');
 function closeMenu(){const m=$('#menu');if(!m)return;m.remove();MNB.setAttribute('aria-expanded','false');MNB.focus({preventScroll:true})}
@@ -154,7 +154,7 @@ const NOTE='<p class="hint">The whole team sees this. Names disappear from shots
 
 /* ---------- Today ---------- */
 const noStore=(m,h)=>{app.innerHTML=`<h1>${h}</h1><p class="hint">${m.boss?'Add your store first.':'You are not in a store yet. Ask your manager to add you.'}</p>${m.boss?'<a class="btn" href="#today">Add your store</a>':''}`};
-/* a new manager starts here. Every store gets one bar by itself: most cafés have one, so nobody has to think about it (Erwin, 25 Dec) */
+/* a new manager starts here. Every store gets one bar by itself: most cafes have one, so nobody has to think about it (Erwin, 25 Dec) */
 const storeForm=(b='btn')=>`<label for="ns">Name or street</label><input id="ns" maxlength="80" autocomplete="off"><button class="${b}" id="nsb">Add store</button>`;
 const addBar=st=>add('bars',{store_id:st,name:'Main bar'});
 const wireStore=m=>{const f=()=>{const n=need('#ns','Fill in a name for the store.');if(n)act(async()=>{const s=await add('stores',{org_id:m.org.id,name:n});if(m.who)await api('cafe_member_stores','POST',{member_id:m.who.id,store_id:s.id,org_id:m.org.id});await addBar(s.id);setV({store:s.id,bar:null})},'Store added','store')};$('#nsb').onclick=f;$('#ns').onkeydown=e=>{if(e.key==='Enter')f()}};
@@ -346,21 +346,21 @@ function vGrinder(m,id){
   [['#gs',k=>step=+k],['#gd',k=>low=k==='1']].forEach(([s,f])=>on(s+' button',(d,x)=>{f(d.k);$$(s+' button').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
   $('#save').onclick=()=>act(()=>add('grinders',{bar_id:b.id,name:NEWG,step,low_fine:low}),'Grinder added','store')}
 
-/* ---------- the owner's pages: cafés and their managers ---------- */
+/* ---------- the owner's pages: cafes and their managers ---------- */
 function vCafes(){
   const test=D.orgs.some(o=>o.is_test);
-  app.innerHTML=`<h1>Cafés</h1><p class="hint">Only you see this page.</p>${D.orgs.length?`<div class="list">${D.orgs.map(o=>{const S=of('stores','org_id',o.id).length,M=D.members.filter(x=>x.org_id===o.id&&x.role==='manager').map(x=>x.name);return`<a class="item" href="#org-${o.id}"><span><span class="t">${esc(o.name)}</span><span class="s">${S} ${S===1?'store':'stores'} · ${M.length?'Manager: '+esc(M.join(', ')):'No manager yet'}</span></span>${CH}</a>`}).join('')}</div>`:''}
-   <label for="no">Add a café or roaster</label><input id="no" maxlength="80" autocomplete="off" placeholder="Name"><button class="btn sm" id="nob">Add café</button>
-   <h2>Test café</h2><p class="hint">A made-up café with two stores, a manager, four baristas and some shots.</p><button class="btn alt" id="mk">${test?'Start the test café again':'Make the test café'}</button>`;
-  $('#nob').onclick=()=>{const n=need('#no','Fill in a name.');if(n)act(()=>add('orgs',{name:n}),'Café added',o=>'org-'+o.id)};
-  $('#mk').onclick=async()=>{if(!test||await ask('Start again?','Everything in the test café goes back to how it began. Real cafés stay as they are.','Start again'))act(()=>api('rpc/cafe_make_test','POST',{}),'The test café is ready',id=>{setV({org:id,who:null,store:null,bar:null});return'org-'+id})}}
+  app.innerHTML=`<h1>Cafes</h1><p class="hint">Only you see this page.</p>${D.orgs.length?`<div class="list">${D.orgs.map(o=>{const S=of('stores','org_id',o.id).length,M=D.members.filter(x=>x.org_id===o.id&&x.role==='manager').map(x=>x.name);return`<a class="item" href="#org-${o.id}"><span><span class="t">${esc(o.name)}</span><span class="s">${S} ${S===1?'store':'stores'} · ${M.length?'Manager: '+esc(M.join(', ')):'No manager yet'}</span></span>${CH}</a>`}).join('')}</div>`:''}
+   <label for="no">Add a cafe or roaster</label><input id="no" maxlength="80" autocomplete="off" placeholder="Name"><button class="btn sm" id="nob">Add cafe</button>
+   <h2>Test cafe</h2><p class="hint">A made-up cafe with two stores, a manager, four baristas and some shots.</p><button class="btn alt" id="mk">${test?'Start the test cafe again':'Make the test cafe'}</button>`;
+  $('#nob').onclick=()=>{const n=need('#no','Fill in a name.');if(n)act(()=>add('orgs',{name:n}),'Cafe added',o=>'org-'+o.id)};
+  $('#mk').onclick=async()=>{if(!test||await ask('Start again?','Everything in the test cafe goes back to how it began. Real cafes stay as they are.','Start again'))act(async()=>{const id=await api('rpc/cafe_make_test','POST',{});await upd('orgs',id,{name:'Test Cafe'});return id},'The test cafe is ready',id=>{setV({org:id,who:null,store:null,bar:null});return'org-'+id})}}
 function vOrg(m,id){
   const o=by('orgs',id);if(!o||m.role!=='owner')return go('cafes');const M=D.members.filter(x=>x.org_id===id&&x.role==='manager'),S=of('stores','org_id',id);
-  app.innerHTML=`${back('cafes','Cafés')}<h1>${esc(o.name)}</h1>${M.length?`<button class="btn" id="asm">Open as manager</button>`:''}
+  app.innerHTML=`${back('cafes','Cafes')}<h1>${esc(o.name)}</h1>${M.length?`<button class="btn" id="asm">Open as manager</button>`:''}
    <h2>Managers</h2>${M.length?`<div class="list">${M.map(x=>`<div class="item"><span class="t">${esc(x.name)}</span><button class="lnk" data-dp="${x.id}">Remove</button></div>`).join('')}</div>`:'<p class="hint">Add a manager. They set up the stores and add the baristas.</p>'}
    <label for="nm">Add a manager</label><input id="nm" maxlength="60" autocomplete="off" placeholder="First name"><button class="btn alt sm" id="nmb">Add manager</button>
    <h2>Stores</h2>${S.length?`<div class="list">${S.map(s=>`<div class="item"><span class="t">${esc(s.name)}</span><span class="r">${team(s).length} ${team(s).length===1?'person':'people'}</span></div>`).join('')}</div>`:'<p class="hint">None yet. The manager adds them.</p>'}
-   <button class="btn alt" id="rm" style="margin-top:40px">Delete this café</button>`;
+   <button class="btn alt" id="rm" style="margin-top:40px">Delete this cafe</button>`;
   const a=$('#asm');if(a)a.onclick=()=>{setV({role:'manager',org:id,who:M[0].id,store:null,bar:null});go('today')};
   $('#nmb').onclick=()=>{const n=need('#nm','Fill in a name.');if(n)act(async()=>{const p=await add('members',{org_id:id,name:n,role:'manager'});for(const s of S)await api('cafe_member_stores','POST',{member_id:p.id,store_id:s.id,org_id:id})},n+' added')};
   on('[data-dp]',async d=>{if(await ask(`Remove ${person(d.dp)}?`,'Their shots stay, without a name.','Remove'))act(()=>del('members','id=eq.'+d.dp),'Removed')});
@@ -375,14 +375,14 @@ function draw(){
   if(m.role==='owner')return x&&x[1]==='org'?vOrg(m,x[2]):vCafes();
   if(x)return({coffee:vCoffee,shot:vShot,log:vLog,add:vAdd,'store-grinder':vGrinder}[x[1]]||vToday)(m,x[2]);
   ({overview:vOver,store:vStore,equipment:vEquip,coffees:vCoffees,add:vAdd}[h]||vToday)(m)}
-const shut=()=>{$('#as').innerHTML='';PAGES=[];app.innerHTML=SESS?'<h1>Not open yet</h1><p class="hint">Cupgrade Café is still being tested, and your account isn’t part of it.</p><a class="btn" href="./#home">Go to Cupgrade</a>':'<h1>Log in first</h1><p class="hint">Cupgrade Café uses your normal Cupgrade login.</p><a class="btn" href="login.html">Log in</a>'};
+const shut=()=>{$('#as').innerHTML='';PAGES=[];app.innerHTML=SESS?'<h1>Not open yet</h1><p class="hint">Cupgrade Cafe is still being tested, and your account isn’t part of it.</p><a class="btn" href="./#home">Go to Cupgrade</a>':'<h1>Log in first</h1><p class="hint">Cupgrade Cafe uses your normal Cupgrade login.</p><a class="btn" href="login.html">Log in</a>'};
 addEventListener('hashchange',draw);
 /* the team's shots come in by themselves: every 30 s and when you come back, but never while someone is filling in a form */
 const calm=()=>/^#?(|today|overview|coffees|coffee-.*)$/.test(location.hash)&&!working&&!document.querySelector('dialog,#menu,details[open]')&&!document.hidden&&D&&!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
 const again=()=>{if(calm())load().then(()=>{if(calm())draw()}).catch(()=>{})};setInterval(again,30000);document.addEventListener('visibilitychange',again);
 async function start(){if(!SESS)return shut();
   try{ADMIN=await api('rpc/is_admin','POST',{})===true;await load();draw()}
-  catch(e){if(!SESS||e.status===401)return shut();if(e.status===404)app.innerHTML='<h1>Not ready yet</h1><p class="hint">The café tables are not in the database yet. Run sql/cafe-v1.sql in Supabase first.</p>';
-    else{app.innerHTML='<h1>No connection</h1><p class="hint">Cupgrade Café needs the internet.</p><button class="btn" id="re">Try again</button>';$('#re').onclick=start}}}
+  catch(e){if(!SESS||e.status===401)return shut();if(e.status===404)app.innerHTML='<h1>Not ready yet</h1><p class="hint">The cafe tables are not in the database yet. Run sql/cafe-v1.sql in Supabase first.</p>';
+    else{app.innerHTML='<h1>No connection</h1><p class="hint">Cupgrade Cafe needs the internet.</p><button class="btn" id="re">Try again</button>';$('#re').onclick=start}}}
 start();
 })();

@@ -1,13 +1,13 @@
-// The made-up café and the helpers for tests/cafe.mjs and tests/cafe2.mjs.
+// The made-up cafe and the helpers for tests/cafe.mjs and tests/cafe2.mjs.
 import { launch } from './browser.mjs'; import fs from 'fs'; import http from 'http'; import path from 'path'; import { fileURLToPath } from 'url';
 const root = path.dirname(path.dirname(path.dirname(fileURLToPath(import.meta.url)))), b = await launch(); let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html'; if (!f.startsWith(root + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) });
 await new Promise(go => srv.listen(0, '127.0.0.1', go)); const U = `http://localhost:${srv.address().port}/`;
 let n = 0; const id = () => 'id' + ++n, ago = h => new Date(Date.now() - h * 36e5).toISOString();
-function seed() { // the same café as cafe_make_test() makes
+function seed() { // the same cafe as cafe_make_test() makes
   const T = { orgs: [], stores: [], bars: [], grinders: [], members: [], member_stores: [], coffees: [], stock: [], recipes: [], shots: [] }, put = (t, o) => { o = { id: id(), ...o }; T[t].push(o); return o.id };
-  const o = put('orgs', { name: 'Test Café', is_test: true }), s1 = put('stores', { org_id: o, name: 'Centre' }), s2 = put('stores', { org_id: o, name: 'Station' }), b1 = put('bars', { store_id: s1, name: 'Main bar', machine: 'La Marzocco Linea PB' }), b2 = put('bars', { store_id: s2, name: 'Main bar' });
+  const o = put('orgs', { name: 'Test Cafe', is_test: true }), s1 = put('stores', { org_id: o, name: 'Centre' }), s2 = put('stores', { org_id: o, name: 'Station' }), b1 = put('bars', { store_id: s1, name: 'Main bar', machine: 'La Marzocco Linea PB' }), b2 = put('bars', { store_id: s2, name: 'Main bar' });
   const g1 = put('grinders', { bar_id: b1, name: 'Mahlkönig E65S', step: 0.1, low_fine: true }), g3 = put('grinders', { bar_id: b2, name: 'Mythos', step: 1, low_fine: true }), M = {};
   for (const [name, role, st] of [['Robin', 'manager', [s1, s2]], ['Noor', 'barista', [s1]], ['Sam', 'barista', [s1]], ['Tom', 'barista', [s2]]]) { M[name] = put('members', { org_id: o, name, role, user_id: name === 'Noor' ? 'noor' : null }); st.forEach(x => T.member_stores.push({ member_id: M[name], store_id: x, org_id: o })) }
   const c1 = put('coffees', { org_id: o, name: 'House blend' }), c3 = put('coffees', { org_id: o, name: 'Colombia, new' }), R = (s, bar, c, g, x) => put('recipes', { org_id: o, store_id: s, bar_id: bar, coffee_id: c, grinder_id: g, on_bar: true, set_at: null, ...x });

@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Brew guide in Cupgrade Café: what a barista can tell a guest about brewing at home, per method (Erwin, 25 Dec 2026). The texts are ours; keep the advice the same as advise() in index.html.
+// Brew guide in Cupgrade Cafe: what a barista can tell a guest about brewing at home, per method (Erwin, 25 Dec 2026). The texts are ours; keep the advice the same as advise() in index.html.
 // The recipes, drawings and QR codes come from the app at home: cafe/recipes.js, made by tools/cafe-guide.mjs.
 (function(){
 const $=s=>document.querySelector(s),CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
@@ -28,7 +28,7 @@ moccamaster:{n:'Filter machine',s:'A pot for several people',i:'A machine that h
  a:['Weigh the coffee: 60 g for each litre of water. A scoop is different for every coffee.','Make at least half a pot. Very small amounts often taste weak.','Don’t leave it on the hot plate. A thermos keeps it good for longer.'],
  f:[[SOUR,'Grind a little finer.'],[BIT,'Grind a little coarser, and don’t keep it on the hot plate. Clean the machine if that was a while ago.'],[WEAK,'Use more coffee. Often there simply is too little in it.'],[STRONG,'Use a bit less coffee.'],['It tastes different every day','Weigh the coffee and measure the water. The cups on the tank are smaller than your mug.']]},
 espresso:{n:'Espresso at home',s:'Small, strong and a hobby',i:'A machine that pushes hot water through finely ground coffee under pressure.',t:'Small, strong and full.',w:'People who like espresso or milk drinks, and enjoy trying things out.',
- a:['A good grinder matters at least as much as the machine.','Use a scale: 18 g in and 36 g out, in 25 to 30 seconds. Check how much fits in the basket.','Change one thing at a time. The first shots of a new bag are often off, also in a café.'],
+ a:['A good grinder matters at least as much as the machine.','Use a scale: 18 g in and 36 g out, in 25 to 30 seconds. Check how much fits in the basket.','Change one thing at a time. The first shots of a new bag are often off, also in a cafe.'],
  f:[[SOUR,'Grind finer if it ran faster than 25 seconds. If the time was fine, let a bit more run out.'],[BIT,'Grind coarser if it took longer than 30 seconds. If the time was fine, stop a bit sooner.'],[WEAK,'Stop sooner, or grind finer.'],[STRONG,'Let a bit more run out, or add hot water for an Americano.'],['It sprays or runs unevenly','Break up the clumps, level the coffee and press it down flat.']]},
 phin:{n:'Vietnamese phin',s:'Strong, drop by drop',i:'A small metal filter that stands on your glass. The coffee drips through slowly.',t:'Strong and bold. In Vietnam often with condensed milk and ice.',w:'People who like dark, strong coffee, or iced coffee with condensed milk.',
  a:['Let it bloom first: a little water, then wait 30 seconds.','It should drip, not run. About 5 minutes is normal.','Try it with condensed milk over ice.'],

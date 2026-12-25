@@ -35,7 +35,7 @@ Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 
 ## Sharing
 
-Links tell us where people come from: `?s=share` is a shared link, `?s=qr` the QR code on Share Cupgrade (`node tools/share-qr.mjs` prints it for `SHAREQR`), `?s=cafe` a QR code in Cupgrade Café. Usage stats shows them under Sharing once `sql/stats-v10-share.sql` has run.
+Links tell us where people come from: `?s=share` is a shared link, `?s=qr` the QR code on Share Cupgrade (`node tools/share-qr.mjs` prints it for `SHAREQR`), `?s=cafe` a QR code in Cupgrade Cafe. Usage stats shows them under Sharing once `sql/stats-v10-share.sql` has run.
 
 ## Advice
 
@@ -55,22 +55,22 @@ The method key is still `moccamaster`, because saved brews use it; people see �
 
 ## Countries and °F
 
-- A roaster in `ROASTERS` has `co`, its country code; left out means NL. A café outside Amsterdam's time zone needs its city in `SHOPTZ`.
+- A roaster in `ROASTERS` has `co`, its country code; left out means NL. A cafe outside Amsterdam's time zone needs its city in `SHOPTZ`.
 - Always write and store temperatures in °C, as “94 °C” or “90 to 96 °C”. The app turns that text into °F on screen for people who use it. Put `data-raw` on anything people typed themselves.
 
-## Cupgrade Café
+## Cupgrade Cafe
 
-The café part (`cafe.html`, `cafe/`) is a page of its own, so people at home never download it. It shares only the login and the names of grinders and machines: after adding one of those, run `node tools/cafe-gear.mjs`. It is hidden: the owner switches it on in Settings.
+The cafe part (`cafe.html`, `cafe/`) is a page of its own, so people at home never download it. It shares only the login and the names of grinders and machines: after adding one of those, run `node tools/cafe-gear.mjs`. It is hidden: the owner switches it on in Settings.
 
 - Tables and access rules are in `sql/cafe-v1.sql`, then `sql/cafe-v2.sql` (filter coffee, what the team does). The page only hides buttons; the database decides who may see and change what. After changing a rule, run `sql/cafe-test.sql` on an empty Postgres of your own.
 - Colours are swapped: orange bar, green buttons. No green on orange, except “up” in the logo.
-- Machines and grinders: `cafe/machines.js` has the café ones, with versions, how a shot stops, the basics and a link to the manual; `gear.js` adds those of the app at home. Only facts from the maker, and nothing advanced: programming stays behind the manual link. The bar’s machine is saved as name plus version (“La Marzocco Linea PB ABR”). A grinder without a clear scale gets “a little finer” and which way to turn, never a made-up number.
+- Machines and grinders: `cafe/machines.js` has the cafe ones, with versions, how a shot stops, the basics and a link to the manual; `gear.js` adds those of the app at home. Only facts from the maker, and nothing advanced: programming stays behind the manual link. The bar’s machine is saved as name plus version (“La Marzocco Linea PB ABR”). A grinder without a clear scale gets “a little finer” and which way to turn, never a made-up number.
 - Only `#pg` scrolls, under the logo bar. Keep `body` without a background: Safari paints around its bars with the orange of `html`.
 - Every store gets one bar by itself; the screens don’t mention bars unless a store has more than one.
 - All pages are in the ☰ menu. From 1000 px wide (iPad in landscape) `.two` puts a page in two columns.
 - Coffees: On the bar, In stock and Coming up are the store’s own list (`cafe_stock`), only for the team; it has nothing to do with Find coffee. Every shot names its bag: roast date, batch or both.
 - Cupping (`cafe/cupping.js`): an intro and a guide with a timer, for everyone, also without a store. It follows SCA Standard 102-2024 in our own words (the text is copyrighted, so never copy it). Practice is our own: 2 cups per coffee instead of 5. The minutes for rounds 2 and 3 are calculated (see the note at the top of the file); SCA gives only temperatures. Nothing goes to the database; the phone remembers a cupping that is going on for two hours.
-- Brew guide: the advice is in `cafe/guide.js`; recipes, drawings and QR codes come from `index.html` through `node tools/cafe-guide.mjs`, so run that after changing one of those recipes. A QR code opens `cupgrade.app/?s=cafe#recipe-…`, which skips the message for testers and counts as “a café (QR code)” in Usage stats.
+- Brew guide: the advice is in `cafe/guide.js`; recipes, drawings and QR codes come from `index.html` through `node tools/cafe-guide.mjs`, so run that after changing one of those recipes. A QR code opens `cupgrade.app/?s=cafe#recipe-…`, which skips the message for testers and counts as “a cafe (QR code)” in Usage stats.
 - How a machine or grinder works is on Equipment (baristas, read only) and Store (managers), not between the shots.
 - Shots are a table like My Brews; a row opens the shot, where you set the recipe or delete it.
 - Never show who didn’t taste or who is working (Erwin). `cafe_shifts` is gone since `cafe-v2.sql`.
