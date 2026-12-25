@@ -1709,7 +1709,12 @@ function renderSettings(){
   const row=(h,t,x)=>`<a class="item opt" href="${h[0]==='/'?'':'#'}${h}"><span><span class="t">${t}</span>${x?`<br><span class="s">${esc(x)}</span>`:''}</span><span class="r">${CHEV}</span></a>`;
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Settings</h1></div></section>
    <section class="band"><div class="wrap"><div class="list">${canHome()?row('settings" id="st-home','Add to home screen','Opens like an app'):''}${row('country','Country and units',[CO&&coName(CO),tempF()?'°F':'°C'].filter(Boolean).join(' · '))}${row('/recipes/','Recipes and grinder settings','Every recipe, grinder and machine on its own web page')/* on home this link distracted (Erwin, 24 Dec) */}${row('release-notes','Release notes','What changed in each version')}${row('privacy','Privacy','What the app stores')}</div><p class="hint" id="copyr" style="margin-top:18px;text-align:center">© 2026 Erwin Halderman. All rights reserved.<br>Please don’t copy or reuse the code, texts or drawings.</p></div></section>`;
-  const a=$('#st-home');if(a)a.onclick=e=>{e.preventDefault();popHome()}}
+  const a=$('#st-home');if(a)a.onclick=e=>{e.preventDefault();popHome()};
+  /* the owner's switch for the café part */
+  const own=()=>{if(!(ADM&&SESS)||view!=='settings'||$('#cafe-sw'))return;const d=document.createElement('div');d.id='cafe-sw';d.style.marginTop='24px';$('#copyr').before(d);
+    const paint=()=>{const on=cafeOn();d.innerHTML=`<span class="lh">Cupgrade Café</span><p class="shx" style="margin:0 0 8px">Only you see this switch.</p><div class="seg" role="group" aria-label="Cupgrade Café"><button type="button" data-c="1">On</button><button type="button" data-c="0">Off</button></div>${on?`<div class="list" style="margin-top:14px"><a class="item opt" href="cafe.html"><span><span class="t">Open Cupgrade Café</span></span><span class="r">${CHEV}</span></a></div>`:''}`;
+      d.querySelectorAll('button').forEach(b=>{const me=(b.dataset.c==='1')===on;b.classList.toggle('on',me);b.setAttribute('aria-pressed',me);b.onclick=()=>{try{b.dataset.c==='1'?localStorage.setItem('ss.cafe','1'):localStorage.removeItem('ss.cafe')}catch(e){}paint()}})};paint()};
+  if(SB_ON&&SESS)ADM===null?askOwner().then(own).catch(()=>{}):own()}
 function renderCountry(){
   const L=COUNTRIES.map(c=>[c,coName(c)]).sort((a,b)=>a[1].localeCompare(b[1])),f=tempF();
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Country and units</h1></div></section>
@@ -4249,12 +4254,16 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
  ...(SB_ON?[['account',SESS?'My account':'Log in / Sign up',h=>h==='account']]:[]),
  ...(SB_ON?[['@fb','Send feedback',()=>false]]:[]),
  ['settings','Settings',h=>/^(settings|country|release-notes|privacy)$/.test(h)],/* Erwin 23 Dec: the menu got crowded, so what people rarely need has its own page */
- ...(ADM&&SESS?[['stats','Usage stats',h=>h==='stats']]:[])];
+ ...ownRows()];
+/* only for the owner: usage stats, and the café part (cafe.html, a page of its own) once it is switched on in Settings (Erwin, 25 Dec: hidden from everyone else for now) */
+const cafeOn=()=>{try{return localStorage.getItem('ss.cafe')==='1'}catch(e){return false}};
+const ownRows=()=>ADM&&SESS?[['stats','Usage stats',h=>h==='stats'],...(cafeOn()?[['cafe.html','Cupgrade Café',()=>false]]:[])]:[];
+const askOwner=()=>sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true});
 function menuSec(h){return /^(recipe-|suggestions|method-|easy-|matcha|champion)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|mine-|log|brew-|edit-|dial-)/.test(h)?'m':''}
 function openMenu(){
   if(document.getElementById('menu'))return closeMenu();
   const h=(location.hash||'#home').slice(1),s=menuSec(h),b=$('#mnb');
-  const row=it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?FB_SVG.replace('<svg ','<svg class="mnfb" '):CHEV}</a></li>`;
+  const row=it=>!it?'<li class="mnd" aria-hidden="true"></li>':`<li><a href="${it[0]==='@fb'?'#':/\.html$/.test(it[0])?it[0]:'#'+it[0]}"${it[0]==='@fb'?' data-fb="1"':''}${it[2](h,s)?' aria-current="page"':''}><span>${esc(it[1])}${it[3]?`<small>${esc(it[3])}</small>`:''}</span>${it[0]==='@fb'?FB_SVG.replace('<svg ','<svg class="mnfb" '):CHEV}</a></li>`;
   const m=document.createElement('div');m.id='menu';m.className='mnu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');
   m.innerHTML=`<nav class="mnp"><div class="mnh"><b>Menu</b><button type="button" class="mnx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div>
    <ul>${MENU().map(row).join('')}</ul>
@@ -4267,7 +4276,7 @@ function openMenu(){
   m.querySelector('[aria-current]')?.focus({preventScroll:true});
   track('menu_open',{p:h.slice(0,20)});
   /* owner check: a failed one (slow connection) is tried again while the menu is open, and at the next opening (Erwin 23 Dec). The row joins the open menu; reopening it looked like a jump (Erwin 22 Dec) */
-  if(!SESS)ADM=null;const chk=left=>sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true;if(ADM&&SESS&&m.isConnected&&!m.querySelector('a[href="#stats"]'))m.querySelector('ul').insertAdjacentHTML('beforeend',row(MENU().at(-1)))}).catch(()=>{if(left&&m.isConnected)setTimeout(()=>m.isConnected&&SESS&&chk(left-1),1500)});
+  if(!SESS)ADM=null;const chk=left=>askOwner().then(()=>{if(m.isConnected&&!m.querySelector('a[href="#stats"]'))m.querySelector('ul').insertAdjacentHTML('beforeend',ownRows().map(row).join(''))}).catch(()=>{if(left&&m.isConnected)setTimeout(()=>m.isConnected&&SESS&&chk(left-1),1500)});
   if(SESS&&ADM===null)chk(3);
 }
 function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}

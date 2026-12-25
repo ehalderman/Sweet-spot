@@ -54,6 +54,16 @@ The method key is still `moccamaster`, because saved brews use it; people see �
 - A roaster in `ROASTERS` has `co`, its country code; left out means NL. A café outside Amsterdam's time zone needs its city in `SHOPTZ`.
 - Always write and store temperatures in °C, as “94 °C” or “90 to 96 °C”. The app turns that text into °F on screen for people who use it. Put `data-raw` on anything people typed themselves.
 
+## Cupgrade Café
+
+The café part (`cafe.html`, `cafe/`) is a page of its own, so people at home never download it. It shares only the login and the names of grinders and machines: after adding one of those, run `node tools/cafe-gear.mjs`. It is hidden: the owner switches it on in Settings.
+
+- Tables and access rules are in `sql/cafe-v1.sql`. The page only hides buttons; the database decides who may see and change what. After changing a rule, run `sql/cafe-v1-test.sql` on an empty Postgres of your own.
+- Colours are swapped: orange bar, green buttons. No green on orange, except “up” in the logo.
+- Coffees: On the bar, In stock and Coming up are the store’s own list (`cafe_stock`), only for the team; it has nothing to do with Find coffee. Every shot names its bag: roast date, batch or both.
+- Privacy: everyone on the team sees the same things. No totals, scores or rankings per person. Names disappear from shots after 90 days.
+- After changing `cafe.js`, `cafe.css` or `gear.js`, raise its `?v=` number in `cafe.html`, or phones keep the old one.
+
 ## Words we use
 
 Use these words in every screen, button and message, so the app says one thing one way.
