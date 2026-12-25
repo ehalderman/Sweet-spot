@@ -1,4 +1,5 @@
 // Matcha: recipe, whisk timer, taste tips, saved brew, and that it stays out of the coffee flows. Run: node tests/mt.mjs (exit code 1 on fail)
+import { readFileSync } from 'node:fs';
 import { launch } from './lib/browser.mjs';
 const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
@@ -44,6 +45,16 @@ await p.goto(U + 'matcha-matcha'); await w(); ok(/75 °C/.test(await txt()) && /
 await p.click('#mt-or'); await w(50); ok(/75–80 °C/.test(await txt()), 'back to the original recipe');
 const chain = await p.evaluate(() => { let v = { g: 2, t: 80, wh: 30 }; const o = []; for (let i = 0; i < 5; i++) { v = matNext('matcha', v, 'bitter'); o.push([v.g, v.t, v.wh].join('/')) } return o.join(' ') });
 ok(chain === '2/75/30 2/70/30 1.5/70/30 1.5/70/20 1.5/70/20', 'bitter tips in order: ' + chain);
+
+// brands added in 0.25.1
+await p.goto(U + 'matcha-matcha'); await w(); await p.click('#mt-in'); await p.fill('#mt-in', 'michi'); await w();
+ok((await p.$$eval('.cbx button', a => a.filter(x => /MICHI (Haru|Hiro|Jaku|Kai|Kaze|Mizu|Tomo|Yasu)/.test(x.textContent)).length)) === 8, 'search finds the eight MICHI matchas'); ok(!(await over()), 'MICHI list fits the width');
+await p.click('.cbx button:has-text("MICHI Haru")'); await w(); ok(/What MICHI suggests/.test(await txt('#mt-br')) && /2 g · 65 ml · 80 °C/.test(await txt('#mt-br')), 'MICHI recipe below ours');
+// the lists are private to the page's script, so read them from the source
+const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), list = n => Function('return ' + src.split(`const ${n}=`)[1].split('];')[0] + ']')(), types = list('MATTYPES'), recs = list('MATREC');
+const added = ['Chun', 'Matcha Next Door', 'MICHI', 'MOMO', 'Namacha', 'SHIN', 'Unmatched'].map(b => types.filter(x => x.b === b).length).join();
+ok(added === '2,3,8,1,2,2,1', 'seven brands, 19 matchas: ' + added);
+ok(new Set(types.map(x => (x.b + ' ' + x.n).toLowerCase())).size === types.length && recs.every(r => types.some(x => x.b === r.b && (!r.n || r.n.test(x.n)))), 'no double names, every brand recipe has its matcha');
 
 // own matcha, two cups, iced
 await p.goto(U + 'matcha-matchaiced'); await w(); await p.click('#mt-in'); await p.fill('#mt-in', 'Oma <b>Tea'); await w(); await p.click('.cbx .add'); await w(); await p.click('#mt-pl'); ok(/4.5 g/.test(await txt()) && /150 ml/.test(await txt()), 'one and a half cups'); await p.click('#mt-pl');
