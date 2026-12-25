@@ -813,6 +813,8 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .gdgo span{display:flex;flex-direction:column;gap:3px}.gdgo b{font:900 22px/1.1 'Inter Tight',sans-serif}.gdgo small{font:700 13px/1.2 'Inter Tight',sans-serif;color:#ffe9dc}.gdgo i{font:900 36px/1 'Inter Tight',sans-serif;font-style:normal}
 .gdgo[hidden]{display:none}#p-brew .gdgo{position:sticky;z-index:3;box-shadow:0 -40px 0 #fff,0 10px 0 #fff}main#app:has(#p-brew:not([hidden]) #bw-ov:not([hidden])) #rtitle{position:sticky;top:0;z-index:4;background:#fff}
 /* My equipment: one box per machine, + behind the last one */
+/* a chosen machine is black, like the chosen methods; white again while you search (Erwin, 25 Dec) */
+.mach .cw input:not(:placeholder-shown):not(:focus){background:#111;color:#fff;font-weight:700}.mach .cw input:not(:placeholder-shown):not(:focus)~.cx{color:#fff;background:none}
 .mrow{display:flex;gap:8px;align-items:stretch}.mrow+.mrow{margin-top:8px}.mrow[hidden]{display:none}.mrow .cw{flex:1;min-width:0}.mplus{flex:none;width:48px;border:2px dashed #cf5a12;background:#fff;color:#b84b0b;font:800 24px/1 'Inter Tight',sans-serif;padding:0;cursor:pointer}.mplus[hidden]{display:none}
 .insh{margin:20px 0 0;padding-top:10px;border-top:2px solid #111;font:900 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .ins3{margin:14px 0 4px;font:800 12px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bean)}
@@ -2813,6 +2815,7 @@ try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}ca
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
  {v:'0.24.2',d:'25 Dec 2026',list:['The cup in the app icon is a bit larger and better centred. To see it on your home screen, add the app again']},
+ {v:'0.24.1',d:'25 Dec 2026',list:['Beginner’s guides: coffee is always in whole grams','My equipment: the machine you chose is black, like your methods']},
  {v:'0.24.0',d:'25 Dec 2026',list:['21 more espresso machines with one group, such as Slayer, Synesso, Sanremo and Victoria Arduino','Your phone no longer “corrects” names of coffees, grinders and machines while you search']},
  {v:'0.23.0',d:'24 Dec 2026',big:['My Brews by coffee: see what to brew today, with the suggested change, and start it with one tap','Tap a coffee to see all your brews of it, what you changed and how it tasted','More than one espresso or filter machine? Add them all in My equipment and pick one in Setup'],list:['My equipment: an × clears your filter machine','The old list is still there under “By date”']},
  {v:'0.22.5',d:'24 Dec 2026',list:['A calmer home screen: the link to all recipes and grinder settings is now under Menu › Settings']},
@@ -2953,7 +2956,7 @@ function renderMethod(d){
   ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to ${d==='moccamaster'?'filter coffee':'the '+esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a></div></section>`:''}
   <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(d==='espresso'&&CUPML[k]&&isCup(myMach())?(k==='espresso'?'Start here. ':r.desc+' ')+'About '+CUPML[k]+' ml.':k==='espresso'?espDesc(r):r.desc)}</span></span>${r.tmin&&!isCup(myMach())?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
 }
-/* Beginner's guide: one simple screen per step for the method's main hot recipe. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
+/* Beginner's guide: one simple screen per step for the method's main hot recipe. Coffee is always in whole grams (Erwin, 25 Dec), other recipes keep decimals. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
 const easyKey=d=>ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
 const spoons=g=>{const s=Math.max(0.5,Math.round(g/5*2)/2);return 'about '+String(s).replace('.5','½').replace(/^0½/,'½')+(s>1?' tablespoons':' tablespoon')};
 const GRIND_FEEL={'Fine':'like fine table salt','Medium-fine':'like table salt','Medium':'like sand','Medium-coarse':'like coarse sand','Coarse':'like sea salt'};
@@ -2964,7 +2967,7 @@ function easySet(k,v){try{const o=JSON.parse(localStorage.getItem('ss.easy')||'{
 function renderEasy(key){
   let rc=RECIPES[key],fm=myFM();const m=METHODS[rc.method],FM=rc.method==='moccamaster',batch=BATCH.includes(rc.method),q=s=>app.querySelector(s);
   const sv=easyGet(key)||{},ratio=rc.water/(sv.dose&&sv.water?sv.dose*rc.water/sv.water:rc.dose);
-  let water=sv.water&&batch?sv.water:rc.water,dose=r1(water/ratio),stage='setup',i=0,running=false,left=0,endAt=0,raf=null,wl=null,pick=null,started=false;const ticks=new Set();
+  let water=sv.water&&batch?sv.water:rc.water,dose=Math.round(water/ratio),stage='setup',i=0,running=false,left=0,endAt=0,raf=null,wl=null,pick=null,started=false;const ticks=new Set();
   const gname=defGrinder('',rc.method),g=grinderBy(gname),gs=g?startText(g,rc.method):'',gw=rc.grind||m.grind;
   setSteps(null);track('easy_open',{rk:key});
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${esc(m.name)}</h1><p class="ezk">Beginner’s guide</p></div></section><section class="band ez" style="padding-top:4px"><div id="ez"></div></section>`;
@@ -2981,8 +2984,7 @@ function renderEasy(key){
     // A wait that ends a screen gives the whole screen's time, so it matches the timer (e.g. swirl 10 s + settle 30 s = about 40 seconds).
     for(const x of L)if(x.lines)x.lines.forEach((ln,k)=>{const st=ln.st;ln.text=st.free?st.text:howLong(st,k===x.lines.length-1&&x.timed?x.at:undefined)});
     return L};
-  const adjusted=!!(sv.dose&&Math.abs(ratio-rc.water/rc.dose)>0.05);
-  function setup(){rcNow();M=model(rc,dose,water);const mins=Math.round(M.T/60);
+  function setup(){rcNow();M=model(rc,dose,water);const mins=Math.round(M.T/60),std=Math.round(water*rc.dose/rc.water),adjusted=!!sv.dose&&dose!==std;
     box.innerHTML=`<div class="wrap">
      ${batch?`<div class="ezt"><span class="lab">How many cups?</span><div class="ezc"><button type="button" id="ez-m" aria-label="Fewer cups">−</button><b id="ez-n">${r1(water/m.serving)}</b><button type="button" id="ez-p" aria-label="More cups">+</button><span class="mut">mugs of ${m.serving} ml</span></div></div>`:''}
      <div class="ezt"><span class="lab">Coffee</span><b class="ezv">${r1(dose)} g</b><span class="ezs">${spoons(dose)}</span></div>
@@ -2991,9 +2993,9 @@ function renderEasy(key){
      ${FM?`<div class="ezt rgs"><label class="rg" for="ez-fm">Machine <select id="ez-fm">${fmOptions(fm)}</select></label></div>`:''}
      <p class="ezn">Takes about ${mins} minute${mins===1?'':'s'}. We tell you each step.</p>
      <button type="button" class="btn ezgo" id="ez-go">Let’s brew ›</button>
-     ${adjusted?`<p class="ezn ezadj">Adjusted after your last brew (the recipe uses ${r1(water*rc.dose/rc.water)} g). <button type="button" class="lnk" id="ez-orig">Back to the original recipe</button></p>`:''}
+     ${adjusted?`<p class="ezn ezadj">Adjusted after your last brew (the recipe uses ${std} g). <button type="button" class="lnk" id="ez-orig">Back to the original recipe</button></p>`:''}
      </div>`;
-    if(batch){const c=v=>{const n=Math.max(1,Math.min(m.maxCups||6,Math.round(water/m.serving)+v));water=n*m.serving;dose=r1(water/ratio);setup()};q('#ez-m').onclick=()=>c(-1);q('#ez-p').onclick=()=>c(1)}
+    if(batch){const c=v=>{const n=Math.max(1,Math.min(m.maxCups||6,Math.round(water/m.serving)+v));water=n*m.serving;dose=Math.round(water/ratio);setup()};q('#ez-m').onclick=()=>c(-1);q('#ez-p').onclick=()=>c(1)}
     if(FM)q('#ez-fm').onchange=e=>{fm=e.target.value;setFM(fm);setup()};
     const og=q('#ez-orig');if(og)og.onclick=()=>{easySet(key,null);track('easy_original',{rk:key});renderEasy(key)};
     q('#ez-go').onclick=()=>{stage='brew';enter(0);track('easy_start',{rk:key})}}
@@ -4160,7 +4162,7 @@ function renderLog(edit){
 }
 
 const ezTaste=k=>({strength:k==='weak'?-1:0,flavor:k==='bitter'?1:0,finish:0});
-const ezNextDose=(dose,k)=>{const step=Math.max(1,Math.round(dose*0.08*2)/2);return k==='weak'?r1(dose+step):k==='bitter'?r1(Math.max(1,dose-step)):dose};
+const ezNextDose=(dose,k)=>{const step=Math.max(1,Math.round(dose*0.08));return k==='weak'?Math.round(dose+step):k==='bitter'?Math.round(Math.max(1,dose-step)):dose};
 const ezHowMuch=dd=>dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd);
 function ezTip(dose,k){if(k==='good')return 'Great. We’ll start from the same recipe next time.';const d=ezNextDose(dose,k),dd=Math.abs(d-dose);
   return k==='weak'?`Weak often means too little coffee. Use ${d} g of coffee next time (${ezHowMuch(dd)} more). Still weak after that? Grind a little finer.`
