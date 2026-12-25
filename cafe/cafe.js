@@ -10,10 +10,19 @@ const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth
 const when=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),n=dayOf(t);return n===today()?h:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+h};
 const TASTE=['Very sour','A bit sour','Balanced','A bit bitter','Very bitter'],tw=t=>TASTE[t+2];
 const ROASTS=[['','Not sure'],['light','Light'],['omni','Omni'],['medium','Medium'],['dark','Dark']];
-// names of café machines and grinders, on top of the ones the app knows (cafe/gear.js)
-const MACH=['Faema E61 Legend','Faema E71','Kees van der Westen Mirage','Kees van der Westen Speedster','Kees van der Westen Spirit','La Cimbali M100','La Marzocco GB5','La Marzocco KB90','La Marzocco Leva','La Marzocco Linea Classic','La Marzocco Linea PB','La Marzocco Strada','Modbar','Nuova Simonelli Appia Life','Nuova Simonelli Aurelia Wave','Rancilio Classe 9','Sanremo Cafe Racer','Sanremo Opera','Slayer Espresso','Synesso MVP Hydra','Synesso S200','Victoria Arduino Black Eagle','Victoria Arduino Eagle One'];
-const GRND=['Anfim SP II','Ceado E37S','Compak E8','Compak F8','Fiorenzato F64','Fiorenzato F83','Mahlkönig E65S','Mahlkönig E80 Supreme','Mahlkönig Peak','Mazzer Kony','Mazzer Major','Mazzer Robur','Mazzer Super Jolly','Nuova Simonelli Mythos','Victoria Arduino Mythos'];
-const G=window.GEAR||{grinders:[],machines:[]},mix=(a,b)=>[...new Set([...a,...b])].sort((x,y)=>x.localeCompare(y));
+/* ---------- machines and grinders we know: cafe/machines.js (café) and cafe/gear.js (the app at home) ---------- */
+const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9µ]+/g,' ').trim(),same=(a,b)=>plain(a)===plain(b);
+const EQ=(()=>{const c=window.CAFE||{machines:[],grinders:[]},g=window.GEAR||{machines:[],grinders:[]},x=L=>L.sort((a,b)=>a.n.localeCompare(b.n));
+  return{machines:x([...c.machines,...g.machines.filter(n=>!c.machines.some(m=>same(m.n,n))).map(n=>({n}))]),grinders:x([...c.grinders,...g.grinders.filter(([n])=>!c.grinders.some(m=>same(m.n,n))).map(([n,s,low])=>({n,s,high:s&&!low?1:0}))])}})();
+/* the saved text is the name plus the version ("La Marzocco Linea PB ABR") */
+const machOf=t=>{if(!t)return null;for(const m of EQ.machines){if(same(m.n,t))return{m,v:null};const v=(m.v||[]).find(v=>same(m.n+' '+v[0],t));if(v)return{m,v}}return null};
+const grOf=t=>EQ.grinders.find(g=>same(g.n,t))||null;
+/* can we say "from 2.4 to 2.3"? Yes for a scale we know, or one the manager described */
+const hasScale=g=>{const k=grOf(g.name);return !k||k.s>0};
+const link=(m,c)=>m?`<p><a class="ml" href="${esc(m)}" target="_blank" rel="noopener">${c?'See the maker’s page':'Open the manual'} ›</a></p>`:'';
+const machInfo=t=>{const k=machOf(t);if(!k)return '';const{m,v}=k,how=v?v[1]:m.d||'',do_=[v&&v[2],m.b].filter(Boolean).join(' ');return(how?`<p>${esc(how)}.</p>`:'')+(do_?`<p>${esc(do_)}</p>`:'')+link(v&&v[3]||m.m,m.c&&!(v&&v[3]))};
+const turn=(g,finer)=>{const f=grOf(g.name)?.f;return f?((f==='cw')===finer?'clockwise':'counterclockwise'):''};
+const grInfo=g=>{const k=grOf(g.name);if(!k)return `<p>A ${g.low_fine?'lower':'higher'} number is finer.</p>`;return `<p>${[k.s?`A ${k.high?'higher':'lower'} number is finer`:k.f?`Finer is ${turn(g,true)}`:'',k.by?`Doses ${k.by}`:''].filter(Boolean).join('. ')}${k.s||k.f||k.by?'.':''}</p>${link(k.m)}`};
 
 /* ---------- login, shared with the app ---------- */
 let SESS=null;const readSess=()=>{try{SESS=JSON.parse(localStorage.getItem('mygrind.sess')||'null')}catch(e){SESS=null}};readSess();
@@ -57,12 +66,14 @@ function advise(r,s){
   const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs,grind:s.grind};if(!s.taste)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Balanced. Pull the next one the same way.'};
   const [lo,hi]=r.set_at&&r.secs?[r.secs-2,r.secs+2]:[25,30],sour=s.taste<0,off=!s.secs||(sour?s.secs<lo:s.secs>hi);
   if(off){const d=sour?'finer':'coarser',why=s.secs?`it ran ${sour?'fast':'slow'} (${s.secs} s)`:sour?'sour often means too little was extracted':'bitter often means too much was extracted';
-    if(g&&s.grind!=null){n.grind=rnd(s.grind+(sour===g.low_fine?-1:1)*g.step*(Math.abs(s.taste)>1?2:1));return{next:n,k:'grind',text:`Grind ${d}: ${why}.`}}
-    return{next:n,text:`Grind a little ${d}: ${why}.`}}
+    if(g&&hasScale(g)&&s.grind!=null){n.grind=rnd(s.grind+(sour===g.low_fine?-1:1)*g.step*(Math.abs(s.taste)>1?2:1));return{next:n,k:'grind',text:`Grind ${d}: ${why}.`}}
+    if(!g)return{next:n,text:`Grind a little ${d}: ${why}.`};
+    /* no clear numbers on this grinder: say which way to turn. The old number no longer fits, so it is not filled in again */
+    n.grind=null;const w=turn(g,sour);return{next:n,k:'turn',say:`grind a little ${d}`,text:`${w?`Turn it ${w}: `:''}${w?why:why[0].toUpperCase()+why.slice(1)}.`}}
   n.yield=Math.round(s.yield*(sour?(s.taste<-1?1.15:1.1):(s.taste>1?.85:.9)));
   return{next:n,k:'yield',text:sour?'The time is fine, so let it run longer.':'The time is fine, so stop sooner.'}}
 const nextOf=r=>{const s=shotsOf(r)[0];return s?{...advise(r,s),last:s}:{next:r,keep:1}};
-const change=(r,a)=>a.k&&a.last?`${a.k} ${a.last[a.k]} > ${a.next[a.k]}${a.k==='yield'?' g':''}`:'';
+const change=(r,a)=>a.say?a.say:a.k&&a.last?`${a.k} ${a.last[a.k]} > ${a.next[a.k]}${a.k==='yield'?' g':''}`:'';
 
 /* ---------- small parts ---------- */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('in'),3200)};
@@ -77,48 +88,86 @@ async function act(f,done,to){if(working)return;working=true;$$('main .btn').for
 const need=(id,what)=>{const v=$(id).value.trim();if(!v){toast(what);$(id).focus();return null}return v};
 const on=(sel,f)=>$$(sel).forEach(b=>b.onclick=()=>f(b.dataset,b));
 
-/* ---------- frame: View as, tabs, store ---------- */
+/* ---------- frame: View as, menu, store ---------- */
 function frame(m,h){
   const a=$('#as');
   if(!ADMIN)a.innerHTML='';else{
     const L=m.role==='owner'||!m.org?[]:D.members.filter(x=>x.org_id===m.org.id&&x.role===m.role);
     a.innerHTML=`<div class="wrap"><span id="asl">View as</span><div class="seg" role="group" aria-labelledby="asl">${[['owner','Owner'],['manager','Manager'],['barista','Barista']].map(([k,n])=>`<button type="button" data-role="${k}" aria-pressed="${m.role===k}"${m.org||k==='owner'?'':' disabled'}>${n}</button>`).join('')}</div>${L.length?`<select id="aswho" aria-label="Who are you?">${L.map(x=>`<option value="${x.id}"${x.id===m.who?.id?' selected':''}>${esc(x.name)}, ${esc(m.org.name)}</option>`).join('')}</select>`:''}</div>`;
     on('#as [data-role]',d=>{setV({role:d.role,who:null});go(d.role==='owner'?'cafes':'today')});const w=$('#aswho');if(w)w.onchange=()=>{setV({who:w.value});go('today')}}
-  const T=m.role==='owner'?[]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],...(m.boss?[['store','Store']]:[])],s=/^(overview|store|coffees)/.exec(h)?.[1]||'today';
-  $('#tabs').innerHTML=T.map(([k,n])=>`<a href="#${k}"${k===s?' aria-current="page"':''}>${n}</a>`).join('')}
+  PAGES=m.role==='owner'?[['cafes','Cafés']]:[['today','Today'],['overview','Overview'],['coffees','Coffees'],...(m.boss?[['store','Store']]:[])];HERE=m.role==='owner'?'cafes':/^(overview|store|coffees)/.exec(h)?.[1]||'today'}
+/* ☰ like the app at home: every page lives in the menu (Erwin, 25 Dec) */
+let PAGES=[],HERE='';const MNB=$('#mnb');
+function closeMenu(){const m=$('#menu');if(!m)return;m.remove();MNB.setAttribute('aria-expanded','false');MNB.focus({preventScroll:true})}
+function openMenu(){
+  if($('#menu'))return closeMenu();const li=(h,n,c)=>`<li><a href="${h}"${c?' aria-current="page"':''}><span>${n}</span>${CH}</a></li>`,d=document.createElement('div');d.id='menu';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Menu');
+  d.innerHTML=`<nav><div class="mh"><b>Menu</b><button type="button" id="mnx" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div><ul>${PAGES.map(([k,n])=>li('#'+k,n,k===HERE)).join('')}<li class="gap" aria-hidden="true"></li>${li('./#home','Go to Cupgrade')}</ul></nav>`;
+  document.body.append(d);MNB.setAttribute('aria-expanded','true');$('#mnx').focus({preventScroll:true});
+  d.onclick=e=>{const a=e.target.closest('a');if(e.target===d||e.target.closest('#mnx')||a)closeMenu();if(a&&a.getAttribute('href')===location.hash)e.preventDefault()};
+  d.onkeydown=e=>{if(e.key==='Escape')return closeMenu();if(e.key!=='Tab')return;const F=[...d.querySelectorAll('a,button')],i=F.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===F.length-1){e.preventDefault();F[e.shiftKey?F.length-1:0].focus()}}}
+MNB.onclick=openMenu;
 const go=h=>{if(location.hash==='#'+h)draw();else location.hash=h};
+/* the short help for baristas: only the basics, folded, with the manual one tap away */
+const help=(mach,g)=>{const a=machInfo(mach),b=g?grInfo(g):'';return a||g?`<details class="help"><summary>How the machine and grinder work</summary>${a?`<div class="t">${esc(mach)}</div>${a}`:''}${g?`<div class="t">${esc(g.name)}</div>${b}`:''}</details>`:''};
 const pick=m=>{const o=(L,c)=>L.map(x=>`<option value="${x.id}"${x.id===c?.id?' selected':''}>${esc(x.name)}</option>`).join('');
   return(m.stores.length>1?`<label for="pst">Store</label><select id="pst">${o(m.stores,m.st)}</select>`:m.st?`<p class="hint">${esc(m.st.name)}</p>`:'')+(m.bars.length>1?`<label for="pbar">Bar</label><select id="pbar">${o(m.bars,m.bar)}</select>`:'')};
 const wirePick=()=>{const s=$('#pst'),b=$('#pbar');if(s)s.onchange=()=>{setV({store:s.value,bar:null});draw()};if(b)b.onchange=()=>{setV({bar:b.value});draw()}};
+/* ---------- search box, as in the app at home: the list under it fills while you type. Phones must not "correct" product names here ---------- */
+const NOFIX='autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"';
+const box=(id,label,ph,x='')=>`<label for="${id}">${label}</label><div class="cb"><input id="${id}" ${x||NOFIX} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-l" placeholder="${ph}"><div class="cl" id="${id}-l" role="listbox" aria-label="${label}" hidden></div></div>`;
+const near=(a,b)=>{if(a.length<5||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false;let i=0,j=0,n=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++n>1)return false;if(a.length>=b.length)i++;if(b.length>=a.length)j++}return n+(a.length-i)+(b.length-j)<2};
+const hits=(q,L)=>{const Q=plain(q).split(' '),z=Q.join(''),f=L.filter(i=>{const s=plain(i.n+' '+(i.a||''));return Q.every(w=>s.includes(w))||z.length>2&&s.replace(/ /g,'').includes(z)});return f.length?f:L.filter(i=>{const s=plain(i.n+' '+(i.a||'')).split(' ');return Q.every(w=>s.some(x=>x.startsWith(w)||near(w,x)))})};
+/* items(q) gives [{n,sub}]. add: what an unknown name is called. free: the typed text itself counts too (names of coffees) */
+function combo(id,items,pickIt,{add,free}={}){
+  const i=$('#'+id),l=$(`#${id}-l`);let L=[],act=-1;const shutL=()=>{l.hidden=true;act=-1;i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant')};
+  const show=()=>{const q=i.value.trim();L=items(q).slice(0,120);const known=L.some(x=>same(x.n,q));if(free&&!L.length)return shutL();
+    l.innerHTML=L.map((x,k)=>`<button type="button" role="option" tabindex="-1" id="${id}-${k}" data-i="${k}" aria-selected="${k===act}"><b>${esc(x.n)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:''}</button>`).join('')+(add&&q&&!known?`<button type="button" role="option" tabindex="-1" class="ad" data-i="-1">+ Add “${esc(q)}” as a new ${add}</button>`:'')+(add&&!q?'<p>Not in the list? Type its name to add it.</p>':'');
+    l.hidden=false;i.setAttribute('aria-expanded','true');if(act>=0){i.setAttribute('aria-activedescendant',`${id}-${act}`);l.children[act]?.scrollIntoView({block:'nearest'})}else i.removeAttribute('aria-activedescendant')};
+  const take=k=>{const q=i.value.trim(),x=k<0?{n:q,isNew:1}:L[k];if(!x||!x.n)return;i.value=free?x.n:'';shutL();i.blur();pickIt(x)};
+  i.onfocus=()=>{act=-1;show();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(document.activeElement===i)i.closest('.cb').previousElementSibling.scrollIntoView({block:'start',behavior:'smooth'})},300)};i.oninput=()=>{act=-1;show()};
+  i.onblur=()=>setTimeout(()=>{if(document.activeElement===i)return;shutL();if(!free&&i.isConnected)i.value=''},150);
+  l.onmousedown=e=>e.preventDefault();l.onclick=e=>{const b=e.target.closest('button');if(b)take(+b.dataset.i)};
+  i.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(L.length){act=Math.max(0,Math.min(L.length-1,act+(e.key==='ArrowDown'?1:-1)));show()}}else if(e.key==='Escape')shutL();
+    else if(e.key==='Enter'){e.preventDefault();const q=i.value.trim(),k=L.findIndex(x=>same(x.n,q));if(act>=0)take(act);else if(k>=0)take(k);else if(free)i.blur();else if(L.length===1)take(0);else if(q&&add&&!L.length)take(-1)}}}
+/* machines: typing shows the versions too, so "linea pb abr" is one tap */
+const machItems=q=>{if(!q)return EQ.machines.map(m=>({n:m.n,sub:m.v?m.v.map(v=>v[0]).join(', '):''}));
+  return hits(q,EQ.machines.flatMap(m=>m.v?[...m.v.map(v=>({n:m.n+' '+v[0],a:m.a,sub:v[1]})),{n:m.n,a:m.a,sub:'Not sure which version'}]:[{n:m.n,a:m.a,sub:m.d||''}]))};
+const grItems=q=>{const L=EQ.grinders.map(g=>({n:g.n,sub:g.by?`Doses ${g.by}`:''}));return q?hits(q,L):L};
+
 const NOTE='<p class="hint">The whole team sees this. Names disappear from shots after 3 months.</p>';
 
 /* ---------- Today ---------- */
+const noStore=(m,h)=>{app.innerHTML=`<h1>${h}</h1><p class="hint">${m.boss?'Add your store first.':'You are not in a store yet. Ask your manager to add you.'}</p>${m.boss?'<a class="btn" href="#today">Add your store</a>':''}`};
+/* a new manager starts here. Every store gets one bar by itself: most cafés have one, so nobody has to think about it (Erwin, 25 Dec) */
+const storeForm=(b='btn')=>`<label for="ns">Name or street</label><input id="ns" maxlength="80" autocomplete="off"><button class="${b}" id="nsb">Add store</button>`;
+const addBar=st=>add('bars',{store_id:st,name:'Main bar'});
+const wireStore=m=>{const f=()=>{const n=need('#ns','Fill in a name for the store.');if(n)act(async()=>{const s=await add('stores',{org_id:m.org.id,name:n});if(m.who)await api('cafe_member_stores','POST',{member_id:m.who.id,store_id:s.id,org_id:m.org.id});await addBar(s.id);setV({store:s.id,bar:null})},'Store added','store')};$('#nsb').onclick=f;$('#ns').onkeydown=e=>{if(e.key==='Enter')f()}};
 function vToday(m){
-  if(!m.st)return app.innerHTML=`<h1>Today</h1><p class="hint">${m.boss?'Add your first store under Store.':'You are not in a store yet. Ask your manager to add you.'}</p>`;
-  if(!m.bar){app.innerHTML=`<h1>Today</h1>${pick(m)}<p class="hint">${m.boss?'Add a bar with its machine and grinders under Store.':'This store has no bar yet. Your manager sets it up.'}</p>`;return wirePick()}
+  if(!m.st){if(!m.boss)return noStore(m,'Today');app.innerHTML=`<h1>Add your store</h1><p class="hint">Then you set up its machine, grinders and team.</p>${storeForm()}`;return wireStore(m)}
+  if(!m.bar){app.innerHTML=`<h1>Today</h1>${pick(m)}<p class="hint">${m.boss?'Set up the espresso machine and grinders first.':'Your manager still has to set up the machine and grinders.'}</p>${m.boss?'<a class="btn" href="#store">Set up the store</a>':''}`;return wirePick()}
   const R=of('recipes','bar_id',m.bar.id).filter(r=>r.on_bar),IN=inOn(m.st,today()),set=R.filter(r=>r.set_at),dial=R.filter(r=>!r.set_at);
-  const row=r=>{const a=nextOf(r),T=new Set(shotsOf(r).filter(s=>s.member_id&&dayOf(s.ts)===today()).map(s=>s.member_id)),n=IN.filter(x=>T.has(x.id)).length,mine=m.who&&T.has(m.who.id);
-    return`<a class="item" href="#coffee-${r.id}"><span><span class="t">${esc(coffee(r))}</span><span class="s">${line(r,r.set_at?{...r,grind:a.last?a.last.grind:r.grind}:a.last||r)}</span>${a.k?`<span class="s no">Try next: ${change(r,a)}</span>`:''}</span><span class="r">${r.set_at?`<span class="${IN.length&&n===IN.length?'ok':'no'}">${n} of ${IN.length} tasted</span><br>${mine?'<span class="s">You did</span>':''}`:shotsOf(r).length+' '+(shotsOf(r).length===1?'shot':'shots')}</span></a>`};
+  const row=r=>{const a=nextOf(r),N=shotsOf(r).length,T=new Set(shotsOf(r).filter(s=>s.member_id&&dayOf(s.ts)===today()).map(s=>s.member_id)),n=IN.filter(x=>T.has(x.id)).length,mine=m.who&&T.has(m.who.id);
+    return`<div class="item"><a class="go" href="#coffee-${r.id}"><span class="t">${esc(coffee(r))}</span><span class="s">${line(r,r.set_at?{...r,grind:a.last?a.last.grind:r.grind}:a.last||r)}</span>${a.k?`<span class="s no">Try next: ${change(r,a)}</span>`:''}<span class="s">${r.set_at?`<b class="${IN.length&&n===IN.length?'ok':'no'}">${n} of ${IN.length} tasted</b>${mine?', you did':''}`:N+' '+(N===1?'shot':'shots')}</span></a>${mayLog(m,r)?`<a class="btn sm log" href="#log-${r.id}" aria-label="Log a shot of ${esc(coffee(r))}">Log</a>`:`<a href="#coffee-${r.id}" tabindex="-1" aria-hidden="true">${CH}</a>`}</div>`};
   const meIn=m.who&&IN.some(x=>x.id===m.who.id),part=m.who&&team(m.st).some(x=>x.id===m.who.id);
   app.innerHTML=`<h1>Today</h1>${pick(m)}
-   ${part&&!meIn?`<button class="btn alt" id="imin">I’m working today</button>`:''}
-   <h2>Espressos</h2>${set.length?`<p class="hint">Everyone who works today tastes each one once.</p><div class="list">${set.map(row).join('')}</div>`:'<p class="hint">No recipes yet. Dial in a coffee, then set its recipe.</p>'}
-   <h2>Dialling in</h2>${dial.length?`<div class="list">${dial.map(row).join('')}</div>`:'<p class="hint">Got a new coffee? Add it and find the recipe together.</p>'}
+   ${part&&!meIn?`<button class="btn alt" id="imin">I’m working today</button>`:''}${m.boss&&!m.bar.machine?'<a class="btn alt" href="#store">Set up your machine and grinders</a>':''}
+   <div class="two"><section><h2>Espressos</h2>${set.length?`<p class="hint">Everyone who works today tastes each one once.</p><div class="list">${set.map(row).join('')}</div>`:'<p class="hint">No recipes yet. Dial in a coffee, then set its recipe.</p>'}</section>
+   <section><h2>Dialling in</h2>${dial.length?`<div class="list">${dial.map(row).join('')}</div>`:'<p class="hint">Got a new coffee? Add it and find the recipe together.</p>'}
    <a class="btn alt" href="#add">Add a coffee</a>
-   <h2>Working today</h2><p class="hint" id="inn">${IN.length?IN.map(x=>esc(x.name)).join(', '):'Nobody yet.'}</p>`;
+   <h2>Working today</h2><p class="hint" id="inn">${IN.length?IN.map(x=>esc(x.name)).join(', '):'Nobody yet.'}</p></section></div>`;
   wirePick();const b=$('#imin');if(b)b.onclick=()=>act(()=>api('cafe_shifts','POST',{store_id:m.st.id,member_id:m.who.id,day:today()}),'You’re in today')}
 
 /* ---------- one coffee on this bar ---------- */
 const mayLogAt=m=>D.member_stores.some(x=>x.store_id===m.st.id&&x.member_id===m.who.id);
 const mayLog=(m,r)=>m.who&&D.member_stores.some(x=>x.store_id===r.store_id&&x.member_id===m.who.id);
 function vCoffee(m,id){
-  const r=by('recipes',id);if(!r||!m.stores.some(s=>s.id===r.store_id))return go('today');const L=shotsOf(r),a=nextOf(r),g=by('grinders',r.grinder_id),same=s=>r.set_at&&s.dose===r.dose&&s.yield===r.yield&&s.grind===r.grind;
-  app.innerHTML=`${back('today','Today')}<h1>${esc(coffee(r))}</h1><p class="hint">${[by('bars',r.bar_id)?.name,g?.name].filter(Boolean).map(esc).join(' · ')}</p>
-   <div class="box"><b class="k">${r.set_at?'Our recipe':'Dialling in, no recipe yet'}</b><div class="big">${line(r,r.set_at?r:a.last||r)}</div>${r.set_at?'':`<p>${a.last?'This was the last shot.':'This is the first guess.'}</p>`}</div>
-   ${a.last?`<div class="box" id="nxt"><b class="k">${a.keep?'Same as last time':'Suggested change'}</b>${a.k?`<div class="big">${change(r,a)}</div>`:''}<p>${esc(a.text)}</p></div>`:''}
+  const r=by('recipes',id);if(!r||!m.stores.some(s=>s.id===r.store_id))return go('today');const L=shotsOf(r),a=nextOf(r),g=by('grinders',r.grinder_id),B=by('bars',r.bar_id),isR=s=>r.set_at&&s.dose===r.dose&&s.yield===r.yield&&s.grind===r.grind;
+  app.innerHTML=`${back('today','Today')}<h1>${esc(coffee(r))}</h1><p class="hint">${[of('bars','store_id',r.store_id).length>1?B?.name:'',B?.machine,g?.name].filter(Boolean).map(esc).join(' · ')}</p>
+   <div class="two"><section><div class="box"><b class="k">${r.set_at?'Our recipe':'Dialling in, no recipe yet'}</b><div class="big">${line(r,r.set_at?r:a.last||r)}</div>${r.set_at?'':`<p>${a.last?'This was the last shot.':'This is the first guess.'}</p>`}</div>
+   ${a.last?`<div class="box" id="nxt"><b class="k">${a.keep?'Same as last time':'Suggested change'}</b>${a.k?`<div class="big">${change(r,a).replace(/^./,c=>c.toUpperCase())}</div>`:''}<p>${esc(a.text)}</p></div>`:''}
    ${mayLog(m,r)?`<a class="btn" href="#log-${r.id}">Log a shot</a>`:''}
-   <h2>Shots</h2>${L.length?`<div class="list">${L.slice(0,40).map(s=>`<div class="item"><span><span class="t">${esc(person(s.member_id))}: <span class="${s.taste?'no':'ok'}">${tw(s.taste)}</span></span><span class="s">${line(r,s)}</span><span class="s">${when(s.ts)}${s.note?' · '+esc(s.note):''}</span>${bag(s)?`<span class="s">${esc(bag(s).replace(/^./,c=>c.toUpperCase()))}</span>`:''}</span><span class="r">${same(s)?'<span class="ok">Our recipe</span>':m.who?`<button class="lnk" data-set="${s.id}">Set as recipe</button>`:''}${m.who&&s.member_id===m.who.id&&dayOf(s.ts)===today()?`<br><button class="lnk" data-del="${s.id}">Delete</button>`:''}</span></div>`).join('')}</div>`:'<p class="hint">No shots yet.</p>'}
-   ${NOTE}${m.who?`<button class="btn alt" id="off">Take off the bar</button>`:''}`;
+   ${help(B?.machine,g)}</section><section><h2>Shots</h2>${L.length?`<div class="list">${L.slice(0,40).map(s=>`<div class="item"><span><span class="t">${esc(person(s.member_id))}: <span class="${s.taste?'no':'ok'}">${tw(s.taste)}</span></span><span class="s">${line(r,s)}</span><span class="s">${when(s.ts)}${s.note?' · '+esc(s.note):''}</span>${bag(s)?`<span class="s">${esc(bag(s).replace(/^./,c=>c.toUpperCase()))}</span>`:''}</span><span class="r">${isR(s)?'<span class="ok">Our recipe</span>':m.who?`<button class="lnk" data-set="${s.id}">Set as recipe</button>`:''}${m.who&&s.member_id===m.who.id&&dayOf(s.ts)===today()?`<br><button class="lnk" data-del="${s.id}">Delete</button>`:''}</span></div>`).join('')}</div>`:'<p class="hint">No shots yet.</p>'}
+   ${NOTE}${m.who?`<button class="btn alt" id="off">Take off the bar</button>`:''}</section></div>`;
   on('[data-set]',async d=>{const s=by('shots',d.set);if(await ask('Set as our recipe?',`${coffee(r)}: ${line(r,s)}. Everyone on this bar will see it.`,'Set as recipe'))act(()=>upd('recipes',r.id,{dose:s.dose,yield:s.yield,secs:s.secs,grind:s.grind,set_at:new Date().toISOString()}),'This is our recipe now')});
   on('[data-del]',async d=>{if(await ask('Delete this shot?','Only do this when you typed something wrong.','Delete'))act(()=>del('shots','id=eq.'+d.del),'Shot deleted')});
   const o=$('#off');if(o)o.onclick=async()=>{if(await ask('Take it off the bar?','The recipe and its shots are kept. Put the coffee on the bar again to bring it back.','Take off'))act(()=>upd('recipes',r.id,{on_bar:false}),'Off the bar','today')}}
@@ -133,13 +182,16 @@ const stepper=(id,t,v,st)=>`<div><label for="${id}">${t}</label><div class="stp"
 const wireStep=()=>on('[data-by]',d=>{const i=$('#'+d.for);i.value=Math.max(0,rnd((num(i.value)||0)+ +d.by))});
 function vLog(m,id){
   const r=by('recipes',id);if(!r||!mayLog(m,r))return go('today');const a=nextOf(r),n=a.next,g=by('grinders',r.grinder_id),B=lastBag(r);let taste=null;
-  app.innerHTML=`${back('coffee-'+r.id,coffee(r))}<h1>Log a shot</h1><p class="hint">${a.k?`<b class="no">${change(r,a)}</b>. ${esc(a.text)}`:'Filled in with the '+(a.last?'last shot':'recipe')+'. Change what was different.'}</p>
-   <div class="four">${stepper('sd','Dose in, g',n.dose,.1)}${stepper('sy','Yield out, g',n.yield,1)}${stepper('st','Shot time, s',n.secs,1)}${stepper('sg','Grind',n.grind,g?.step||1)}</div>
-   <span class="lb" id="tl">How did it taste?</span><div class="taste" role="group" aria-labelledby="tl">${TASTE.map((t,i)=>`<button type="button" data-t="${i-2}" aria-pressed="false">${t}</button>`).join('')}</div>
-   <div class="four"><div><label for="srd">Roast date</label><input id="srd" type="date" max="${today()}" value="${B?.roasted||''}"></div><div><label for="sba">Batch</label><input id="sba" maxlength="40" autocomplete="off" autocapitalize="characters" value="${esc(B?.batch||'')}"></div></div>
-   <p class="hint">${B?'From the last shot. Change it when you open a new batch.':'One of the two is enough. We fill it in for you next time.'}</p>
-   <label for="sn">Note for the team (optional)</label><input id="sn" maxlength="200" autocomplete="off">
-   <button class="btn" id="save" disabled>Save shot</button>`;
+  const u=g&&grOf(g.name)?.u,head=a.k?change(r,a).replace(/^./,c=>c.toUpperCase()):'';
+  app.innerHTML=`${back('coffee-'+r.id,coffee(r))}<h1>Log a shot</h1><p class="hint">${a.k?`<b class="no">${head}</b>. ${esc(a.text)}`:'Filled in with the '+(a.last?'last shot':'recipe')+'. Change what was different.'}</p>
+   <div class="two"><section><div class="four">${stepper('st','Shot time, s',n.secs,1)}${stepper('sg','Grind'+(u?', '+u:''),n.grind,g?.step||1)}${stepper('sd','Dose in, g',n.dose,.1)}${stepper('sy','Yield out, g',n.yield,1)}</div></section>
+   <section><span class="lb" id="tl">How did it taste?</span><div class="taste" role="group" aria-labelledby="tl">${TASTE.map((t,i)=>`<button type="button" data-t="${i-2}" aria-pressed="false">${t}</button>`).join('')}</div>
+   ${B?`<div class="bagl" id="bgl"><span>Same bag: ${esc(bag({...B,ts:Date.now()}).replace(/ days before/,' days ago'))}</span><button type="button" class="lnk" id="bgc">New bag</button></div>`:''}
+   <div id="bgf"${B?' hidden':''}><div class="four"><div><label for="srd">Roast date</label><input id="srd" type="date" max="${today()}" value="${B?.roasted||''}"></div><div><label for="sba">Batch</label><input id="sba" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" value="${esc(B?.batch||'')}"></div></div>
+   <p class="hint">One of the two is enough. We fill it in for you next time.</p></div>
+   <button type="button" class="lnk" id="snb" style="padding-left:0">+ Add a note</button><div id="snf" hidden><label for="sn">Note for the team</label><input id="sn" maxlength="200" autocomplete="off"></div>
+   <div class="save"><button class="btn" id="save" disabled>Save shot</button></div></section></div>`;
+  if(B)$('#bgc').onclick=()=>{$('#bgl').hidden=true;$('#bgf').hidden=false;$('#srd').value=$('#sba').value='';$('#srd').focus()};$('#snb').onclick=()=>{$('#snb').hidden=true;$('#snf').hidden=false;$('#sn').focus()};
   wireStep();on('[data-t]',(d,b)=>{taste=+d.t;$$('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#save').disabled=false});
   $('#save').onclick=()=>{const o={recipe_id:r.id,store_id:r.store_id,member_id:m.who.id,dose:num($('#sd').value),yield:num($('#sy').value),secs:num($('#st').value)||null,grind:num($('#sg').value),taste,note:$('#sn').value.trim()||null,roasted:$('#srd').value||null,batch:$('#sba').value.trim()||null};
     if(!o.dose||!o.yield)return toast('Fill in the dose and the yield.');if(!o.roasted&&!o.batch){toast('Fill in the roast date or the batch, see the bag.');return $('#srd').focus()}if(o.roasted&&o.roasted>today())return toast('That roast date is in the future.');act(()=>add('shots',o),'Shot saved','coffee-'+r.id)}}
@@ -147,18 +199,19 @@ function vLog(m,id){
 /* ---------- add a coffee to this bar ---------- */
 function vAdd(m,cid){
   if(!m.bar||!m.who)return go('today');const pre=cid&&by('coffees',cid), GR=of('grinders','bar_id',m.bar.id),C=of('coffees','org_id',m.org.id);
-  app.innerHTML=`${back('today','Today')}<h1>Add a coffee</h1><p class="hint">To ${esc(m.bar.name)}, ${esc(m.st.name)}</p>
-   <label for="cn">Coffee</label><input id="cn" maxlength="100" list="cl" autocomplete="off" placeholder="Name of the coffee"><datalist id="cl">${C.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
+  app.innerHTML=`${back('today','Today')}<h1>Add a coffee</h1><p class="hint">To ${esc(m.st.name)}${m.bars.length>1?', '+esc(m.bar.name):''}</p>
+   <div class="two"><section>${box('cn','Coffee','Name of the coffee',NOFIX.replace('none','sentences')+' maxlength="100"')}
    <p class="hint" id="cfrom" hidden></p>
    <label for="cr">Roast</label><select id="cr">${ROASTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
-   ${GR.length?`<label for="cg">Grinder</label><select id="cg">${GR.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select>`:''}
-   <div class="four">${stepper('sd','Dose in, g',18,.1)}${stepper('sy','Yield out, g',36,1)}${stepper('st','Shot time, s',28,1)}${stepper('sg','Grind','',GR[0]?.step||1)}</div>
-   <p class="hint">A first guess is fine. You find the recipe shot by shot.</p><button class="btn" id="save">Add coffee</button>`;
+   ${GR.length?`<label for="cg">Grinder</label><select id="cg">${GR.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select>`:''}</section>
+   <section><div class="four">${stepper('sd','Dose in, g',18,.1)}${stepper('sy','Yield out, g',36,1)}${stepper('st','Shot time, s',28,1)}${stepper('sg','Grind','',GR[0]?.step||1)}</div>
+   <p class="hint">A first guess is fine. You find the recipe shot by shot.</p><button class="btn" id="save">Add coffee</button></section></div>`;
   wireStep();const known=()=>C.find(c=>c.name.toLowerCase()===$('#cn').value.trim().toLowerCase());
   if($('#cg'))$('#cg').onchange=e=>{const s=by('grinders',e.target.value).step;$$('[data-for=sg]').forEach((b,i)=>b.dataset.by=i?s:-s);$('#sg').value=''};
   /* known in another store: start from that recipe, but find your own grind (another grinder has other numbers) */
   $('#cn').onchange=()=>{const c=known(),r=c&&D.recipes.find(x=>x.coffee_id===c.id&&x.set_at&&x.bar_id!==m.bar.id),f=$('#cfrom');f.hidden=!r;if(c)$('#cr').value=c.roast||'';
-    if(r){$('#sd').value=r.dose;$('#sy').value=r.yield;$('#st').value=r.secs??'';$('#sg').value='';f.textContent=`Dose, yield and time come from ${by('stores',r.store_id)?.name}, ${by('bars',r.bar_id)?.name}. Find your own grind.`}};
+    if(r){$('#sd').value=r.dose;$('#sy').value=r.yield;$('#st').value=r.secs??'';$('#sg').value='';f.textContent=`Dose, yield and time come from ${by('stores',r.store_id)?.name}. Find your own grind.`}};
+  const seen=$('#cn').onchange;combo('cn',q=>(q?hits(q,C.map(c=>({n:c.name}))):C.map(c=>({n:c.name}))).filter(c=>c.n!==q),seen,{free:1});
   if(pre){$('#cn').value=pre.name;$('#cn').onchange()}
   $('#save').onclick=()=>{const n=need('#cn','Fill in the name of the coffee.');if(!n)return;const v={dose:num($('#sd').value),yield:num($('#sy').value),secs:num($('#st').value)||null,grind:num($('#sg').value)};if(!v.dose||!v.yield)return toast('Fill in the dose and the yield.');
     act(async()=>{const c=known()||await add('coffees',{org_id:m.org.id,name:n,roast:$('#cr').value||null}),old=D.recipes.find(x=>x.coffee_id===c.id&&x.bar_id===m.bar.id);
@@ -166,14 +219,14 @@ function vAdd(m,cid){
 
 /* ---------- Coffees: the store's own list, only for the team (Erwin, 25 Dec). On the bar comes from the recipes; the manager keeps the rest ---------- */
 function vCoffees(m){
-  if(!m.st)return vToday(m);const RS=D.recipes.filter(r=>r.store_id===m.st.id&&r.on_bar),onBar=new Set(RS.map(r=>r.coffee_id)),K=of('stock','store_id',m.st.id),C=of('coffees','org_id',m.org.id),is=s=>C.filter(c=>!onBar.has(c.id)&&K.some(k=>k.coffee_id===c.id&&k.status===s)),rest=C.filter(c=>!onBar.has(c.id)&&!K.some(k=>k.coffee_id===c.id)),rn=c=>ROASTS.find(x=>x[0]===c.roast&&x[0])?.[1];
+  if(!m.st)return noStore(m,'Coffees');const RS=D.recipes.filter(r=>r.store_id===m.st.id&&r.on_bar),onBar=new Set(RS.map(r=>r.coffee_id)),K=of('stock','store_id',m.st.id),C=of('coffees','org_id',m.org.id),is=s=>C.filter(c=>!onBar.has(c.id)&&K.some(k=>k.coffee_id===c.id&&k.status===s)),rest=C.filter(c=>!onBar.has(c.id)&&!K.some(k=>k.coffee_id===c.id)),rn=c=>ROASTS.find(x=>x[0]===c.roast&&x[0])?.[1];
   const li=(c,b)=>`<div class="item"><span><span class="t">${esc(c.name)}</span>${rn(c)?`<span class="s">${rn(c)} roast</span>`:''}</span><span class="r">${b.filter(Boolean).join('<br>')}</span></div>`,bt=(k,c,t)=>`<button class="lnk" data-k="${k}" data-c="${c.id}">${t}</button>`,bar=c=>m.bar&&m.who&&mayLogAt(m)?bt('bar',c,'Put on the bar'):'',sec=(t,L,f,none)=>`<h2>${t}</h2>${L.length?`<div class="list">${L.map(f).join('')}</div>`:`<p class="hint">${none}</p>`}`;
   app.innerHTML=`<h1>Coffees</h1>${pick(m)}<p class="hint">Only your team sees this list, not customers.</p>
-   ${sec('On the bar',C.filter(c=>onBar.has(c.id)),c=>{const L=RS.filter(r=>r.coffee_id===c.id);return`<a class="item" href="#coffee-${L[0].id}"><span><span class="t">${esc(c.name)}</span><span class="s">${L.some(r=>r.set_at)?'Has a recipe':'Dialling in'}</span></span>${CH}</a>`},'Nothing yet.')}
+   <div class="two"><section>${sec('On the bar',C.filter(c=>onBar.has(c.id)),c=>{const L=RS.filter(r=>r.coffee_id===c.id);return`<a class="item" href="#coffee-${L[0].id}"><span><span class="t">${esc(c.name)}</span><span class="s">${L.some(r=>r.set_at)?'Has a recipe':'Dialling in'}</span></span>${CH}</a>`},'Nothing yet.')}
    ${sec('In stock',is('stock'),c=>li(c,[bar(c),m.boss&&bt('out',c,'Not in stock')]),'No other coffees in stock.')}
-   ${sec('Coming up',is('soon'),c=>li(c,m.boss?[bt('stock',c,'It’s here'),bt('out',c,'Remove')]:[]),'Nothing planned.')}
-   ${m.boss?`<h2>Add a coffee</h2><label for="kn" style="margin-top:0">Coffee</label><input id="kn" maxlength="100" autocomplete="off" placeholder="Name of the coffee"><label for="kr">Roast</label><select id="kr">${ROASTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><div class="chips"><button class="btn alt sm" data-new="stock">Add to In stock</button><button class="btn alt sm" data-new="soon">Add to Coming up</button></div>
-    ${rest.length?sec('Not in this store',rest,c=>li(c,[bt('stock',c,'In stock'),bt('soon',c,'Coming up')]),''):''}`:''}`;
+   </section><section>${sec('Coming up',is('soon'),c=>li(c,m.boss?[bt('stock',c,'It’s here'),bt('out',c,'Remove')]:[]),'Nothing planned.')}
+   ${m.boss?`<h2>Add a coffee</h2><label for="kn" style="margin-top:0">Coffee</label><input id="kn" maxlength="100" ${NOFIX.replace('none','sentences')} placeholder="Name of the coffee"><label for="kr">Roast</label><select id="kr">${ROASTS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select><div class="chips"><button class="btn alt sm" data-new="stock">Add to In stock</button><button class="btn alt sm" data-new="soon">Add to Coming up</button></div>
+    ${rest.length?sec('Not in this store',rest,c=>li(c,[bt('stock',c,'In stock'),bt('soon',c,'Coming up')]),''):''}`:''}</section></div>`;
   wirePick();const put=async(c,s)=>{if(D.stock.some(k=>k.store_id===m.st.id&&k.coffee_id===c))await api(`cafe_stock?store_id=eq.${m.st.id}&coffee_id=eq.${c}`,'PATCH',{status:s});else await api('cafe_stock','POST',{store_id:m.st.id,coffee_id:c,org_id:m.org.id,status:s})};
   on('[data-k]',d=>d.k==='bar'?go('add-'+d.c):act(()=>d.k==='out'?del('stock',`store_id=eq.${m.st.id}&coffee_id=eq.${d.c}`):put(d.c,d.k),'Saved'));
   on('[data-new]',d=>{const n=need('#kn','Fill in the name of the coffee.');if(!n)return;const c=C.find(x=>x.name.toLowerCase()===n.toLowerCase());if(c&&onBar.has(c.id))return toast('That coffee is already on the bar.');
@@ -182,7 +235,7 @@ function vCoffees(m){
 /* ---------- Overview: per espresso, never per person. No totals or scores of people (privacy rules for staff) ---------- */
 let OD=0;
 function vOver(m){
-  if(!m.st)return vToday(m);const d=dayOf(Date.now()-OD*864e5),name=OD===0?'Today':OD===1?'Yesterday':new Date(Date.now()-OD*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  if(!m.st)return noStore(m,'Overview');const d=dayOf(Date.now()-OD*864e5),name=OD===0?'Today':OD===1?'Yesterday':new Date(Date.now()-OD*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
   const sum=st=>{const R=D.recipes.filter(r=>r.store_id===st.id&&r.on_bar&&r.set_at),IN=inOn(st,d);let n=0;R.forEach(r=>{const T=new Set(shotsOf(r).filter(s=>dayOf(s.ts)===d).map(s=>s.member_id));n+=IN.filter(x=>T.has(x.id)).length});return{R,IN,n,all:R.length*IN.length}};
   const s=sum(m.st),bars=of('bars','store_id',m.st.id);
   const card=r=>{const S=shotsOf(r).filter(x=>dayOf(x.ts)===d),miss=s.IN.filter(p=>!S.some(x=>x.member_id===p.id)),L=shotsOf(r).filter(x=>dayOf(x.ts)<=d).slice(0,3),drift=L.length===3&&(L.every(x=>x.taste<0)?'sour':L.every(x=>x.taste>0)?'bitter':'');
@@ -190,38 +243,43 @@ function vOver(m){
   app.innerHTML=`<h1>Overview</h1>${pick(m)}
    <div class="seg" style="margin-top:16px"><button type="button" id="od1"${OD>6?' disabled':''}>‹ Day before</button><button type="button" id="od0"${OD?'':' disabled'}>Day after ›</button></div>
    <h2>${name}</h2><p class="hint">${s.all?`${s.n} of ${s.all} tastings done`:s.R.length?'Nobody was in.':'No espressos with a recipe yet.'}${s.IN.length?' · In: '+s.IN.map(x=>esc(x.name)).join(', '):''}</p>
-   ${s.R.map(card).join('')}
+   <div class="cards">${s.R.map(card).join('')}</div>
    ${m.stores.length>1?`<h2>All stores</h2><div class="list">${m.stores.map(st=>{const x=sum(st);return`<button type="button" class="item" data-st="${st.id}" style="background:none;border-width:0 0 2px;font:inherit;text-align:left"><span class="t">${esc(st.name)}</span><span class="r ${x.all&&x.n===x.all?'ok':'no'}">${x.all?`${x.n} of ${x.all} tastings`:'Nobody in'}</span></button>`}).join('')}</div>`:''}${NOTE}`;
   wirePick();$('#od1').onclick=()=>{OD++;draw()};$('#od0').onclick=()=>{OD--;draw()};on('[data-st]',x=>{setV({store:x.st,bar:null});draw();scrollTo(0,0)})}
 
 /* ---------- Store: the manager's page ---------- */
+let EDIT=null;/* the bar whose machine is being changed */
 function vStore(m){
-  if(!m.boss)return go('today');const P=of('members','org_id',m.org.id);
-  const bar=b=>`<div class="box"><div class="t">${esc(b.name)}</div><label for="m-${b.id}">Espresso machine</label><input id="m-${b.id}" data-mach="${b.id}" list="dm" maxlength="80" autocomplete="off" placeholder="Pick or type" value="${esc(b.machine||'')}">
-    <span class="lb">Grinders</span>${of('grinders','bar_id',b.id).map(g=>`<div class="item"><span><b>${esc(g.name)}</b><span class="s">Small step ${g.step}, a ${g.low_fine?'lower':'higher'} number is finer</span></span><button class="lnk" data-dg="${g.id}">Remove</button></div>`).join('')||'<p class="s">None yet.</p>'}
-    <a class="btn alt sm" href="#store-grinder-${b.id}">Add a grinder</a>${m.bars.length>1?` <button class="lnk" data-db="${b.id}">Remove bar</button>`:''}</div>`;
-  app.innerHTML=`<h1>Store</h1>${pick({...m,bars:[]})}${m.st?`
-   <h2>Equipment</h2>${m.bars.map(bar).join('')}<label for="nb">Add a bar</label><input id="nb" maxlength="60" autocomplete="off" placeholder="${m.bars.length?'For example: Second bar':'For example: Main bar'}"><button class="btn alt sm" id="nbb">Add bar</button>
-   <h2>People</h2><p class="hint">Who works in ${esc(m.st.name)}?</p><div class="list">${P.map(p=>`<div class="item"><label class="chk"><input type="checkbox" data-ps="${p.id}"${team(m.st).some(x=>x.id===p.id)?' checked':''}>${esc(p.name)}${p.role==='manager'?' (manager)':''}</label>${p.role==='barista'?`<button class="lnk" data-dp="${p.id}">Remove</button>`:''}</div>`).join('')}</div>
-   <label for="np">Add a barista</label><input id="np" maxlength="60" autocomplete="off" placeholder="First name"><button class="btn alt sm" id="npb">Add barista</button><p class="hint">Inviting people by email comes later.</p>`:''}
-   <h2>Stores</h2><label for="ns" style="margin-top:0">Add a store</label><input id="ns" maxlength="80" autocomplete="off" placeholder="Name or street"><button class="btn alt sm" id="nsb">Add store</button>
-   <datalist id="dm">${mix(MACH,G.machines).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
-  wirePick();$$('[data-mach]').forEach(i=>i.onchange=()=>act(()=>upd('bars',i.dataset.mach,{machine:i.value.trim()||null}),'Machine saved'));
+  if(!m.boss)return go('today');if(!m.st){app.innerHTML=`<h1>Store</h1>${storeForm()}`;return wireStore(m)}
+  const P=of('members','org_id',m.org.id),many=m.bars.length>1,B=m.bars.length?m.bars:[{id:'new',name:''}];
+  const mach=b=>{const k=machOf(b.machine);if(!b.machine||EDIT===b.id)return box('m-'+b.id,'Espresso machine','Search your machine')+(b.machine?`<button type="button" class="lnk" data-keep="1" style="padding-left:0">Keep ${esc(b.machine)}</button>`:'');
+    return`<span class="lb">Espresso machine</span><div class="item"><span><b>${esc(b.machine)}</b>${k&&k.v?`<span class="s">${esc(k.v[1])}</span>`:k&&k.m.d?`<span class="s">${esc(k.m.d)}</span>`:''}</span><button class="lnk" data-em="${b.id}">Change</button></div>
+     ${k&&k.m.v&&!k.v?`<span class="lb">Which version?</span><div class="vers">${k.m.v.map(v=>`<button type="button" data-ver="${esc(k.m.n+' '+v[0])}" data-b="${b.id}"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></button>`).join('')}</div><p class="hint">Not sure? Leave it open. It’s often on the plate with the serial number.</p>`:''}`};
+  const bar=b=>`<div class="box">${many?`<div class="t">${esc(b.name)}</div>`:''}${mach(b)}
+    <span class="lb">Grinders</span>${of('grinders','bar_id',b.id).map(g=>{const k=grOf(g.name);return`<div class="item"><span><b>${esc(g.name)}</b><span class="s">${esc([k?.by&&'Doses '+k.by,hasScale(g)?`${g.low_fine?'lower':'higher'} number is finer`:turn(g,true)&&'finer is '+turn(g,true)].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase()))}</span></span><button class="lnk" data-dg="${g.id}">Remove</button></div>`}).join('')}
+    ${box('g-'+b.id,'Add a grinder','Search your grinder')}${many?`<button class="lnk" data-db="${b.id}" style="padding-left:0">Remove bar</button>`:''}</div>`;
+  app.innerHTML=`<h1>Store</h1>${pick({...m,bars:[]})}<div class="two"><section><h2>Equipment</h2>${B.map(bar).join('')}</section>
+   <section><h2>People</h2><p class="hint">Who works in ${esc(m.st.name)}?</p><div class="list">${P.map(p=>`<div class="item"><label class="chk"><input type="checkbox" data-ps="${p.id}"${team(m.st).some(x=>x.id===p.id)?' checked':''}>${esc(p.name)}${p.role==='manager'?' (manager)':''}</label>${p.role==='barista'?`<button class="lnk" data-dp="${p.id}">Remove</button>`:''}</div>`).join('')}</div>
+   <label for="np">First name</label><input id="np" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false"><button class="btn alt sm" id="npb">Add barista</button><p class="hint">Inviting people by email comes later.</p>
+   <h2>Another store</h2>${storeForm('btn alt sm')}</section></div>`;
+  wirePick();wireStore(m);/* a store from before bars were made by themselves gets one now */const barId=async b=>b.id==='new'?(await addBar(m.st.id)).id:b.id;
+  B.forEach(b=>{if($('#m-'+b.id))combo('m-'+b.id,machItems,x=>act(async()=>{await upd('bars',await barId(b),{machine:x.n.slice(0,80)});EDIT=null},'Machine saved'),{add:'machine'});
+    combo('g-'+b.id,grItems,x=>{const k=grOf(x.n);if(!k){NEWG=x.n.slice(0,80);return act(async()=>barId(b),'',id=>'store-grinder-'+id)}act(async()=>add('grinders',{bar_id:await barId(b),name:k.n,step:k.s||1,low_fine:!k.high}),'Grinder added')},{add:'grinder'})});
+  on('[data-em]',d=>{EDIT=d.em;draw();$('#m-'+d.em).focus()});on('[data-keep]',()=>{EDIT=null;draw()});on('[data-ver]',d=>act(()=>upd('bars',d.b,{machine:d.ver}),'Version saved'));
   on('[data-dg]',async d=>{if(await ask('Remove this grinder?','Its coffees stay on the bar, without a grinder.','Remove'))act(()=>del('grinders','id=eq.'+d.dg),'Grinder removed')});
   on('[data-db]',async d=>{if(await ask('Remove this bar?','Its recipes and shots are deleted too.','Remove'))act(()=>del('bars','id=eq.'+d.db),'Bar removed')});
   on('[data-dp]',async d=>{if(await ask(`Remove ${person(d.dp)}?`,'Their shots stay, without a name.','Remove'))act(()=>del('members','id=eq.'+d.dp),'Removed')});
   $$('[data-ps]').forEach(c=>c.onchange=()=>act(()=>c.checked?api('cafe_member_stores','POST',{member_id:c.dataset.ps,store_id:m.st.id,org_id:m.org.id}):del('member_stores',`member_id=eq.${c.dataset.ps}&store_id=eq.${m.st.id}`),'Saved'));
-  const b=(id,f)=>{const x=$(id);if(x)x.onclick=f};
-  b('#nbb',()=>{const n=need('#nb','Fill in a name for the bar.');if(n)act(()=>add('bars',{store_id:m.st.id,name:n}),'Bar added')});
-  b('#npb',()=>{const n=need('#np','Fill in a name.');if(n)act(async()=>{const p=await add('members',{org_id:m.org.id,name:n,role:'barista'});await api('cafe_member_stores','POST',{member_id:p.id,store_id:m.st.id,org_id:m.org.id})},n+' added')});
-  b('#nsb',()=>{const n=need('#ns','Fill in a name for the store.');if(n)act(async()=>{const s=await add('stores',{org_id:m.org.id,name:n});if(m.who)await api('cafe_member_stores','POST',{member_id:m.who.id,store_id:s.id,org_id:m.org.id});setV({store:s.id,bar:null})},'Store added')})}
+  $('#npb').onclick=()=>{const n=need('#np','Fill in a name.');if(n)act(async()=>{const p=await add('members',{org_id:m.org.id,name:n,role:'barista'});await api('cafe_member_stores','POST',{member_id:p.id,store_id:m.st.id,org_id:m.org.id})},n+' added')}}
+/* only for a grinder we don't know: how its dial works (Erwin, 25 Dec) */
+let NEWG='';
 function vGrinder(m,id){
-  const b=by('bars',id);if(!m.boss||!b)return go('store');let step=.1,low=true;const seg=(id,L,v)=>`<div class="seg" id="${id}">${L.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
-  app.innerHTML=`${back('store','Store')}<h1>Add a grinder</h1><p class="hint">To ${esc(b.name)}</p><label for="gn">Grinder</label><input id="gn" list="dg" maxlength="80" autocomplete="off" placeholder="Pick or type"><datalist id="dg">${mix(GRND,G.grinders).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+  const b=by('bars',id);if(!m.boss||!b||!NEWG)return go('store');let step=.1,low=true;const seg=(id,L,v)=>`<div class="seg" id="${id}">${L.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
+  app.innerHTML=`${back('store','Store')}<h1>${esc(NEWG)}</h1><p class="hint">We don’t know this grinder yet. How does its dial work?</p>
    <span class="lb">One small step on the dial</span>${seg('gs',[[.1,'0.1'],[.25,'0.25'],[.5,'0.5'],[1,'1']],.1)}<p class="hint">The suggestions move the grind by this much.</p>
    <span class="lb">Finer is</span>${seg('gd',[['1','A lower number'],['0','A higher number']],'1')}<button class="btn" id="save">Add grinder</button>`;
   [['#gs',k=>step=+k],['#gd',k=>low=k==='1']].forEach(([s,f])=>on(s+' button',(d,x)=>{f(d.k);$$(s+' button').forEach(y=>y.setAttribute('aria-pressed',y===x))}));
-  $('#save').onclick=()=>{const n=need('#gn','Fill in the grinder.');if(n)act(()=>add('grinders',{bar_id:b.id,name:n,step,low_fine:low}),'Grinder added','store')}}
+  $('#save').onclick=()=>act(()=>add('grinders',{bar_id:b.id,name:NEWG,step,low_fine:low}),'Grinder added','store')}
 
 /* ---------- the owner's pages: cafés and their managers ---------- */
 function vCafes(){
@@ -246,15 +304,15 @@ function vOrg(m,id){
 /* ---------- router ---------- */
 let last='';
 function draw(){
-  if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){if(!h.startsWith('overview'))OD=0;last=h;scrollTo(0,0)}
+  if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){EDIT=null;closeMenu();if(!h.startsWith('overview'))OD=0;last=h;scrollTo(0,0)}
   frame(m,h);const x=/^(coffee|log|org|add|store-grinder)-(.+)$/.exec(h);
   if(m.role==='owner')return x&&x[1]==='org'?vOrg(m,x[2]):vCafes();
   if(x)return({coffee:vCoffee,log:vLog,add:vAdd,'store-grinder':vGrinder}[x[1]]||vToday)(m,x[2]);
   ({overview:vOver,store:vStore,coffees:vCoffees,add:vAdd}[h]||vToday)(m)}
-const shut=()=>{$('#as').innerHTML=$('#tabs').innerHTML='';app.innerHTML=SESS?'<h1>Not open yet</h1><p class="hint">Cupgrade Café is still being tested, and your account isn’t part of it.</p><a class="btn" href="./#home">Go to Cupgrade</a>':'<h1>Log in first</h1><p class="hint">Cupgrade Café uses your normal Cupgrade login.</p><a class="btn" href="login.html">Log in</a>'};
+const shut=()=>{$('#as').innerHTML='';PAGES=[];app.innerHTML=SESS?'<h1>Not open yet</h1><p class="hint">Cupgrade Café is still being tested, and your account isn’t part of it.</p><a class="btn" href="./#home">Go to Cupgrade</a>':'<h1>Log in first</h1><p class="hint">Cupgrade Café uses your normal Cupgrade login.</p><a class="btn" href="login.html">Log in</a>'};
 addEventListener('hashchange',draw);
 /* the team's shots come in by themselves: every 30 s and when you come back, but never while someone is filling in a form */
-const calm=()=>/^#?(|today|overview|coffees|coffee-.*)$/.test(location.hash)&&!working&&!document.querySelector('dialog')&&!document.hidden&&D&&!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
+const calm=()=>/^#?(|today|overview|coffees|coffee-.*)$/.test(location.hash)&&!working&&!document.querySelector('dialog,#menu,details[open]')&&!document.hidden&&D&&!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||'');
 const again=()=>{if(calm())load().then(()=>{if(calm())draw()}).catch(()=>{})};setInterval(again,30000);document.addEventListener('visibilitychange',again);
 async function start(){if(!SESS)return shut();
   try{ADMIN=await api('rpc/is_admin','POST',{})===true;await load();draw()}

@@ -356,6 +356,21 @@
     "https://www.seattlecoffeegear.com/cdn/shop/files/Rocket-espresso-instruction-manual_4339b73a-a436-4c99-ac8f-bda315ff3e2a.pdf"
    ],
    "facts": "15-18 min (sister models: same, from Rocket). Seller: run 2-4 s of water first after 10+ min idle"
+  },
+  "slayer-espresso-single-group": {
+   "by": "maker's manual",
+   "source": "https://cdn.shopify.com/s/files/1/1566/4409/files/manual-espressoSG-v71.pdf",
+   "facts": "Lever: right = off, middle = pre-brew, left = full brew. Factory 93 C, 92-95 C recommended, set in the menu. 18-21 g, about 25 s"
+  },
+  "synesso-es.1": {
+   "by": "maker's manual",
+   "source": "https://es1synesso.zendesk.com/hc/en-us/article_attachments/18200247284123",
+   "facts": "Paddle left = start or next stage, right = stop. About 30 minutes to heat up. Temperature in a program's shot settings"
+  },
+  "victoria-arduino-eagle-one-prima": {
+   "by": "maker's manual",
+   "source": "https://cdn.shopify.com/s/files/1/0014/0584/5577/files/E1PrimaManual.pdf",
+   "facts": "Purge at least 2 s before inserting the portafilter. Hold 1A and 1C for 5 s, then 1A/1C change the temperature. Three dose buttons"
   }
  },
  "not_checked": []

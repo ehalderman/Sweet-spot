@@ -11,11 +11,12 @@ header.top{background:var(--o);color:#fff;padding-top:env(safe-area-inset-top)}
 header.top .wrap{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .logo{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:900;font-size:26px;letter-spacing:-.045em;white-space:nowrap}
 .logo svg{width:38.7px;height:30.5px;margin-right:9px;flex:none}.logo b{font-weight:inherit;color:var(--g)}.logo i{font-style:normal;font-weight:500}
-.out{color:#fff;font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center;padding-left:10px}
+#mnb{flex:none;width:48px;height:56px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer;margin-right:-12px}#mnb[aria-expanded=true]{box-shadow:inset 0 -4px #fff}
 #as .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}#as{background:#111;color:#fff}#as:empty{display:none}
 #as span{font-size:14px;font-weight:700}#as .seg{flex:1;min-width:230px}#as .seg button{background:#111;color:#fff;border-color:#fff}#as .seg button[aria-pressed=true]{background:#fff;color:#111}#as select{width:100%;min-height:44px}
-nav:empty{display:none}nav{display:flex;border-bottom:2px solid #111;max-width:640px;margin:0 auto;padding-inline:max(5vw,16px)}
-nav a{flex:1;text-align:center;color:var(--mut);font-weight:800;text-decoration:none;padding:14px 4px;border-bottom:4px solid transparent;margin-bottom:-2px}nav a[aria-current]{color:#111;border-color:var(--o)}
+#menu{position:fixed;inset:0;z-index:80;background:rgba(17,17,17,.5)}#menu nav{position:absolute;inset:0 0 0 auto;width:min(86vw,340px);background:#fff;overflow:auto;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);animation:mn .2s ease-out}@keyframes mn{from{transform:translateX(100%)}}
+.mh{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 6px 0 20px;background:var(--o);color:#fff}.mh b{font:900 20px 'Inter Tight',sans-serif;letter-spacing:-.03em}.mh button{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;color:#fff;padding:0;cursor:pointer}
+#menu ul{list-style:none;margin:0;padding:8px 0}#menu a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 20px;color:#111;text-decoration:none;font:800 19px 'Inter Tight',sans-serif;letter-spacing:-.02em;border-bottom:1px solid #e3e3e3}#menu a[aria-current]{background:var(--o);color:#fff}#menu a[aria-current] path{stroke:#fff}#menu .gap{height:18px;border-bottom:1px solid #e3e3e3}
 main{padding-block:22px calc(40px + env(safe-area-inset-bottom))}
 h1,h2{font-weight:900;letter-spacing:-.045em;line-height:1;margin:0;overflow-wrap:anywhere}h1{font-size:clamp(30px,8vw,40px)}h2{font-size:24px;margin:34px 0 10px}
 .hint{color:var(--mut);font-size:15px;margin:8px 0 0}
@@ -43,4 +44,14 @@ dialog{border:0;padding:22px;width:min(360px,88vw);color:#111}dialog::backdrop{b
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}header :focus-visible,#as :focus-visible{outline-color:#fff}
 a:active,button:not(:disabled):active{opacity:.5}
 @media (max-width:359px){.logo{font-size:21px}.taste button{font-size:12px}.stp button{width:40px}}
-@media (min-width:740px){body{font-size:18px}.wrap,main,nav{max-width:760px}.s,.hint,.r,label,.lb{font-size:17px}.t{font-size:21px}}
+/* search box: the list sits under it in the page, so it never hides behind the keyboard */
+.cb label{margin:0}.cl{border:2px solid #111;border-top:0;background:#fff;max-height:min(318px,42vh);overflow:auto;overscroll-behavior:contain}.cl button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e3e3;padding:10px 12px;min-height:52px;color:#111;font:500 16px/1.3 'Inter Tight',Inter,sans-serif;cursor:pointer}.cl button[aria-selected=true]{background:var(--card)}.cl b{display:block;font-weight:800}.cl span,.cl p{color:var(--mut);font-size:15px}.cl p{margin:0;padding:12px}.cl .ad{font-weight:800;color:var(--g)}
+.vers{display:grid;gap:6px}.vers button{text-align:left;border:2px solid #111;background:#fff;color:#111;padding:10px 12px;min-height:56px;font:500 15px/1.3 'Inter Tight',Inter,sans-serif;cursor:pointer}.vers b{display:block;font-weight:900;font-size:18px}
+.item .go{flex:1;min-width:0;color:inherit;text-decoration:none;overflow-wrap:anywhere}.btn.log{margin:0;min-height:56px;min-width:76px;padding:16px 14px;flex:none}
+.help{margin-top:16px;border:2px solid #111;padding:0 14px}.help summary{font-weight:800;min-height:52px;display:flex;align-items:center;cursor:pointer}.help summary::-webkit-details-marker{display:none}.help summary{justify-content:space-between;list-style:none}.help summary::after{content:'+';font-size:24px;font-weight:900;color:var(--o)}.help[open] summary::after{content:'−'}.help .t{margin-top:8px}.help p{margin:4px 0 10px}.ml{color:var(--ot);font-weight:800;display:inline-block;padding:8px 0}
+.bagl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:15px}.box .item:last-of-type{margin-bottom:4px}
+/* a phone at the bar: Save stays in reach under your thumb */
+@media (max-width:739px){.save{position:sticky;bottom:0;background:#fff;padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-bottom:-20px}.save .btn{margin-top:0}}
+/* iPad: bigger, and in landscape two columns over the full width */
+@media (min-width:740px){body{font-size:18px}.wrap,main{max-width:800px;padding-inline:32px}h1{font-size:44px}h2{font-size:27px}.s,.hint,.r,label,.lb,.bagl,.cl span,.cl p,.vers button{font-size:17px}.t{font-size:22px}input,select,.cl button{font-size:18px}input,select{min-height:58px}.btn{font-size:20px;min-height:62px}.btn.sm{font-size:18px;min-height:52px}.btn.log{min-width:100px;min-height:62px}.lnk,.seg button{font-size:17px}.taste button{font-size:17px;min-height:88px}.stp button{width:62px}.stp input{font-size:24px}.item{min-height:72px}}
+@media (min-width:1000px){.wrap,main{max-width:1180px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.two>section{min-width:0}.two>section>h2:first-child{margin-top:22px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cards .box{margin:0}.cards{margin-top:16px}}
