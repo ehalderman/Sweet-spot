@@ -82,6 +82,6 @@ function guide(app,moved){
   $('#cb').onclick=prev;const x=$('#cx'),e=$('#ce'),pour=()=>{sound();keep({t0:Date.now()});to(S.step+1)};
   if(x)x.onclick=()=>{sound();if(last){keep({step:null,t0:null});location.hash='cupping'}else if(s.go&&!S.t0)pour();else{let n=S.step+1;while(L[n].wait&&S.t0&&secs()>=L[n].wait)n++;to(n)}};
   if(e)e.onclick=()=>to(S.step+1);const r=$('#cre');if(r)r.onclick=pour;
-  scrollTo(0,0);if(moved)$('h1').focus({preventScroll:true});clearInterval(tick);tick=setInterval(run,250);awake();run()}
+  document.querySelector('#pg').scrollTo(0,0);if(moved)$('h1').focus({preventScroll:true});clearInterval(tick);tick=setInterval(run,250);awake();run()}
 window.CUPPING={intro,guide};
 })();

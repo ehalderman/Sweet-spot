@@ -61,6 +61,7 @@ The café part (`cafe.html`, `cafe/`) is a page of its own, so people at home ne
 - Tables and access rules are in `sql/cafe-v1.sql`, then `sql/cafe-v2.sql` (filter coffee, what the team does). The page only hides buttons; the database decides who may see and change what. After changing a rule, run `sql/cafe-test.sql` on an empty Postgres of your own.
 - Colours are swapped: orange bar, green buttons. No green on orange, except “up” in the logo.
 - Machines and grinders: `cafe/machines.js` has the café ones, with versions, how a shot stops, the basics and a link to the manual; `gear.js` adds those of the app at home. Only facts from the maker, and nothing advanced: programming stays behind the manual link. The bar’s machine is saved as name plus version (“La Marzocco Linea PB ABR”). A grinder without a clear scale gets “a little finer” and which way to turn, never a made-up number.
+- Only `#pg` scrolls, under the logo bar. Keep `body` without a background: Safari paints around its bars with the orange of `html`.
 - Every store gets one bar by itself; the screens don’t mention bars unless a store has more than one.
 - All pages are in the ☰ menu. From 1000 px wide (iPad in landscape) `.two` puts a page in two columns.
 - Coffees: On the bar, In stock and Coming up are the store’s own list (`cafe_stock`), only for the team; it has nothing to do with Find coffee. Every shot names its bag: roast date, batch or both.
