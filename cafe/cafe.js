@@ -299,7 +299,7 @@ function vOver(m){
    <h2>${name}</h2><p class="hint">${s.R.length?tastings(s.n):'No coffees to taste every day yet.'}</p>
    <div class="cards">${s.R.map(card).join('')}</div>
    ${m.stores.length>1?`<h2>All stores</h2><div class="list">${m.stores.map(st=>{const x=sum(st);return`<button type="button" class="item" data-st="${st.id}" style="background:none;border-width:0 0 2px;font:inherit;text-align:left"><span class="t">${esc(st.name)}</span><span class="r">${tastings(x.n)}</span></button>`}).join('')}</div>`:''}${NOTE}`;
-  wirePick();$('#od1').onclick=()=>{OD++;draw()};$('#od0').onclick=()=>{OD--;draw()};on('[data-st]',x=>{setV({store:x.st,bar:null});draw();scrollTo(0,0)})}
+  wirePick();$('#od1').onclick=()=>{OD++;draw()};$('#od0').onclick=()=>{OD--;draw()};on('[data-st]',x=>{setV({store:x.st,bar:null});draw();$('#pg').scrollTo(0,0)})}
 
 /* ---------- Store: the manager's page ---------- */
 let EDIT=null;/* the bar whose machine is being changed */
@@ -369,7 +369,7 @@ function vOrg(m,id){
 /* ---------- router ---------- */
 let last='';
 function draw(){
-  if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){EDIT=null;closeMenu();if(!h.startsWith('overview'))OD=0;last=h;scrollTo(0,0)}
+  if(!D)return;const m=me(),h=location.hash.slice(1)||(m.role==='owner'?'cafes':'today');if(!m.role)return shut();if(h!==last){EDIT=null;closeMenu();if(!h.startsWith('overview'))OD=0;last=h;$('#pg').scrollTo(0,0)}
   frame(m,h);const x=/^(coffee|shot|log|org|add|store-grinder)-(.+)$/.exec(h);
   /* cupping is for everyone, also without a store */if(h==='cupping')return CUPPING.intro(app);if(h==='cupping-guide')return CUPPING.guide(app);if(h==='guide')return GUIDE.list(app);if(h.startsWith('guide-'))return GUIDE.one(app,h.slice(6));
   if(m.role==='owner')return x&&x[1]==='org'?vOrg(m,x[2]):vCafes();
