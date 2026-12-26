@@ -59,8 +59,8 @@ for (let i = 0; i < 12 && !(await p.$('.ezf')); i++) { if (await p.isVisible('#e
 
 // My equipment and the search
 p = await open({ methods: [] }); await go(p, 'profile'); ok(!(await p.$('#fmi')), 'no machine field without the method');
-await p.fill('#pmi', 'filter machine'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok((await prof(p)).methods.join() === 'moccamaster' && await p.inputValue('#fmi') === '', 'new user: Filter machine opens an empty search'); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250); ok(await p.inputValue('#fmi') === 'Generic filter machine', 'new user: Filter machine starts as generic');
-const pick = async t => { await p.fill('#fmi', t); await p.keyboard.press('Enter'); await p.waitForTimeout(300) };
+await p.fill('#pmi', 'filter machine'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok((await prof(p)).methods.join() === 'moccamaster' && await p.inputValue('#fmi') === '', 'new user: Filter machine opens an empty search'); await p.evaluate(() => document.activeElement.blur()); await p.waitForTimeout(250); ok(await p.$$eval('#fmbox [data-m]', a => a.map(x => x.dataset.m).join()) === 'Generic filter machine' && !await p.isVisible('#fmi'), 'new user: Filter machine starts as generic');
+const pick = async t => { if (!await p.isVisible('#fmi')) await p.click('#fmbox .seg .add'); await p.fill('#fmi', t); await p.keyboard.press('Enter'); await p.waitForTimeout(300) };
 await pick('breville luxe brewer'); ok((await prof(p)).fmach === 'Sage Luxe Brewer', 'Breville name finds the Sage');
 await pick('Melitta Epour'); ok((await prof(p)).fmach === 'Melitta Epour' && /look up your machine/.test(await txt(p, '#toast')), 'an unknown machine can be added');
 await go(p, 'recipe-moccamaster'); ok(await p.inputValue('#in-fm') === 'Melitta Epour' && await txt(p, 'h1') === 'Melitta Epour', 'and gets the generic recipe'); await p.click('.stages [data-p=brew]'); ok(/125 to 150 ml/.test(await txt(p, '#prep')), 'with the generic steps');

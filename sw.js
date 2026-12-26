@@ -1,7 +1,7 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
 // Cupgrade offline cache: the page loads from the network when it can, from the cache when offline.
 const C='cupgrade-v3';// v2: login.html and signup.html are pages of their own. v3: recipes/ stays out of the saved copies
-const CORE=['./','./index.html','./login.html','./signup.html','./auth.css?v=4','./auth.js?v=1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const CORE=['./','./index.html','./login.html','./signup.html','./auth.css?v=5','./auth.js?v=1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

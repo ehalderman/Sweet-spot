@@ -393,7 +393,7 @@ label.fl textarea{min-height:48px;height:48px}
 .okkey{display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(31,77,58,.25);vertical-align:-1px;margin-right:5px}.bkey{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);vertical-align:1px}
 .item.dev{padding:9px 12px;gap:12px}.item.dev .ic{width:44px;height:44px;border-radius:12px}.item.dev .ic svg{width:32px;height:32px}.item.dev .t{font-size:16px}.list:has(.dev){gap:8px}.vcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vc{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--bean);color:var(--onbean);font-weight:600;font-size:14px;text-decoration:none}
 .stage .row{flex-wrap:nowrap;gap:6px}.stage .row .btn{padding-inline:12px;font-size:15px;white-space:nowrap}
-#pg button{min-height:36px;padding:0 11px;font-size:13.5px}#pm button{min-height:38px;padding:0 12px;font-size:14px}
+#pg button{min-height:38px;padding:0 12px}#pm button{min-height:38px;padding:0 12px;font-size:14px}
 .rgs{display:flex;flex-wrap:wrap;gap:0 14px}.rseg{flex-wrap:nowrap}.rseg button{padding:0 9px;font-size:14px;min-height:38px;flex:1 1 auto}#mseg button{min-height:38px;padding:0 12px;font-size:14px}.seg button.av{border-color:var(--acc);color:var(--acct)}
 .rg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}
 .rg select{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--onbean);padding:0 10px;font-size:16px;max-width:100%}
@@ -462,7 +462,7 @@ h1,h2,h3{font-family:"Inter Tight",sans-serif;font-weight:900;letter-spacing:-.0
 header.top{background:var(--bean);color:#fff;border-bottom:0;padding-block:0}
 header.top .wrap{min-height:56px}
 header.top .logo{color:#fff;font-weight:900;font-size:22px;letter-spacing:-.045em;text-decoration:none}
-header.top .logo svg{display:block;flex:none;overflow:visible;width:38.7px;height:30.5px;margin-right:9px}header.top .logo b{font-weight:inherit;color:#e0661a}/* a touch lighter than --acc: thin letters look darker on green */
+header.top .logo svg{display:block;flex:none;overflow:visible;width:38.7px;height:30.5px;margin-right:9px}header.top .logo span{white-space:nowrap}header.top .logo i{font-style:normal;font-weight:700}/* "Beta", as "Cafe" in Cupgrade Cafe (Erwin, 26 Dec) */header.top .logo b{font-weight:inherit;color:#e0661a}/* a touch lighter than --acc: thin letters look darker on green */
 nav.tabs{align-self:stretch}nav.tabs a{color:#fff;opacity:.72;font-weight:800;border-radius:0;padding-inline:9px;min-height:56px;box-shadow:inset 0 -4px transparent}
 nav.tabs a[aria-current]{opacity:1;background:none;box-shadow:inset 0 -4px var(--acc)}
 a.prof{color:#fff;border-radius:0;opacity:.72;height:56px;width:44px}a.prof[aria-current]{opacity:1;background:none;box-shadow:inset 0 -4px var(--acc)}
@@ -627,9 +627,9 @@ main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .rgs{display:grid!important;grid-template-columns:1fr;gap:8px}
 .rg{display:grid!important;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-top:0}
 .rg select{width:100%}
-.again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:36px;padding:0 10px;font-size:13px}
+.again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:38px;padding:0 12px}
 .mach input{width:100%;min-height:44px;border:2px solid #111;padding:8px 40px 8px 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
-#pg i,#pm i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden],.seg #pgadd[hidden]{display:none}
+#pg i,#pm i,.mach .seg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden],.seg #pgadd[hidden]{display:none}
 .seg button.add{border-style:dashed;color:var(--acct);border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
 .lnk{background:none;border:0;padding:4px 0;text-align:left;color:var(--acct);font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}.amsg:empty{display:none}
 .ast{display:grid;gap:4px}.aok{font:800 20px 'Inter Tight',sans-serif;color:#1f7a45}.aok.wait{color:var(--mut)}.lnk.adel{color:var(--mut);font-weight:600;justify-self:start;margin-top:10px}
@@ -811,10 +811,6 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .gdgo{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:72px;padding:12px 18px;border:0;background:var(--acc);color:#fff;text-align:left;cursor:pointer;font-family:inherit}
 .gdgo span{display:flex;flex-direction:column;gap:3px}.gdgo b{font:900 22px/1.1 'Inter Tight',sans-serif}.gdgo small{font:700 13px/1.2 'Inter Tight',sans-serif;color:#ffe9dc}.gdgo i{font:900 36px/1 'Inter Tight',sans-serif;font-style:normal}
 .gdgo[hidden]{display:none}#p-brew .gdgo{position:sticky;z-index:3;box-shadow:0 -40px 0 #fff,0 10px 0 #fff}main#app:has(#p-brew:not([hidden]) #bw-ov:not([hidden])) #rtitle{position:sticky;top:0;z-index:4;background:#fff}
-/* My equipment: one box per machine, + behind the last one */
-/* a chosen machine is black, like the chosen methods; white again while you search (Erwin, 25 Dec) */
-.mach .cw input:not(:placeholder-shown):not(:focus){background:#111;color:#fff;font-weight:700}.mach .cw input:not(:placeholder-shown):not(:focus)~.cx{color:#fff;background:none}
-.mrow{display:flex;gap:8px;align-items:stretch}.mrow+.mrow{margin-top:8px}.mrow[hidden]{display:none}.mrow .cw{flex:1;min-width:0}.mplus{flex:none;width:48px;border:2px dashed #cf5a12;background:#fff;color:#b84b0b;font:800 24px/1 'Inter Tight',sans-serif;padding:0;cursor:pointer}.mplus[hidden]{display:none}
 .insh{margin:20px 0 0;padding-top:10px;border-top:2px solid #111;font:900 12px/1 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .ins3{margin:14px 0 4px;font:800 12px/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bean)}
 ol.insp{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px;line-height:1.4}
@@ -857,6 +853,8 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 .sch .btn{margin-top:16px}.sch .sug{margin-top:26px;padding:16px;background:#f3f3f1}.sch .sug label{display:block;font-weight:800;margin-bottom:8px}.sch .sug textarea{display:block;width:100%;border:2px solid #111;border-radius:0;background:#fff;color:#111;padding:10px 12px;font-size:16px;font-family:inherit;resize:vertical}.sch .sug p{margin:0}.sch .sug .err{margin-top:10px;font-weight:700}
 .sch .new{display:inline-block;background:#1f4d3a;color:#fff;font-size:13px;font-weight:800;letter-spacing:0;padding:2px 7px;vertical-align:middle}.sch .ml{color:inherit;font-weight:800}.sch .list[hidden]{display:none}.sch #bq{border-radius:0;border:2px solid #111;margin-bottom:14px}
 .sch .two>section:first-child>h2:first-child{margin-top:0}
+/* a line under every heading (Erwin, 26 Dec); a list right below it leaves out its own */
+.les h2{padding-bottom:9px;border-bottom:2px solid #111;margin-bottom:8px}.les h2+.list>.item:first-child,.les h2+.fix{border-top:0}.les h2+.facts{margin-top:14px}
 @media (min-width:1000px){.sch .two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.sch .two>section{min-width:0}.sch .two>section>h2:first-child{margin-top:0}}
 /* ☰ menu + Find coffee (21 Dec) */
 header.top .logo,body:not(.is-home) header.top .logo{font-size:28px!important;flex:0 1 auto;padding-right:3px}
@@ -901,11 +899,14 @@ body.mnon{overflow:hidden}
 @media (max-width:600px){.modal.fsh{align-items:flex-end;padding:0}.fsh .mbox{max-width:none;max-height:85dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}}
 .fcn{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px}
 .fcn:empty{display:none}
+/* searching with the keyboard open: see kb and kbs in the script */
+body.kb header.top{min-height:0;padding-block:env(safe-area-inset-top,0px) 0}body.kb header.top .wrap{display:none}body.kb #app .cbx{max-height:480px}
+body.kbs .fctop :is(h1,.by),body.kbs #fchi,body.kbs .rhead:not(.fctop),body.kbs .mtop{display:none}body.kbs .band.rhead.fctop{padding-block:8px}body.kbs .fctop .sbar{margin-top:0}body.kbs .fcn{margin-top:4px}body.kbs .fcl a.fgl{margin-top:8px;min-height:44px;padding:6px 0 4px}
 /* Log a brew (Erwin 21 Dec): like a recipe's Setup */
 .band.lgbody{padding-top:4px}#fm .lp[data-p=setup]{display:grid;gap:10px}#fm .lp[data-p=setup][hidden]{display:none}
 .lgm .seg{gap:6px}.lgm .seg button{min-height:38px;padding:0 11px;font-size:14px}
 .lgmx{display:flex}.lgmx[hidden]{display:none}.lgw{margin:0!important}.lgh{margin:0;font-size:13px}.lgh:empty{display:none}/* each tip keeps its own place, so nothing jumps (Erwin 22 Dec) */.lgt{margin:0;font-size:13px;line-height:20px;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* plain, like the temperature in a recipe: no box, no colour (Erwin 25 Dec) */#tmh{border:0;padding:6px 0;gap:3px;text-align:center;font-size:12.5px;line-height:1.3;color:#444}#tmh .tl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;line-height:1.2}#tmh b{font-size:16px;line-height:1.1;white-space:nowrap;color:#111}#tmh[hidden]{display:none}/* where the amounts come from: always room for two lines, so nothing jumps */#psrc{white-space:normal;min-height:40px}#rhint{display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:normal;line-height:17px;min-height:36px}#rhint .btn{flex:none;min-height:36px;padding:0 12px;font-size:14px}#rhint .btn.off{visibility:hidden}#rhint[hidden]{display:none}@media (max-width:359px){#psrc{min-height:60px}}.lgw .scaler.one{grid-template-columns:1fr!important}.lgg{margin-top:2px}
-.band.rhead.fctop{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:10px;box-shadow:0 1px 0 #e3e3e3}.fctop .sbar{margin-top:12px}.band.fcbody{padding-top:2px}
+.band.rhead.fctop{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:10px}.fctop .sbar{margin-top:12px}.band.fcbody{padding-top:2px}
 .fcn b{text-transform:uppercase;letter-spacing:.06em;font:800 12px 'Inter Tight',sans-serif}
 .fcn .lg{color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .fcn .lg .dot{margin-left:6px}
@@ -1064,8 +1065,29 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  #p-shot .wrap{columns:2;column-gap:48px}#p-shot .insh{break-before:column;margin-top:0}#p-shot .stage{grid-template-columns:150px minmax(0,1fr)}#p-shot .clock{font-size:min(120px,17dvh)}
 }
 @media (min-width:1000px) and (min-height:600px) and (max-height:700px) and (orientation:landscape){#gbody>.gls{margin-top:4px}.gls li{font-size:18px;line-height:1.25;padding-block:6px}.gls li.on{font-size:21px}}
-@media (min-width:1300px) and (min-height:800px) and (orientation:landscape){.wrap,.ask{max-width:1120px}.home.h3 .hb{padding-inline:max(5vw,calc((100% - 1120px)/2))}}
+/* landscape: the page is as wide as in Cupgrade Cafe (Erwin, 26 Dec): 1180 with 32 px at the sides. Long texts keep a shorter line */
+@media (min-width:1000px) and (min-height:600px) and (orientation:landscape){.wrap,.ask,.bbar>div{max-width:1116px}.band,header.top,.bbar{padding-inline:32px}.home.h3 .hb{padding-inline:max(32px,calc((100% - 1116px)/2))}.wrap.prose>*,.wrap.rnp>*{max-width:720px}}
 .item .ratio{margin-left:auto}.item .ratio+.r{margin-left:0}
+/* ===== Text sizes (Erwin, 26 Dec): the standard for the whole project. Every text gets one of these sizes, here and nowhere else; !important because this block has the last word.
+   First number iPhone, second iPad. The same list is in cafe/cafe.css, auth.css and recipes/recipes.css. What goes where: README "Text sizes". tests/sizes.mjs fails on any other size.
+   Only amounts, timers, signs (× + −) and the home page blocks have sizes of their own. */
+:root{--t-title:31px;--t-step:22px;--t-head:22px;--t-big:24px;--t-name:20px;--t-row:16px;--t-small:14px;--t-text:16px;--t-label:12px;--t-btn:16px;--t-btn2:15px;--t-bar:17px}
+@media (min-width:700px) and (min-height:600px){:root{--t-title:46px;--t-step:28px;--t-head:28px;--t-big:28px;--t-name:22px;--t-row:20px;--t-small:17px;--t-text:18px;--t-label:15px;--t-btn:19px;--t-btn2:17px;--t-bar:20px}}
+.rhead h1,.band.rhead h1{font-size:var(--t-title)!important}
+.rhead.mini h1,.band.rhead.mini h1{font-size:var(--t-step)!important}
+.taste h2,.sec h2,.fcl .fcco,h2.rsec,h2.rsec span,.sch h2,.milkd h2,.wrap h3,.mbox h3,.lgstart h2,.ingh,.mh2,.rnp h2,.today h2,.wach,.mbox h2,.fbs h2,.ez h2.ezh,.wrap>h2,h2.gh,.now,.gdgo b,.modal .mbox>p:first-child:not(.hint):not(.in),.concl h3{font-size:var(--t-head)!important}
+.item.opt .t,.lgnew,.shpg .wrap>b{font-size:var(--t-big)!important}
+.item .t,.item.dev .t,.again .an,.again.sm .an,.mct b,.fcl a.fgl,.nextbox .nh,.ezdone,.mixl li>div>b,.ing li span,.ing li.shot span,.need .cups>span,.tagl,.mnp li a,.mnh b,.ezl2 li,.ezl2.big li,.agsum dt{font-size:var(--t-name)!important}
+.fci b,.fcr b,.shn,.cfg b,.item .ratio,.gls li.on{font-size:var(--t-row)!important}
+.hint,.hint summary,.modal .mbox p.hint,.rhead .by,.rhead.mini .by,.rhead.mini .by.ag,.item .s,.item.opt .s,.ezmore,.again .ad,.again.sm .ad,#facts .again .ad,.facts>span,.facts>span b,.esdial small,.ezs,.mtcu .ezs,.ezc .mut,.ezn,.ezk,.ez .ezk,.meter span,.nt .sm td,.nt .sm b,.mfoot,.shx,.sha,.shw summary *,#cb-t,.rhead a.back,.gtop,.gtop .gx,.gsm,.fcn .lg,.fci span span,.fcr span span,.fci em,.mkey,.mgrid span,.esnote,.eswarn,.eztip,.adv,.adv b,.tips b,.mct small,.mcb small,.mbox small,.modal .mbox small,.ncf small,.gdgo small,.rg,#setfull .rg,.rg label,.rg>span,.rcf label,label.rg,.lh,#fm .lh,#fm label.fl,label.fl,.fld label,.lgt,.lgh,.status,.note,.mut,.cbx button span,.ing small,.fcs span,.nwhy,.nthen,.nextbox .nthen b,.btemp span,.rnp h2 small,.fcmore{font-size:var(--t-small)!important}
+body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>span b,.mixl .mk,.shpg p,.mbox p.il,.il,.nt th,.nt .was,.nt .to,.tnums+*,.prose p,.rnp ul,.news ul,.mct p,.mct p span,.mcb p,.stbl,.gls li,.gp,.gnote,.cbx button,.cbx button b,textarea,.search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input,.fld input,.rg select,.rcf input,#setfull .rg select,#setfull .rcf input,.toast,.wrap td{font-size:var(--t-text)!important}
+.lb,.num .lb,.rside .lb,.num label,.num label span,.dl span,.tnums small,.cfg small,.cfg span,.cbr small,.meter small,.gtl span,.stages .sn,.stages.s4 .sn,.mnv,.cbx .cgh,.ib span,.mbox p.in,.welp .mbox p.in,#tmh span,.ft span,.ft i,.ft .gt em,#setfull #facts .ft i,.gnum span,.again .al,.again .al i,.fcn b,.fcl .fgh:not(.fgl),.sch .facts small,.new,.sch .new,.wrap table th,.insh,.ins3,.gdone>span{font-size:var(--t-label)!important}
+.btn,.stages button,.ezf button,.mtq button{font-size:var(--t-btn)!important}
+.btn.sm,.seg button,.seg#pm button,.seg#pg button,.welcome .seg button,.fsh .seg button,.mby button,.lnk,.chip,.stages.s4 button{font-size:var(--t-btn2)!important}
+.bbar .btn,.bbar .bbk,#p-shot .row .btn,.btn.ezgo{font-size:var(--t-bar)!important}
+@media (max-width:359px){/* no room on the narrowest phones */.bbar .btn,.bbar .bbk{font-size:16px!important}.stages button{font-size:15px!important}.stages.s4 button{font-size:13px!important}.stages.s4 .sn{font-size:11px!important}}
+/* amounts grow on an iPad too */
+@media (min-width:700px) and (min-height:600px){.ing li b{font-size:36px!important}.need .st b{font-size:42px!important}.tnums b{font-size:30px}.sch .facts b{font-size:24px}}
 </style>
 <body>
 <div id="splash" aria-hidden="true"><svg><g class="sp-cup"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/></g><path class="sp-ar" d="M-30 30L0 0L30 30" fill="none" stroke="#cf5a12" stroke-width="16"/></svg></div>
@@ -1095,7 +1117,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  var step=function(now){if(!sp.isConnected||sp.classList.contains('out'))return;t+=last?Math.min(50,now-last):0;last=now;draw(t);if(t>=1580){sp.remove();return}requestAnimationFrame(step)};
  requestAnimationFrame(step);setTimeout(done,6000)})();</script>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#home" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade</span></a>
+  <a class="logo" href="#home" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade <i>Beta</i></span></a>
   <button type="button" class="mnb" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="openMenu()"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
 </div></header>
 <main id="app"><p class="status">Loading Cupgrade…</p></main>
@@ -1232,7 +1254,7 @@ const ROASTERS=[
  {name:'Rum Baba',city:'Amsterdam',checked:NL,coffees:[['Winter Coffee Costa Rica','Costa Rica'],['Costa Rica Aquiares','Cartago, Costa Rica'],['Costa Rica Aquiares Medium','Cartago, Costa Rica'],['Kaleidoscope 7.2 Pomelo Mambo','Huila, Colombia'],['Kaleidoscope 5.0 Gesha Lotus Cloud','Huila, Colombia'],['Kaleidoscope 3.1 Strawberry Vanilla Sky','Colombia'],['Kaleidoscope 4.2 Acapulco Dreams','Colombia'],['Kenya Kirinyaga','Kirinyaga, Kenya'],['Kenya Ndunduri','Embu, Kenya'],['Colombia Night Owl Decaf','Colombia, decaf'],['Rwanda Kamajumba','Rwanda'],['Ethiopia Hambela','Guji, Ethiopia'],['Kokobe','Ethiopia'],['Brazil','Brazil'],['Guatemala Light Roast','Guatemala'],['Guatemala Medium Roast','Guatemala'],['Yellow Blend','Ethiopia & Guatemala, blend'],['Decaf Light Roast','Colombia, decaf'],['Decaf Medium Roast','Colombia, decaf']]},
  {name:'White Label Coffee',city:'Amsterdam',checked:NL,coffees:[['Brazil Tristão Natural','Minas Gerais, Brazil'],['Guatemala El Sendero Washed','Huehuetenango, Guatemala'],['Ethiopia Uraga Washed','Guji, Ethiopia'],['Ethiopia Banko Gotiti Natural','Yirgacheffe, Ethiopia'],['Uganda Bukonzo Dream Natural','Rwenzori, Uganda'],['Kenya Kahunyo AA Washed','Murang’a, Kenya'],['Colombia El Diviso Extended Fermentation','Huila, Colombia'],['Colombia Tres Cielos Washed Decaf','Huila, Colombia, decaf']]},
  {name:'DAK Coffee Roasters',city:'Amsterdam',checked:NL,coffees:[['Biscotti','Brazil'],['Blackberry Dust 2.0','Guji, Ethiopia'],['Little Orange','Gedeb, Ethiopia'],['Honey Melon','Java, Indonesia'],['Lady in Red','Bruselas, Colombia'],['Pillow Talk','decaf'],['Sticky Pudding','Colombia'],['Cream Donut','Pitalito, Colombia'],['Milky Cake','Cauca, Colombia'],['Plum Butter','Uganda'],['Berry Blues','Oromia, Ethiopia'],['Darling','Gedeb, Ethiopia'],['Silky Way','Acevedo, Colombia'],['Poppy Soda','Colombia'],['Jazz Fruits','Yirgacheffe, Ethiopia']]},
- {name:'Badeta Coffee Roasters',city:'Amsterdam',checked:NL,coffees:[['Samba Reserve','Carmo de Minas, Brazil'],['La Victoria','Huila, Colombia'],['Peach Geisha','Huila, Colombia'],['Steady Eddy House Blend','house blend'],['Koffieparadijs','Colombia, Brazil & Ethiopia']]},
+ {name:'Badeta Coffee Roasters',city:'Amsterdam',checked:NL,coffees:[['Samba Reserve','Carmo de Minas, Brazil'],['La Victoria','Huila, Colombia'],['Peach Geisha','Huila, Colombia'],['Steady Eddy House Blend','house blend'],['Koffieparadijs','Colombia, Brazil & Ethiopia'],['Frinsa Estate','Indonesia'],['Chelbesa','Ethiopia'],['Corazon de Jesus','Costa Rica'],['Bantu Blossom','Uganda'],['Decaf Peru','Peru, decaf']]},
  {name:'Giraffe Coffee Roasters',city:'Rotterdam',checked:NL,coffees:[['Adado','Ethiopia'],['Decaf Condor','Colombia, decaf'],['La Pradera','Colombia'],['La Discoteca','Peru'],['Winterkoffie','Colombia'],['Trenggiling','Sumatra, Indonesia'],['El Jaguar Oropendola','Nicaragua'],['Gogogu',''],['Don Osman','Nicaragua'],['Bela Vista Blend','Brazil & Nicaragua, blend'],['Fazenda Guardabaxo','Brazil'],['Pacific Blend','Brazil, Indonesia, Nicaragua'],['Organic Blend','Honduras, Peru'],['Latin America Blend','Brazil, Nicaragua'],['Original Blend','Brazil, Ethiopia']]},
  ...[['Keen Coffee','Utrecht'],['Shokunin Coffee Collective','Rotterdam'],['Ukiyo Koffie','Utrecht'],['SIJL','Assen'],['Dutch Barista','Maastricht'],['Uncommon','Amsterdam'],['A Matter of Concrete','Rotterdam'],['Black & Bloom','Groningen'],['Roast Factory','The Hague'],['Beans&Dreams','The Hague'],['TUKA Coffee Roasters','Nijmegen'],['Gosling Coffee','Weesp'],['TAS Specialty Coffee','Gemert'],['Schot Coffee Roasters','Rotterdam'],['Baobab Coffee','Delft'],['Fancy Beans Roastery','Enschede'],['Locals Coffee Roasters','Tilburg'],['Koffiebranderij de Koepoort','Middelburg'],['Kaf Amsterdam','Amsterdam'],['Mellow Coffee Roasters','Rotterdam'],['Monks Coffee Roasters','Amsterdam'],['Espressofabriek','Amsterdam'],['Single Estate Coffee Roasters','Maasdijk'],['Stooker Specialty Coffee','Amsterdam'],['Coffee Goddess','Hilversum'],['Back To Black','Amsterdam'],['Miss Morrison Koffiebranderij','Delft'],['Untitled Coffee','Groningen'],['BRYG Coffee','Deventer'],['Grounded Coffee','Rotterdam'],['30ml Coffee Roasters','Utrecht'],['MOTO Coffee','Amersfoort'],['Independent Coffee Roasters','Sittard'],['Ripsnorter','Rotterdam'],['Screaming Beans','Amsterdam'],['Branderij Luijendijk','Schiedam'],['Koffiestation','Groningen'],['Coffee Company','Amsterdam'],['Morning Glory Coffee Roasters','Haarlem'],['Koffie Academie','Amsterdam'],['Flying Frog','Amsterdam'],['Kolibri Coffee Roasters','Tynaarlo'],['Man Met Bril Koffie','Rotterdam'],['Brandmeester’s','Rotterdam']].map(([name,city])=>({name,city:EXTRA[name]?.city||city,checked:EXTRA[name]?(EXTRA[name].d||NL2):'',coffees:EXTRA[name]?.c||[]})),
  {name:'Square Mile Coffee',city:'London',co:'GB',coffees:[['Red Brick','espresso blend']]},
@@ -1711,8 +1733,9 @@ const homeFirst=r=>!CO||r.co===CO||!r.co&&r.own?0:1;
 const placeOf=(city,co)=>[city,co&&co!==(CO||'NL')?coName(co):''].filter(Boolean).join(', ');
 function renderSettings(){
   const row=(h,t,x)=>`<a class="item opt" href="${h[0]==='/'?'':'#'}${h}"><span><span class="t">${t}</span>${x?`<br><span class="s">${esc(x)}</span>`:''}</span><span class="r">${CHEV}</span></a>`;
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Settings</h1></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Settings</h1></div></section>
    <section class="band"><div class="wrap"><div class="list">${canHome()?row('settings" id="st-home','Add to home screen','Opens like an app'):''}${row('country','Country and units',[CO&&coName(CO),tempF()?'°F':'°C'].filter(Boolean).join(' · '))}${row('/recipes/','Recipes and grinder settings','Every recipe, grinder and machine on its own web page')/* on home this link distracted (Erwin, 24 Dec) */}${row('release-notes','Release notes','What changed in each version')}${row('privacy','Privacy','What the app stores')}</div><p class="hint" id="copyr" style="margin-top:18px;text-align:center">© 2026 Erwin Halderman. All rights reserved.<br>Please don’t copy or reuse the code, texts or drawings.</p></div></section>`;
+  app.querySelector('a[href="/recipes/"]')?.addEventListener('click',()=>track('settings_pages'));/* do people find it here? (Erwin, 26 Dec) */
   const a=$('#st-home');if(a)a.onclick=e=>{e.preventDefault();popHome()};
   /* the owner's switch for the cafe part */
   const own=()=>{if(!(ADM&&SESS)||view!=='settings'||$('#cafe-sw'))return;const d=document.createElement('div');d.id='cafe-sw';d.style.marginTop='24px';$('#copyr').before(d);
@@ -1721,7 +1744,7 @@ function renderSettings(){
   if(SB_ON&&SESS)ADM===null?askOwner().then(own).catch(()=>{}):own()}
 function renderCountry(){
   const L=COUNTRIES.map(c=>[c,coName(c)]).sort((a,b)=>a[1].localeCompare(b[1])),f=tempF();
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Country and units</h1></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Country and units</h1></div></section>
    <section class="band"><div class="wrap rpg"><div class="rgs"><label class="rg" for="co-s">Country <select id="co-s">${CO?'':'<option value="">Pick your country</option>'}${L.map(([c,n])=>`<option value="${c}"${c===CO?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
     <p class="shx" style="margin:0">Roasters from your country come first. We guessed it from your phone’s time zone, not from your location.</p>
     <div><span class="lh">Temperature</span><div class="seg" id="co-t"><button type="button" data-t="C">°C</button><button type="button" data-t="F">°F</button></div></div></div></section>`;
@@ -1878,7 +1901,7 @@ function combo(input,items,onPick,addWord,fresh){
   /* Erwin 22 Dec: on a phone the field glides up just far enough to show about five rows above the keyboard, and stays put if there is room.
      The visible part of the page (visualViewport) already ends above the iPhone's ✓ bar (seen on Erwin's phone), so no extra room for that.
      Measured again a few times, because iPhones move the page themselves while the keyboard opens. */
-  const ROWS=212,vv=window.visualViewport,TOUCH=IOS||matchMedia('(pointer:coarse)').matches;let was='',ts=[];
+  const ROWS=400,vv=window.visualViewport,TOUCH=IOS||matchMedia('(pointer:coarse)').matches;let was='',ts=[];
   const kbOpen=()=>vv&&document.documentElement.clientHeight-vv.height*vv.scale>=120;
   const room=end=>end-8-input.getBoundingClientRect().bottom-4+(GL?GL.to-app.scrollTop:0);/* where the field ends up, also while it still glides */
   function lift(){if(!TOUCH||!app.contains(input)||box.hidden)return;
@@ -2239,6 +2262,17 @@ const steps=(M,type)=>M.steps.find(s=>s.type===type);
 /* ---------- router ---------- */
 let view='home',timer=null,beepCtx=null;
 const app=$('#app');
+/* searching with the keyboard open (Erwin, 26 Dec): on an iPad in landscape hardly any list was left. The logo bar goes away (kb), and on Find coffee and My Brews the title too (kbs), so the field sits on top.
+   Scrolling the results closes the keyboard. Everything comes back once the page stands still, with the results in the same place. In pop-ups there is no logo bar to hide. */
+{const vv=window.visualViewport,C=document.body.classList;let off=0;
+ const kind=()=>{const a=document.activeElement;return !a||!app.contains(a)?0:a.matches('.search')?2:a.matches('[role=combobox]')?1:0},up=()=>vv&&document.documentElement.clientHeight-vv.height*vv.scale>=120;
+ const back=()=>{off=0;if(up()&&kind())return;const big=C.contains('kbs'),y=app.getBoundingClientRect().top+app.clientHeight/2,x=big&&app.scrollTop>0?document.elementFromPoint(innerWidth/2,y):null,t=x?.getBoundingClientRect().top;C.remove('kb','kbs');if(x&&app.contains(x))app.scrollTop+=x.getBoundingClientRect().top-t};
+ const wait=()=>{clearTimeout(off);off=setTimeout(back,250)};
+ const look=()=>{const k=up()?kind():0;if(!k)return C.contains('kb')&&!off?wait():undefined;clearTimeout(off);off=0;C.add('kb');if(k===2&&!C.contains('kbs')){C.add('kbs');window.scrollTo(0,0);if(!app.querySelector('.fctop'))app.scrollTop=0}else if(k===1)C.remove('kbs')};
+ vv?.addEventListener('resize',look);app.addEventListener('focusin',look);app.addEventListener('focusout',()=>setTimeout(look,50));
+ app.addEventListener('scroll',()=>{if(off)wait()},{passive:true});
+ app.addEventListener('touchmove',e=>{if(off)wait();if(C.contains('kbs')&&kind()===2&&!e.target.closest('.sbar'))document.activeElement.blur()},{passive:true});
+ addEventListener('hashchange',()=>{clearTimeout(off);off=0;C.remove('kb','kbs')})}
 /* ---------- flow: steps on top, a bar with back and the way on at the bottom (Erwin, 25 Dec); swipe sideways between steps ---------- */
 let flow=null;
 /* the bar: back = [step, label], or ['', label, id] for a button that does its own thing. Its buttons sit in the panel they belong to, so they come and go with it */
@@ -2450,22 +2484,23 @@ function fmRec(rc,name,water,dose){if(rc.method!=='moccamaster')return rc;const 
 const mOpt=(l,cur)=>l.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('');
 const fmOptions=cur=>{const a=myFMs(),l=inL(a,cur)<0?[cur,...a]:a,o=Object.keys(FMX).filter(n=>inL(l,n)<0);return mOpt(l,cur)+(o.length?`<optgroup label="More machines">${mOpt(o)}</optgroup>`:'')};
 const fmList=()=>Object.keys(FMX).map(n=>({v:n,sub:n===FMG?'Any other machine, also a basic one':/^Sage/.test(n)?n.replace('Sage','Breville'):''}));
-/* the machines of one kind: a box each, with × to remove it, and + behind the last one */
-function mBoxes(id,box,word,L,show,hint){const inp=(x,v)=>`<span class="cw"><input id="${x}" value="${esc(v)}" placeholder="Search your machine" aria-label="Your ${word}"></span>`;
-  return `<div class="mach" id="${box}"><h3>Your ${word}${L.length>1?'s':''}</h3>${(L.length?L:['']).map((n,i)=>`<div class="mrow">${inp(id+(i||''),n&&show(n))}${L.length&&i===L.length-1?`<button type="button" class="mplus" aria-label="Add another ${word}">+</button>`:''}</div>`).join('')}${L.length?`<div class="mrow mnew" hidden>${inp(id+'n','')}</div>`:''}${hint}</div>`}
-/* set(name,item,old) saves, list() = what can be picked */
-function mWire(box,kind,L,list,set,redraw,clean=v=>v){const o=pRoot().querySelector('#'+box);if(!o)return;
-  o.querySelectorAll('input').forEach((i,k)=>{const old=L.length?L[k]??null:undefined;
-    combo(i,q=>list().filter(x=>{const n=clean(x.v);return n===old||inL(L,n)<0}),async(v,isNew,item)=>{v=clean(String(v||'')).trim();if(!v&&!old)return;
-      if(isNew&&v){mOld={k:kind,v:old};try{await smartAdd(v,kind,redraw)}finally{mOld=undefined}return}
-      await set(v,item,old);redraw()},kind==='fm'?'filter machine':'machine',1)});
-  const p=o.querySelector('.mplus'),w=o.querySelector('.mnew');if(p){const i=w.querySelector('input');p.onclick=()=>{p.hidden=true;w.hidden=false;i.focus()};addBack(i,p,w)}}
+/* the machines of one kind, as small as the methods (Erwin, 26 Dec): black with × when chosen, "+ Add" behind them opens the search below */
+const chip=(k,v,t)=>`<button type="button" class="on" ${k}="${esc(v)}" aria-label="Remove ${esc(t)}">${esc(t)} <i aria-hidden="true">×</i></button>`;
+function mBoxes(id,box,word,L,hint){return `<div class="mach" id="${box}"><h3>Your ${word}${L.length>1?'s':''}</h3>${L.length?`<div class="seg">${L.map(n=>chip('data-m',n,n)).join('')}<button type="button" class="add" aria-label="Add ${/^[aeiou]/.test(word)?'an':'a'} ${word}">+ Add</button></div>`:''}
+  <span class="cw gpick"${L.length?' hidden':''}><input id="${id}" placeholder="Search your machine" aria-label="Your ${word}"></span>${hint}</div>`}
+/* set(name,item,old) saves, list() = what can be picked, first = a new machine takes the place of the one that is there */
+function mWire(box,kind,L,list,set,redraw,first,clean=v=>v){const o=pRoot().querySelector('#'+box);if(!o)return;const old=first?undefined:null,i=o.querySelector('input'),w=i.closest('.gpick'),p=o.querySelector('.seg .add');
+  o.querySelectorAll('[data-m]').forEach(b=>b.onclick=async()=>{await set('',null,b.dataset.m);redraw()});
+  combo(i,q=>list().filter(x=>inL(L,clean(x.v))<0),async(v,isNew,item)=>{v=clean(String(v||'')).trim();if(!v)return;
+    if(isNew){mOld={k:kind,v:old};try{await smartAdd(v,kind,redraw)}finally{mOld=undefined}return}
+    await set(v,item,old);redraw()},kind==='fm'?'filter machine':'machine',1);
+  if(p){p.onclick=()=>{p.hidden=true;w.hidden=false;i.focus()};addBack(i,p,w)}}
 function fmHTML(){if(!myMethods().includes('moccamaster'))return '';
-  return mBoxes('fmi','fmbox','filter machine',myFMs(),n=>n,'<p class="hint">Descale it about every three months, more often if your water is hard.</p>')}
-function fmWire(redraw){mWire('fmbox','fm',myFMs(),fmList,(v,item,old)=>setFM(v,false,old),redraw)}
+  return mBoxes('fmi','fmbox','filter machine',myFMs(),'<p class="hint">Descale it about every three months, more often if your water is hard.</p>')}
+function fmWire(redraw){mWire('fmbox','fm',myFMs(),fmList,(v,item,old)=>setFM(v,false,old),redraw,!S.prof.fmachs?.length)}
 /* a machine method was just added and no machine is known yet: open its search straight away. Ask before adding, open after the redraw, all within the tap, or the iPhone keeps its keyboard closed */
 const needMach=k=>!S.prof.methods.includes(k)&&(k==='espresso'?!myMach():k==='moccamaster'&&(!S.prof.fmach||S.prof.fmach===FMG));
-const openMach=k=>pRoot().querySelector(k==='espresso'?'#mchi':'#fmi')?.focus();
+const openMach=k=>{const o=pRoot().querySelector(k==='espresso'?'#mach':'#fmbox');(o?.querySelector('.seg .add')||{click(){o?.querySelector('input').focus()}}).click()};
 const machX=n=>MACHX[Object.keys(MACHX).find(k=>norm(k)===norm(n||''))]||null,machT=n=>(MACHDB.find(r=>norm(r[0])===norm(n||''))||[])[2]||'';
 /* bean-to-cup machines have no dose, tamping or basket: strength, amount in the cup and grind instead */
 const CUPML={espresso:40,ristretto:25,lungo:60},isCup=n=>machT(n)==='super',cupS=n=>(machX(n)||{}).cup||{s:MMS};
@@ -2487,9 +2522,9 @@ const myMachs=()=>{const l=S.prof.machs||[],m=myMach();return m&&inL(l,m)<0?[m,.
 const useMach=n=>{if(n&&n!==myMach()&&inL(myMachs(),n)>=0){S.prof.machs=myMachs();S.prof.mach=n;saveProf()}};
 const machPick=(id,cur)=>myMachs().length>1?`<label class="rg" for="${id}">Machine <select id="${id}">${mOpt(inL(myMachs(),cur)<0?[cur,...myMachs()]:myMachs(),cur)}</select></label>`:'';
 function machHTML(){if(!myMethods().includes('espresso'))return '';const l=machList(),it=n=>l.find(i=>norm(i.m)===norm(n)),L=myMachs(),gr=L.filter(n=>it(n)?.gr).length;
-  return mBoxes('mchi','mach','espresso machine',L,n=>it(n)?.v||n,gr?`<p class="hint">${gr>1?'Their built-in grinders are':'Its built-in grinder is'} in your grinders.</p>`:'')}
-function machWire(redraw){mWire('mach','machine',myMachs(),machList,(v,item,old)=>setMachine(v,item||machList().find(x=>norm(x.m)===norm(v)),false,old),redraw,v=>v.replace(MSUF,''))}
-function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c=compact&&mg.length;return `<div class="seg" id="pg">${mg.map(g=>`<button type="button" class="on" data-g="${esc(g)}" aria-label="Remove ${esc(g)}">✓ ${esc(g)} <i aria-hidden="true">×</i></button>`).join('')}${c?'<button type="button" class="add" id="pgadd">+ Add</button>':''}</div>
+  return mBoxes('mchi','mach','espresso machine',L,gr?`<p class="hint">${gr>1?'Their built-in grinders are':'Its built-in grinder is'} in your grinders.</p>`:'')}
+function machWire(redraw){mWire('mach','machine',myMachs(),machList,(v,item,old)=>setMachine(v,item||machList().find(x=>norm(x.m)===norm(v)),false,old),redraw,false,v=>v.replace(MSUF,''))}
+function grinderPickHTML(compact){const mg=myGrinders().filter(x=>!isBuilt(x)),c=compact&&mg.length;return `<div class="seg" id="pg">${mg.map(g=>chip('data-g',g,g)).join('')}${c?'<button type="button" class="add" id="pgadd">+ Add</button>':''}</div>
   <span class="cw gpick"${c?' hidden':''}><input id="pgs" placeholder="${mg.length?'Add another grinder…':'Type your grinder…'}" aria-label="Search grinders"></span>`}
 function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)return;const v=inp.value.trim();if(!v)return;
   const sm=gearMatch(v,'grinder');if(sm&&sm.sure&&sm.kind!=='extra'){inp.value='';if(sm.kind==='grinder')addGrinder(sm.id);else{addMethod(sm.kind==='method'?sm.id:sm.kind==='fm'?'moccamaster':'espresso');if(sm.kind==='fm')setFM(sm.id);if(sm.kind==='machine')setMachine(sm.id,sm.item)}return}
@@ -2581,7 +2616,7 @@ function showWelcome(force){
      <h2 id="welh">Ready for a <i>Cupgrade</i>?</h2>
      <p class="tagl">Better cups, one brew at a time</p>
      <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
-     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>✓ ${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
+     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
      ${machHTML()}
      ${fmHTML()}
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
@@ -2672,14 +2707,14 @@ async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cu
 /* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the cafe's. Made by tools/share-qr.mjs */
 const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
 /* Brew school (Erwin, 25 Dec): the same lessons as in Cupgrade Cafe, from school/. They load when someone opens them, so the app itself stays small. Raise ?v= here and in cafe.html after a change there */
-const SCHOOLJS=['recipes.js?v=1','brewers.js?v=2','icons.js?v=1','school.js?v=2'];let schoolP=null;
+const SCHOOLJS=['recipes.js?v=1','brewers.js?v=2','icons.js?v=1','school.js?v=3'];let schoolP=null;
 const loadSchool=()=>schoolP=schoolP||SCHOOLJS.reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='school/'+f;s.onload=ok;s.onerror=no;document.head.append(s)})),Promise.resolve()).catch(e=>{schoolP=null;throw e});
 function renderSchool(h){const go=()=>SCHOOL.open(app,h,{send:t=>suggest('other',t,{what:'Brew school'}),found:n=>suggest('other',n,{what:'Brew school search'}),seen:k=>track('school_open',{p:k.slice(0,30)})});
   if(window.SCHOOL)return go();
   app.innerHTML='<section class="band rhead"><div class="wrap"><h1>Brew school</h1></div></section><section class="band"><div class="wrap sch"><p class="hint" role="status">Loading…</p></div></section>';
   const here=()=>location.hash.slice(1)===h;loadSchool().then(()=>{if(here())go()},()=>{if(!here())return;const t=app.querySelector('.hint');t.textContent='Brew school needs a connection the first time you open it.';t.insertAdjacentHTML('afterend','<button type="button" class="btn">Try again</button>');app.querySelector('.btn').onclick=()=>renderSchool(h)})}
 function renderShare(){track('share_page');
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Share Cupgrade</h1></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Share Cupgrade</h1></div></section>
    <section class="band shpg"><div class="wrap"><p>Let a friend scan this code with their camera.</p>
    <svg viewBox="0 0 ${SHAREQR[0]} ${SHAREQR[0]}" role="img" aria-label="QR code that opens cupgrade.app" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${SHAREQR[0]}v${SHAREQR[0]}H0z"/><path fill="#111" d="${SHAREQR[1]}"/></svg>
    <b>cupgrade.app</b><p>Not together? Send them the link.</p><button type="button" class="btn" id="shgo">${navigator.share?'Share link':'Copy link'} ›</button></div></section>`;
@@ -2717,7 +2752,7 @@ function renderAccount(){
   else if(acctMode==='forgot')body=`<form id="af" class="af" action="#" method="post"><h2>Reset your password</h2>${userF()}<button type="submit" class="btn" id="ago">Send reset link</button></form><button type="button" class="lnk" id="aback">Back</button>`;
   /* logging in happens on its own pages, login.html and signup.html (Erwin, 23 Dec): iPhones did not recognise a form drawn inside the app */
   else body=`${CONFIRM?`<div class="ast"><span class="aok">Almost done</span><span class="hint">Open the email we just sent to <b>${esc(CONFIRM)}</b> and tap the link.</span></div>`:''}<div class="row" style="gap:8px"><a class="btn" id="alogin" href="login.html">Log in</a><a class="btn ghost" id="asignup" href="signup.html">Create account</a></div>`;
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${!SB_ON?'Your brews are saved to your Claude account.':SESS?'Your brews are backed up and sync between your phones and tablets.':'You’re not logged in, so your brews are only on this device. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${!SB_ON?'Your brews are saved to your Claude account.':SESS?'Your brews are backed up and sync between your phones and tablets.':'You’re not logged in, so your brews are only on this device. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
    <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
    <section class="band"${SESS?' hidden':''}><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
    ${SB_ON?'<p class="hint" style="margin-top:14px">Cupgrade counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p>':''}</div></section>`;
@@ -2741,7 +2776,7 @@ function renderAccount(){
 }
 let statsDays=30;const statsOpen=new Set();
 async function renderStats(){
-  app.innerHTML=`<section class="band rhead mini"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Usage</h1><div class="seg" id="sdays">${[7,30,90].map(d=>`<button type="button" data-d="${d}" class="${d===statsDays?'on':''}">${d} days</button>`).join('')}</div></div></div></section><section class="band"><div class="wrap" id="stb"><p class="hint">Loading…</p></div></section>`;
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center"><h1>Usage</h1><div class="seg" id="sdays">${[7,30,90].map(d=>`<button type="button" data-d="${d}" class="${d===statsDays?'on':''}">${d} days</button>`).join('')}</div></div></div></section><section class="band"><div class="wrap" id="stb"><p class="hint">Loading…</p></div></section>`;
   app.querySelectorAll('#sdays button').forEach(b=>b.onclick=()=>{statsDays=+b.dataset.d;renderStats()});
   const box=app.querySelector('#stb');
   if(!SB_ON||!SESS){box.innerHTML='<p>Log in with the admin account on the website to see usage.</p>';return}
@@ -2807,7 +2842,7 @@ async function renderStats(){
    ${fold('bys','“Before you start” opened',hint('Per recipe: phones that unfolded it, out of phones that opened the recipe.')+bysHTML(d))}
    ${fold('countries','Countries',hint('People per country, guessed from their time zone or picked in the menu.')+bars(named(H?.countries,coName)))}
    ${fold('gear','Saved brews and grinders','<h4>Saved brews by method</h4>'+bars(named(d.methods,k=>METHODS[k]?.name||k))+'<h4>Phones per grinder</h4>'+bars(d.grinders))}
-   ${fold('find','Find coffee and roasters',hint('Phones that did each thing at least once.')+bars(Object.fromEntries([['Opened Find coffee',(X.find||{}).open],['Searched',(X.find||{}).search],['Used the filter',(X.find||{}).filter],['Opened a roaster',(X.find||{}).roaster_view],['Opened a coffee',(X.find||{}).coffee_view],['Tapped Brew this coffee',(X.find||{}).brew_this]].map(([k,n])=>[k,+n||0])),1)+'<h4>Roaster links tapped</h4>'+bars(Object.fromEntries(Object.entries(X.links||{}).map(([k,v])=>[{addr:'Cafe address (Maps)',hours:'Opening hours',web:'Website',ig:'Instagram',webshop:'Webshop',buy:'Buy at roaster'}[k]||k,v])))+`${(X.link_roasters||[]).length?`<p class="hint sx" style="margin-top:8px">Roasters whose links were tapped most</p>${bars(Object.fromEntries(X.link_roasters.map(x=>[x.r,x.n])))}`:''}`+'<h4>Roasters opened</h4>'+bars(Object.fromEntries((X.roasters||[]).map(x=>[x.r,x.n])))+'<h4>Searched for</h4>'+bars(Object.fromEntries((X.searches||[]).map(x=>[x.q,x.n]))))}
+   ${fold('find','Find coffee and roasters',hint('Phones that did each thing at least once.')+bars(Object.fromEntries([['Opened Find coffee',(X.find||{}).open],['Searched',(X.find||{}).search],['Used the filter',(X.find||{}).filter],['Opened a roaster',(X.find||{}).roaster_view],['Opened a coffee',(X.find||{}).coffee_view],['Tapped Brew this coffee',(X.find||{}).brew_this]].map(([k,n])=>[k,+n||0])),1)+'<h4>Recipes and grinder settings, opened from Settings</h4>'+bars({'Times tapped':n('settings_pages')},1)+'<h4>Roaster links tapped</h4>'+bars(Object.fromEntries(Object.entries(X.links||{}).map(([k,v])=>[{addr:'Cafe address (Maps)',hours:'Opening hours',web:'Website',ig:'Instagram',webshop:'Webshop',buy:'Buy at roaster'}[k]||k,v])))+`${(X.link_roasters||[]).length?`<p class="hint sx" style="margin-top:8px">Roasters whose links were tapped most</p>${bars(Object.fromEntries(X.link_roasters.map(x=>[x.r,x.n])))}`:''}`+'<h4>Roasters opened</h4>'+bars(Object.fromEntries((X.roasters||[]).map(x=>[x.r,x.n])))+'<h4>Searched for</h4>'+bars(Object.fromEntries((X.searches||[]).map(x=>[x.q,x.n]))))}
    ${fold('adds','Added by people',hint('Things the app didn’t have, by kind and by the place in the app.')+((X.adds||[]).length?`<table class="stbl">${X.adds.map(x=>`<tr><td>${esc(x.kind)}</td><td>${esc({welcome:'Welcome pop-up',log:'Log a brew',profile:'My equipment',recipe:'Recipe',coffees:'Find coffee',roaster:'Roaster page',coffee:'Coffee page',suggestions:'Recipe suggestions',method:'Method page',find:'Find coffee',school:'Brew school'}[x.from]||x.from)}</td><td>${x.n}</td></tr>`).join('')}</table>`:'<p class="hint">Nothing yet.</p>'))}
    ${fold('done','Handled feedback and suggestions',(fbD.length?`<div class="fbl" data-raw>${fbD.map(fbi).join('')}</div>`:'')+(sgD.length?sgt(sgD):'')||'<p class="hint">Nothing yet.</p>')}
    ${fold('all','All actions',hint('Every action the app counts, how many times.')+bars(E))}`;
@@ -2817,11 +2852,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.26.4';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
+const APPV='0.27.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.27.0',d:'26 Dec 2026',big:['Clearer text: one set of sizes on every page, and bigger titles','Searching with the keyboard open: the search moves to the top, so you see more results','“Buy at” opens the page of that coffee in the roaster’s shop'],list:['My equipment: your machines are small buttons too, with + Add behind them','Find coffee: the number of coffees sits right under the search','iPad: pages use more of the screen','Recipe, grinder and machine pages: the menu is there too','Brew school: a line under every heading']},
  {v:'0.26.4',d:'26 Dec 2026',list:['Brew school: a drawing for every special brewer','Special brewers: a button to the maker’s website']},
  {v:'0.26.3',d:'26 Dec 2026',list:['Up-to-date coffees, websites and webshops for Brandmeester’s, Espressofabriek, Grounded, Kaf, Mellow, Monks and Screaming Beans','Chatwick: their coffees, sold in their cafés']},
  {v:'0.26.2',d:'26 Dec 2026',list:['Log a brew tells where the amounts come from, and that changing them leaves your earlier brews alone','Log a brew: go to the standard ratio with one tap']},
@@ -2886,7 +2922,7 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
   document.body.appendChild(m);focusBox(m);track('news_seen',{n:L.length});return true}
-function renderPrivacy(){app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 25 December 2026</p></div></section><section class="band"><div class="wrap prose">
+function renderPrivacy(){app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 25 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:hello@cupgrade.app">hello@cupgrade.app</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
@@ -3086,10 +3122,10 @@ function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.crea
 function renderProfile(){pmOpen=false;
   const draw=()=>{
     const mm=myMethods(),mg=myGrinders();
-    app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>My equipment</h1></div></section>
-    <section class="band"><div class="wrap f welcome" id="pwrap" style="display:grid;gap:10px">
+    app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>My equipment</h1></div></section>
+    <section class="band"><div class="wrap f welcome" id="pwrap" style="display:grid;gap:22px">
      <div><h3>My methods</h3>
-      <div class="seg" id="pm">${mm.map(k=>`<button type="button" class="on" data-m="${k}" aria-label="Remove ${esc(METHODS[k].name)}">✓ ${esc(METHODS[k].name)} <i aria-hidden="true">×</i></button>`).join('')}${(S.prof.extra||[]).map(x=>`<button type="button" class="on" data-x="${esc(x)}" aria-label="Remove ${esc(x)}">✓ ${esc(x)} <i aria-hidden="true">×</i></button>`).join('')}${methodFieldHTML(pmOpen||!mm.length&&!(S.prof.extra||[]).length)}</div>
+      <div class="seg" id="pm">${mm.map(k=>chip('data-m',k,METHODS[k].name)).join('')}${(S.prof.extra||[]).map(x=>chip('data-x',x,x)).join('')}${methodFieldHTML(pmOpen||!mm.length&&!(S.prof.extra||[]).length)}</div>
      ${machHTML()}
      ${fmHTML()}
      <div><h3>My grinders</h3>${grinderPickHTML(true)}</div>
@@ -4389,7 +4425,10 @@ function coffeeRows(){
 const roastShort=k=>ROAST[k]?ROAST[k].n:'';
 /* the weekly stock check (tools/stock.mjs, run by GitHub every Sunday) lies over our own list: in or out of stock, and the date */
 let STOCKD=NL;
-function applyStock(j){let n=0,last='';ROASTERS.forEach(r=>{const x=j&&j.r&&j.r[r.name];if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.at))return;const i=new Set(x.in),o=new Set(x.out);
+/* the coffee's own page in the shop: from the weekly check (u in data/stock.json), else looked up by hand (data/links.json). Neither = the shop's front page */
+let LINKS={},LINKH=null;const linkOf=(r,c)=>{const u=LINKS[r]?.[c]||LINKH?.[r]?.[c];return /^https:\/\//.test(u||'')?u:''};
+const handLinks=()=>LINKH?Promise.resolve():fetch('data/links.json').then(r=>r.ok?r.json():null).then(j=>{LINKH=j?.r||{}}).catch(()=>{});
+function applyStock(j){let n=0,last='';ROASTERS.forEach(r=>{const x=j&&j.r&&j.r[r.name];if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.at))return;const i=new Set(x.in),o=new Set(x.out);if(x.u)LINKS[r.name]=x.u;
     r.coffees.forEach(c=>{if(Array.isArray(c)&&(i.has(c[0])||o.has(c[0])))c[2]=i.has(c[0])?1:0});r.checked=new Date(x.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});n++;if(x.at>last){last=x.at;STOCKD=r.checked}});return n}
 if(/^https?:$/.test(location.protocol)&&SB_ON)fetch('data/stock.json').then(r=>r.ok?r.json():null).then(j=>{if(applyStock(j)&&/^(coffees|coffee|roaster)$/.test(view)&&!document.activeElement?.matches?.('input'))route()}).catch(()=>{});
 const shortDate=d=>String(d||'').replace(/ 20\d\d$/,'');
@@ -4417,8 +4456,8 @@ function renderCoffees(){
   const hello=helloNL();
   /* Erwin 21 Dec: title and search stay on top while the long list scrolls */
   app.innerHTML=`<section class="band rhead fctop"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} roasters · checked ${esc(shortDate(STOCKD))}</p>${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}</div></section>
-   <section class="band fcbody"><div class="wrap">${hello?`<div class="fcs" id="fchi"><b>Hello from the Netherlands! 👋</b><span class="hint">Our coffee list is mostly Dutch for now, but the recipes and guides work anywhere. Which roaster near you should we add?</span><div class="row"><button type="button" class="btn sm" id="hi-s">Suggest a roaster</button><button type="button" class="btn alt sm" id="hi-x">Got it</button></div></div>`:''}
-   <p class="fcn" id="fcn" role="status"></p><div class="fcl" id="fcl"></div>
+   <section class="band fcbody"><div class="wrap"><p class="fcn" id="fcn" role="status"></p>${hello?`<div class="fcs" id="fchi"><b>Hello from the Netherlands! 👋</b><span class="hint">Our coffee list is mostly Dutch for now, but the recipes and guides work anywhere. Which roaster near you should we add?</span><div class="row"><button type="button" class="btn sm" id="hi-s">Suggest a roaster</button><button type="button" class="btn alt sm" id="hi-x">Got it</button></div></div>`:''}
+   <div class="fcl" id="fcl"></div>
    <div class="fcs"><b>Missing a roaster or coffee?</b><span class="hint">Tell us and we’ll add it for everyone.</span><div class="row"><button type="button" class="btn alt sm" id="sg-r">Suggest a roaster</button><button type="button" class="btn alt sm" id="sg-c">Suggest a coffee</button></div></div></div></section>`;
   const qi=$('#fq');qi.value=FC.q;
   /* Erwin 22 Dec: the list felt stuck on phones (626 rows at once, rebuilt on each letter). Draw 40 rows, add more as you scroll,
@@ -4436,7 +4475,7 @@ function renderCoffees(){
     else{fl.innerHTML=html+parts.slice(0,FC.n).join('')+(parts.length>FC.n?'<p class="fcmore" id="fcmore">Loading more…</p>':'');
       more=()=>{const m=$('#fcmore');if(!m)return;const n=FC.n+60;m.insertAdjacentHTML('beforebegin',parts.slice(FC.n,n).join(''));FC.n=n;if(n>=parts.length){m.remove();io&&io.disconnect()}};
       const m=$('#fcmore');if(m&&'IntersectionObserver' in window){io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))more()},{root:null,rootMargin:'600px'});io.observe(m)}}
-    $('#fcn').innerHTML=`<b>${hit.length===1?'1 coffee':hit.length+' coffees'}</b><span class="lg"><i class="dot in"></i>In stock <i class="dot out"></i>Out of stock <i class="dot usr"></i>Added by users</span>`;
+    $('#fcn').innerHTML=`<b>${hit.length===1?'1 coffee':hit.length+' coffees'}</b><span class="lg"><i class="dot in"></i>In stock <i class="dot out"></i>Out of stock <i class="dot usr"></i>Stock unknown</span>`;
     filterBadge('fq',FC.st)};
   let t=null,ts=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(()=>draw(),150);clearTimeout(ts);ts=setTimeout(()=>{const v=FC.q.trim();if(v.length>=3)track('fc_search',{q:v.slice(0,40).toLowerCase()})},2000)};
   $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>rows.filter(x=>fcMatch(x,cur,norm(FC.q.trim()))).length,cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
@@ -4472,7 +4511,7 @@ function renderRoaster(name){
    <section class="band"><div class="wrap rpg">
     <div><h2 class="rsec">Cafes${shops.length>1?` <span>${shops.length}</span>`:''}</h2>${shops.length?ord.map(shopHTML).join(''):`<p class="shx">${I.cafeOnly&&I.web?'See their website for their cafes.':I.web?'No cafe that we know of. Order on their website.':'We have no cafe details yet.'}</p>`}${shops.some(x=>x.h)?`<p class="shx">Hours checked ${esc(shortDate(RINFO_D))}. They can change, so tap the address to check in Maps.</p>`:''}</div>
     <div><h2 class="rsec">Coffees${rows.length?` <span>${rows.length}</span>`:''}</h2>${r.checked||inS.length?`<p class="shx">${I.cafeOnly?'From their website, checked':'From their webshop, checked'} ${esc(shortDate(r.checked||NL))}.${I.cafeOnly?' Sold in their cafés only.':''}</p>`:''}
-     <div class="fcl">${inS.length?`<p class="fgh">In stock (${inS.length})</p>`+inS.map(li).join(''):''}${outS.length?`<p class="fgh">Out of stock (${outS.length})</p>`+outS.map(li).join(''):''}${usr.length?`<p class="fgh">Added by Cupgrade users (${usr.length})</p>`+usr.map(li).join(''):''}${!rows.length?`<p class="shx">${I.cafeOnly?'They sell their coffee in their cafes, not online. Bought a bag? Add it below.':'No coffees listed yet.'}</p>`:''}</div>
+     <div class="fcl">${inS.length?`<p class="fgh">In stock (${inS.length})</p>`+inS.map(li).join(''):''}${outS.length?`<p class="fgh">Out of stock (${outS.length})</p>`+outS.map(li).join(''):''}${usr.length?`<p class="fgh">Stock unknown (${usr.length})</p>`+usr.map(li).join(''):''}${!rows.length?`<p class="shx">${I.cafeOnly?'They sell their coffee in their cafes, not online. Bought a bag? Add it below.':'No coffees listed yet.'}</p>`:''}</div>
      <button type="button" class="lnk" id="rc-add" style="margin-top:10px">+ Missing a coffee from ${esc(r.name)}?</button></div>
     <p class="shx">Something wrong or out of date? <button type="button" class="lnk" id="rc-fb">Let us know</button></p>
    </div></section>`;
@@ -4483,6 +4522,8 @@ function renderRoaster(name){
   $('#rc-fb').onclick=()=>SB_ON?openFeedback():toast('Feedback works on the website.');
   track('roaster_view',{r:r.name.slice(0,40)});
 }
+/* not in our list: the user typed it, or brewed with it */
+const addedByMe=x=>S.gear.some(g=>g.kind==='coffee'&&norm(g.name)===norm(x.name))||S.brews.some(b=>norm(b.coffee)===norm(x.name));
 const mainRecipe=m=>ORDER.find(k=>{const r=RECIPES[k];return r.method===m&&!r.cold&&!r.add&&!r.mix&&!r.base})||ORDER.find(k=>RECIPES[k].method===m);
 function renderCoffee(k){
   const p=unkey(k);if(!p){location.replace('#coffees');return}
@@ -4492,21 +4533,21 @@ function renderCoffee(k){
   /* Erwin 22 Dec: the 4 most used methods; fixed for now (espresso machine, V60, AeroPress, Moccamaster), re-rank later from stats */
   const ms=['espresso','v60','aeropress','moccamaster'].filter(k=>mainRecipe(k));
   const used=mine[0]?.method;let mk=ms.includes(used)?used:ms[0];
-  const stock=x.shop?(x.out?['Out of stock','cls']:['In stock','opn']):['Not checked',''];
+  const stock=x.shop?(x.out?['Out of stock','cls']:['In stock','opn']):['Unknown',''];
   app.innerHTML=`<section class="band rhead"><div class="wrap"><a class="back" href="#roaster-${encodeURIComponent(x.r)}">‹ ${esc(x.r)}</a><h1>${esc(x.name)}</h1></div></section>
    <section class="band"><div class="wrap rpg">
     <div class="cfg"><div><small>Origin</small><b>${esc(x.origin||'Not listed')}</b></div><div><small>Roast</small><b>${esc(roastShort(x.roast)||'Unknown')}</b></div>
      <div><small>Roaster</small><b><a href="#roaster-${encodeURIComponent(x.r)}">${esc(x.r)}</a></b><span>${esc(placeOf(x.city,x.co))}</span></div>
-     <div><small>Stock</small><b class="${stock[1]}">${stock[0]}</b><span>${x.shop?'checked '+esc(shortDate(x.checked)):'added by a user'}</span></div></div>
+     <div><small>Stock</small><b class="${stock[1]}">${stock[0]}</b><span>${x.shop?'checked '+esc(shortDate(x.checked)):addedByMe(x)?'you added this coffee':'not checked yet'}</span></div></div>
     <div class="cbr"><small>Brew this coffee</small>${ms.length>1?`<div class="seg" id="cb-m">${ms.map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===mk}" class="${k===mk?'on':''}">${esc(METHODS[k].name)}</button>`).join('')}</div>`:''}
      <p id="cb-t"></p><button type="button" class="btn" id="cb-go">Brew this coffee ›</button></div>
     ${mine.length?`<div><h3>Your brews with it</h3><div class="list">${mine.slice(0,3).map(brewRow).join('')}</div></div>`:''}
-    ${I.web||I.shop?`<a class="btn alt" id="cf-buy" href="${esc(I.shop||I.web)}" target="_blank" rel="noopener">Buy at ${esc(x.r)} ↗</a>`:''}
+    ${I.web||I.shop?`<a class="btn alt" id="cf-buy" href="${esc(linkOf(x.r,x.name)||I.shop||I.web)}" target="_blank" rel="noopener">Buy at ${esc(x.r)} ↗</a>`:''}
    </div></section>`;
   const tx=()=>{const rk=mainRecipe(mk),rc=RECIPES[rk];$('#cb-t').textContent=rc?`${rc.title}, ${rc.dose} g coffee. Your coffee and roast are filled in.`:''};tx();
   app.querySelectorAll('#cb-m button').forEach(b=>b.onclick=()=>{mk=b.dataset.m;app.querySelectorAll('#cb-m button').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',y===b)});tx()});
   $('#cb-go').onclick=()=>{cfPick={coffee:x.name,roaster:x.r,roast:x.roast,origin:x.origin};track('brew_this',{m:mk,c:x.name.slice(0,40),r:x.r.slice(0,40)});location.hash='recipe-'+mainRecipe(mk)};
-  {const bb=$('#cf-buy');if(bb)bb.addEventListener('click',()=>track('roaster_link',{k:'buy',r:x.r.slice(0,40)}))}
+  {const bb=$('#cf-buy');if(bb){bb.addEventListener('click',()=>track('roaster_link',{k:'buy',r:x.r.slice(0,40)}));if(!linkOf(x.r,x.name)&&/^https?:$/.test(location.protocol)&&SB_ON)handLinks().then(()=>{const u=linkOf(x.r,x.name);if(u&&bb.isConnected)bb.href=u})}}
   track('coffee_view',{c:x.name.slice(0,40),r:x.r.slice(0,40)});
 }
 function suggestRoaster(){const m=document.createElement('div');m.className='modal ncm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','sr-h');
@@ -4603,6 +4644,7 @@ const RINFO={
 HID=history.state?.id||0;if(!HID)hNew();
 afterLogin();route();fbButton();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
+/* Send feedback in the menu of the recipe and grinder pages (recipes/menu.js) */if(/[?&]feedback\b/.test(location.search)&&SB_ON){history.replaceState(null,'',location.pathname+location.hash);setTimeout(openFeedback,600)}
 if(QRCAFE||QRSHARE)history.replaceState(null,'',location.pathname+location.hash);
 if(SHARED_LINK){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
 track('app_open',{...(CO?{co:CO}:{}),dev:DEVT,...(cameFrom()?{from:cameFrom()}:{}),acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();

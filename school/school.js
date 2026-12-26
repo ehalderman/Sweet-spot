@@ -80,14 +80,14 @@ function wireSug(){const f=$('#sug');if(!f)return;f.onsubmit=async e=>{e.prevent
   if(await O.send(v)){f.innerHTML='<p role="status"><b>Thanks!</b> We read every suggestion.</p>'}else{b.disabled=false;b.insertAdjacentHTML('beforebegin','<p class="err" role="alert">Could not send. Try again when you are online.</p>')}}}
 function list(app){
   page(app,{title:'Brew school',sub:O.cafe?'Learn how each method works and how to fix the taste. Also handy when a guest asks about brewing at home.':'Learn how each method works, and how to fix the taste.'},
-  `<div class="two"><section><h2>Methods</h2><div class="list">${Object.entries(G).map(([k,g])=>row('school-'+k,icon(k),g.n,g.s)).join('')}${row('school-special',BICON.siphon,'Special brewers','Siphon, 9Barista, interesting projects and more')}</div>${suggestBox('Something missing, unclear or wrong? Tell us')}</section>
+  `<div class="two les"><section><h2>Methods</h2><div class="list">${Object.entries(G).map(([k,g])=>row('school-'+k,icon(k),g.n,g.s)).join('')}${row('school-special',BICON.siphon,'Special brewers','Siphon, 9Barista, interesting projects and more')}</div>${suggestBox('Something missing, unclear or wrong? Tell us')}</section>
    <section><h2>The basics</h2><p>Water takes the taste out of coffee step by step: first sour, then sweet, then bitter. You’re looking for the point where they’re in balance.</p>${ul(['<b>Grind:</b> finer coffee gives its taste faster.','<b>Time:</b> longer takes more out.','<b>Heat:</b> hotter water takes more out. Light roasts need it, dark roasts don’t.','<b>Amount:</b> more coffee makes it stronger. Strong isn’t the same as bitter.'])}
    <h2>How does it taste?</h2>${dl(SAY)}
    <h2>Practise</h2>${ul(['Make the same coffee three times: fine, normal and coarse. Taste them side by side, and you’ll know sour and bitter for good.','Change one thing at a time, and taste again.','Weigh the coffee and the water.','Hard tap water makes coffee dull. A water filter helps.'])}
    ${O.cafe?`<h2>Tell your guests</h2>${ul(['Buy whole beans and grind them just before brewing.','No grinder at home? Grind the bag here, for their method.','Every method has a QR code with the recipe for their phone.'])}`:''}</section></div>`);wireSug()}
 function one(app,k){
   const g=G[k],b=brew(k);
-  page(app,{back:['school','Brew school'],title:g.n,pic:icon(k)},`<div class="two"><section><p>${g.i}</p><p><b>Taste:</b> ${g.t}</p>${O.cafe?'':`<p><b>Good for:</b> ${g.w}</p>`}
+  page(app,{back:['school','Brew school'],title:g.n,pic:icon(k)},`<div class="two les"><section><p>${g.i}</p><p><b>Taste:</b> ${g.t}</p>${O.cafe?'':`<p><b>Good for:</b> ${g.w}</p>`}
     <h2>How it works</h2>${ul(g.h)}
     <h2>Start with this</h2>${facts(b.facts)}<p><b>Grind:</b> ${b.grind}</p>${b.temp?`<p><b>Water:</b> ${b.temp}</p>`:''}
     <details class="help"><summary>All the steps</summary><ol>${b.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details>${O.cafe?'':`<a class="btn" href="#recipe-${b.key}">Brew it with a timer ›</a>`}</section>
@@ -107,7 +107,7 @@ function special(app){
   i.value=Q;i.oninput=draw;$('#sugt').oninput=e=>{e.target.dataset.auto=''};draw();wireSug()}
 function brewer(app,x){if(x.hide)O.found(x.n);
   const host=u=>new URL(u).hostname.replace(/^(www|global)\./,''),link=(u,c,t)=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener">${t+host(u)} ›</a>`;
-  page(app,{back:['school-special','Special brewers'],title:x.n,pic:BICON[x.id]},`<div class="two"><section>${x.st?`<p><span class="new">Project</span> ${x.st}.</p>`:''}<p>${x.i}</p>${x.m?link(x.m,'btn site '+(O.cafe?'alt':'ghost'),'Go to '):''}<h2>How it works</h2>${ul(x.h)}</section>
+  page(app,{back:['school-special','Special brewers'],title:x.n,pic:BICON[x.id]},`<div class="two les"><section>${x.st?`<p><span class="new">Project</span> ${x.st}.</p>`:''}<p>${x.i}</p>${x.m?link(x.m,'btn site '+(O.cafe?'alt':'ghost'),'Go to '):''}<h2>How it works</h2>${ul(x.h)}</section>
    <section>${x.f.length?`<h2>Start with this</h2>${facts(x.f)}`:''}<h2>Tips</h2>${ul(x.t)}${x.src?`<p class="hint">Read more: ${link(x.src,'ml','')}</p>`:''}</section></div>`)}
 /* h = the part of the address after #: school, school-v60, school-special, school-b-siphon */
 function open(app,h,o){O={cafe:false,send:async()=>false,seen(){},found(){},...o};const k=h.slice(7),x=h.startsWith('school-b-')&&BREWERS.find(b=>b.id===h.slice(9));

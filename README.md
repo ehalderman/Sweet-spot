@@ -26,10 +26,31 @@ Start the browser with `launch()` from `tests/lib/browser.mjs`, as every script 
 
 Every pull request runs all tests on GitHub (`.github/workflows/tests.yml`).
 
+## Text sizes
+
+The standard for the whole project (Erwin, 26 Dec 2026), in px on an iPhone and an iPad. Give a new text one of these; only make an exception when there really is no space.
+
+| What | iPhone | iPad | Variable |
+| --- | --- | --- | --- |
+| Page title | 31 | 46 | `--t-title` |
+| Title on a brewing screen (Setup, Brew, Result, guides) | 22 | 28 | `--t-step` |
+| Heading on a page | 22 | 28 | `--t-head` |
+| Big choice | 24 | 28 | `--t-big` |
+| Name in a list | 20 | 22 | `--t-name` |
+| Name in the long coffee list | 16 | 20 | `--t-row` |
+| Small text under a name or title | 14 | 17 | `--t-small` |
+| Normal text | 16 | 18 | `--t-text` |
+| Label above a number | 12 | 15 | `--t-label` |
+| Button, small button, button in the bottom bar | 16, 15, 17 | 19, 17, 20 | `--t-btn`, `--t-btn2`, `--t-bar` |
+
+They are variables in the block “Text sizes” at the end of the styles in `index.html`, and the same list is in `cafe/cafe.css`, `auth.css` and `recipes/recipes.css`. Exceptions: amounts, timers, signs such as × and +, the blocks on the home page, the logo, and buttons on phones under 360 px wide. `tests/sizes.mjs` measures every page and fails on any other size, and on a heading bigger than the title.
+
 ## Recipe pages and roaster stock
 
 - `recipes/`, `grinders/`, `machines/` and `sitemap.xml` are made from the data in `index.html`, so Google can find them. After changing a recipe, grinder or machine run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
-- `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`.
+- `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
+- `data/links.json`: the same pages for the shops the tool can't read, looked up by hand. No page known: the button opens the shop.
+- The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `index.html`.
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
 - `sql/limits-v1.sql`: how many suggestions, feedback messages and usage events the database accepts per hour and per day, against bots.
 
