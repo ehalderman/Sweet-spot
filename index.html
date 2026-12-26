@@ -2852,11 +2852,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.27.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
+const APPV='0.27.3';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.27.3',d:'26 Dec 2026',list:['Find coffee outside the Netherlands: our hello stays until you tap “Got it”']},
  {v:'0.27.2',d:'26 Dec 2026',list:['64 coffee roasters have their own web page with their coffees, cafes and recipes, so people can find them with Google','Morning Glory: the right Instagram account']},
  {v:'0.27.1',d:'26 Dec 2026',list:['Brew school and the recipes have web pages with our drawings, so people can find them with Google']},
  {v:'0.27.0',d:'26 Dec 2026',big:['Clearer text: one set of sizes on every page, and bigger titles','Searching with the keyboard open: the search moves to the top, so you see more results','“Buy at” opens the page of that coffee in the roaster’s shop'],list:['My equipment: your machines are small buttons too, with + Add behind them','Find coffee: the number of coffees sits right under the search','iPad: pages use more of the screen','Recipe, grinder and machine pages: the menu is there too','Brew school: a line under every heading']},
@@ -4450,11 +4451,11 @@ function fcMatch(x,st,q){
   if(q){const t=x.t||(x.t=norm([x.name,x.origin,x.r,x.city,coName(x.co),roastShort(x.roast)].join(' ')));return q.split(/\s+/).every(w=>t.includes(w))}
   return true}
 let FCback=false,FCROWS=null,SCROLLTO=0;
-let HELLO=0;/* 1 = showing during this visit, 2 = closed */
-function helloNL(){if(!CO||CO==='NL'||HELLO===2)return false;if(!HELLO){let seen='';try{seen=localStorage.getItem('ss.hello');localStorage.setItem('ss.hello','1')}catch(e){}HELLO=seen?2:1;if(HELLO===1)track('hello_seen',{co:CO})}return HELLO===1}
+let HELLO=0;/* 1 = showing, 2 = closed. The same in ss.hello: 1 = seen, 2 = closed */
+function helloNL(){if(!CO||CO==='NL'||HELLO===2)return false;if(!HELLO){let seen='';try{seen=localStorage.getItem('ss.hello');if(!seen)localStorage.setItem('ss.hello','1')}catch(e){}HELLO=seen==='2'?2:1;if(!seen)track('hello_seen',{co:CO})}return HELLO===1}
 function renderCoffees(){
   const rows=FCROWS||(FCROWS=coffeeRows()),shopN=rows.filter(x=>x.shop&&!x.out).length,rN=new Set(rows.filter(x=>x.shop).map(x=>x.r)).size;
-  /* people outside the Netherlands get one hello (Erwin 23 Dec): it stays for this visit until they tap, and never comes back */
+  /* people outside the Netherlands get one hello (Erwin 23 and 26 Dec): it stays, also on later visits, until they tap a button, and never comes back */
   const hello=helloNL();
   /* Erwin 21 Dec: title and search stay on top while the long list scrolls */
   app.innerHTML=`<section class="band rhead fctop"><div class="wrap"><h1>Find coffee</h1><p class="by">${shopN} coffees in stock at ${rN} roasters · checked ${esc(shortDate(STOCKD))}</p>${searchBar('fq','Coffee, roaster, origin or city','Search coffees')}</div></section>
@@ -4481,7 +4482,7 @@ function renderCoffees(){
     filterBadge('fq',FC.st)};
   let t=null,ts=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(()=>draw(),150);clearTimeout(ts);ts=setTimeout(()=>{const v=FC.q.trim();if(v.length>=3)track('fc_search',{q:v.slice(0,40).toLowerCase()})},2000)};
   $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>rows.filter(x=>fcMatch(x,cur,norm(FC.q.trim()))).length,cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
-  if(hello){const bye=a=>{HELLO=2;$('#fchi')?.remove();track('hello_tap',{a})};$('#hi-x').onclick=()=>bye('ok');$('#hi-s').onclick=()=>{bye('suggest');suggestRoaster()}}
+  if(hello){const bye=a=>{HELLO=2;try{localStorage.setItem('ss.hello','2')}catch(e){}$('#fchi')?.remove();track('hello_tap',{a})};$('#hi-x').onclick=()=>bye('ok');$('#hi-s').onclick=()=>{bye('suggest');suggestRoaster()}}
   $('#sg-r').onclick=()=>suggestRoaster();$('#sg-c').onclick=()=>newCoffee('').then(nc=>{if(nc){FCROWS=null;renderCoffees()}});
   if(!back){FC.y=0}draw(back);if(back)SCROLLTO=FC.y||0;
   app.onscroll=()=>{if(view==='coffees'){FC.y=app.scrollTop;if(!('IntersectionObserver' in window)&&more&&app.scrollTop+app.clientHeight>app.scrollHeight-800)more()}};

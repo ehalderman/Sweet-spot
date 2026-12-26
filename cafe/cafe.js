@@ -7,7 +7,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],app
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const t=String(v??'').trim().replace(',','.');return t===''||isNaN(+t)?null:+t},rnd=x=>Math.round(x*100)/100;
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},today=()=>dayOf(Date.now());
-const when=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),n=dayOf(t);return n===today()?h:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+h};
+const when=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),n=dayOf(t);return(n===today()?'Today':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+', '+h};
 const TASTE=['Very sour','A bit sour','Balanced','A bit bitter','Very bitter'],tw=t=>TASTE[t+2];
 const ROASTS=[['','Not sure'],['light','Light'],['omni','Omni'],['medium','Medium'],['dark','Dark']];
 /* ---------- machines and grinders we know: cafe/machines.js (cafe) and cafe/gear.js (the app at home) ---------- */
@@ -79,9 +79,12 @@ function adviseF(r,s){
   if(!g)return{next:n,text:`Grind a little ${d}: ${why}.`};n.grind=null;const w=turn(g,sour);return{next:n,k:'turn',say:`grind a little ${d}`,text:`${w?`Turn it ${w}: `:''}${w?why:why[0].toUpperCase()+why.slice(1)}.`}}
 function advise(r,s){
   if(filt(r))return adviseF(r,s);
-  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs,grind:s.grind};if(!s.taste)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Balanced. Pull the next one the same way.'};
-  const [lo,hi]=r.set_at&&r.secs?[r.secs-2,r.secs+2]:[25,30],sour=s.taste<0,off=!s.secs||(sour?s.secs<lo:s.secs>hi);
-  if(off){const d=sour?'finer':'coarser',why=s.secs?`it ran ${sour?'fast':'slow'} (${s.secs} s)`:sour?'sour often means too little was extracted':'bitter often means too much was extracted';
+  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs,grind:s.grind};st=s.strength||0;if(!s.taste&&!st)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Balanced. Pull the next one the same way.'};
+  /* only weak or strong: less or more water through the same coffee */
+  if(!s.taste){n.yield=Math.round(s.yield*(st<0?.9:1.1));return{next:n,k:'yield',text:st<0?'Stop a little sooner, for a stronger shot.':'Let it run a little longer, for a lighter shot.'}}
+  const [lo,hi]=r.set_at&&r.secs?[r.secs-2,r.secs+2]:[25,30],sour=s.taste<0,off=!s.secs||(sour?s.secs<lo:s.secs>hi),both=s.taste*st>0;
+  /* sour and weak ask for opposite yields, and so do bitter and strong: the grind helps both */
+  if(off||both){const d=sour?'finer':'coarser',why=!off?`that makes it ${sour?'sweeter and fuller':'smoother and lighter'}`:s.secs?`it ran ${sour?'fast':'slow'} (${s.secs} s)`:sour?'sour often means too little was extracted':'bitter often means too much was extracted';
     if(g&&hasScale(g)&&s.grind!=null){n.grind=rnd(s.grind+(sour===g.low_fine?-1:1)*g.step*(Math.abs(s.taste)>1?2:1));return{next:n,k:'grind',text:`Grind ${d}: ${why}.`}}
     if(!g)return{next:n,text:`Grind a little ${d}: ${why}.`};
     /* no clear numbers on this grinder: say which way to turn. The old number no longer fits, so it is not filled in again */
@@ -167,7 +170,7 @@ function vToday(m){
     return`<div class="item"><a class="go" href="#coffee-${r.id}"><span class="t">${esc(coffee(r))}</span>${filt(r)?`<span class="s"><b>${esc(kindOf(r))}</b></span>`:''}<span class="s">${line(r,r.set_at?{...r,grind:a.last?a.last.grind:r.grind}:a.last||r)}</span>${a.k?`<span class="s no">Try next: ${change(r,a)}</span>`:''}<span class="s">${taskOf(r)==='taste'?tastings(n)+' today':N+' '+word(r)+(N===1?'':'s')}</span></a>${mayLog(m,r)?`<a class="btn sm log" href="#log-${r.id}" aria-label="Log a ${word(r)} of ${esc(coffee(r))}">Log</a>`:`<a href="#coffee-${r.id}" tabindex="-1" aria-hidden="true">${CH}</a>`}</div>`};
   app.innerHTML=`<h1>Today</h1>${pick(m)}
    ${m.boss&&!m.bar.machine?'<a class="btn alt" href="#store">Set up your machine and grinders</a>':''}
-   <div class="two"><section><h2>Taste every day</h2>${set.length?`<p class="hint">So they stay good.</p><div class="list">${set.map(row).join('')}</div>`:'<p class="hint">No recipes yet. Dial in a coffee, then set its recipe.</p>'}</section>
+   <div class="two"><section><h2>Taste every day</h2>${set.length?`<div class="list">${set.map(row).join('')}</div>`:'<p class="hint">No recipes yet. Dial in a coffee, then set its recipe.</p>'}</section>
    <section><h2>Find the recipe</h2>${dial.length?`<div class="list">${dial.map(row).join('')}</div>`:'<p class="hint">Got a new coffee? Add it and find the recipe together.</p>'}
    <a class="btn alt" href="#add">Add a coffee</a></section></div>`;
   wirePick()}
@@ -188,17 +191,17 @@ function vCoffee(m,id){
   on('[data-tk]',d=>{if(d.tk!==taskOf(r))act(()=>upd('recipes',r.id,{task:d.tk}),{taste:'The team tastes it every day',find:'The team looks for the recipe',off:'Not on Today any more'}[d.tk])});
   const o=$('#off');if(o)o.onclick=async()=>{if(await ask('Take it off the bar?',`The recipe and its ${word(r)}s are kept. Put the coffee on the bar again to bring it back.`,'Take off'))act(()=>upd('recipes',r.id,{on_bar:false}),'Off the bar','today')}}
 
-/* the shots as a table, like My Brews at home: orange is what was changed since the shot before, and what was always the same goes under the table */
+/* the shots as a table, like My Brews at home: orange is what was changed since the shot before, and a grind or time that was always the same goes under the table. In and out always show (Erwin, 26 Dec) */
 const isR=(r,s)=>r.set_at&&s.dose===r.dose&&s.yield===r.yield&&s.grind===r.grind;
 const words=r=>filt(r)?{grind:'Grind',dose:'Coffee',yield:'Water',secs:'Brew time'}:{grind:'Grind',dose:'Dose in',yield:'Yield out',secs:'Shot time'};
 function shotTable(r,L){
   const V={grind:s=>s.grind==null?'–':String(s.grind),dose:s=>s.dose+' g',yield:s=>outT(r,s.yield),secs:s=>s.secs?secsT(r,s.secs):'–'},FL=filt(r),H={grind:'Grind',dose:FL?'Coffee':'In',yield:FL?'Water':'Out',secs:'Time'},W=words(r);
-  const all=L.slice(0,40),vary=k=>new Set(all.map(V[k])).size>1,cols=['grind','dose','yield','secs'].filter(k=>all.length===1||vary(k)),same=['grind','dose','yield','secs'].filter(k=>!cols.includes(k)&&V[k](all[0])!=='–');
+  const all=L.slice(0,40),vary=k=>new Set(all.map(V[k])).size>1,cols=['grind','dose','yield','secs'].filter(k=>all.length===1||k==='dose'||k==='yield'||vary(k)),same=['grind','dose','yield','secs'].filter(k=>!cols.includes(k)&&V[k](all[0])!=='–');
   /* a gram more or less in the cup is not a choice somebody made, and time is a result */
   const chg=(k,i)=>{const a=L[i],b=L[i+1];if(!b||k==='secs'||a[k]==null||b[k]==null)return false;return k==='yield'?Math.abs(a.yield-b.yield)>b.yield*.05:a[k]!==b[k]},any=all.some((s,i)=>cols.some(k=>chg(k,i)));
-  const at=t=>{const [a,b]=when(t).split(', ');return b?`${a} <small>${b}</small>`:a},say=same.map(k=>`${W[k]} (${V[k](all[0])})`).map((t,i)=>i?t[0].toLowerCase()+t.slice(1):t);
-  return`<div class="tw"><table class="stab"><thead><tr><th scope="col">When</th>${cols.map(k=>`<th scope="col">${H[k]}</th>`).join('')}<th scope="col">Taste</th><th><span class="vh">Details</span></th></tr></thead><tbody>${all.map((s,i)=>`<tr data-id="${s.id}"${isR(r,s)?' class="our"':''}><th scope="row">${at(s.ts)}${isR(r,s)?'<small class="ok">Our recipe</small>':''}</th>${cols.map(k=>`<td${chg(k,i)?' class="chg"':''}>${V[k](s)}</td>`).join('')}<td class="${good(s)?'ok':''}">${tasteT(s)}</td><td class="op"><a href="#shot-${s.id}" aria-label="Open this ${word(r)}">${CH}</a></td></tr>`).join('')}</tbody></table></div>
-   ${any||say.length&&all.length>1?`<p class="hint">${any?'<b class="no">Orange</b> is what was changed. ':''}${say.length&&all.length>1?`${say.length>1?say.slice(0,-1).join(', ')+' and '+say.at(-1):say[0]} ${say.length>1?'were':'was'} the same every time.`:''}</p>`:''}`}
+  const at=t=>{const [a,b]=when(t).split(', ');return`${a} <small>${b}</small>`},say=same.map(k=>`${W[k]} (${V[k](all[0])})`).map((t,i)=>i?t[0].toLowerCase()+t.slice(1):t);
+  return`<div class="tw"><table class="stab"><thead><tr><th scope="col">When</th>${cols.map(k=>`<th scope="col">${H[k]}</th>`).join('')}<th scope="col">Taste</th><th><span class="vh">Details</span></th></tr></thead><tbody>${all.map((s,i)=>`<tr data-id="${s.id}"${isR(r,s)?' class="our"':''}><th scope="row">${at(s.ts)}${isR(r,s)?'<small class="ok">Our recipe</small>':''}</th>${cols.map(k=>`<td${chg(k,i)?' class="chg"':''}>${V[k](s)}</td>`).join('')}<td class="tc${good(s)?' ok':''}">${tasteT(s)}</td><td class="op"><a href="#shot-${s.id}" aria-label="Open this ${word(r)}">${CH}</a></td></tr>`).join('')}</tbody></table></div>
+   ${all.some(s=>isR(r,s))?'<p class="hint ourk">The green line at the left is our recipe.</p>':''}${any||say.length&&all.length>1?`<p class="hint">${any?'<b class="no">Orange</b> is what was changed. ':''}${say.length&&all.length>1?`${say.length>1?say.slice(0,-1).join(', ')+' and '+say.at(-1):say[0]} ${say.length>1?'were':'was'} the same every time.`:''}</p>`:''}`}
 /* one shot, with everything about it */
 function vShot(m,id){
   const s=by('shots',id),r=s&&by('recipes',s.recipe_id);if(!r||!m.stores.some(x=>x.id===r.store_id))return go('today');const g=by('grinders',r.grinder_id),B=bag(s),W=words(r),row=(k,v)=>v?`<div class="item"><span class="s">${k}</span><span class="r">${v}</span></div>`:'';
@@ -229,7 +232,8 @@ function vLog(m,id){
   app.innerHTML=`${back('coffee-'+r.id,coffee(r))}<h1>Log a ${word(r)}</h1><p class="hint">${F?`<b>${esc(kindOf(r))}</b><br>`:''}${a.k?`<b class="no">${head}</b>. ${esc(a.text)}`:'Filled in with the '+(a.last?'last '+word(r):'recipe')+'. Change what was different.'}</p>
    <div class="two"><section>${four(r,n,g)}</section>
    <section><span class="lb" id="tl">How did it taste?</span><div class="taste" role="group" aria-labelledby="tl">${TASTE.map((t,i)=>`<button type="button" data-t="${i-2}" aria-pressed="false">${t}</button>`).join('')}</div>
-   ${F?`<span class="lb" id="sl">How strong was it?</span><div class="seg" role="group" aria-labelledby="sl">${STR.map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div>`:''}
+   <span class="lb" id="sl">How strong was it?</span><div class="seg" role="group" aria-labelledby="sl">${STR.map(([k,t])=>`<button type="button" data-s="${k}" aria-pressed="${!k}">${t}</button>`).join('')}</div>
+   <div class="box" id="adv" aria-live="polite" hidden></div>
    ${B?`<div class="bagl" id="bgl"><span>Same bag: ${esc(bag({...B,ts:Date.now()}).replace(/ days before/,' days ago'))}</span><button type="button" class="lnk" id="bgc">New bag</button></div>`:''}
    <div id="bgf"${B?' hidden':''}><div class="four"><div><label for="srd">Roast date</label><input id="srd" type="date" max="${today()}" value="${B?.roasted||''}"></div><div><label for="sba">Batch</label><input id="sba" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" value="${esc(B?.batch||'')}"></div></div>
    <p class="hint">One of the two is enough. We fill it in for you next time.</p></div>
@@ -238,7 +242,10 @@ function vLog(m,id){
   if(B)$('#bgc').onclick=()=>{$('#bgl').hidden=true;$('#bgf').hidden=false;$('#srd').value=$('#sba').value='';$('#srd').focus()};$('#snb').onclick=()=>{$('#snb').hidden=true;$('#snf').hidden=false;$('#sn').focus()};
   wireStep();on('[data-t]',(d,b)=>{taste=+d.t;$$('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#save').disabled=false});
   on('[data-s]',(d,b)=>{strength=+d.s;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#save').onclick=()=>{const o={recipe_id:r.id,store_id:r.store_id,member_id:m.who.id,...readFour(),taste,...(F?{strength}:{}),note:$('#sn').value.trim()||null,roasted:$('#srd').value||null,batch:$('#sba').value.trim()||null};
+  /* what to change next, as soon as there is a taste, and again when a number changes (Erwin, 26 Dec) */
+  const tip=()=>{const s={...readFour(),taste,strength},x=$('#adv');x.hidden=taste===null||!s.dose||!s.yield;if(x.hidden)return;const v={...advise(r,s),last:s},h=`<b class="k">Next ${word(r)}</b>${v.k?`<div class="big">${change(r,v).replace(/^./,c=>c.toUpperCase())}</div>`:''}<p>${esc(v.text)}</p>`;if(x.innerHTML!==h)x.innerHTML=h};
+  $('.two').addEventListener('click',tip);$('.two').addEventListener('input',tip);
+  $('#save').onclick=()=>{const o={recipe_id:r.id,store_id:r.store_id,member_id:m.who.id,...readFour(),taste,strength,note:$('#sn').value.trim()||null,roasted:$('#srd').value||null,batch:$('#sba').value.trim()||null};
     if(!o.dose||!o.yield)return fillIn(r);if(!o.roasted&&!o.batch){toast('Fill in the roast date or the batch, see the bag.');return $('#srd').focus()}if(o.roasted&&o.roasted>today())return toast('That roast date is in the future.');act(()=>add('shots',o),F?'Brew saved':'Shot saved','coffee-'+r.id)}}
 
 /* ---------- add a coffee to this bar ---------- */
