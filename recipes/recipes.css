@@ -14,6 +14,9 @@ main{max-width:680px;margin:0 auto;padding:24px 20px 60px}h1{margin:0;font-weigh
 a{color:#b84b0b;font-weight:700}.btn{display:inline-block;background:#cf5a12;color:#fff;text-decoration:none;font-weight:900;font-size:19px;padding:14px 20px}
 ol,ul{margin:0;padding-left:24px}li{margin:0 0 8px}ol.t{list-style:none;padding:0}ol.t li{display:grid;grid-template-columns:56px 1fr}
 table{width:100%;border-collapse:collapse;margin:0 0 20px}th{text-align:left;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #111;padding:6px 0}td{border-bottom:1px solid #ccc;padding:9px 0;vertical-align:top}td:first-child,th:first-child{width:46%;padding-right:12px}td:last-child{font-weight:800}.src{font-size:15px;color:#555;overflow-wrap:anywhere}
+/* tables with a sentence instead of a setting */.w td:first-child,.w th:first-child{width:36%}.w td:last-child{font-weight:500}
+/* our drawings: beside the title, and small in the lists */
+.top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}.top>div{min-width:0}.top img{flex:none;width:84px;height:auto}.pic{display:flex;align-items:center;gap:12px}.pics{list-style:none;padding:0}.pics li{display:flex;align-items:center;gap:14px;border-bottom:1px solid #ccc;padding:10px 0;margin:0}.pics img,.pic img{flex:none}@media (min-width:740px){.top img{width:120px}}
 :focus-visible{outline:3px solid #cf5a12;outline-offset:2px}
 /* Text sizes: the project standard (Erwin, 26 Dec), the same list as in index.html. Phone first, then iPad. README "Text sizes" */
 :root{--t-name:20px;--t-title:31px;--t-head:22px;--t-big:24px;--t-small:14px;--t-text:16px;--t-label:12px;--t-btn:16px}@media (min-width:740px){:root{--t-name:22px;--t-title:46px;--t-head:28px;--t-big:28px;--t-small:17px;--t-text:18px;--t-label:15px;--t-btn:19px}}

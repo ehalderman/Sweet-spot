@@ -47,7 +47,7 @@ They are variables in the block “Text sizes” at the end of the styles in `in
 
 ## Recipe pages and roaster stock
 
-- `recipes/`, `grinders/`, `machines/` and `sitemap.xml` are made from the data in `index.html`, so Google can find them. After changing a recipe, grinder or machine run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
+- `recipes/`, `grinders/`, `machines/`, `brew-school/`, `drawings/` and `sitemap.xml` are made from `index.html` and `school/school.js`, so Google can find them. The pages about one taste (“Why is my coffee sour?”) are written in `tools/school-pages.mjs`. After changing a recipe, grinder, machine, drawing or lesson run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
 - `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
 - `data/links.json`: the same pages for the shops the tool can't read, looked up by hand. No page known: the button opens the shop.
 - The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `index.html`.
