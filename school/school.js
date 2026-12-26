@@ -64,6 +64,8 @@ coldbrew:{n:'Cold brew',s:'Overnight in the fridge',i:'Coffee that steeps in col
  a:['Grind it coarse, and let it steep for 12 to 16 hours in the fridge.','It gets strong. Mix it half and half with water or milk.','Keep it in the fridge, without the grounds, and drink it within a few days.'],
  f:[[SOUR,'Leave it in the fridge a few hours longer.'],[BIT,'Take it out a few hours sooner, or grind coarser.'],[WEAK,'Mix it with less water, or steep it longer.'],[STRONG,'Mix it with more water or milk.'],['It’s cloudy','Pour it through a paper filter.']]}};
 const SAY=[[SOUR,'Grind a little finer.'],[BIT,'Grind a little coarser.'],[WEAK,'Use a bit more coffee.'],[STRONG,'Use a bit less coffee, or add hot water.']];
+const BASIC='Water takes the taste out of coffee step by step: first sour, then sweet, then bitter. You’re looking for the point where they’re in balance.',BASICS=['<b>Grind:</b> finer coffee gives its taste faster.','<b>Time:</b> longer takes more out.','<b>Heat:</b> hotter water takes more out. Light roasts need it, dark roasts don’t.','<b>Amount:</b> more coffee makes it stronger. Strong isn’t the same as bitter.'];
+const PRACTISE=['Make the same coffee three times: fine, normal and coarse. Taste them side by side, and you’ll know sour and bitter for good.','Change one thing at a time, and taste again.','Weigh the coffee and the water.','Hard tap water makes coffee dull. A water filter helps.'];
 /* the lever of a hand-pressed espresso maker, in the style of the other drawings */
 const PRESS='<svg viewBox="0 0 200 240"><rect x="30" y="218" width="140" height="14" rx="6" fill="#1f4d3a"/><rect x="142" y="70" width="14" height="152" fill="#1f4d3a"/><path d="M26 34L150 78" stroke="#cf5a12" stroke-width="16" stroke-linecap="round"/><rect x="82" y="58" width="12" height="40" fill="#1f4d3a"/><rect x="60" y="92" width="96" height="40" rx="4" fill="#1f4d3a"/><path d="M68 132h40l-6 16h-28z" fill="#cf5a12"/><path d="M62 172h52v22a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#d9e6dd"/><path d="M62 186h52v8a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#5a3420"/></svg>';
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -81,9 +83,9 @@ function wireSug(){const f=$('#sug');if(!f)return;f.onsubmit=async e=>{e.prevent
 function list(app){
   page(app,{title:'Brew school',sub:O.cafe?'Learn how each method works and how to fix the taste. Also handy when a guest asks about brewing at home.':'Learn how each method works, and how to fix the taste.'},
   `<div class="two les"><section><h2>Methods</h2><div class="list">${Object.entries(G).map(([k,g])=>row('school-'+k,icon(k),g.n,g.s)).join('')}${row('school-special',BICON.siphon,'Special brewers','Siphon, 9Barista, interesting projects and more')}</div>${suggestBox('Something missing, unclear or wrong? Tell us')}</section>
-   <section><h2>The basics</h2><p>Water takes the taste out of coffee step by step: first sour, then sweet, then bitter. You’re looking for the point where they’re in balance.</p>${ul(['<b>Grind:</b> finer coffee gives its taste faster.','<b>Time:</b> longer takes more out.','<b>Heat:</b> hotter water takes more out. Light roasts need it, dark roasts don’t.','<b>Amount:</b> more coffee makes it stronger. Strong isn’t the same as bitter.'])}
+   <section><h2>The basics</h2><p>${BASIC}</p>${ul(BASICS)}
    <h2>How does it taste?</h2>${dl(SAY)}
-   <h2>Practise</h2>${ul(['Make the same coffee three times: fine, normal and coarse. Taste them side by side, and you’ll know sour and bitter for good.','Change one thing at a time, and taste again.','Weigh the coffee and the water.','Hard tap water makes coffee dull. A water filter helps.'])}
+   <h2>Practise</h2>${ul(PRACTISE)}
    ${O.cafe?`<h2>Tell your guests</h2>${ul(['Buy whole beans and grind them just before brewing.','No grinder at home? Grind the bag here, for their method.','Every method has a QR code with the recipe for their phone.'])}`:''}</section></div>`);wireSug()}
 function one(app,k){
   const g=G[k],b=brew(k);
@@ -113,5 +115,6 @@ function brewer(app,x){if(x.hide)O.found(x.n);
 function open(app,h,o){O={cafe:false,send:async()=>false,seen(){},found(){},...o};const k=h.slice(7),x=h.startsWith('school-b-')&&BREWERS.find(b=>b.id===h.slice(9));
   if(k&&k!=='special'&&!x&&!Object.hasOwn(G,k)){location.replace('#school');return}
   if(k!=='special'&&!x)Q='';O.seen(k||'list');x?brewer(app,x):k==='special'?special(app):k?one(app,k):list(app)}
-window.SCHOOL={open,keys:Object.keys(G)};
+/* pages: the lessons for the web pages in brew-school/, made by tools/recipe-pages.mjs */
+window.SCHOOL={open,keys:Object.keys(G),pages:()=>({SAY,BASIC,BASICS,PRACTISE,L:Object.keys(G).map(k=>({k,...G[k],icon:icon(k),brew:brew(k)}))})};
 })();
