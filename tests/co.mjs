@@ -27,13 +27,13 @@ const go = async (p, h) => { await p.goto(F + 'home'); await p.goto(F + h); awai
   ok(await p.isVisible('#fchi') && /Hello from the Netherlands/.test(await txt(p, '#fchi')), 'DE: hello on top of Find coffee');
   ok((await p.$$eval('.fcco', e => e.map(x => x.textContent)))[0] === 'Germany' && /Bonanza/.test(await p.textContent('.fcl .fgl')), 'DE: Germany on top'); await shot(p, 'de');
   ok(await p.evaluate(() => /Bonanza|The Barn/.test(T_.coffeeList()[0].r)), 'DE: brew setup starts with German coffees');
-  await p.click('.fci'); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); ok(await p.isVisible('#fchi'), 'stays during this visit');
+  await p.click('.fci'); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); ok(await p.isVisible('#fchi'), 'stays during this visit'); await p.reload(); await go(p, 'coffees'); ok(await p.isVisible('#fchi'), 'and on the next visit, until they tap');
   await p.click('#hi-s'); await p.waitForTimeout(100); ok(await p.isVisible('#srf') && !(await p.$('#fchi')), 'Suggest a roaster opens the form'); await p.click('#sr-x');
   await p.click('#fq-f'); await p.click('.fsh [data-g=rco] [data-v=DE]'); await p.click('#fs-go'); await p.waitForTimeout(200); ok(/The Barn/i.test(await txt(p, '#fcl')) && !/Friedhats/i.test(await txt(p, '#fcl')) && !(await p.$('.fcco')), 'filter by roaster country');
   await p.reload(); await go(p, 'coffees'); ok(!(await p.$('#fchi')), 'hello never comes back'); await p.context().close() }
 
 // a country without roasters
-{ const p = await page('Europe/Madrid'); await go(p, 'coffees'); ok(await p.isVisible('#fchi') && !(await p.$('.fcco')), 'ES: hello, no empty heading'); await p.click('#hi-x'); ok(!(await p.$('#fchi')), 'Got it closes it'); await p.context().close() }
+{ const p = await page('Europe/Madrid'); await go(p, 'coffees'); ok(await p.isVisible('#fchi') && !(await p.$('.fcco')), 'ES: hello, no empty heading'); await p.click('#hi-x'); ok(!(await p.$('#fchi')), 'Got it closes it'); await p.reload(); await go(p, 'coffees'); ok(!(await p.$('#fchi')), 'and it stays closed'); await p.context().close() }
 
 // United States: °F everywhere, °C kept in the data
 { const p = await page('America/Chicago'); await go(p, 'brew-a'); const t = await txt(p);
