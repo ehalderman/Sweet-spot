@@ -45,6 +45,18 @@
    "Peace Blend Decaf": "https://backtoblackcoffee.nl/en/shop/ethiopiacolombia-decaf/",
    "Colombia Excelso EP Washed": "https://backtoblackcoffee.nl/en/shop/colombia-excelso-ep-washed/"
   },
+  "Badeta Coffee Roasters": {
+   "Samba Reserve": "https://badeta.nl/product/brazilie-samba-reserve/",
+   "La Victoria": "https://badeta.nl/product/colombia-la-victoria/",
+   "Peach Geisha": "https://badeta.nl/product/colombia-peach-geisha/",
+   "Steady Eddy House Blend": "https://badeta.nl/product/blend-badeta/",
+   "Koffieparadijs": "https://badeta.nl/product/badeta-koffieparadijs/",
+   "Frinsa Estate": "https://badeta.nl/product/indonesie-frinsa-estate/",
+   "Chelbesa": "https://badeta.nl/product/ethiopie-chelbesa/",
+   "Corazon de Jesus": "https://badeta.nl/product/costa-rica-corazon-de-jesus/",
+   "Bantu Blossom": "https://badeta.nl/product/uganda-bantu-blossom/",
+   "Decaf Peru": "https://badeta.nl/product/decafperu/"
+  },
   "Boot Koffie": {
    "Ethiopië Organic Filter": "https://www.bootkoffie.nl/ethiopie-organic-filter",
    "Ethiopië Organic Espresso": "https://www.bootkoffie.nl/ethiopie-organic-espresso",
@@ -75,6 +87,27 @@
    "Seizoensmelange": "https://shop.brandmeesters.nl/koffie/melanges/seizoensmelange/",
    "Guatemala Antigua": "https://shop.brandmeesters.nl/guatemala-antigua-250-gr-in-ventielzak.html"
   },
+  "Dutch Barista": {
+   "Masterblend 01": "https://www.baristasite.com/en/masterblend-01.html",
+   "Qahwa Mukha": "https://www.baristasite.com/en/qahwa-mukha.html",
+   "Rollercoaster": "https://www.baristasite.com/en/masterblend-02-the-rollercoaster.html",
+   "Brazil Janaina do Lago": "https://www.baristasite.com/en/brazil-janaina-do-lago-coopfam-quality-contest-win.html",
+   "Brazil Fazenda IP": "https://www.baristasite.com/en/brazil-fazenda-ip.html",
+   "Ethiopia Ocholo Bedecho": "https://www.baristasite.com/en/ethiopia-ocholo-bedecho.html",
+   "Costa Rica Cafetalera Zamorana": "https://www.baristasite.com/en/costa-rica-cafetalera-zamorana.html",
+   "Guatemala Santa Ana Pacamara": "https://dutchbarista.nl/product/guatemala-santa-ana-pacamara/",
+   "Guatemala Santa Ana Double Fermented Gesha": "https://www.baristasite.com/en/guatemala-santa-ana-double-fermented-gesha.html",
+   "Ethiopia Nigat Seyoum": "https://www.baristasite.com/en/ethiopia-nigat-seyoum.html",
+   "Guatemala Sublime SL": "https://www.baristasite.com/en/guatemala-santa-ana-sl28.html",
+   "Colombia La Esperanza's Garden": "https://www.baristasite.com/en/cafe-granja-la-esperanza-java-astromelias.html",
+   "Nicaragua Ben's Exclusive Yellow Pacamara": "https://www.baristasite.com/en/finca-idealista-yellow-pacamara-carbonic-maceratio.html",
+   "Guatemala Bioreactor Bomb": "https://www.baristasite.com/en/guatemala-bioreactor-bomb.html",
+   "Fernando's Natural Gesha": "https://www.baristasite.com/en/santa-ana-gesha-natural.html",
+   "Guatemala Magic Maracaturra": "https://www.baristasite.com/en/guatemala-magic-maracaturra.html",
+   "Nicaragua Decaf Elixir": "https://www.baristasite.com/en/decaf-elixir.html",
+   "Mexico Quetzal Mountain Water Decaf": "https://www.baristasite.com/en/mexico-quetzal-mountain-water-decaf.html",
+   "Nicaragua The Brix Breaker": "https://www.baristasite.com/en/nicaragua-the-brix-breaker.html"
+  },
   "Espressofabriek": {
    "Espresso Roast Brazil Fazenda Salto": "https://espressofabriek.nl/products/brazil-mantiqueira-mountains",
    "Espresso Roast Guatemala Las Flores": "https://espressofabriek.nl/products/espresso-roast-guatemala-huehuetenango-1",
@@ -101,7 +134,10 @@
    "Ethiopia Bisrat Melaku Washed": "https://friedhats.com/products/ethiopia-bisrat-melaku-washed",
    "Colombia Aristobulo Rayo Gesha Washed": "https://friedhats.com/products/colombia-aristobulo-rayo-gesha",
    "Kenya Kivanga Estate Washed": "https://friedhats.com/products/kenya-kivanga-estate-washed",
-   "Colombia La Maria Gesha Aerobic Natural": "https://friedhats.com/products/colombia-la-maria-gesha-aerobic-natural"
+   "Colombia La Maria Gesha Aerobic Natural": "https://friedhats.com/products/colombia-la-maria-gesha-aerobic-natural",
+   "Colombia Yacuanquer Pickers Project Washed": "https://friedhats.com/products/colombia-yacuanquer-pickers-project",
+   "Colombia Supernatural No-Caf Omni": "https://friedhats.com/products/colombia-supernatural-nocaf-omni",
+   "Friedhats Blend": "https://friedhats.com/products/friedhats-blend"
   },
   "Grounded Coffee": {
    "Guji Lion": "https://www.groundedcoffee.nl/products/guji-lion",
@@ -238,6 +274,10 @@
    "Dark": "https://www.moyeecoffee.com/nl/shop/dark-250-gram-22",
    "Microlot": "https://www.moyeecoffee.com/nl/shop/ml250w-microlot-250-gram-abonnement-31"
   },
+  "Onyx Coffee Lab": {
+   "Monarch": "https://onyxcoffeelab.com/products/monarch",
+   "Geometry": "https://onyxcoffeelab.com/products/geometry"
+  },
   "Roast Factory": {
    "Capricornio": "https://roastfactory.nl/shop/capricornio-brazil",
    "Tocto": "https://roastfactory.nl/shop/tocto-peru",
@@ -269,6 +309,12 @@
    "Whisper Blend": "https://www.screamingbeans.nl/products/whisper-blend-225-gr",
    "Decaf Mexico": "https://www.screamingbeans.nl/products/la-victoria-decaf-225gr",
    "El Mandarino": "https://www.screamingbeans.nl/products/el-mandarino-225gr"
+  },
+  "Square Mile Coffee": {
+   "Red Brick": "https://shop.squaremilecoffee.com/products/red-brick"
+  },
+  "Untitled Coffee": {
+   "Dream Purpose Juan Jimenez": "https://www.untitledcoffee.com/product/dream-purpose-juan-jimenez-colombia/61"
   },
   "White Label Coffee": {
    "Brazil Tristão Natural": "https://whitelabelcoffee.nl/shop/coffee/brazil-trist%C3%A3o-natural-2026",
