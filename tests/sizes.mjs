@@ -34,7 +34,7 @@ await Promise.all(Object.entries(W).map(async([k,[w,h]])=>{
  await at('recipe-v60');await T('add coffee list',async()=>{const i=await p.$('#app input[role=combobox]');await i.focus();await p.waitForTimeout(300)});
  await p.evaluate(()=>{showWelcome&&showWelcome(true)}).catch(()=>{});await at('welcome');await rd('welcome');
  await p.evaluate(()=>{document.querySelector('#welp')?.remove();document.body.classList.remove('welon')});await at('home');await p.reload();await p.waitForTimeout(400);await at('my-brews');await T('my-brews date',async()=>{await p.click('[data-by=date]');await p.waitForTimeout(200)});await T('my-brews search',async()=>{await p.click('#mfind');await p.waitForTimeout(200)});
- for(const f of['recipes/','recipes/v60.html','recipes/matcha.html','grinders/','grinders/wilfa-svart.html','machines/sage-barista-express.html','login.html','signup.html']){await p.goto(U+f+(f.endsWith('/')?'index.html':''));await p.waitForTimeout(200);await rd(f)}
+ for(const f of['recipes/','recipes/v60.html','brew-school/','brew-school/v60.html','brew-school/why-is-my-coffee-sour.html','recipes/matcha.html','grinders/','grinders/wilfa-svart.html','machines/sage-barista-express.html','login.html','signup.html']){await p.goto(U+f+(f.endsWith('/')?'index.html':''));await p.waitForTimeout(200);await rd(f)}
  // cafe
  const C=cafe();Object.assign(C.bars[0],{batch:'3TEMP Hipster 2 group',hand:['V60']});p=await open({admin:true,w,T:C});await p.setViewportSize({width:w,height:h});p.setDefaultTimeout(4000);await p.click('[data-role=manager]');await wait(p);const r=C.recipes[0].id;
  const c2=async h=>{await p.evaluate(h=>{location.hash=h},h);await wait(p)};
