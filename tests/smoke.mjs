@@ -52,7 +52,7 @@ await p.goto(U + 'home'); await seed({ brews: [{ id: 'b2', ts: Date.now(), metho
 ok((await p.$$eval('.home .hb', a => a.map(x => x.getAttribute('href')))).join() === '#log,#suggestions,#my-brews' && !/What are/.test(await p.textContent('main')), 'home: Log a brew, Recipe suggestions, My Brews');
 await p.goto(U + 'recipe-aeropress'); await p.waitForTimeout(300);
 ok(/Standard AeroPress/.test(await p.textContent('#rtitle')), 'recipe title is "Standard AeroPress"');
-ok(await p.evaluate(() => { const l = document.querySelector('header.top .logo'), v = l.querySelector('svg').getBoundingClientRect(); return l.innerText.trim() === 'Cupgrade' && v.width > 20 && v.height > 15 }), 'cup logo shows next to Cupgrade on inner pages');
+ok(await p.evaluate(() => { const l = document.querySelector('header.top .logo'), v = l.querySelector('svg').getBoundingClientRect(); return l.innerText.trim() === 'Cupgrade Beta' && v.width > 20 && v.height > 15 }), 'cup logo shows next to Cupgrade on inner pages');
 await p.click('#gt'); await p.waitForTimeout(300);
 ok(await p.evaluate(() => getComputedStyle(document.querySelector('.pm.dot')).borderRadius) === '0px', 'grinder start range is a band, not circles');
 await p.goto(U + 'log'); await p.waitForTimeout(300);
@@ -85,11 +85,11 @@ ok(await p.evaluate(() => document.querySelector('#fq').getBoundingClientRect().
 await p.goto(U + 'roaster-Screaming%20Beans'); await p.waitForTimeout(300);
 ok((await p.$$eval('h2.rsec', a => a.map(x => x.firstChild.textContent.trim()))).join() === 'Cafes,Coffees' && !(await p.$('.rlk')) && !!(await p.$('.rby a[data-lk=ig]')), 'roaster page: links after the city, sections Cafes and Coffees');
 await p.goto(U + 'profile'); await p.waitForTimeout(250);
-await p.click('#mchi'); await p.fill('#mchi', 'barista pro'); await p.waitForTimeout(150);
+await p.fill('#mchi', 'barista pro'); await p.waitForTimeout(150);
 ok(/Sage Barista Pro \(built-in grinder\)/.test(await p.textContent('#mach .cbx')), 'machine search shows "(built-in grinder)"');
 await p.click('#mach .cbx [data-k="0"]'); await p.waitForTimeout(300);
 ok(await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('mygrind.v1')).prof; return pr.mach === 'Sage Barista Pro' && pr.grinders.includes('Sage Barista Pro (built-in)') && pr.grinders.includes('Wilfa Svart') }), 'picking a machine with a grinder adds its grinder, keeps the others');
-await p.fill('#mchi', 'flair 58'); await p.waitForTimeout(150); await p.click('#mach .cbx [data-k="0"]'); await p.waitForTimeout(300);
+await p.click('#mach .seg [data-m]'); await p.waitForTimeout(200); await p.fill('#mchi', 'flair 58'); await p.waitForTimeout(150); await p.click('#mach .cbx [data-k="0"]'); await p.waitForTimeout(300);
 ok(await p.evaluate(() => { const pr = JSON.parse(localStorage.getItem('mygrind.v1')).prof; return pr.mach === 'Flair 58' && !pr.grinders.some(g => / \(built-in\)$/.test(g)) }), 'a machine without a grinder removes the built-in one');
 
 // 10. Tweaks of 21-22 Dec, batch 3 (0.13.0)

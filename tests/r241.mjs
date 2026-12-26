@@ -24,9 +24,9 @@ for (const [k, w, t] of [['frenchpress', 32, 28], ['moccamaster', 32, 28], ['phi
   ok(got.join() === [w, t].join(), `${k} tips, too weak and too bitter: ` + got.join(' and ')); await p.context().close() }
 
 p = await open('profile', {}, { mach: 'Lelit Bianca', machs: ['Lelit Bianca'], fmach: 'KBG Select', fmachs: ['KBG Select'] });
-const look = s => p.$eval(s, e => { const c = getComputedStyle(e), x = e.parentNode.querySelector('.cx'); return [c.backgroundColor, c.color, getComputedStyle(x).color].join(' ') }), BLACK = 'rgb(17, 17, 17) rgb(255, 255, 255) rgb(255, 255, 255)', isWhite = async s => (await look(s)).startsWith('rgb(255, 255, 255) rgb(17, 17, 17)');
-for (const box of ['mach', 'fmbox']) { const i = `#${box} input`; ok(await look(i) === BLACK, box + ' chosen: ' + await look(i));
-  await p.click(i); ok(await isWhite(i), box + ' white while searching'); await p.keyboard.press('Escape'); await p.$eval(i, e => e.blur()); await p.waitForTimeout(250); ok(await look(i) === BLACK, box + ' black again after leaving');
-  await p.click(`#${box} .mplus`); ok(await isWhite(`#${box} .mnew input`), box + ' “+” box is white'); await p.$eval(`#${box} .mnew input`, e => e.blur()); await p.waitForTimeout(250) }
-await p.context().close(); p = await open('profile', {}, { fmach: 'Generic filter machine', fmachs: [] }); ok(await isWhite('#mach input') && await isWhite('#fmbox input'), 'nothing chosen: white');
+const look = s => p.$eval(s, e => { const c = getComputedStyle(e); return c.backgroundColor + ' ' + c.color }), BLACK = 'rgb(17, 17, 17) rgb(255, 255, 255)', WHITE = 'rgb(255, 255, 255) rgb(17, 17, 17)';
+for (const box of ['mach', 'fmbox']) { const o = await p.evaluate(b => { const c = document.querySelector(`#${b} [data-m]`), m = document.querySelector('#pm [data-m]'), R = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [Math.round(r.height), s.fontSize, s.backgroundColor, s.color].join() }; return [R(c), R(m), c.textContent, document.querySelector('#pwrap').textContent.includes('✓')] }, box);
+  ok(o[0] === o[1] && /×$/.test(o[2]) && !o[3], `${box}: a chosen machine looks like a chosen method, without ✓: ${o}`);
+  await p.click(`#${box} .seg .add`); ok(await look(`#${box} input`) === WHITE, box + ' search is white'); await p.$eval(`#${box} input`, e => e.blur()); await p.waitForTimeout(400) }
+await p.context().close(); p = await open('profile', {}, { fmach: 'Generic filter machine', fmachs: [] }); ok(await look('#mach input') === WHITE && await look('#fmbox input') === WHITE, 'nothing chosen: the search is there');
 ok(!errs.length, 'no page errors ' + errs.join(' | ')); await b.close(); process.exit(fail ? 1 : 0);
