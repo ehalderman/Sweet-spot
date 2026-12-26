@@ -7,7 +7,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(r.mode==='navigate'){
-    if(!/\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(u.pathname)||/\/(recipes|grinders|machines|brew-school)\//.test(u.pathname))return;// recipe, grinder and machine pages, sitemap: plain web pages, never saved as the app
+    if(!/\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(u.pathname)||/\/(recipes|grinders|machines|brew-school|roasters)\//.test(u.pathname))return;// recipe, grinder, machine, Brew school and roaster pages, sitemap: plain web pages, never saved as the app
     const m=/\/(login|signup)(\.html)?$/.exec(u.pathname),PAGE=m?'./'+m[1]+'.html':'./index.html';// each page has its own saved copy
     // Network first, but on a slow connection show the saved copy after 2 s (Erwin, 23 Dec; was 8).
     // The fresh copy is always saved (waitUntil keeps the worker alive until it is), and a page that got the old copy is told so it can offer a refresh.

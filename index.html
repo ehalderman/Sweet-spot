@@ -1121,7 +1121,7 @@ body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>s
   <button type="button" class="mnb" id="mnb" aria-label="Menu" aria-expanded="false" aria-controls="menu" onclick="openMenu()"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
 </div></header>
 <main id="app"><p class="status">Loading Cupgrade…</p></main>
-<noscript><p>Cupgrade is an app with guided coffee and matcha recipes, grind settings and a brew timer. It needs JavaScript. These pages work without it: <a href="/recipes/">recipes</a>, <a href="/brew-school/">how each brewing method works</a>, <a href="/grinders/">coffee grinder settings</a> and <a href="/machines/">coffee machine settings</a>.</p></noscript>
+<noscript><p>Cupgrade is an app with guided coffee and matcha recipes, grind settings and a brew timer. It needs JavaScript. These pages work without it: <a href="/recipes/">recipes</a>, <a href="/brew-school/">how each brewing method works</a>, <a href="/grinders/">coffee grinder settings</a>, <a href="/machines/">coffee machine settings</a> and <a href="/roasters/">coffee roasters</a>.</p></noscript>
 <div id="toast" class="toast" hidden></div>
 <script>
 {
@@ -2852,11 +2852,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.27.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
+const APPV='0.27.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='26 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.27.2',d:'26 Dec 2026',list:['64 coffee roasters have their own web page with their coffees, cafes and recipes, so people can find them with Google','Morning Glory: the right Instagram account']},
  {v:'0.27.1',d:'26 Dec 2026',list:['Brew school and the recipes have web pages with our drawings, so people can find them with Google']},
  {v:'0.27.0',d:'26 Dec 2026',big:['Clearer text: one set of sizes on every page, and bigger titles','Searching with the keyboard open: the search moves to the top, so you see more results','“Buy at” opens the page of that coffee in the roaster’s shop'],list:['My equipment: your machines are small buttons too, with + Add behind them','Find coffee: the number of coffees sits right under the search','iPad: pages use more of the screen','Recipe, grinder and machine pages: the menu is there too','Brew school: a line under every heading']},
  {v:'0.26.4',d:'26 Dec 2026',list:['Brew school: a drawing for every special brewer','Special brewers: a button to the maker’s website']},
@@ -4636,7 +4637,7 @@ const RINFO={
  'Screaming Beans':{web:'https://www.screamingbeans.nl',shop:'https://www.screamingbeans.nl/collections/coffee',ig:'screamingbeans',shops:[S_('Screaming Beans Waterlooplein','Waterlooplein 129','Amsterdam','Mo-Sa 8-18; Su 9-18'),S_('Screaming Beans Runstraat','Runstraat 6','Amsterdam','Mo-Fr 8-18; Sa-Su 9-18')]},
  'Branderij Luijendijk':{web:'https://www.branderij-luijendijk.nl',ig:'branderijluijendijk'},
  'Koffiestation':{web:'https://www.koffiestation.nl',ig:'koffiestation'},
- 'Morning Glory Coffee Roasters':{web:'https://www.morningglorycoffee.nl',ig:'morningglorycafe.roastery'},
+ 'Morning Glory Coffee Roasters':{web:'https://www.morningglorycoffee.nl',ig:'morningglorycoffeeroasters'},
  'Kolibri Coffee Roasters':{web:'https://kolibricoffee.com'},
  'Man Met Bril Koffie':{web:'https://shop.manmetbrilkoffie.com',ig:'manmetbrilkoffie',shops:[S_('Man Met Bril Koffie','Vijverhofstraat 70','Rotterdam','Mo-Su 8-17'),S_('Man Met Bril Koffie Hotel','Linker Rottekade 12','Rotterdam','Mo-Fr 7-17; Sa-Su 8-18')]},
  'Brandmeester’s':{web:'https://www.brandmeesters.nl',shop:'https://shop.brandmeesters.nl/koffie/',about:'Roastery in Boesingheliede',ig:'brandmeesters',shops:[S_('Brandmeesters','Maasstraat 84','Amsterdam','Mo-Su 8-17')]}
