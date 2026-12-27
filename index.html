@@ -2861,11 +2861,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.31.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
+const APPV='0.31.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.31.1',d:'27 Dec 2026',list:['Small text improvements']},
  {v:'0.31.0',d:'27 Dec 2026',big:['Brew school: beans stay good longer than we said, at least 3 months in a closed bag','New in Special brewers: Orea'],list:['Less empty space under the page titles','Brew school opens with only the lessons and Extras']},
  {v:'0.30.0',d:'27 Dec 2026',big:['My Brews: one card per coffee, with every method you used for it below the name'],list:['Tap a method to see all your brews with it, or Brew to start it right away']},
  {v:'0.29.0',d:'27 Dec 2026',big:['Brew school is now six short lessons, from your first cup to fixing the taste','New in Brew school: make your own syrup and cold foam'],list:['Iced matcha latte: a link to the cold foam','“Coffee tastes off?” takes you straight to what to change']},
@@ -3801,20 +3802,23 @@ function renderTeaRecipe(k){
   setup();setSteps(STG,STL,'setup',setStage);
 }
 /* ---------- mate (Erwin, 27 Dec 2026), for fun: hidden like iced tea, S.prof.mate keeps it in the list after someone asks for it. The page opens from a link too, and #mate-for-Name says hello: the name is only in the link, never in this code.
-   Sources: turismo.buenosaires.gob.ar (steps, 70-80 °C), lanacion.com.ar "ocho claves para cebar" (dry top, slow pouring, temperature), solsalute.com (soaking, first one for the cebador, gracias, sugar, peel). ---------- */
+   Sources: turismo.buenosaires.gob.ar (steps, 70-80 °C), lanacion.com.ar "ocho claves para cebar" (dry top, slow pouring, temperature), solsalute.com (soaking, first one for the cebador, gracias). ---------- */
 const MATEASK=/(^|[^a-z])(mate|yerba|bombilla|terere)([^a-z]|$)/,asksMate=v=>MATEASK.test(String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
 const MATEICON=ICS(`<path d="M112 92 L150 14" stroke="${DGD}" stroke-width="10" stroke-linecap="round"/><path d="M150 14 L170 10" stroke="${DO}" stroke-width="12" stroke-linecap="round"/><path d="M58 92 h84 q32 40 22 84 q-12 50 -64 50 q-52 0 -64 -50 q-10 -44 22 -84z" fill="${DG}"/><path d="M34 150 q66 22 132 0 l0 18 q-66 22 -132 0z" fill="${DO}"/><path d="M62 90 q8 -34 34 -30 q30 4 42 30z" fill="#8fb84a"/><rect x="50" y="86" width="100" height="14" rx="7" fill="${DGL}"/>`);
 const mateFor=h=>{let n='';try{n=decodeURIComponent(h.slice(9)).replace(/[-+_]/g,' ').trim()}catch(e){}return /^[\p{L}][\p{L}\p{M} '’.]{0,23}$/u.test(n)?n:''};
 function renderMate(name){
   const need=[['Yerba','To fill ¾ of the cup'],['Water','70–80 °C'],['Cup','A mate'],['Straw','A bombilla']];
-  const steps=['Heat the water to 70–80 °C and put it in a thermos. It should never boil.','Fill the mate three quarters with yerba.','Put your hand on top, turn it upside down and shake. Brush the dust off your hand.','Tilt the mate, so the yerba lies against one side. That’s the <em lang="es">montañita</em>, the little mountain.','Pour a little lukewarm water into the low side and wait 2 minutes.','Close the bombilla with your thumb and push it into the wet side, down to the bottom. From now on, don’t move it.','Pour the hot water slowly, right next to the bombilla. Keep the top of the yerba dry.','Drink it all, fill it up again from the same spot, and pass it on.'];
+  const steps=['Heat the water to 70–80 °C and put it in a thermos. It should never boil.','Fill the mate three quarters with yerba.','Put your hand on top, turn it upside down and shake. Brush the dust off your hand.','Tilt the mate, so the yerba lies against one side. That’s the <em lang="es">montañita</em>, the little mountain.','Pour a little lukewarm water into the low side and wait 2 minutes.','Close the bombilla with your thumb and push it into the wet side, down to the bottom. From now on, don’t move it. Some people pour first and put the bombilla in after that. Both work.','Pour the hot water slowly, right next to the bombilla. Keep the top of the yerba dry.','Drink it all, fill it up again from the same spot, and pass it on.'];
   const round=['<b>One person pours.</b> That’s the <i lang="es">cebador</i>, who also drinks the first one.','<b>Finish it</b> before you give it back. It’s a small cup, not a mug to sip from.','<b>Say “gracias” only when you’ve had enough.</b> It means you skip the next rounds.'];
-  const tips=[['It’s bitter','A bit of bitter belongs to it. If it’s too much, use cooler water, or put a little sugar on the yerba.'],['It has no taste','Use hotter water, up to 80 °C, and pour slowly. After many rounds the yerba is <i lang="es">lavada</i>, washed out. Then start again with fresh yerba.'],['The bombilla is blocked','Shake the dust out better next time, and keep your thumb on it while you push it in.']];
+  /* yuyitos: a tip from Argentina (27 Dec 2026). Taste only, no health claims, and without the medicinal ones such as boldo */
+  const mix=['<b>Citrus:</b> dried orange or lemon peel','<b>Fresh:</b> mint, peperina or cedrón (lemon verbena)','<b>Soft and floral:</b> chamomile, lemon balm or lavender','<b>Warm:</b> ginger, cinnamon or rosemary'];
+  const tips=[['It’s bitter','A bit of bitter belongs to it. If it’s too much, use cooler water, or add a little honey to the water or the mate.'],['It has no taste','Use hotter water, up to 80 °C, and pour slowly. After many rounds the yerba is <i lang="es">lavada</i>, washed out. Then start again with fresh yerba.'],['The bombilla is blocked','Shake the dust out better next time, and keep your thumb on it while you push it in.']];
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${MATEICON}</span><h1>Mate</h1></div></section>
   <section class="band"><div class="wrap sch">${name?`<h2 class="mthi"><span lang="es">¡Hola, ${esc(name)}!</span></h2>`:''}<p>${name?'Did we get this right? ':''}Mate the Argentinian way: strong, green and meant to share.</p>
    <h2>What you need</h2><div class="facts">${need.map(([a,x])=>`<div><small>${a}</small><b>${x}</b></div>`).join('')}</div>
    <h2>How to make it</h2><ol class="gls">${steps.map((t,i)=>`<li><span class="tm">${i+1}</span><span>${t}</span></li>`).join('')}</ol>
    <h2>In good company</h2><ul class="dots">${round.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h2>Make it your own</h2><p>Argentinians love to mix dried herbs (<i lang="es">yuyitos</i>) or dried peel through the yerba. It makes the taste softer and smells amazing.</p><ul class="dots">${mix.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h2>Not quite right?</h2>${tips.map(([a,x])=>`<p class="eztip"><b>${a}.</b> ${x}</p>`).join('')}</div></section>`}
 /* ---------- matcha (Erwin 22 Dec): a nice-to-have next to the coffee recipes. On purpose not a coffee method:
    it stays out of My equipment, Log a brew and Find coffee. METHODS.matcha is non-enumerable, so names and saved brews work but no list shows it.
