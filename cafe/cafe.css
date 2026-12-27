@@ -78,6 +78,6 @@ h1{font-size:var(--t-title)}h2{font-size:var(--t-head)}.box .big,.cbig{font-size
 body,input,select,textarea,.cl button,.stab,.chk{font-size:var(--t-text)}.stab thead th,.stab small,.facts small,.new{font-size:var(--t-label)}
 .btn{font-size:var(--t-btn)}.btn.sm,.lnk,.seg button,.chip{font-size:var(--t-btn2)}.cnav .btn{font-size:var(--t-bar)}
 @media (max-width:359px){.cnav .btn{font-size:16px}.taste button{font-size:12px}}
-.help .dots{margin:0 0 12px}.help .dots li{padding-left:20px}.ord{margin:12px 0 0;padding-left:24px}.ord li{padding:5px 0}.ord li::marker{font-weight:800;color:var(--o)}.hint+.les>.fix{margin-top:14px}
+.help .dots{margin:0 0 12px}.help .dots li{padding-left:20px}.ord{margin:12px 0 0;padding-left:24px}.ord li{padding:5px 0}.ord li::marker{font-weight:800;color:var(--o)}.next{margin-top:14px}.kick{margin:0 0 4px}.list.top3{margin-top:10px}p>.ml{min-height:44px}
 /* Brew school: a line under every heading (Erwin, 26 Dec); a list right below it leaves out its own */
 .les h2{padding-bottom:9px;border-bottom:2px solid #111;margin-bottom:8px}.les h2+.list{border-top:0;margin-top:0}.les h2+.fix{border-top:0}.les h2+.facts{margin-top:14px}
