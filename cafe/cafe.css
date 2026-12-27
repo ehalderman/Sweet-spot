@@ -2,7 +2,7 @@
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/Inter-latin.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(../fonts/Inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(../fonts/InterTight-latin.woff2) format('woff2')}
-:root{--o:#cf5a12;--ot:#b84b0b;--g:#1f4d3a;--ink:#111;--mut:#555;--card:#f3f3f1;--soft:#d9d9d6}
+:root{--o:#c5540f;--ot:#b84b0b;--g:#1f4d3a;--ink:#111;--mut:#555;--card:#f3f3f1;--soft:#d9d9d6}
 *{box-sizing:border-box;touch-action:manipulation}[hidden]{display:none!important}
 /* as in the app at home (Erwin, 25 Dec): Safari paints the area above the logo bar with the page colour, so that is orange, body has none and #pg is white. Only #pg scrolls, so the logo bar stays and the page can't be pulled down */
 html{color-scheme:light;-webkit-text-size-adjust:100%;background:var(--o)}html,body{overscroll-behavior-y:none}

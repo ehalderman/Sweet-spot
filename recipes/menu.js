@@ -3,7 +3,7 @@
 (function(){
 const b=document.getElementById('mnb');let m=null,inn=false;try{inn=!!localStorage.getItem('mygrind.sess')}catch(e){}
 const L=[['/#home','Home'],['/#log','Log a brew'],['/#suggestions','Recipe suggestions'],['/#my-brews','My Brews'],0,['/#school','Brew school'],['/#coffees','Find coffee'],['/#profile','My equipment'],['/#account',inn?'My account':'Log in / Sign up'],['/?feedback#home','Send feedback'],['/#settings','Settings'],['/#share','Share Cupgrade']];
-const CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
+const CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg>';
 function close(){if(!m)return;m.remove();m=null;b.setAttribute('aria-expanded','false');document.body.classList.remove('mnon');b.focus()}
 b.onclick=function(){if(m)return close();
   m=document.createElement('div');m.id='menu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu');

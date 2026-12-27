@@ -96,7 +96,7 @@ const change=(r,a)=>a.say?a.say:a.k&&a.last?`${a.k==='dose'?'coffee':a.k} ${a.la
 
 /* ---------- small parts ---------- */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('in');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('in'),3200)};
-const CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
+const CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg>';
 const back=(h,t)=>`<a class="back" href="#${h}">‹ ${esc(t)}</a>`;
 const ask=(t,x,yes)=>new Promise(done=>{const d=document.createElement('dialog');d.innerHTML=`<h2>${esc(t)}</h2><p>${esc(x)}</p><button class="btn" value="1">${esc(yes)}</button><button class="btn alt">Cancel</button>`;document.body.append(d);d.onclick=e=>{const b=e.target.closest('button');if(b)d.close(b.value)};d.onclose=()=>{d.remove();done(d.returnValue==='1')};d.showModal()});
 /* run a change, load the cafe again, draw. A failed change keeps the screen as it is */

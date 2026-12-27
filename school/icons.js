@@ -1,7 +1,7 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
 // Drawings of the special brewers in Brew school, by id from school/brewers.js: 200 x 240, flat colours without outlines. Always draw them from the maker's photos, never from a description (Erwin, 25 Dec 2026).
 (function(){
-const g='#1f4d3a',m='#2f6d53',d='#123327',o='#cf5a12',O='#e5793a',l='#d9e6dd',h='#eef4f0',c='#5a3420',s='#b3c3b9',S='#d0dcd4',z='#8a9f94',p='#f1e3cc';
+const g='#1f4d3a',m='#2f6d53',d='#123327',o='#c5540f',O='#e5793a',l='#d9e6dd',h='#eef4f0',c='#5a3420',s='#b3c3b9',S='#d0dcd4',z='#8a9f94',p='#f1e3cc';
 const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r?` rx="${r}"`:''}/>`,P=(a,f)=>`<path d="${a}" fill="${f}"/>`,L=(a,s,w)=>`<path d="${a}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`;
 /* a glass mug with coffee under a dripper, from y to the bottom line */
 const mug=y=>L(`M136 ${y+12}h12q8 0 8 8v12q0 8 -8 8h-12`,l,7)+P(`M62 ${y}h76v${222-y}q0 10 -10 10h-56q-10 0 -10 -10z`,l)+P(`M62 ${y+22}h76v${200-y}q0 10 -10 10h-56q-10 0 -10 -10z`,c);

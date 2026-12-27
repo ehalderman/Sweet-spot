@@ -54,12 +54,12 @@ const head = (title, desc, url, ld) => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}icons/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/icons/icon-64.png">
-<link rel="stylesheet" href="/recipes/recipes.css?v=4">
+<link rel="stylesheet" href="/recipes/recipes.css?v=5">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <header><div><a href="/" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade <i>Beta</i></span></a><button type="button" id="mnb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div></header>
 <main>
-`, foot = '<p>© 2026 Erwin Halderman. All rights reserved.</p>\n</main>\n<script src="/recipes/menu.js?v=1"></script>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
+`, foot = '<p>© 2026 Erwin Halderman. All rights reserved.</p>\n</main>\n<script src="/recipes/menu.js?v=2"></script>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
 // pages that people find with a name (Erwin, 27 Dec 2026: Google shows the French press page for "James Hoffmann French press recipe"). Always "inspired by": it is our page, not theirs
 const WEB = { frenchpress: { title: 'James Hoffmann-inspired French press recipe, step by step', h1: 'French press recipe, inspired by James Hoffmann',
   desc: 'A clean, sweet cup without sludge. 30 g coffee, 500 g water, about 10 minutes. See what to do at every step, and why it works.', lead: 'A clean, sweet cup without sludge. It takes about 10 minutes, and most of that is waiting.',

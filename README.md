@@ -7,7 +7,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved, by coffee (with what to brew today) or by date.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Chemex, Kalita Wave and Moka pot.
-- **Profile**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Brew now or Save to My equipment).
+- **My equipment**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Save to My equipment), then offers a first brew.
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
@@ -118,6 +118,8 @@ Use these words in every screen, button and message, so the app says one thing o
 | Save brew | Log, store, keep | The button that adds a brew to My Brews. |
 | Log a brew | Add a brew | Adding a brew by hand, without a guided recipe. Its start screen has Set up a new brew, then Brew again. |
 | Better cups, one brew at a time | | The tagline: welcome pop-up and site description, not on the home screen. |
+| Result | Taste (as a step) | The third step of every recipe, espresso too. The second step is Shot for espresso, Brew for the rest. |
+| My equipment | Profile | The page with your methods, machines and grinders. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
 | Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
 | Iced tea | | A drink next to matcha, hidden until someone asks for it with “Missing a recipe? Tell us” (`TEA` in `index.html`). |
