@@ -220,7 +220,6 @@
     "Familia Lizaraso Espresso",
     "Bekele Honey",
     "Bekele Honey Espresso",
-    "Bekele Anaerobic Espresso",
     "Mulugeta",
     "Mulugeta Espresso",
     "Gichathaini",
@@ -229,6 +228,7 @@
    ],
    "out": [
     "Kii",
+    "Bekele Anaerobic Espresso",
     "Reshad Espresso",
     "Julekaffe Espresso",
     "Takesi Catuaí",
@@ -307,13 +307,13 @@
     "Milky Cake",
     "Plum Butter",
     "Berry Blues",
+    "Darling",
     "Silky Way",
     "Poppy Soda",
     "Jazz Fruits"
    ],
    "out": [
-    "Lady in Red",
-    "Darling"
+    "Lady in Red"
    ],
    "u": {
     "Biscotti": "https://www.dakcoffeeroasters.com/product/biscotti/",
