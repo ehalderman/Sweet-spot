@@ -61,7 +61,7 @@ await p.click('#lg-new'); await p.waitForTimeout(300);
 ok((await p.$$eval('.stages button', a => a.map(x => x.dataset.p))).join() === 'setup,brew,result', 'Log a brew tabs: Setup, Brew, Result');
 
 // 9. Tweaks of 21 Dec, batch 2 (0.12.0)
-ok(/^Log a brew$/.test((await p.textContent('h1')).trim()) && await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) >= 30, 'Log a brew title is big like other pages');
+ok(/^Log a brew$/.test((await p.textContent('h1')).trim()) && await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector('h1')).fontSize)) === 22, 'Log a brew title is as big as on the other brewing screens');
 ok((await p.$$eval('#fm [data-p=setup] .rg', a => a.map(x => x.textContent.trim().match(/^(Method|Coffee|Roast|Grinder)/)?.[1]))).join() === 'Method,Coffee,Roast,Grinder', 'Log a brew setup order: method, coffee, roast, grinder');
 ok(await p.$eval('#f-m', s => s.tagName === 'SELECT' && [...s.options].some(o => o.value === '__add') && ![...s.options].some(o => o.value === 'other')), 'method is a dropdown with "+ Add", no "Other"');
 ok(!(await p.$('[data-p=setup] .lgw')) && !!(await p.$('[data-p=brew] .lgw')) && !!(await p.$('[data-p=setup] #gauge')), 'wheels on the Brew tab, grind setting stays in Setup');
@@ -69,9 +69,9 @@ const pickM = async k => { await p.click('.stages [data-p=setup]'); await p.sele
 await pickM('espresso');
 ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Dose in,Yield out,Ratio,Shot time', 'espresso wheels: dose in, yield out, shot time');
 await pickM('v60');
-ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Brew time,Temp', 'filter wheels: coffee, water, brew time, temp');
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Brew time,Temperature', 'filter wheels: coffee, water, brew time, temperature');
 await pickM('aeropress');
-ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temp', 'AeroPress has no brew time wheel');
+ok((await p.$$eval('.lgw .lb', a => a.filter(x => x.offsetParent).map(x => x.textContent))).join() === 'Coffee,Water,Ratio,Temperature', 'AeroPress has no brew time wheel');
 await pickM('moccamaster'); await p.waitForTimeout(200); await p.click('.stages [data-p=result]'); await p.click('#sv'); await p.waitForTimeout(400);
 ok(await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).prof.methods.includes('moccamaster')), 'logging a brew adds its method to My methods');
 await p.goto(U + 'home'); await p.waitForTimeout(200);

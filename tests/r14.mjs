@@ -31,9 +31,9 @@ await go('home'); await go('log'); await p.click('#lg-new'); await p.selectOptio
 await go('home'); await go('log'); await p.click('#lg-new'); await p.selectOption('#f-m', '__add'); await p.fill('#lgmi', 'aero pres'); await p.click('#lgmok'); await wait(); ok(await p.inputValue('#f-m') === 'aeropress', 'Log a brew: typo picks AeroPress');
 
 // saved brew
-await go('brew-a'); await shot('brew'); ok(await p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const e = r('#bedit'), d = r('#del'), x = r('#bdone'), a = r('#again'); return e.right <= d.left && d.right <= x.left && x.right <= innerWidth && e.top === x.top && a.top > r('h1').bottom - 1 && a.bottom <= r('.dl').top }), 'icons in order at the top, Brew again above the amounts');
+await go('brew-a'); await shot('brew'); ok(await p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const e = r('#bedit'), d = r('#del'), x = r('#bdone'), a = r('#again'); return x.right <= e.left && e.right <= d.left && d.right <= innerWidth && e.top === x.top && a.top > r('h1').bottom - 1 && a.bottom <= r('.dl').top }), 'the way back and the icons in order at the top, Brew again above the amounts');
 ok(await p.$$eval('.svi>*', a => a.every(x => x.getAttribute('aria-label') && x.offsetWidth >= 44)), 'icons have names and are big enough');
-await p.click('#bedit'); await wait(); ok((await hash()) === '#edit-a', 'pencil edits'); await go('brew-a'); await p.click('#bdone'); await wait(); ok((await hash()) === '#my-brews', '× goes back to My Brews');
+await p.click('#bedit'); await wait(); ok((await hash()) === '#edit-a', 'pencil edits'); await go('brew-a'); await p.click('#bdone'); await wait(); ok((await hash()) === '#my-brews', 'the link on top goes back to My Brews');
 await go('brew-z'); await p.click('#bedit'); await p.click('#ezx [data-k=weak]'); await p.fill('#eznt', 'Hello'); await shot('brew-ez'); await p.click('#eznok'); await wait(); let z = (await brews()).find(x => x.id === 'z'); ok(z.notes === 'Hello' && z.taste.strength === -1 && z.next.dose > 15 && z.useNext, 'beginner brew: note and answer saved together');
 await p.click('#del'); await p.click('.modal [data-a="1"]'); await wait(); ok(!(await brews()).some(x => x.id === 'z'), 'bin deletes after the question');
 

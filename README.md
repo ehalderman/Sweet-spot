@@ -115,6 +115,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
 | Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
 | Iced tea | | A drink next to matcha, hidden until someone asks for it with “Missing a recipe? Tell us” (`TEA` in `index.html`). |
+| Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, hidden like iced tea (`renderCacao` in `index.html`, opens with `#cacao`). |
 | Mate | | For fun, hidden like iced tea (`renderMate` in `index.html`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
 | What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
