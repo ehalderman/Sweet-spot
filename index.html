@@ -1082,6 +1082,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .rhead.mini h1,.band.rhead.mini h1{font-size:var(--t-step)!important}
 .taste h2,.sec h2,.fcl .fcco,h2.rsec,h2.rsec span,.sch h2,.milkd h2,.wrap h3:not(.ins3),h2.ezmore,h2.insh,.mbox h3,.lgstart h2,.ingh,.mh2,.rnp h2,.today h2,.wach,.mbox h2,.fbs h2,.ez h2.ezh,.wrap>h2,h2.gh,.now,.gdgo b,.modal .mbox>p:first-child:not(.hint):not(.in),.concl h3{font-size:var(--t-head)!important}
 .item.opt .t,.lgnew,.shpg .wrap>b{font-size:var(--t-big)!important}
+.champs .item.opt .t{font-size:var(--t-name)!important}.champs .cy{margin-right:4px}/* year and name on one line (Erwin, 27 Dec) */
 .item .t,.item.dev .t,h3.ins3,.again .an,.again.sm .an,.mcn,.fcl a.fgl,.nextbox .nh,.ezdone,.mixl li>div>b,.ing li span,.ing li.shot span,.need .cups>span,.tagl,.mnp li a,.mnh b,.ezl2 li,.ezl2.big li,.agsum dt{font-size:var(--t-name)!important}
 .fci b,.fcr b,.mrt b,.shn,.cfg b,.item .ratio,.gls li.on{font-size:var(--t-row)!important}
 .hint,.hint summary,.modal .mbox p.hint,.rhead .by,.rhead.mini .by,.rhead.mini .by.ag,.item .s,.item.opt .s,.again .ad,.again.sm .ad,#facts .again .ad,.facts>span,.facts>span b,.esdial small,.ezs,.mtcu .ezs,.ezc .mut,.ezn,.ezk,.ez .ezk,.meter span,.nt .sm td,.nt .sm b,.mfoot,.shx,.sha,.shw summary *,#cb-t,.rhead a.back,.gtop,.gtop .gx,.gsm,.fcn .lg,.fci span span,.fcr span span,.fci em,.mkey,.mgrid span,.esnote,.eswarn,.eztip,.adv,.adv b,.tips b,.mcn small,.mrt small,.mbox small,.modal .mbox small,.ncf small,.gdgo small,.rg,#setfull .rg,.rg label,.rg>span,.rcf label,label.rg,.lh,#fm .lh,#fm label.fl,label.fl,.fld label,.lgt,.lgh,.status,.note,.mut,.cbx button span,.ing small,.fcs span,.nwhy,.nthen,.nextbox .nthen b,.btemp span,.rnp h2 small,.fcmore{font-size:var(--t-small)!important}
@@ -1620,7 +1621,7 @@ function wacGrind(g,rc){const w=rc&&rc.wy&&wacOf(rc.wy);if(!w||!g)return null;co
 const wacStart=(g,rc)=>{const s=wacGrind(g,rc);return s?(s.exact?'':'about ')+s.t:''};
 function renderChamps(){
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Championships</h1><p class="by">Winners of the World AeroPress Championship</p></div></section>
-  <section class="band"><div class="wrap"><div class="list">${WAC.map(w=>w.n?`<a class="item opt" href="#champion-${w.y}"><span><span class="t">${w.y}</span><br><span class="s">${esc(w.n)}, ${esc(w.co)}${w.r?'':' · story only'}</span></span><span class="r">${CHEV}</span></a>`:`<div class="item opt off"><span><span class="t">${w.y}</span><br><span class="s">${w.soon||'Not held because of Covid'}</span></span></div>`).join('')}</div>
+  <section class="band"><div class="wrap"><div class="list champs">${WAC.map(w=>w.n?`<a class="item opt" href="#champion-${w.y}"><span><span class="t"><span class="cy">${w.y}</span> ${esc(w.n)}</span><br><span class="s">Held in ${esc(w.city)}${w.r?'':' · story only'}</span></span><span class="r">${CHEV}</span></a>`:`<div class="item opt off"><span><span class="t">${w.y}</span><br><span class="s">${w.soon||'Not held because of Covid'}</span></span></div>`).join('')}</div>
   <p class="hint" style="margin-top:14px">Cupgrade is not connected to the championship. The recipes are written in our own words, based on what the winners published on <a href="${WP}recipes" target="_blank" rel="noopener">worldaeropresschampionship.com</a>.</p></div></section>`;
 }
 /* "Find a similar coffee" (Erwin 22 Dec): up to 5 coffees in stock, each from another roaster, roasters you already brewed first.
@@ -2877,11 +2878,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.33.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
+const APPV='0.33.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.33.2',d:'27 Dec 2026',list:['AeroPress championships: the winner’s name is next to the year, with the city below it']},
  {v:'0.33.1',d:'27 Dec 2026',list:['Fixed: the home page looked broken when you opened Cupgrade inside Instagram']},
  {v:'0.33.0',d:'27 Dec 2026',big:['New espresso machine: Philips Baristina, with its own advice'],list:['Type your espresso machine in the grinder search and it’s added as a machine','Brew school opens faster']},
  {v:'0.32.0',d:'27 Dec 2026',list:['Headings, buttons and spacing now look the same on every page','A saved brew has a way back to My Brews at the top','Matcha: Megami Ceremonial Chocolate, and the recipe Megami suggests','Make your own syrup: clearer names for the two methods','Fixed: a stray comma after your last espresso shot']},
