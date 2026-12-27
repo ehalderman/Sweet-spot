@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Special brewers in Brew school, for Cupgrade Cafe and the app at home. Erwin approves every brewer before it goes in (25 Dec 2026: 13 yes, balance brewer no).
+// Special brewers in Brew school, for Cupgrade Cafe and the app at home. Erwin approves every brewer before it goes in (25 Dec 2026: 13 yes, balance brewer no; 27 Dec: Orea).
 // Order = most popular first, our own estimate; new projects last. Only facts from the maker or the source in src; no prices.
 // id, n name, a other words to find it by, s one line, i what it is, h how it works, f facts, t tips, m the maker's own page (a button), src a guide or where the facts come from (a small link),
 // st status of a project, shown behind the label Project; careful words, never "new" (Erwin, 26 Dec 2026; check it now and then), hide: not in the list, only found by searching (Erwin: the cezve, until people ask for it)
@@ -10,6 +10,9 @@ window.BREWERS=[
 {id:'clever',n:'Clever Dripper',a:'steep immersion',s:'Steeps, then drains on your cup',i:'A cone with a paper filter and a valve. It holds the coffee until you put it on a cup or jug.',
  h:['It steeps like a French press, so pouring technique hardly matters.','Then it drains through paper, so there’s no sludge.'],f:[['Coffee','20 g'],['Water','300 g'],['Time','About 7 minutes'],['Grind','Coarse']],
  t:['Pour in all the water, put the lid on and wait 2 minutes. Stir gently, and wait another 4.','Then set it on the jug. It runs out in about a minute.','Runs too slowly? Grind coarser.'],src:'https://europeancoffeetrip.com/clever-dripper-coffee-tutorial/'},
+{id:'orea',n:'Orea',a:'v3 v4 z1 o1 o2 baby flat bottom zero bypass no bypass dripper',s:'Pour-over with a flat bottom',i:'A pour-over like the V60, but with a flat bottom instead of a cone. Orea is a small brand from London that makes several.',
+ h:['<b>V4:</b> comes with four bottoms to swap. Each one changes how fast the water runs through.','<b>Z1:</b> all the water has to go through the coffee, so none slips past along the paper.','<b>O1 and O2:</b> made in one piece. The O1 is for one cup, the O2 for one or two.'],f:[['Coffee','12 g'],['Water','200 g'],['Time','About 2.5 minutes'],['Grind','Medium-fine']],
+ t:['Pour 60 g first and wait until almost a minute has passed. Then pour the rest in two goes.','Use the paper that fits your model: wavy or flat.','Martin Wölfl won the World Brewers Cup in 2024 with a V4.'],m:'https://orea.uk',src:'https://slowpoursupply.co/pages/orea-brew-guides'},
 {id:'siphon',n:'Siphon',a:'syphon vacuum pot hario technica yama',s:'Coffee with a show',i:'Two glass bowls above each other, with a flame below. Also called a vacuum pot.',
  h:['Steam pushes the hot water up to the coffee, where it steeps.','Take the heat away and the lower bowl cools. That pulls the coffee back down through the filter.'],f:[['Steep','About 1 minute'],['Grind','Medium']],
  t:['Add the coffee when the water boils, then stir gently.','After a minute, take the heat away and let it run down by itself.','The glass gets very hot. Hold it only by the handle.'],m:'https://global.hario.com/coffeelife/siphon.html',src:'https://www.coffeeness.de/en/best-siphon-coffee-makers'},
