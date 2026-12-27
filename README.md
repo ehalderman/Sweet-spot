@@ -64,9 +64,13 @@ One change per brew, so people learn what helped. `advise()` returns that change
 
 Tips look at your earlier brews too (`triedBefore()`, `learnFrom()` in `index.html`): same coffee, grinder and method, about the same amounts, last 60 days. Sour at one setting and bitter at another: try in between. A setting that was just right wins. Nothing left in between: keep the grind and change something else. Then `advice[0].lr` is 1 and `why` says which brews it comes from.
 
+The amount of coffee and the temperature learn the same way. Exactly this recipe was just right at least twice, also the last time, and now one cup is off: brew it once more first (`proven()`, `same:true`). Never save a time nobody measured: a shot time or brew time is only saved when someone set it, because the tips trust it.
+
 ## A brew you left
 
 `ACT` (`ss.act` on the phone) keeps the brew that is running or not rated yet, for three hours. After a reload the recipe or beginner’s guide goes on where you would be now; on other pages a line under the logo bar brings you back. Clocks use `Date.now()`, not `performance.now()`, because that one can stand still while a phone sleeps. Tests: `tests/r34.mjs`.
+
+Log a brew keeps what you fill in the same way, and an espresso shot once it has a time or a taste. If you start another brew while one isn’t rated yet, `actFile()` puts the first in My Brews as Not rated. Two tabs: `takeIn()` reads what the other tab saved before anything is written.
 
 ## Grinder data
 
