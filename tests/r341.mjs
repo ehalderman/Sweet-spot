@@ -1,5 +1,5 @@
-// 0.33.2: the championships list has the year and the winner on one line, and the city below it.
-// Run: node tests/r332.mjs   (exit code 1 on any failed check). SHOT=file.png also saves a picture.
+// 0.34.1: the championships list has the year and the winner on one line, and the city below it.
+// Run: node tests/r341.mjs   (exit code 1 on any failed check). SHOT=file.png also saves a picture.
 import { launch } from './lib/browser.mjs';
 const b = await launch(); let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 for (const w of [375, 393, 820]) {
