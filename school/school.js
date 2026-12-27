@@ -148,7 +148,7 @@ const taste=app=>lesson(app,'taste',h2(K.taste.n,ul(K.taste.p)+more(K.taste.m))+
 const fix=app=>{taste(app);setTimeout(()=>{if(location.hash==='#school-fix')$('#fix')?.scrollIntoView()},0)};
 function extras(app){page(app,{back:BACK,title:'Extras',sub:'Nice to make yourself, for iced drinks and coffee with milk.'},`<div class="list">${row('school-syrup','','Make your own syrup','Fruit without heat, or vanilla, caramel and more')}${row('school-foam','','Cold foam','A soft layer for iced drinks, also plant-based')}</div>`)}
 const EXTRA=['school-extras','Extras'];
-function syrup(app){const {cold:c,warm:w}=SYRUP;page(app,{back:EXTRA,title:'Make your own syrup',sub:'Two ways: cold for fresh fruit, warm for everything else.'},`<div class="two les"><section>${h2('Cold, with fruit',`<p>${c.i}</p>${facts(c.f)}${ol(c.o)}${more(c.m)}`)}</section><section>${h2('Warm',`<p>${w.i}</p>${facts(w.f)}${ol(w.o)}`)}${h2('Pick a flavour',pairs(w.t)+more(w.m))}</section></div>`)}
+function syrup(app){const {cold:c,warm:w}=SYRUP;page(app,{back:EXTRA,title:'Make your own syrup',sub:'Two methods: cold for fresh fruit, warm for everything else.'},`<div class="two les"><section>${h2('Method 1: Cheong, cold with fruit',`<p>${c.i}</p>${facts(c.f)}${ol(c.o)}${more(c.m)}`)}</section><section>${h2('Method 2: Simple syrup, on the stove',`<p>${w.i}</p>${facts(w.f)}${ol(w.o)}`)}${h2('Pick a flavour',pairs(w.t)+more(w.m))}</section></div>`)}
 function foam(app){page(app,{back:EXTRA,title:'Cold foam'},`<div class="two les"><section><p>${FOAM.i}</p>${h2('What you need',facts(FOAM.f))}${h2('How to make it',ol(FOAM.o))}</section><section>${h2('Tips',ul(FOAM.t))}${O.cafe?'':go(['matcha-matchaiced','Iced matcha latte'])}</section></div>`)}
 function one(app,k){
   const g=G[k],b=brew(k);
