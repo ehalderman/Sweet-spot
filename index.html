@@ -233,7 +233,7 @@
 /* review 40-43 */
 @media (max-width:359px){header.top nav.tabs a{padding-inline:6px;font-size:15px}}
 .bys summary{font-weight:800;font-size:16px;min-height:36px;display:flex;align-items:center;gap:6px}.bys summary{list-style:none;cursor:pointer}.bys summary::-webkit-details-marker{display:none}.bys summary::before{content:'›';color:var(--acc);font-weight:900;font-size:22px;line-height:1;width:12px;display:inline-block;transition:transform .15s}.bys[open] summary::before{transform:rotate(90deg)}.bys summary .mut{font-weight:500;font-size:14px}
-@media (max-height:700px){#setfull .rg select,#setfull .rcf input{min-height:36px}#setfull .ratio{margin-top:4px}#facts .ft i{display:none}#facts>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}.band.rhead.mini{padding-block:6px 8px}}
+@media (max-height:700px){#setfull .rg select,#setfull .rcf input{min-height:36px}#setfull .ratio{margin-top:4px}#facts .ft i{display:none}#facts .facts>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}.band.rhead.mini{padding-block:6px 8px}}
 #facts .ft>div,#facts .ft .gt{border:0;border-top:2px solid #111;padding:8px 0 4px;background:none}#facts .ft .gt[aria-expanded=true]{border-top-color:#cf5a12}
 
 /* header: tabs shrink, icons stay put */
@@ -724,7 +724,7 @@ header.top{padding-top:env(safe-area-inset-top)}
 header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}header.top nav.tabs{flex:none}a.prof{width:38px}
 @media (max-width:400px){body:not(.is-home) header.top .logo{font-size:19px}header.top .wrap{gap:2px}header.top nav.tabs a{padding-inline:6px}#fbk{width:32px}a.prof{width:36px}}@media (max-width:359px){body:not(.is-home) header.top .logo{font-size:15px}header.top nav.tabs a{padding-inline:3px;font-size:14px}#fbk,a.prof{width:30px}}
 .ft .gt{border:2px solid #111;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-content:start;text-align:left;background:#fff;color:#111;font:inherit;cursor:pointer}.ft .gt[aria-expanded=true]{border-color:#cf5a12}.ft .gt em{font-style:normal;font-weight:800;font-size:12px;color:var(--acct);align-self:center;white-space:nowrap}.ft .gt b,.ft .gt i{grid-column:1/-1}
-.gbox{margin:4px 0 10px}.gbox .gauge,.gbox{color:#111}
+.gbox{margin:4px 0 10px}#facts .facts:empty{display:none!important}.gbox .gauge,.gbox{color:#111}
 .rcf .cw{position:relative;display:block}.rcf input{width:100%;min-height:44px;border:2px solid #111;border-radius:0;padding:0 34px 0 10px;font-size:16px;font-weight:700;background:#fff;color:#111}.rcf input::placeholder{font-weight:500;color:#777}body.wel header.top .wrap{visibility:hidden;height:8px;overflow:hidden}
 .has-again .top{flex:none}.home .hb{flex:1 1 auto}
 .ezcard-b{padding-bottom:0}.ezitem{border-radius:0!important;border:0!important;border-top:2px solid var(--ink)!important;background:#fdf0e6;padding-left:12px!important;padding-right:4px!important}
@@ -1031,8 +1031,8 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  /* recipe and espresso Setup: coffee left, amounts right */
  #setfull:not(.based)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
  #setfull:not(.based)>.wrap>*{grid-column:1/-1;margin-block:0}#setfull:not(.based)>.wrap>.rgs{grid-column:1;grid-row:2}#setfull:not(.based)>.wrap>.sclr{grid-column:2;grid-row:2}
- #setfull:not(.based)>.wrap>.esdial,#setfull:not(.based)>.wrap>.wacn{grid-row:1}#setfull:not(.based)>.wrap>.eswarn{grid-column:1;grid-row:3/7}
- #setfull:not(.based) .facts{display:contents}#setfull:not(.based) .facts>*{grid-column:2;grid-row:4;margin:0}#setfull:not(.based) .facts>span:nth-of-type(2){grid-row:5}#setfull:not(.based) .facts>span:nth-of-type(3){grid-row:6}#setfull:not(.based)>.wrap>.gbox{grid-row:7}#setfull:not(.based) .facts>.ft{grid-row:3}#setfull:not(.based) .facts>#uselast{grid-column:1;grid-row:3/7}
+ #setfull:not(.based)>.wrap>.esdial,#setfull:not(.based)>.wrap>.wacn{grid-row:1}#setfull:not(.based)>.wrap>.eswarn{grid-column:1;grid-row:3/8}
+ #setfull:not(.based) #facts,#setfull:not(.based) .facts{display:contents}#setfull:not(.based) .facts>*{grid-column:2;grid-row:5;margin:0}#setfull:not(.based) .facts>span:nth-of-type(2){grid-row:6}#setfull:not(.based) .facts>span:nth-of-type(3){grid-row:7}#setfull:not(.based) .gbox{grid-column:2;grid-row:4;margin:0;min-width:0}#setfull:not(.based) .facts>.ft{grid-row:3}#setfull:not(.based) .facts>#uselast{grid-column:1;grid-row:3/8}
  #setfull .ft{gap:10px}#setfull #facts .ft i{display:block;font-size:15px}
  /* Log a brew */
  #fm .lp[data-p=setup]:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-content:start;grid-template-rows:auto auto auto auto 1fr}
@@ -2531,6 +2531,9 @@ function grinderCommitTyped(){const inp=pRoot().querySelector('#pgs');if(!inp)re
   const sm=gearMatch(v,'grinder');if(sm&&sm.sure&&sm.kind!=='extra'){inp.value='';if(sm.kind==='grinder')addGrinder(sm.id);else{addMethod(sm.kind==='method'?sm.id:sm.kind==='fm'?'moccamaster':'espresso');if(sm.kind==='fm')setFM(sm.id);if(sm.kind==='machine')setMachine(sm.id,sm.item)}return}
   const all=allGrinders(),ex=all.find(g=>norm(g.name)===norm(v)),hits=all.filter(g=>norm(g.name).includes(norm(v))),name=ex?ex.name:hits.length===1?hits[0].name:v;
   if(!S.prof.grinders.some(x=>norm(x)===norm(name)))gearAdded('grinder',name),S.prof.grinders=[...S.prof.grinders,name];if(!ex&&hits.length!==1){addGear('grinder',name);suggest('grinder',name)}inp.value='';saveProf()}
+/* Setup of a brew without a grinder: "Set yours" opens this same search (Erwin, 27 Dec). What they pick goes to My equipment and is used right away */
+const noGrinder=g=>!g&&!myGrinders().some(x=>!isBuilt(x));
+function askGrinder(gb,method,done){gb.innerHTML=grinderPickHTML();grinderPickWire(()=>{const g=defGrinder('',method);if(g)done(g);else askGrinder(gb,method,done)})}
 function grinderPickWire(redraw){
   {const ga=pRoot().querySelector('#pgadd');if(ga){const i=pRoot().querySelector('#pgs'),w=i.closest('.gpick');ga.onclick=()=>{ga.hidden=true;w.hidden=false;i.focus()};addBack(i,ga,w)}}
   pRoot().querySelectorAll('#pg [data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.prof.grinders=S.prof.grinders.filter(x=>norm(x)!==norm(g));saveProf();redraw()});
@@ -2858,7 +2861,7 @@ try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}ca
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
- {v:'0.28.0',d:'27 Dec 2026',big:['Brew school: seven short pages about beans, grinding, water, tasting and what to buy first','Brew school opens with three clear choices: Methods, Good to know and Fix the taste'],list:['Grinding shows where to start on your own grinder']},
+ {v:'0.28.0',d:'27 Dec 2026',big:['Brew school: seven short pages about beans, grinding, water, tasting and what to buy first','Brew school opens with three clear choices: Methods, Good to know and Fix the taste'],list:['Grinding shows where to start on your own grinder','Setup: no grinder yet? “Set yours” opens the grinder search','Setup: the grind setting opens right below Grind']},
  {v:'0.27.3',d:'26 Dec 2026',list:['Find coffee outside the Netherlands: our hello stays until you tap “Got it”']},
  {v:'0.27.2',d:'26 Dec 2026',list:['64 coffee roasters have their own web page with their coffees, cafes and recipes, so people can find them with Google','Morning Glory: the right Instagram account']},
  {v:'0.27.1',d:'26 Dec 2026',list:['Brew school and the recipes have web pages with our drawings, so people can find them with Google']},
@@ -3181,7 +3184,7 @@ function renderRecipe(key){
     <div class="num"${BATCH.includes(rc.method)?'':' hidden'}><label for="in-c">Cups <span style="text-transform:none;letter-spacing:0">(${m.serving} ml)</span></label><div class="in"><input id="in-c" type="number" inputmode="decimal" step="0.5" min="0.5"></div><div class="st"><button type="button" data-k="c" data-v="-0.5" aria-label="Fewer cups">−</button><button type="button" data-k="c" data-v="0.5" aria-label="More cups">+</button></div></div>
    </div>
    <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
-   <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
+   <div id="facts"><div class="facts" id="fa"></div><div class="gbox gauge" id="gbox" hidden></div><div class="facts" id="fb"></div></div>
   </div></section>
   ${bbar(null,ag?'<button type="button" class="btn" id="agstart">Start brew ›</button>':rc.base?goBtn('prep','Prepare',1):goBtn('brew','Start brew'))}</div>
   <div id="p-brew" class="panel" hidden><section class="band"><div class="wrap">
@@ -3224,7 +3227,8 @@ function renderRecipe(key){
     // No roast picked: show the whole range on the Setup tile (Erwin, 20 Dec); the brew screen keeps one number.
     const anyR=!W&&!ROAST[roast]&&!rc.tempText&&!rc.cold&&temp!=null&&m.temp!=null,TBf=anyR?'84–100&nbsp;°C':TB,TSf=anyR?'Depends on the roast. Pick yours above.':TS;
     {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Temp <b>${TB}</b></span><span>Grind <b>${myGrind?esc(myGrind):GB}</b></span>`}
-    q('#facts').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>${last&&last.grind&&!ag?againCard(last,{dose:+last.dose,water:+last.water,grind:last.grind},{id:'uselast',label:'Your last '+mName(last),sm:1,grinder:1,noTemp:1,btn:'Use this',used:+last.dose===+dose&&+last.water===+water&&String(last.grind)===String(myGrind)&&norm(last.grinder||'')===norm(grinder||'')}):''}`;
+    q('#fa').innerHTML=`${(rc.extras||[]).map((e,i)=>`<span><b>${esc(e.k)}</b> ${esc(e.n?extraAmt(rc,i,water,ex[i]).split(' ')[0]:extraAmt(rc,i,water,ex[i]))}</span>`).join('')}${rc.add?`<span><b>${esc(rc.add.k)}</b> ${Math.round(water*rc.add.f/5)*5} ${rc.add.k==='Ice'?'g':'ml'}</span>`:''}<div class="ft"><div><span>Temperature</span><b${TBf.length>10&&!anyR?' class="sm"':''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind?'Change ›':'Set yours ›'}</em><b>${myGrind?esc(myGrind):GB}</b><i>${myGrind?`Your setting · start ${GB}`:GS}</i></button></div>`;/* the grind setting opens right below its tile, so the last brew comes after it (Erwin, 27 Dec) */
+    q('#fb').innerHTML=`${last&&last.grind&&!ag?againCard(last,{dose:+last.dose,water:+last.water,grind:last.grind},{id:'uselast',label:'Your last '+mName(last),sm:1,grinder:1,noTemp:1,btn:'Use this',used:+last.dose===+dose&&+last.water===+water&&String(last.grind)===String(myGrind)&&norm(last.grinder||'')===norm(grinder||'')}):''}`;
     q('#prep').innerHTML=rc.prep.map(p=>`<li>${fill(esc(p))}</li>`).join('');
     if(rc.base){const B=RECIPES[rc.base],ing=[...(rc.extras||[]).map((e,k)=>[e.k,e.n?extraAmt(rc,k,water,ex[k]).split(' ')[0]:extraAmt(rc,k,water,ex[k])]),...(rc.add?[[rc.add.k,Math.round(water*rc.add.f/5)*5+(rc.add.k.includes('ce')?' g':' ml')]]:[])];
       q('#need').innerHTML=`<div class="cups"><span>How many cups?</span><div class="st"><button type="button" data-c="-1" aria-label="Fewer cups"${cups<=1?' disabled':''}>−</button><b>${cups}</b><button type="button" data-c="1" aria-label="More cups"${cups>=6?' disabled':''}>+</button></div></div>
@@ -3255,12 +3259,13 @@ function renderRecipe(key){
   q('#in-c').oninput=e=>{let v=parseFloat(e.target.value);if(m.maxCups&&v>m.maxCups)v=m.maxCups;if(v>0){const ratio=rat();RR=ratio;water=Math.round(v*m.serving);dose=r1(water/ratio);sync('c')}};
   q('#in-r').oninput=e=>{const r=+e.target.value;RR=r;if(doseTouched)water=snap(dose*r);else dose=r1(water/r);sync()};
   q('#in-g').onchange=e=>{grinder=e.target.value;myGrind=grindFor(grinder);if(!q('#gbox').hidden)openGauge();sync()};
-  function openGauge(){const gb=q('#gbox');gb.hidden=false;{const g=grinderBy(grinder),wg=W&&wacGrind(g,rc);if(wg&&!myGrind)myGrind=wg.l;gauge(gb,wg?{...g,start:{aeropress:[wg.l,wg.l]},src:null}:g,rc.method,myGrind,l=>{myGrind=l||'';sync()})}}
+  const gotGrinder=g=>{const s=q('#in-g');s.innerHTML=grinderOptions(g,false,rc.method);s.onchange({target:{value:g}})};
+  function openGauge(){const gb=q('#gbox');gb.hidden=false;if(noGrinder(grinder)){askGrinder(gb,rc.method,gotGrinder);return}{const g=grinderBy(grinder),wg=W&&wacGrind(g,rc);if(wg&&!myGrind)myGrind=wg.l;gauge(gb,wg?{...g,start:{aeropress:[wg.l,wg.l]},src:null}:g,rc.method,myGrind,l=>{myGrind=l||'';sync()})}}
   q('#facts').addEventListener('click',e=>{if(e.target.closest('#uselast')){/* Erwin 21 Dec: one tap to take the last brew's amounts and grind */
       RR=null;dose=+last.dose||dose;water=+last.water||water;doseTouched=true;const gs=q('#in-g');
       if(last.grinder&&gs&&[...gs.options].some(o=>o.value===last.grinder)){grinder=last.grinder;gs.value=grinder}
       myGrind=String(last.grind||'');if(!q('#gbox').hidden)openGauge();sync();track('use_last',{rk:key});toast('Using your last '+mName(last)+'.');return}
-    if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
+    if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden){openGauge();gb.querySelector('#pgs')?.focus()}else gb.hidden=true;sync()});
   {const ci=q('#in-cf');ci.value=cfName;
    combo(ci,coffeeList,(v,isNew,item)=>{v=String(v||'').trim();
      if(isNew&&v){newCoffee(v).then(nc=>{if(!nc){ci.value=cfName;return}cfName=nc.coffee;cfRoaster=nc.roaster;ci.value=nc.coffee;if(nc.roast){roast=nc.roast;q('#in-ro').value=roast;if(m.temp!=null&&!rc.cold)temp=tFor(roast)}sync()});return}
@@ -3505,7 +3510,7 @@ function renderEspresso(key){
    <div class="sclr"><div class="scaler two"><div class="num wn"><span class="lb">Dose in</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">Yield out</span><div class="wheel sm" id="wh-y"></div></div></div>
    <div class="rside"><span class="lb">Ratio</span><b id="rt"></b><input id="in-r" type="hidden"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
    <p class="eswarn" id="eswarn" hidden></p>
-   <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
+   <div id="facts"><div class="facts" id="fa"></div><div class="gbox gauge" id="gbox" hidden></div><div class="facts" id="fb"></div></div>
   </div></section>
   ${bbar(null,goBtn('shot','Start brew'))}</div>
   <div id="p-shot" class="panel" hidden><section class="band"><div class="wrap">
@@ -3539,7 +3544,8 @@ function renderEspresso(key){
     const tv=temp!=null?temp:ESPTEMP(roast);
     const grm=g&&g.built&&MX?.gr?MX.gr[roast]||MX.gr['']:'',mt=machTemp(MX,roast,tv);
     const GB=grind?esc(grind):gs?esc(gs):can||!g?'Fine':'Finest';
-    q('#facts').innerHTML=`<div class="ft"><div><span>Shot time</span><b>${lo}–${hi}&nbsp;s</b><i>From ${MX?.from||(lever?'pressing the lever':'pressing the button')} to ${Math.round(target)} g in the cup</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${grind?'Change ›':'Set yours ›'}</em><b>${GB}</b><i>${fromPrev?`Your last shot: ${esc(fromPrev.grind||'?')}, ${fromPrev.shot?esc(fromPrev.shot)+' s':''}${fromPrev.rated?', '+esc(ESL.flavor.l[(+fromPrev.taste?.flavor||0)+2].toLowerCase()):''}`:grind?`Start ${esc(gs||'fine')}`:grm?`${esc(mach.split(' ')[0])} suggests ${esc(grm)}${grm===MX.gr['']?' to start':' for this roast'}`:g?(can?`Espresso range on your ${esc(g.name)}`:''):'Pick your grinder for an exact setting'}</i></button></div><span>${mt?`<b>Temperature</b> ${esc(mt)}`:`<b>Machine</b> ${tv} °C if you can set it`}</span>`;
+    q('#fa').innerHTML=`<div class="ft"><div><span>Shot time</span><b>${lo}–${hi}&nbsp;s</b><i>From ${MX?.from||(lever?'pressing the lever':'pressing the button')} to ${Math.round(target)} g in the cup</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${grind?'Change ›':'Set yours ›'}</em><b>${GB}</b><i>${fromPrev?`Your last shot: ${esc(fromPrev.grind||'?')}, ${fromPrev.shot?esc(fromPrev.shot)+' s':''}${fromPrev.rated?', '+esc(ESL.flavor.l[(+fromPrev.taste?.flavor||0)+2].toLowerCase()):''}`:grind?`Start ${esc(gs||'fine')}`:grm?`${esc(mach.split(' ')[0])} suggests ${esc(grm)}${grm===MX.gr['']?' to start':' for this roast'}`:g?(can?`Espresso range on your ${esc(g.name)}`:''):'Pick your grinder for an exact setting'}</i></button></div>`;
+    q('#fb').innerHTML=`<span>${mt?`<b>Temperature</b> ${esc(mt)}`:`<b>Machine</b> ${tv} °C if you can set it`}</span>`;
     {const bt=q('#btemp');bt.innerHTML=`<span>Grind <b>${GB}</b></span><span>In <b>${r1(dose)} g</b> · Out <b>${Math.round(target)} g</b></span>`}
     q('#prep').innerHTML=espPrep(rc,MX,lever).map(p=>`<li>${esc(p.replace('{D}',r1(dose)+' g'))}</li>`).join('');
     const d=q('#esdial'),sh=cfName?shotsOf({coffee:cfName,roaster:cfRoaster,grinder}):[];d.hidden=!sh.length;
@@ -3552,8 +3558,9 @@ function renderEspresso(key){
   WY=wheel(q('#wh-y'),wr(10,120,1),Math.round(target),v=>v+' g',v=>{target=v;sync('y')});
   q('#in-r').oninput=e=>{target=Math.round(dose*+e.target.value);sync()};
   q('#reset').onclick=()=>{dose=D0;target=Y0;sync()};
-  function openGauge(){const gb=q('#gbox');gb.hidden=false;gauge(gb,grinderBy(grinder),'espresso',grind,l=>{grind=l||'';sync()})}
-  q('#facts').addEventListener('click',e=>{if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden)openGauge();else gb.hidden=true;sync()});
+  /* they typed a machine instead: draw Setup again for that machine */const gotGrinder=g=>{if(myMach()!==mach){cfPick=cfName?{coffee:cfName,roaster:cfRoaster,roast}:null;baseRet=br;return renderEspresso(key)}const s=q('#in-g');s.innerHTML=grinderOptions(g,false,'espresso');s.onchange({target:{value:g}})};
+  function openGauge(){const gb=q('#gbox');gb.hidden=false;if(noGrinder(grinder)){askGrinder(gb,'espresso',gotGrinder);return}gauge(gb,grinderBy(grinder),'espresso',grind,l=>{grind=l||'';sync()})}
+  q('#facts').addEventListener('click',e=>{if(!e.target.closest('#gt'))return;const gb=q('#gbox');if(gb.hidden){openGauge();gb.querySelector('#pgs')?.focus()}else gb.hidden=true;sync()});
   q('#in-g').onchange=e=>{grinder=e.target.value;preset();WD.set(r1(dose));if(!q('#gbox').hidden)openGauge();sync()};
   machSwap(q,key,br,()=>({coffee:cfName,roaster:cfRoaster,roast}));
   q('#in-ro').value=roast;q('#in-ro').onchange=e=>{roast=e.target.value;sync()};
@@ -3630,7 +3637,7 @@ function renderCup(key,ag){
    <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div>${machPick('in-m',mach)}<label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label></div>
    <div class="sclr"><div class="scaler two"><div class="num wn"><span class="lb">Strength</span><div class="wheel sm" id="wh-d"></div></div><div class="num wn"><span class="lb">In the cup</span><div class="wheel sm" id="wh-y"></div></div></div>
    <div class="rside"><button type="button" class="btn ghost sm" id="reset">Reset</button></div></div>
-   <div class="facts" id="facts"></div><div class="gbox gauge" id="gbox" hidden></div>
+   <div id="facts"><div class="facts" id="fa"></div><div class="gbox gauge" id="gbox" hidden></div><div class="facts" id="fb"></div></div>
   </div></section>${bbar(null,goBtn('shot','Start brew'))}</div>
   <div id="p-shot" class="panel" hidden><section class="band"><div class="wrap">
    <div class="stage"><div class="anim">${espSVG()}</div><div><div class="btemp" id="btemp"></div></div></div>
@@ -3648,7 +3655,7 @@ function renderCup(key,ag){
   const g=grinderBy(grinder),mls=[];for(let x=15;x<=200;x+=5)mls.push(x);
   function sync(){WS&&WS.set(str);WM&&WM.set(ml);
     const mt=machTemp(X,roast,ESPTEMP(roast)),G=grind?esc(grind):'As it is';
-    q('#facts').innerHTML=`<div class="ft"><div><span>Temperature</span><b style="font-size:20px">${mt?esc(mt):'As it is'}</b><i>${ROAST[roast]?'For '+esc(ROAST[roast].l):'Pick a roast to fit it'}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${grind?'Change ›':'Set yours ›'}</em><b>${G}</b><i>${grind?'Where your machine is now':'Taste first, then change it'}</i></button></div>${C.note?`<span>${esc(C.note)}</span>`:''}`;
+    q('#fa').innerHTML=`<div class="ft"><div><span>Temperature</span><b style="font-size:20px">${mt?esc(mt):'As it is'}</b><i>${ROAST[roast]?'For '+esc(ROAST[roast].l):'Pick a roast to fit it'}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${grind?'Change ›':'Set yours ›'}</em><b>${G}</b><i>${grind?'Where your machine is now':'Taste first, then change it'}</i></button></div>`;q('#fb').innerHTML=`${C.note?`<span>${esc(C.note)}</span>`:''}`;
     q('#btemp').innerHTML=`<span>Strength <b>${esc(C.s[str])}</b></span><span>In the cup <b>${ml} ml</b></span>`;
     q('#prep').innerHTML=['Fill the beans and the water tank.','Rinse your cup with hot water, so the coffee stays hot.',`Set the strength to ${C.s[str].toLowerCase()} and the amount to ${ml} ml.`,...(mt?[`Set the temperature to ${mt.toLowerCase()}.`]:[]),'Press the espresso button.','Stir, let it cool for a moment and taste.'].map(p=>`<li>${esc(p)}</li>`).join('');
     adv()}
