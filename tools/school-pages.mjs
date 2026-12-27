@@ -52,7 +52,7 @@ ${h2('Tips', ul(g.a.map(esc)))}${h2('How to fix the taste', table('How it tastes
 ${h2('What to change, for each way of brewing', table('Brewing with', 'What helps', rows.map(([g, f]) => [`<a href="${M[g.k][0]}.html">${esc(g.n)}</a>`, esc(f[1])])))}<p>Change one thing at a time, then taste again.</p>
 ${h2('Why it happens', para(why))}${h2('Good to know', ul(know.map(esc)))}${h2('Let Cupgrade work it out', '<p>Rate your cup in the app. It tells you what to change for your grinder and your coffee, and remembers it for next time. It’s free, without an account.</p>\n<p><a class="btn" href="/#log">Rate your coffee ›</a></p>\n')}${h2('Something else wrong?', ul(TASTE.filter(t => t[0] !== q).map(t => `<a href="${t[1]}.html">${esc(t[2])}</a>`)))}${all}`) }
   add('', 'Brew school: how to make better coffee at home', 'How each way of brewing works, from V60 to espresso and cold brew, and what to change when your coffee tastes sour, bitter, watery or too strong.', '', `<h1>Brew school</h1>
-<p class="lead">Learn how each method works, and how to fix the taste.</p>
+<p class="lead">${esc(S.INTRO)}</p>
 ${h2('How does your coffee taste?', ul(TASTE.map(t => `<a href="${t[1]}.html">${esc(t[2])}</a>`)))}${h2('Methods', `<ul class="pics">${S.L.map(g => `<li><img src="/drawings/${pic(g.k)}.svg" alt="" width="50" height="60"><span><a href="${M[g.k][0]}.html">${esc(g.n)}</a><br>${esc(g.s)}</span></li>`).join('')}</ul>\n`)}${h2('The basics', `<p>${esc(S.BASIC)}</p>\n${ul(S.BASICS)}`)}${h2('Practise', ul(S.PRACTISE.map(esc)))}<p><a class="btn" href="/#school">Open Brew school in Cupgrade ›</a></p>
 <p><a href="/recipes/">All recipes ›</a></p>
 `);
