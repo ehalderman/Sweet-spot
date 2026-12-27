@@ -26,7 +26,7 @@ const go = async (p, h) => { await p.goto(F + 'home'); await p.goto(F + h); awai
 { const p = await page('Europe/Berlin'); await go(p, 'coffees');
   ok(await p.isVisible('#fchi') && /Hello from the Netherlands/.test(await txt(p, '#fchi')), 'DE: hello on top of Find coffee');
   ok((await p.$$eval('.fcco', e => e.map(x => x.textContent)))[0] === 'Germany' && /Bonanza/.test(await p.textContent('.fcl .fgl')), 'DE: Germany on top'); await shot(p, 'de');
-  ok(await p.evaluate(() => /Bonanza|The Barn/.test(T_.coffeeList()[0].r)), 'DE: brew setup starts with German coffees');
+  ok(await p.evaluate(() => /Bonanza|The Barn/.test(T_.coffeeList().find(c => c.g !== 'Your coffees').r)), 'DE: brew setup starts with German coffees, after your own');
   await p.click('.fci'); await p.waitForTimeout(200); await p.goBack(); await p.waitForTimeout(200); ok(await p.isVisible('#fchi'), 'stays during this visit'); await p.reload(); await go(p, 'coffees'); ok(await p.isVisible('#fchi'), 'and on the next visit, until they tap');
   await p.click('#hi-s'); await p.waitForTimeout(100); ok(await p.isVisible('#srf') && !(await p.$('#fchi')), 'Suggest a roaster opens the form'); await p.click('#sr-x');
   await p.click('#fq-f'); await p.click('.fsh [data-g=rco] [data-v=DE]'); await p.click('#fs-go'); await p.waitForTimeout(200); ok(/The Barn/i.test(await txt(p, '#fcl')) && !/Friedhats/i.test(await txt(p, '#fcl')) && !(await p.$('.fcco')), 'filter by roaster country');
