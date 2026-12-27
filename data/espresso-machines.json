@@ -140,6 +140,13 @@
    "strength": "3 levels on the 3200, 5 on the 5400",
    "note": "Also read: the 5400 manual, https://www.documents.philips.com/assets/20210423/9d2b7d7431a8477fa472ad1301164eb8.pdf. It keeps the amount in the chosen profile"
   },
+  "philips-baristina": {
+   "source": "https://dam.versuni.com/m/eb4e6f1551b8bf6/original/CO_2026_BAR3xx_Manual_THAILAND-INDONESIAN.pdf",
+   "shot": "Espresso 40 ml (30-70), lungo 110 ml (70-200). Hold the drink button 5 s until it blinks, start, press it again at the right amount",
+   "strength": "Intensity boost: press it after the drink button, it grinds more coffee",
+   "grind": "Fixed. New beans: one or two cups before the dose is right",
+   "note": "Fixed grind, tamping and thin light roasts: https://www.seattlecoffeegear.com/pages/product-resources/philips-baristina-espresso-machine-product-guide"
+  },
   "jura-e8": {
    "source": "https://us.jura.com/-/media/global/pdf/manuals-na/Home/E8-NAD/download_manual_e8_nad.pdf?la=en",
    "grind": "Only while grinding. Right when coffee flows evenly; only dripping means too fine",
