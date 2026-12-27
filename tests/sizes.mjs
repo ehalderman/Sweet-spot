@@ -6,7 +6,7 @@ const SKIP = [
   '.hb', '.logo', 'header a', // the big blocks on the home page, the logo
   '.dl b', '.ft b', '.rside b', '.sch .facts b', '.facts > div > b', '.btemp b', '.ezv', '.mtn', '.gtl b', '.tnums b', '.ing b', '.need .st b', '#gv', '.stp input', '#in-c', // amounts
   '.clock', '.ezclk', '#cleft', '.gstart', // timers and their Start button
-  '.cx', '.wx', '.st button', '.ezc button', '.stp button', '.gdgo > i', '.strip', // × + − › and the grinder dial
+  '.cx', '.actx', '.wx', '.st button', '.ezc button', '.stp button', '.gdgo > i', '.strip', // × + − › and the grinder dial
 ].join();
 const D=864e5,now=Date.now(),B=(id,d,o)=>({id,ts:now-d*D,method:'v60',dose:15,water:250,temp:96,coffee:'Kii',roaster:'Friedhats',grinder:'Wilfa Svart',grind:'18',roast:'light',rated:true,rk:'v60',taste:{strength:0,flavor:1,finish:0},...o});
 const seed={gear:[{id:'g1',kind:'coffee',name:'My own',roaster:'Friedhats'}],rs:{},prof:{methods:['v60','espresso','phin','moccamaster','matcha'],grinders:['Wilfa Svart'],mach:'Sage Barista Express',fmach:'Moccamaster',done:1,ts:2},brews:[B('a',1),B('b',2,{coffee:'Bombe'}),B('c',3),B('m',2,{method:'matcha',rk:'matcha',mq:'bitter',per:{g:2,t:80,wh:30},dose:2,water:60}),B('e',4,{method:'espresso',rk:'espresso',dose:18,water:36,time:24,coffee:'Shot'})]};

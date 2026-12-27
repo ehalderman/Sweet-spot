@@ -19,7 +19,7 @@ ok(await p.$$eval('.hb small', a => a.map(x => x.textContent).join('|')) === 'No
 await p.setViewportSize({ width: 320, height: 568 }); ok(!(await wide()) && await p.evaluate(() => { const r = document.querySelector('#hb-my small').getBoundingClientRect(); return r.bottom <= innerHeight }), 'home fits a small phone'); await shot('home-small'); await p.setViewportSize({ width: 390, height: 844 });
 
 // Log a brew
-await go('log'); const order = await p.$$eval('.lgstart button', a => a.map(x => x.id).join()); ok(order === 'lg-new,lg-again,lg-again1,lg-again2', 'new brew on top, then 3 different brews: ' + order);
+await go('log'); const order = await p.$$eval('.lgstart button[id]', a => a.map(x => x.id).join()); ok(order === 'lg-new,lg-again,lg-again1,lg-again2', 'new brew on top, then 3 different brews: ' + order);
 ok((await p.$$eval('.lgstart .an', a => a.map(x => x.textContent).join('|'))) === 'Kii|Kii|Other', 'same coffee and method not twice'); await shot('log');
 await p.click('#lg-again1'); await wait(); ok((await hash()) === '#recipe-aeropress', 'Brew again opens that brew');
 await go('log'); await p.click('#lg-new'); await p.click('.stages [data-p=brew]'); await wait();
