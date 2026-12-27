@@ -513,7 +513,7 @@ label.fl{font-weight:800}.lh{font-weight:800}
 .meter .tr{border-radius:0}
 /* home */
 .home{min-height:auto;display:flex;flex-direction:column;align-items:stretch;padding:0!important;background:#fff;color:#111}
-.home.h3 .hb{height:auto;min-height:0;flex:1 1 0;padding-bottom:22px}.home.h3 .hb:first-child{border-top:0}.home.h3 .tp{justify-content:flex-start}
+.home.h3 .hb{height:auto;min-height:min-content;flex:1 1 0;/* never lower than its text: inside Instagram the blocks were squashed (Erwin, 27 Dec) */padding-bottom:22px}.home.h3 .hb:first-child{border-top:0}.home.h3 .tp{justify-content:flex-start}
 header.top .logo{gap:0}
 .home .wrap{max-width:none}
 .home h1{font-size:clamp(52px,15vw,72px);line-height:.92;letter-spacing:-.055em;padding:28px max(5vw,20px) 0;flex:1}
@@ -2906,6 +2906,7 @@ try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}ca
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
  {v:'0.34.0',d:'27 Dec 2026',big:['Smarter tips: they now look at all your brews of a coffee. Sour at 24 and bitter at 20? Then we suggest 22','Your brew is safe: close the app or take a call, and a line at the top brings you back to the timer or the rating','Log a brew: “Just log it” takes the amounts from last time, so you only rate it'],list:['My Brews, by date: see how each brew tasted','The timer stays right when your phone locks or you switch apps','Works better with a screen reader']},
+ {v:'0.33.1',d:'27 Dec 2026',list:['Fixed: the home page looked broken when you opened Cupgrade inside Instagram']},
  {v:'0.33.0',d:'27 Dec 2026',big:['New espresso machine: Philips Baristina, with its own advice'],list:['Type your espresso machine in the grinder search and it’s added as a machine','Brew school opens faster']},
  {v:'0.32.0',d:'27 Dec 2026',list:['Headings, buttons and spacing now look the same on every page','A saved brew has a way back to My Brews at the top','Matcha: Megami Ceremonial Chocolate, and the recipe Megami suggests','Make your own syrup: clearer names for the two methods','Fixed: a stray comma after your last espresso shot']},
  {v:'0.31.1',d:'27 Dec 2026',list:['Small text improvements']},
@@ -3032,6 +3033,9 @@ function againCard(b,v,o={}){const mn=mName(b),hl=(k,t)=>v.ch&&v.ch[k]?`<b>${t}<
   const ttl=b.coffee||(b.roaster?b.roaster+' '+mn:mn),imp=v.ch&&Object.values(v.ch).some(Boolean);
   const bits=[ttl.includes(mn)?'':esc(mn),b.cup?hl('str','strength '+esc(cupS(b.mach).s[+v.str||0].toLowerCase())):hl('dose',r1(v.dose)+' g'),hl('water',Math.round(v.water)+(b.cup?' ml':b.method==='espresso'?' g out':' '+WU(b.method))),v.grind?hl('grind','grind '+esc(v.grind)+(o.grinder&&b.grinder?' on '+esc(b.grinder):'')):'',v.temp!=null&&v.temp!==''&&!o.noTemp?hl('temp',esc(v.temp)+' °C'):''].filter(Boolean);
   return `<button type="button" class="again${o.sm?' sm':''}${o.used?' used':''}" id="${o.id}"${o.used?' disabled':''}><span class="al">${esc(o.label||'Brew again')}${imp?' <i>· improved</i>':''}${o.used?' <i>· in use</i>':''}</span><span class="an">${esc(ttl)}</span>${b.coffee&&b.roaster?`<span class="am">${esc(b.roaster)}</span>`:''}<span class="ad">${bits.join(' · ')}</span>${o.used?'':o.btn?`<span class="ab">${esc(o.btn)}</span>`:CHEV}</button>`}
+/* Inside Instagram the page can be laid out while its window is still opening, and iOS then keeps the blocks too low (Erwin's screenshot, 27 Dec). Lay the home page out again when that happened. */
+function homeFill(){const h=app.querySelector('.home.h3');if(h&&h.offsetHeight<app.clientHeight-2){app.style.display='none';app.offsetHeight;app.style.display=''}}
+addEventListener('resize',homeFill);window.visualViewport?.addEventListener('resize',homeFill);addEventListener('pageshow',homeFill);[300,1000,2500,5000].forEach(t=>setTimeout(homeFill,t));
 function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 Dec: one line under each title says what it is */
   const hb=(cls,href,id,l1,l2,sub)=>`<a class="hb${cls}" href="${href}" id="${id}"><span class="tp"></span><span class="bt"><span>${l1} <br>${l2}<small>${sub}</small></span>${CHEV.replace(' class="chev"','')}</span></a>`;
   app.innerHTML=`<section class="home h3">
