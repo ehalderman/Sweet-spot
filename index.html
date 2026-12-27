@@ -781,9 +781,9 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .milk{border:2px solid #111;padding:10px 12px;margin-bottom:12px;font-size:14.5px;line-height:1.4}.milk b{display:block;font:900 18px "Inter Tight",sans-serif}
 /* My Brews by coffee */
 .mtop{display:flex;gap:8px;margin-bottom:14px}.mby{display:flex;flex:1}.mby button{flex:1;min-height:44px;border:2px solid #111;background:#fff;color:#111;font:800 16px 'Inter Tight',sans-serif;cursor:pointer;padding:0}.mby button+button{border-left:0}.mby button[aria-pressed=true]{background:#111;color:#fff}#mbar{margin-bottom:12px}#mbar[hidden]{display:none}
-.mcards{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.mcard{border:2px solid #111;min-width:0;display:flex;flex-direction:column}.mcard>a{flex:1;display:flex;align-items:center;gap:12px;padding:12px 14px;color:inherit;text-decoration:none}.mcard .ic,.mhd .ic{width:48px;height:48px;flex:none;background:#eef3ef;display:grid;place-items:center}.mcard .ic svg{width:36px;height:36px}.mct{flex:1;min-width:0}.mct b{display:block;font:800 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}.mct small{font-size:14px;color:#555}.mcard .chev{width:13px;height:20px;flex:none}
-.mcb{display:flex;align-items:center;gap:8px;background:#eef3ef;padding:10px 12px 10px 14px}.mcb>div{flex:1;min-width:0}.mcb small{display:block;font-size:14px;color:#444;margin-bottom:2px}.mcb p{margin:0;font:800 17px/1.25 'Inter Tight',sans-serif}.mcb p span{white-space:nowrap}.mcb .btn{flex:none;min-height:48px;padding:0 13px}.chg{color:#b84b0b}
-.mhd{display:flex;gap:14px;align-items:center}.mhd .ic{width:60px;height:60px}.mhd .ic svg{width:44px;height:44px}.mhd h1{overflow-wrap:anywhere}.mhd .by{margin:4px 0 0}
+.mcards{display:grid;gap:18px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.mcard{border:2px solid #111;min-width:0}.mcn{font:800 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em;padding:12px;overflow-wrap:anywhere}.mcn.none{color:#555}.mcn small{display:block;font-weight:500;letter-spacing:0;color:#555;margin-top:2px}
+.mrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #ccc}.mrow>a{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.mrow .ic{width:44px;height:44px;flex:none;background:#eef3ef;display:grid;place-items:center}.mrow .ic svg{width:33px;height:33px}.mrt{flex:1;min-width:0}.mrt b{display:block;font-weight:800;line-height:1.25;overflow-wrap:anywhere}.mrt .chev{width:8px;height:13px;margin-left:7px}.mrt small{display:block;color:#444;line-height:1.35}.mrt small span{white-space:nowrap}.mrow .btn{flex:none;min-height:48px;padding:0 13px}.chg{color:#b84b0b}
+.mhd{display:flex;gap:14px;align-items:center}.mhd .ic{width:60px;height:60px;flex:none;background:#eef3ef;display:grid;place-items:center}.mhd .ic svg{width:44px;height:44px}.mhd h1{overflow-wrap:anywhere}.mhd .by{margin:4px 0 0}
 .today{background:#1f4d3a;color:#fff;padding:14px 16px 16px;margin:18px 0;display:grid;gap:12px}.today h2{font-size:20px;margin:0;color:#fff}.today p{margin:0;font-size:15px}.tnums{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:space-between}.tnums small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#dfeae4}.tnums b{font:900 25px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em}.tnums .chg{color:#ffb27d}.today .row{gap:10px;flex-wrap:nowrap}.today .btn{min-height:48px;padding-inline:14px;white-space:nowrap}.today .btn.org{flex:1;justify-content:center}.today .tlog{background:none;border:2px solid #fff;color:#fff}
 .mh2{font-size:22px;margin:0 0 8px}.mtw{overflow-x:auto}.mtab{width:100%;border-collapse:collapse;font-size:16px}.mtab th,.mtab td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid #ccc;font-weight:400;vertical-align:top}.mtab th:last-child,.mtab td:last-child{padding-right:0}.mtab thead th{font-size:13px;font-weight:700;color:#555;padding-block:0 6px;border-bottom:2px solid #111}.mtab td:not(:last-child){white-space:nowrap}.mtab tbody tr{cursor:pointer}.mtab tbody th{white-space:nowrap}.mtab tbody th a{font-weight:600;color:inherit;text-decoration:none}.mtab tbody small{display:block;font-size:12px;color:#555;white-space:normal;max-width:110px}.mtab td.chg{font-weight:800}.mfoot{font-size:14px;color:#555;margin:12px 0 0}
 .dchart{width:100%;height:auto;display:block;margin-top:6px}
@@ -1078,10 +1078,10 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .rhead.mini h1,.band.rhead.mini h1{font-size:var(--t-step)!important}
 .taste h2,.sec h2,.fcl .fcco,h2.rsec,h2.rsec span,.sch h2,.milkd h2,.wrap h3,.mbox h3,.lgstart h2,.ingh,.mh2,.rnp h2,.today h2,.wach,.mbox h2,.fbs h2,.ez h2.ezh,.wrap>h2,h2.gh,.now,.gdgo b,.modal .mbox>p:first-child:not(.hint):not(.in),.concl h3{font-size:var(--t-head)!important}
 .item.opt .t,.lgnew,.shpg .wrap>b{font-size:var(--t-big)!important}
-.item .t,.item.dev .t,.again .an,.again.sm .an,.mct b,.fcl a.fgl,.nextbox .nh,.ezdone,.mixl li>div>b,.ing li span,.ing li.shot span,.need .cups>span,.tagl,.mnp li a,.mnh b,.ezl2 li,.ezl2.big li,.agsum dt{font-size:var(--t-name)!important}
-.fci b,.fcr b,.shn,.cfg b,.item .ratio,.gls li.on{font-size:var(--t-row)!important}
-.hint,.hint summary,.modal .mbox p.hint,.rhead .by,.rhead.mini .by,.rhead.mini .by.ag,.item .s,.item.opt .s,.ezmore,.again .ad,.again.sm .ad,#facts .again .ad,.facts>span,.facts>span b,.esdial small,.ezs,.mtcu .ezs,.ezc .mut,.ezn,.ezk,.ez .ezk,.meter span,.nt .sm td,.nt .sm b,.mfoot,.shx,.sha,.shw summary *,#cb-t,.rhead a.back,.gtop,.gtop .gx,.gsm,.fcn .lg,.fci span span,.fcr span span,.fci em,.mkey,.mgrid span,.esnote,.eswarn,.eztip,.adv,.adv b,.tips b,.mct small,.mcb small,.mbox small,.modal .mbox small,.ncf small,.gdgo small,.rg,#setfull .rg,.rg label,.rg>span,.rcf label,label.rg,.lh,#fm .lh,#fm label.fl,label.fl,.fld label,.lgt,.lgh,.status,.note,.mut,.cbx button span,.ing small,.fcs span,.nwhy,.nthen,.nextbox .nthen b,.btemp span,.rnp h2 small,.fcmore{font-size:var(--t-small)!important}
-body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>span b,.mixl .mk,.shpg p,.mbox p.il,.il,.nt th,.nt .was,.nt .to,.tnums+*,.prose p,.rnp ul,.news ul,.mct p,.mct p span,.mcb p,.stbl,.gls li,.gp,.gnote,.cbx button,.cbx button b,textarea,.search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input,.fld input,.rg select,.rcf input,#setfull .rg select,#setfull .rcf input,.toast,.wrap td{font-size:var(--t-text)!important}
+.item .t,.item.dev .t,.again .an,.again.sm .an,.mcn,.fcl a.fgl,.nextbox .nh,.ezdone,.mixl li>div>b,.ing li span,.ing li.shot span,.need .cups>span,.tagl,.mnp li a,.mnh b,.ezl2 li,.ezl2.big li,.agsum dt{font-size:var(--t-name)!important}
+.fci b,.fcr b,.mrt b,.shn,.cfg b,.item .ratio,.gls li.on{font-size:var(--t-row)!important}
+.hint,.hint summary,.modal .mbox p.hint,.rhead .by,.rhead.mini .by,.rhead.mini .by.ag,.item .s,.item.opt .s,.ezmore,.again .ad,.again.sm .ad,#facts .again .ad,.facts>span,.facts>span b,.esdial small,.ezs,.mtcu .ezs,.ezc .mut,.ezn,.ezk,.ez .ezk,.meter span,.nt .sm td,.nt .sm b,.mfoot,.shx,.sha,.shw summary *,#cb-t,.rhead a.back,.gtop,.gtop .gx,.gsm,.fcn .lg,.fci span span,.fcr span span,.fci em,.mkey,.mgrid span,.esnote,.eswarn,.eztip,.adv,.adv b,.tips b,.mcn small,.mrt small,.mbox small,.modal .mbox small,.ncf small,.gdgo small,.rg,#setfull .rg,.rg label,.rg>span,.rcf label,label.rg,.lh,#fm .lh,#fm label.fl,label.fl,.fld label,.lgt,.lgh,.status,.note,.mut,.cbx button span,.ing small,.fcs span,.nwhy,.nthen,.nextbox .nthen b,.btemp span,.rnp h2 small,.fcmore{font-size:var(--t-small)!important}
+body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>span b,.mixl .mk,.shpg p,.mbox p.il,.il,.nt th,.nt .was,.nt .to,.tnums+*,.prose p,.rnp ul,.news ul,.stbl,.gls li,.gp,.gnote,.cbx button,.cbx button b,textarea,.search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input,.fld input,.rg select,.rcf input,#setfull .rg select,#setfull .rcf input,.toast,.wrap td{font-size:var(--t-text)!important}
 .lb,.num .lb,.rside .lb,.num label,.num label span,.dl span,.tnums small,.cfg small,.cfg span,.cbr small,.meter small,.gtl span,.stages .sn,.stages.s4 .sn,.mnv,.cbx .cgh,.ib span,.mbox p.in,.welp .mbox p.in,#tmh span,.ft span,.ft i,.ft .gt em,#setfull #facts .ft i,.gnum span,.again .al,.again .al i,.fcn b,.fcl .fgh:not(.fgl),.sch .facts small,.new,.sch .new,.wrap table th,.insh,.ins3,.gdone>span{font-size:var(--t-label)!important}
 .btn,.stages button,.ezf button,.mtq button{font-size:var(--t-btn)!important}
 .btn.sm,.seg button,.seg#pm button,.seg#pg button,.welcome .seg button,.fsh .seg button,.mby button,.lnk,.chip,.stages.s4 button{font-size:var(--t-btn2)!important}
@@ -2858,11 +2858,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.29.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
+const APPV='0.30.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.30.0',d:'27 Dec 2026',big:['My Brews: one card per coffee, with every method you used for it below the name'],list:['Tap a method to see all your brews with it, or Brew to start it right away']},
  {v:'0.29.0',d:'27 Dec 2026',big:['Brew school is now six short lessons, from your first cup to fixing the taste','New in Brew school: make your own syrup and cold foam'],list:['Iced matcha latte: a link to the cold foam','“Coffee tastes off?” takes you straight to what to change']},
  {v:'0.28.0',d:'27 Dec 2026',big:['Brew school: seven short pages about beans, grinding, water, tasting and what to buy first','Brew school opens with three clear choices: Methods, Good to know and Fix the taste'],list:['Grinding shows where to start on your own grinder','Setup: no grinder yet? “Set yours” opens the grinder search','Setup: the grind setting opens right below Grind']},
  {v:'0.27.3',d:'26 Dec 2026',list:['Find coffee outside the Netherlands: our hello stays until you tap “Got it”']},
@@ -4019,13 +4020,14 @@ function renderMatchaBrew(b){
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
-/* ---------- My Brews by coffee (Erwin, 24 Dec): one card per coffee and method, with what to brew today; its page lists every date ---------- */
-/* iced, cold, mixed and championship recipes are other drinks, so they get their own card; so do cups from a bean-to-cup machine. A ristretto and a lungo share the dialling in of the double */
+/* ---------- My Brews by coffee (Erwin, 24 Dec): one card per coffee with a row per method and what to brew today; the page of a row lists every date ---------- */
+/* iced, cold, mixed and championship recipes are other drinks, so they get their own row; so do cups from a bean-to-cup machine. A ristretto and a lungo share the dialling in of the double */
 const ownRec=b=>{const R=RECIPES[b.rk];return R&&R.method===b.method&&!isEsp(b)&&b.rk!==b.method?R:null};
 const mineKey=b=>(b.method==='matcha'?['matcha',b.rk,b.mat]:[b.method,b.coffee,b.roaster,ownRec(b)?b.rk:'',b.cup?'cup':'',b.mx]).map(x=>norm(x||'')).join('|');
 /* newest brew first, both the coffees and the brews in them */
 const mineGroups=l=>{const m=new Map();l.slice().sort((a,b)=>b.ts-a.ts).forEach(b=>{const k=mineKey(b);m.has(k)?m.get(k).push(b):m.set(k,[b])});return [...m.values()]};
-const mineName=b=>{const M=b.method==='matcha'?(MATCHA[b.rk]||MATCHA.matcha).title:ownRec(b)?.title||(isEsp(b)?'Espresso':mName(b)),t=(b.method==='matcha'?b.mat:b.coffee||b.roaster)||M;return {t,by:[b.coffee?b.roaster:'',t===M?(b.method==='matcha'?'':'No coffee filled in'):M].filter(Boolean)}};
+const mineMeth=b=>b.method==='matcha'?(MATCHA[b.rk]||MATCHA.matcha).title:ownRec(b)?.title||(isEsp(b)?'Espresso':mName(b));
+const mineName=b=>{const M=mineMeth(b),t=(b.method==='matcha'?b.mat:b.coffee||b.roaster)||M;return {t,by:[b.coffee?b.roaster:'',t===M?(b.method==='matcha'?'':'No coffee filled in'):M].filter(Boolean)}};
 const mineN=(b,n)=>n+' '+(b.cup?'cup':isEsp(b)?'shot':'brew')+(n===1?'':'s');
 /* what you would brew today: {p: amounts {k,l,u,was,now}, ch: a change is suggested, tip: that change in words when it has no number} */
 function todayOf(b){let p,tip='';const P=(k,l,was,now,u='')=>{was=was==null?'':String(was);now=now==null||now===''?was:String(now);return {k,l,u,was,now,ch:was!==''&&was!==now}};
@@ -4047,9 +4049,14 @@ function tasteWords(b){if(!b.rated)return 'Not rated';if(b.method==='matcha')ret
   const t=b.taste||{};if(b.easy)return +t.strength<0?'Too weak':'Too bitter';return wordsOf(slFor(b.method),t,['flavor','strength','finish'])}
 const wordsOf=(L,t,ks)=>{const w=ks.filter(k=>+t[k]&&L[k]).map(k=>L[k].l[+t[k]+2]).slice(0,2);return w.length?w.map((x,i)=>i?low1(x):x).join(', '):'Balanced'};
 const low1=x=>x[0].toLowerCase()+x.slice(1);
-function mineCard(g){const b=g[0],T=todayOf(b),N=mineName(b);
-  return `<section class="mcard"><a href="#mine-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span class="mct"><b>${esc(N.t)}</b><small>${esc([...N.by,mineN(b,g.length)].join(' · '))}</small></span>${CHEV}</a>
-   <div class="mcb"><div><small>${T.ch?'Suggested change':'Same as last time'}</small><p>${todayLine(b,T)}</p></div><button type="button" class="btn" data-again="${esc(b.id)}" aria-label="${b.method==='matcha'?'Make':'Brew'} ${esc(N.t)} again">${b.method==='matcha'?'Make':'Brew'} ›</button></div></section>`}
+/* one card per coffee, with a row per method (Erwin, 27 Dec). The roaster only shows when two of your coffees have the same name */
+const cofKey=b=>(b.method==='matcha'?['matcha',b.mat]:['',b.coffee,b.roaster]).map(x=>norm(x||'')).join('|');
+const cofName=b=>b.method==='matcha'?b.mat||'':b.coffee||b.roaster||'';
+const cofGroups=gs=>{const m=new Map();gs.forEach(g=>{const k=cofKey(g[0]);m.has(k)?m.get(k).push(g):m.set(k,[g])});return [...m.values()]};
+function mineCard(gs,twin){const b=gs[0][0],n=cofName(b),mat=b.method==='matcha';
+  return `<section class="mcard"><h2 class="mcn${n?'':' none'}">${n?esc(n):mat?'No matcha filled in':'No coffee filled in'}${twin&&!mat&&b.coffee&&b.roaster?`<small>${esc(b.roaster)}</small>`:''}</h2>${gs.map(mineRow).join('')}</section>`}
+function mineRow(g){const b=g[0],M=mineMeth(b),v=b.method==='matcha'?'Make':'Brew';
+  return `<div class="mrow"><a href="#mine-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span class="mrt"><b>${esc(M)}${CHEV}</b><small>${todayLine(b,todayOf(b))}</small></span></a><button type="button" class="btn" data-again="${esc(b.id)}" aria-label="${esc([v,cofName(b),M,'again'].filter(Boolean).join(' '))}">${v} ›</button></div>`}
 function renderMine(x){
   const key=mineKey(x),g=S.brews.filter(b=>mineKey(b)===key).sort((a,b)=>b.ts-a.ts),b=g[0],T=todayOf(b),N=mineName(b),mat=b.method==='matcha',E=isEsp(b)&&!b.cup,log=!mat&&!b.mtaste&&!ownRec(b)?.mix;
   const V={dose:y=>y.dose?r1(+y.dose)+' g':'',water:y=>y.water?Math.round(+y.water)+(isEsp(y)&&!y.cup?' g':b.cup||mat?' ml':' '+WU(y.method)):'',temp:y=>mat?matT(y.per||{t:y.temp})+' °C':y.temp===''||y.temp==null?'':y.temp+' °C',grind:y=>String(y.grind||''),shot:y=>y.shot?y.shot+' s':'',btime:y=>y.btime?mmss(y.btime):'',str:y=>cupS(y.mach).s[+y.str||0],taste:tasteWords};
@@ -4089,13 +4096,13 @@ function renderMy(){
    {k:'r',t:'Roaster',opts:cnt(b=>b.roaster).slice(0,10).map(([v])=>[v,v])},
    {k:'d',t:'When',one:true,opts:[['7','Last 7 days'],['30','Last 30 days'],['90','Last 3 months']]}].filter(g=>g.opts.length>1||g.k==='d');
   const draw2=()=>{const q=norm(MB.q.trim()),rows=S.brews.filter(b=>mbMatch(b,MB.st,q)),on=Object.values(MB.st).some(s=>s.size)||q,C=MB.by!=='date',bl=$('#bl');
-    /* a search finds coffees, but their card still shows all their brews and starts from the last one */
-    const has=C&&new Set(rows.map(mineKey)),gs=C?mineGroups(S.brews).filter(g=>has.has(mineKey(g[0]))):[];
-    bl.className=C?'mcards':'list';bl.innerHTML=!rows.length?'<p class="mut">No brews match.</p>':C?gs.map(mineCard).join(''):rows.map(brewRow).join('');
+    /* a search finds rows; a row still starts from its last brew */
+    const has=C&&new Set(rows.map(mineKey)),gs=C?mineGroups(S.brews).filter(g=>has.has(mineKey(g[0]))):[],cs=cofGroups(gs),nm=cs.map(c=>norm(cofName(c[0][0])));
+    bl.className=C?'mcards':'list';bl.innerHTML=!rows.length?'<p class="mut">No brews match.</p>':C?cs.map((c,i)=>mineCard(c,nm.filter(x=>x===nm[i]).length>1)).join(''):rows.map(brewRow).join('');
     bl.querySelectorAll('[data-again]').forEach(x=>x.onclick=()=>brewAgain(S.brews.find(b=>b.id===x.dataset.again)));
     app.querySelectorAll('.mby button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.by===(C?'coffee':'date')));
     const op=MB.open||!!on;$('#mbar').hidden=!op;$('#mfind').setAttribute('aria-expanded',op);$('#mfind').classList.toggle('on',op);
-    const n=C?gs.length:rows.length,w=C?'coffee':'brew';$('#mbn').innerHTML=on?`<b>${n} ${w}${n===1?'':'s'}</b>`:'';filterBadge('sq',MB.st)};
+    const n=C?cs.length:rows.length,w=C?'coffee':'brew';$('#mbn').innerHTML=on?`<b>${n} ${w}${n===1?'':'s'}</b>`:'';filterBadge('sq',MB.st)};
   app.querySelectorAll('.mby button').forEach(x=>x.onclick=()=>{MB.by=x.dataset.by;try{localStorage.setItem('ss.mby',MB.by)}catch(e){}track('mybrews_by',{by:MB.by});draw2()});
   /* closing the search also clears it, so nothing stays hidden */
   $('#mfind').onclick=()=>{const op=$('#mbar').hidden;MB.open=op;if(!op){MB.q='';MB.st={};$('#sq').value=''}draw2();if(op)$('#sq').focus()};
