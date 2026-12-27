@@ -4397,7 +4397,7 @@ function renderLog(edit){
     /* the standard ratio, rounded like the box above, and one tap to go there (Erwin 25 Dec) */
     const sr='1:'+RT(1000/m.ratio),no=cupM()||method==='other';q('#rhint').hidden=method==='other';
     q('#rstd').textContent=cupM()?cupS(cupM()).rg?'Standard for espresso: 40 ml':'Standard for espresso: 25 to 40 ml':method==='espresso'?`Standard for espresso: ${sr}, 25 to 30 s`:`Standard for ${mLbl()}: ${sr}`;
-    {const E=method==='espresso',no=cupM()||(E?shSet:btSet||!BTM(method));q('#tset').hidden=!!no;q('#tset').textContent=E?'Timed your shot? Set the shot time. Otherwise it is left out.':'Timed it? Set the brew time. Otherwise it is left out.'}
+    {const no=cupM()||(method==='espresso'?shSet:btSet||!BTM(method));q('#tset').hidden=!!no;q('#tset').textContent='Not timed? Leave it, then no time is saved.'}
     q('#rgo').textContent='Use '+sr;q('#rgo').classList.toggle('off',!!no||!v.dose||stdW()===+v.water||'1:'+RT(v.water/v.dose)===sr);
     /* why these amounts, and what a change does (Erwin 25 Dec) */
     q('#psrc').textContent=(cupM()?touched:!q('#lreset').hidden||othSet)?edit?'Changed. It is kept when you save.':'Changed for this brew. Your earlier brews stay the same.':srcT;
