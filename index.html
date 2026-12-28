@@ -234,7 +234,7 @@
 @media (max-width:359px){header.top nav.tabs a{padding-inline:6px;font-size:15px}}
 .bys summary{font-weight:800;font-size:16px;min-height:36px;display:flex;align-items:center;gap:6px}.bys summary{list-style:none;cursor:pointer}.bys summary::-webkit-details-marker{display:none}.bys summary::before{content:'›';color:var(--acc);font-weight:900;font-size:22px;line-height:1;width:12px;display:inline-block;transition:transform .15s}.bys[open] summary::before{transform:rotate(90deg)}.bys summary .mut{font-weight:500;font-size:14px}
 @media (max-height:700px){#setfull .rg select,#setfull .rcf input{min-height:36px}#setfull .ratio{margin-top:4px}#facts .ft i{display:none}#facts .facts>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}.band.rhead.mini{padding-block:6px 8px}}
-#facts .ft>div,#facts .ft .gt{border:0;border-top:2px solid #111;padding:8px 0 4px;background:none}#facts .ft .gt[aria-expanded=true]{border-top-color:#cf5a12}
+#facts .ft>div,#facts .ft .gt{border:0;border-top:2px solid #111;padding:8px 0 4px;background:none}#facts .ft .gt[aria-expanded=true]{border-top-color:#c5540f}
 
 /* header: tabs shrink, icons stay put */
 header.top .wrap{display:flex;align-items:center}header.top .logo{flex:0 1 auto;min-width:0;overflow:hidden}header.top nav.tabs{flex:0 1 auto!important;min-width:0;overflow:hidden}#fbk,header.top a.prof{flex:none!important;margin-left:0}
@@ -245,7 +245,7 @@ header.top .wrap{display:flex;align-items:center}header.top .logo{flex:0 1 auto;
 --bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14241c,#eaf2ec);--mut:light-dark(#566a5d,#9fb3a6);
 --card:light-dark(#eef5ef,#17251e);--line:light-dark(#d4e3d7,#2a3d33);
 --bean:light-dark(#1f4d3a,#163a2b);--onbean:#f2f7f1;--crema:light-dark(#f7c78f,#e9b47a);
---acc:#cf5a12;--acct:#b84b0b;--good:light-dark(#2f7a4b,#6cc48e);
+--acc:#c5540f;--acct:#b84b0b;--good:light-dark(#2f7a4b,#6cc48e);
 --brew:#5a2f17;--brew2:#2e170b;--glass:light-dark(#eef3f5,#2a3237)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -393,8 +393,8 @@ label.fl textarea{min-height:48px;height:48px}
 .okkey{display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(31,77,58,.25);vertical-align:-1px;margin-right:5px}.bkey{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);vertical-align:1px}
 .item.dev{padding:9px 12px;gap:12px}.item.dev .ic{width:44px;height:44px;border-radius:12px}.item.dev .ic svg{width:32px;height:32px}.item.dev .t{font-size:16px}.list:has(.dev){gap:8px}.vcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.vc{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;background:var(--bean);color:var(--onbean);font-weight:600;font-size:14px;text-decoration:none}
 .stage .row{flex-wrap:nowrap;gap:6px}.stage .row .btn{padding-inline:12px;font-size:15px;white-space:nowrap}
-#pg button{min-height:38px;padding:0 12px}#pm button{min-height:38px;padding:0 12px;font-size:14px}
-.rgs{display:flex;flex-wrap:wrap;gap:0 14px}.rseg{flex-wrap:nowrap}.rseg button{padding:0 9px;font-size:14px;min-height:38px;flex:1 1 auto}#mseg button{min-height:38px;padding:0 12px;font-size:14px}.seg button.av{border-color:var(--acc);color:var(--acct)}
+#pg button{min-height:44px;padding:0 12px}#pm button{min-height:44px;padding:0 12px;font-size:14px}
+.rgs{display:flex;flex-wrap:wrap;gap:0 14px}.rseg{flex-wrap:nowrap}.rseg button{padding:0 9px;font-size:14px;min-height:38px;flex:1 1 auto}#mseg button{min-height:44px;padding:0 12px;font-size:14px}.seg button.av{border-color:var(--acc);color:var(--acct)}
 .rg{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px}
 .rg select{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--onbean);padding:0 10px;font-size:16px;max-width:100%}
 .rg select option,.rg select optgroup{color:#14241c;background:#fff}
@@ -437,7 +437,7 @@ label.fl textarea{min-height:48px;height:48px}
 .rgs+.sclr{margin-top:14px}/* coffee, roast, grinder above the amounts (Erwin 21 Dec) */
 html body *{font-variant-numeric:tabular-nums!important}/* every digit the same width, so live numbers (timers, ratios, wheels) never push the text beside them; a font: shorthand on .clock had reset this */
 #rhint .rtn{display:inline-block;min-width:8.2em;font-variant-numeric:tabular-nums}/* ratio can change without moving the text after it (Erwin 21 Dec) */
-.cbx .cgh{margin:10px 10px 2px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.cbx button.cgi{padding-left:14px}.cbx button.cgi b::before{content:'•';color:var(--acc);margin-right:8px}
+.cbx .cgh{margin:10px 10px 2px;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.cbx button.cgi{display:block;text-align:left;height:auto;padding:8px 14px}.cbx button.cgi b,.cbx button.cgi span{display:block;max-width:none;margin:0;text-align:left;white-space:normal;position:relative;padding-left:16px}.cbx button.cgi b::before{content:'•';color:var(--acc);position:absolute;left:0}
 .ncm .cbx{max-height:200px}.ncm .mbox{max-width:380px;display:grid;gap:12px;max-height:calc(100dvh - 40px);overflow:auto}.ncm h2{margin:0;font-size:24px}.ncm small{margin:0!important}.ncm .rcf label{font-weight:800;font-size:14px;display:block;margin-bottom:4px}.ncm .seg button{min-height:38px;padding:0 10px;font-size:14px}.ncm .mbox p.amsg{margin:0;color:#b3261e;font-size:14px;font-weight:600}.ncm .mbox p.amsg:empty{display:none}
 .cbx{overscroll-behavior:contain}.cbx .none{font-size:var(--t-small);color:var(--mut);padding:10px;margin:0}
 .home{min-height:calc(100vh - 64px);display:flex;align-items:center}.home .wrap{width:100%}
@@ -456,7 +456,7 @@ html body *{font-variant-numeric:tabular-nums!important}/* every digit the same 
 .g2.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .confirm{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;margin-top:10px}
 /* ===== Theme C: Swiss grid ===== */
-:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--card:#f3f3f1;--line:#111;--soft:#d9d9d6;--bean:#1f4d3a;--onbean:#fff;--acc:#cf5a12;--acct:#b84b0b;--glass:#eef1f3}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--card:#f3f3f1;--line:#111;--soft:#d9d9d6;--bean:#1f4d3a;--onbean:#fff;--acc:#c5540f;--acct:#b84b0b;--glass:#eef1f3}
 body{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500}
 h1,h2,h3{font-family:"Inter Tight",sans-serif;font-weight:900;letter-spacing:-.045em;line-height:.95}
 header.top{background:var(--bean);color:#fff;border-bottom:0;padding-block:0}
@@ -509,7 +509,7 @@ label.fl{font-weight:800}.lh{font-weight:800}
 .modal .mbox{background:#fff;border:2px solid #111;padding:20px;width:100%;max-width:340px}
 .modal .mbox p{margin:0 0 4px;font-weight:800;font-size:20px}
 .modal .mbox small{display:block;color:var(--mut);margin-bottom:14px}
-.modal .row{gap:10px}.modal .row .btn{flex:1}
+.modal .row{gap:10px}.modal .row .btn{flex:1}.modal .col{display:grid;gap:10px}.btn.del{background:#b3261e;border-color:#b3261e;color:#fff}
 .meter .tr{border-radius:0}
 /* home */
 .home{min-height:auto;display:flex;flex-direction:column;align-items:stretch;padding:0!important;background:#fff;color:#111}
@@ -627,17 +627,17 @@ main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .rgs{display:grid!important;grid-template-columns:1fr;gap:8px}
 .rg{display:grid!important;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-top:0}
 .rg select{width:100%}
-.again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:38px;padding:0 12px}
+.again.start{text-decoration:none;color:inherit}.welcome h3{margin-bottom:6px}.welcome .seg{gap:6px}.welcome .seg button{min-height:44px;padding:0 12px}
 .mach input{width:100%;min-height:44px;border:2px solid #111;padding:8px 40px 8px 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.gpick{display:block;margin-top:8px}.gpick input{width:100%;min-height:44px;border:2px solid #111;padding:8px 12px;font-size:16px;border-radius:0;background:#fff}
 #pg i,#pm i,.mach .seg i{font-style:normal;margin-left:4px;opacity:.7}#pg:empty{display:none}.seg #pmadd[hidden],.seg #pgadd[hidden]{display:none}
-.seg button.add{border-style:dashed;color:var(--acct);border-color:#cf5a12}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
+.seg button.add{border-style:dashed;color:var(--acct);border-color:#c5540f}.madd{display:flex;gap:6px;flex:1 1 100%}.madd input{flex:1;min-height:36px;border:2px solid #111;padding:4px 10px;font-size:16px;border-radius:0}
 .lnk{background:none;border:0;padding:4px 0;text-align:left;color:var(--acct);font-weight:700;text-decoration:underline;cursor:pointer}.amsg:empty{display:none}.amsg{color:#b3261e;font-weight:600}.amsg:empty{display:none}
 .ast{display:grid;gap:4px}.aok{font:800 20px 'Inter Tight',sans-serif;color:#1f7a45}.aok.wait{color:var(--mut)}.lnk.adel{color:var(--mut);font-weight:600;justify-self:start;margin-top:10px}
 .ask{margin-top:18px}.ask .btn{width:100%}.ask textarea{min-height:80px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.kpis div{border:2px solid #111;padding:8px 10px;display:grid}.kpis b{font:900 26px/1.1 "Inter Tight",sans-serif}.kpis span{font-size:13px}
 /* Usage stats. Bars are .ub, not .sbar: that is the search bar of Find coffee */
 #stb h3{margin:26px 0 8px;font-size:20px}#stb h4{margin:14px 0 6px;font-size:15px}.sx{margin:-4px 0 8px}.stset{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--mut)}.gsd{margin-bottom:14px}.gsd>b{display:block}.gsd .mt td{font-weight:800;border-bottom:2px solid #111}.gsd .nf td{color:var(--mut);font-style:italic}.gsd .stbl td:not(:first-child),.gsd .stbl th:not(:first-child){width:70px}
-.ub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:15px;margin:10px 0}.ub span{overflow-wrap:anywhere}.ub b small{font-weight:600;color:var(--mut);font-size:13px}.ub i{grid-column:1/-1;height:8px;background:#e8eeeb;display:block}.ub i u{display:block;height:100%;background:#cf5a12}
+.ub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:15px;margin:10px 0}.ub span{overflow-wrap:anywhere}.ub b small{font-weight:600;color:var(--mut);font-size:13px}.ub i{grid-column:1/-1;height:8px;background:#e8eeeb;display:block}.ub i u{display:block;height:100%;background:#c5540f}
 .concl{background:#1f4d3a;color:#fff;padding:14px 16px;margin:0 0 14px}#stb .concl h3{margin:0 0 8px;color:#fff}.concl ul{margin:0;padding-left:18px;font-size:16px;line-height:1.4}.concl li{margin:6px 0}
 .ufold{border-top:1px solid #111}.ufold:last-of-type{border-bottom:1px solid #111}.ufold summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-weight:800;font-size:16px;cursor:pointer;list-style:none}.ufold summary::-webkit-details-marker{display:none}.ufold summary::after{content:'+';color:var(--acct);font-size:22px}.ufold[open] summary::after{content:'–'}.ufold>div{padding:4px 0 14px}.spl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
 .spark{display:flex;align-items:flex-end;gap:2px;height:70px;border-bottom:2px solid #111}.spark i{flex:1;background:#1f4d3a;min-width:3px}
@@ -650,7 +650,7 @@ main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .prose p{margin:0 0 12px;line-height:1.5}.prose h3{margin:18px 0 6px}.prose a,.hint a,.band p a{color:var(--acct)}.aswap{margin:0;font-size:15px}.aswap .lnk{padding:0;font-size:15px}
 #fbk{color:#fff;background:none;border:0;width:34px;height:56px;display:grid;place-items:center;opacity:.72;flex:none;margin-left:auto;padding:0}#fbk:hover{opacity:1}#fbk+a.prof{margin-left:0}body:not(.is-home) #fbk{margin-left:0}
 #fbk:disabled{opacity:.5}body.fbopen #fbk{opacity:.4}
-#fbk{background:#cf5a12;opacity:1;width:36px;height:36px;align-self:center;margin-right:4px}#fbk:hover{background:#b54d0f}
+#fbk{background:#c5540f;opacity:1;width:36px;height:36px;align-self:center;margin-right:4px}#fbk:hover{background:#b54d0f}
 /* beta welcome (Erwin, 20 Dec): once per phone, points at the feedback button */
 .beta{position:fixed;inset:0;top:var(--bt,56px);z-index:95;background:rgba(17,17,17,.55);display:flex;align-items:flex-start;justify-content:center;padding:22px 18px 24px;overflow:auto}
 .beta .bx{position:relative;background:#fff;border:2px solid #111;width:100%;max-width:380px;padding:22px 20px 20px}
@@ -658,11 +658,11 @@ main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .acct{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid #111;padding:10px 12px;text-decoration:none;color:inherit}.acct>span{display:grid;gap:2px}.acct .chev{width:14px;height:22px;flex:none}
 /* the whole line opens the recipe, only the cross closes it */
 #trynew{position:relative;margin-bottom:14px;padding-right:4px}#trynew a{display:grid;gap:2px;color:inherit;text-decoration:none}#trynew a::after{content:"";position:absolute;inset:0}#trynew button{position:relative;z-index:1;flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#111;padding:0;cursor:pointer}
-.beta .tag{display:inline-block;background:#cf5a12;color:#fff;font:900 13px/1 "Inter Tight",sans-serif;letter-spacing:.12em;padding:6px 8px}
+.beta .tag{display:inline-block;background:#c5540f;color:#fff;font:900 13px/1 "Inter Tight",sans-serif;letter-spacing:.12em;padding:6px 8px}
 .beta h2{font:900 30px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:12px 0 10px}
 .beta p{margin:0 0 10px;font-size:16px;line-height:1.45}
-.beta .fb{display:flex;gap:12px;align-items:center;background:#f3f6f4;border-left:5px solid #cf5a12;padding:12px;margin:14px 0}
-.beta .fb i{flex:none;width:36px;height:36px;background:#cf5a12;color:#fff;display:grid;place-items:center}
+.beta .fb{display:flex;gap:12px;align-items:center;background:#f3f6f4;border-left:5px solid #c5540f;padding:12px;margin:14px 0}
+.beta .fb i{flex:none;width:36px;height:36px;background:#c5540f;color:#fff;display:grid;place-items:center}
 .beta .fb span{font-size:15px;line-height:1.4}
 .beta .sig{font-weight:800;margin:4px 0 16px}
 .beta .btn{width:100%;min-height:52px;font-size:18px}
@@ -681,11 +681,11 @@ main#app:has(.intro){background:#1f4d3a}
 .ip li{counter-increment:ip;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25)}
 .ip li::before{content:"0" counter(ip);grid-row:span 2;font:900 22px "Inter Tight",sans-serif;color:var(--acct)}
 .ip b{font:900 20px/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}.ip span{font-size:15px;line-height:1.4;color:#dfe8e2;margin-top:2px}
-.intro .ig{background:#cf5a12;border-color:#cf5a12;color:#fff;width:100%;min-height:54px;font-size:18px;margin-top:6px}
+.intro .ig{background:#c5540f;border-color:#c5540f;color:#fff;width:100%;min-height:54px;font-size:18px;margin-top:6px}
 .intro .in{font-size:14px;color:#cfdcd3;margin:0;text-align:center}.intro .lnk{color:#fff;font-size:14px}
 .intro.setup{padding:16px 0 20px}.setup .wrap{gap:14px}.setup h1{font-size:34px}.setup .il{font-size:16px}.setup h3{font:900 22px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff;margin:0 0 8px}.setup .gpick{margin-top:6px}
-.setup .seg{gap:7px}.setup .seg button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);min-height:38px;padding:0 12px;font-size:15px;font-weight:700}
-.setup .seg button.on{background:#cf5a12;border-color:#cf5a12;color:#fff}.setup .seg button.add{border-style:dashed;border-color:#f0a36f;color:#f0a36f}
+.setup .seg{gap:7px}.setup .seg button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);min-height:44px;padding:0 12px;font-size:15px;font-weight:700}
+.setup .seg button.on{background:#c5540f;border-color:#c5540f;color:#fff}.setup .seg button.add{border-style:dashed;border-color:#f0a36f;color:#f0a36f}
 .setup .gpick input,.setup .madd input{background:#fff;color:#111;border-color:#fff}.setup .cbx{color:#111}
 .setup .ig{background:#fff;border-color:#fff;color:#1f4d3a}.setup .lnk{color:#fff}
 .modal.welp{padding:14px;align-items:center}
@@ -696,7 +696,7 @@ main#app:has(.intro){background:#1f4d3a}
 .welp h3{font-size:19px!important}
 .welp .wx{position:absolute;top:8px;right:8px;width:40px;height:40px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer}
 .welp .wbt{display:grid;gap:10px;margin-top:4px}.welp .wbt .btn{min-height:52px;font-size:16px;margin:0}
-.welp .wbt .alt{background:transparent;color:#fff;border:2px solid #fff}.welp .wbt .btn:not(.alt){background:#cf5a12;border-color:#cf5a12;color:#fff}
+.welp .wbt .alt{background:transparent;color:#fff;border:2px solid #fff}.welp .wbt .btn:not(.alt){background:#c5540f;border-color:#c5540f;color:#fff}
 .welp .mbox p.in{font-size:12px;font-weight:500;color:#cfdcd3;margin:0;text-align:center}
 .welp .cbx{max-height:180px;overflow:auto}
 .setup .wfl{color:#fff}.setup .wfl input{background:#fff;color:#111;border-color:#fff}.wmsg{color:#ffd2b8!important}.wmsg:empty{display:none}
@@ -709,21 +709,21 @@ main#app:has(.intro){background:#1f4d3a}
 .nwhy,.nthen{margin:6px 0 0;font-size:14px;line-height:1.35}.nthen b,.nextbox .nthen b{font:800 14px "Inter Tight",sans-serif}
 .nt .sm td{white-space:normal;font-size:13px;opacity:.85;padding-top:4px}.nt .sm b{font-size:13px;font-family:inherit}
 header.top{padding-top:env(safe-area-inset-top)}
-.unx{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px "Inter Tight",sans-serif;cursor:pointer;color:#fff}.unx input{width:22px;height:22px;margin:0;accent-color:#cf5a12;flex:none}
+.unx{display:flex;align-items:center;gap:10px;margin-top:12px;font:800 15px "Inter Tight",sans-serif;cursor:pointer;color:#fff}.unx input{width:22px;height:22px;margin:0;accent-color:#c5540f;flex:none}
 .adv.tips{margin-top:8px}
 .meter>span:first-child{display:grid;line-height:1.2}.meter small{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.meter{grid-template-columns:110px minmax(0,1fr)}
-.toast{top:calc(env(safe-area-inset-top) + 56px);bottom:auto;left:0;right:0;transform:none;max-width:none;justify-content:center;padding:10px 16px;font-size:14px;background:#cf5a12;color:#fff}.toast button{color:#fff;text-decoration:underline}
+.toast{top:calc(env(safe-area-inset-top) + 56px);bottom:auto;left:0;right:0;transform:none;max-width:none;justify-content:center;padding:10px 16px;font-size:14px;background:#c5540f;color:#fff}.toast button{color:#fff;text-decoration:underline}
 .seg .brk{display:none}.setup .seg .brk{display:block;flex-basis:100%;height:0;margin-top:-6px}.setup h3 small{font:600 14px Inter,sans-serif;color:#cfdcd3;letter-spacing:0}
 .af.wq{display:grid;gap:8px;margin-top:10px}.af.wq input{min-height:44px;border:0;padding:0 12px;font-size:16px;border-radius:0;background:#fff;color:#111}.setup .wmsg{color:#ffd2b8;margin:6px 0 0}
 .scaler.two{grid-template-columns:1fr 1fr}
 /* ratio + reset beside the wheels (Erwin, 20 Dec): ratio is shown, not set */
 .sclr{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}.sclr .scaler:not(.two){grid-template-columns:1fr 1fr}.sclr .scaler:not(.two)>.num:nth-child(3){order:-1;grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:6px 8px}.sclr .scaler:not(.two)>.num:nth-child(3) label{flex:1;margin:0}.sclr .scaler:not(.two)>.num:nth-child(3) .in{width:56px}.sclr .scaler:not(.two)>.num:nth-child(3) .st{margin:0;display:flex;gap:6px}.sclr .scaler{flex:1;min-width:0}.rside{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid #111;padding:6px 4px}.rside .lb{font-size:13px;color:var(--mut);font-weight:600}.sclr .lb,.sclr .num .lb,.sclr .num label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#111;text-align:center}.sclr .num.wn .lb{margin-bottom:4px}
-.rg select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.7'/%3E%3C/svg%3E") no-repeat right 18px center/14px 9px;padding-right:46px}.rside b{font:900 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}.rside .btn{min-height:34px;padding:0 10px;font-size:14px}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.rg select{-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%23111' stroke-width='2.7'/%3E%3C/svg%3E") no-repeat right 18px center/14px 9px;padding-right:46px}.rside b{font:900 20px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}.rside .btn{min-height:44px;padding:0 10px;font-size:14px}.num.wn{padding:6px 8px 8px}.num .lb{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .wheel.sm{height:90px;margin-top:2px;background:var(--card)}.wheel.sm .wsp{height:30px}.wheel.sm .wsel{top:30px;height:30px}.wheel.sm .wi{height:30px;line-height:30px}.wheel.sm .wi.on{line-height:30px}
 #setfull .rgs{gap:6px}#setfull .rg select,#setfull .rcf input{min-height:40px}#setfull .ft b{font-size:22px}#setfull .ft b.sm{font-size:17px;line-height:1.15}
 header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}header.top nav.tabs{flex:none}a.prof{width:38px}
 @media (max-width:400px){body:not(.is-home) header.top .logo{font-size:19px}header.top .wrap{gap:2px}header.top nav.tabs a{padding-inline:6px}#fbk{width:32px}a.prof{width:36px}}@media (max-width:359px){body:not(.is-home) header.top .logo{font-size:15px}header.top nav.tabs a{padding-inline:3px;font-size:14px}#fbk,a.prof{width:30px}}
-.ft .gt{border:2px solid #111;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-content:start;text-align:left;background:#fff;color:#111;font:inherit;cursor:pointer}.ft .gt[aria-expanded=true]{border-color:#cf5a12}.ft .gt em{font-style:normal;font-weight:800;font-size:12px;color:var(--acct);align-self:center;white-space:nowrap}.ft .gt b,.ft .gt i{grid-column:1/-1}
+.ft .gt{border:2px solid #111;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-content:start;text-align:left;background:#fff;color:#111;font:inherit;cursor:pointer}.ft .gt[aria-expanded=true]{border-color:#c5540f}.ft .gt em{font-style:normal;font-weight:800;font-size:12px;color:var(--acct);align-self:center;white-space:nowrap}.ft .gt b,.ft .gt i{grid-column:1/-1}
 .gbox{margin:4px 0 10px}#facts .facts:empty{display:none!important}.gbox .gauge,.gbox{color:#111}
 .rcf .cw{position:relative;display:block}.rcf input{width:100%;min-height:44px;border:2px solid #111;border-radius:0;padding:0 34px 0 10px;font-size:16px;font-weight:700;background:#fff;color:#111}.rcf input::placeholder{font-weight:500;color:#777}body.wel header.top .wrap{visibility:hidden;height:8px;overflow:hidden}
 .has-again .top{flex:none}.home .hb{flex:1 1 auto}
@@ -759,12 +759,13 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .mtp{margin-bottom:10px}.mtc{position:relative;margin-top:4px}.mtp input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:0;padding:4px 40px 4px 12px;font-size:16px}.ezc button:disabled{opacity:.3}
 .mtq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mtq button{min-height:52px;border:2px solid var(--ink);background:#fff;font:800 16px 'Inter Tight',sans-serif;color:var(--ink)}.mtq button:first-child{grid-column:1/-1}.mtq .on{background:var(--acc);border-color:var(--acc);color:#fff}.mtq .on.good{background:var(--bean);border-color:var(--bean)}
 .mtth{margin:18px 0 8px}.mtbuy h3{margin:18px 0 4px}.mtbuy a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--soft);color:inherit;text-decoration:none}.mtbuy b,.mtbuy small{display:block}.mtbuy small{color:var(--mut);font-size:14px}.mtbuy .chev{flex:none;width:10px;height:16px}
+.sec.taste:first-child{margin-top:0}.wyb{margin:28px 0 10px}
 .mtsaid{font:900 22px/1.1 'Inter Tight',sans-serif;color:var(--acc);margin:0}.mtsaid.good{color:var(--bean)}
 .svt{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}.svt .savedok{margin:0;white-space:nowrap}.svt .back{color:var(--acct);font:800 14px 'Inter Tight',sans-serif;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}.svi{display:flex;margin-right:-10px}.svi>*{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#111;padding:0;cursor:pointer}body:has(.svt) .toast{top:auto;bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.svag{width:100%;margin-top:14px;justify-content:center}
 .ezsaid{display:flex;align-items:center;gap:12px;margin:10px 0 0;font:900 22px/1.1 'Inter Tight',sans-serif}.ezsaid em{flex:none;width:60px;height:52px;display:grid;place-items:center;background:var(--bean);color:#fff}.ezsaid.weak em,.ezsaid.bitter em{background:var(--acc)}.ezsaid small{display:block;font:800 12px 'Inter Tight',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:3px}
 /* small phones (review item 15): Home and Profile fit 375x667 */
 @media (max-height:700px){.home .top{padding-block:14px 12px;gap:10px}.home.has-again .top h1{font-size:36px}.home.has-again .hb{height:auto;min-height:0;padding-block:14px}.home.has-again .hb:last-child{min-height:0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}.again{padding-block:10px}.again .an{font-size:22px}
-#pwrap{gap:6px!important}#pwrap h3{margin-bottom:4px}#pwrap .seg button{min-height:32px}#pwrap #appv{margin-top:2px!important}}
+#pwrap{gap:6px!important}#pwrap h3{margin-bottom:4px}#pwrap #appv{margin-top:2px!important}}
 @media (max-height:700px){.ezt{padding:6px 12px;margin-bottom:8px}.ezv{font-size:24px}.ezc{margin-top:2px}.ezc button{width:38px;height:38px}.ezc b{font-size:26px}.ezn{margin:8px 0}.btn.ezgo{min-height:50px}.ezcard{padding:12px 14px}.ezt2{font-size:24px}}
 /* ===== Espresso ===== */
 .item .ratio{font:800 15px "Inter Tight",sans-serif;color:var(--bean);align-self:center;margin-top:0;margin-right:6px;white-space:nowrap}
@@ -783,12 +784,12 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .mtop{display:flex;gap:8px;margin-bottom:14px}.mby{display:flex;flex:1}.mby button{flex:1;min-height:44px;border:2px solid #111;background:#fff;color:#111;font:800 16px 'Inter Tight',sans-serif;cursor:pointer;padding:0}.mby button+button{border-left:0}.mby button[aria-pressed=true]{background:#111;color:#fff}#mbar{margin-bottom:12px}#mbar[hidden]{display:none}
 .mcards{display:grid;gap:18px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.mcard{border:2px solid #111;min-width:0}.mcn{font:800 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em;padding:12px;overflow-wrap:anywhere}.mcn.none{color:#555}.mcn small{display:block;font-weight:500;letter-spacing:0;color:#555;margin-top:2px}
 .mrow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #ccc}.mrow>a{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}.mrow .ic{width:44px;height:44px;flex:none;background:#eef3ef;display:grid;place-items:center}.mrow .ic svg{width:33px;height:33px}.mrt{flex:1;min-width:0}.mrt b{display:block;font-weight:800;line-height:1.25;overflow-wrap:anywhere}.mrt .chev{width:8px;height:13px;margin-left:7px}.mrt small{display:block;color:#444;line-height:1.35}.mrt small span{white-space:nowrap}.mrow .btn{flex:none;min-height:48px;padding:0 13px}.chg{color:#b84b0b}
-.jr{color:#1f7a45;font-weight:700}.tst{display:block}
+.jr{color:#1f7a45;font-weight:700}.tst{color:#111;font-weight:700}.tst.jr{color:#1f7a45}.list .mon{font-size:var(--t-head);line-height:1.2;margin:18px 0 0;padding-bottom:8px}.list .mon:first-child{margin-top:0}
 .act{flex:none;padding-inline:max(5vw,16px);background:#fdeee4;border-bottom:2px solid #111;color:#111}.act[hidden]{display:none}.act .wrap{display:flex;align-items:center;gap:8px;min-height:60px}.act .wrap>span{flex:1;min-width:0;font-weight:700;font-size:var(--t-text);line-height:1.25}.act .btn{flex:none;min-height:44px}.actx{flex:none;width:44px;height:44px;margin-right:-12px;border:0;background:none;color:#111;font-size:26px;cursor:pointer}
 .lgc{margin-top:10px}.lgstart .lgc .again{margin-top:0}.lgj{display:block;width:100%;min-height:48px;border:2px solid #111;border-top:0;background:#fff;color:#111;font:800 var(--t-btn) 'Inter Tight',sans-serif;cursor:pointer}.lgsum{margin:0 0 14px}
 .mhd{display:flex;gap:14px;align-items:center}.mhd .ic{width:60px;height:60px;flex:none;background:#eef3ef;display:grid;place-items:center}.mhd .ic svg{width:44px;height:44px}.mhd h1{overflow-wrap:anywhere}.mhd .by{margin:4px 0 0}
 .today{background:#1f4d3a;color:#fff;padding:14px 16px 16px;margin:18px 0;display:grid;gap:12px}.today h2{font-size:20px;margin:0;color:#fff}.today p{margin:0;font-size:15px}.tnums{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:space-between}.tnums small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#dfeae4}.tnums b{font:900 25px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em}.tnums .chg{color:#ffb27d}.today .row{gap:10px;flex-wrap:nowrap}.today .btn{min-height:48px;padding-inline:14px;white-space:nowrap}.today .btn.org{flex:1;justify-content:center}.today .tlog{background:none;border:2px solid #fff;color:#fff}
-.mh2{font-size:22px;margin:0 0 8px}.mtw{overflow-x:auto}.mtab{width:100%;border-collapse:collapse;font-size:16px}.mtab th,.mtab td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid #ccc;font-weight:400;vertical-align:top}.mtab th:last-child,.mtab td:last-child{padding-right:0}.mtab thead th{font-size:13px;font-weight:700;color:#555;padding-block:0 6px;border-bottom:2px solid #111}.mtab td:not(:last-child){white-space:nowrap}.mtab tbody tr{cursor:pointer}.mtab tbody th{white-space:nowrap}.mtab tbody th a{font-weight:600;color:inherit;text-decoration:none}.mtab tbody small{display:block;font-size:12px;color:#555;white-space:normal;max-width:110px}.mtab td.chg{font-weight:800}.mfoot{font-size:14px;color:#555;margin:12px 0 0}
+.mh2{font-size:22px;margin:0 0 8px}.mtw{overflow-x:auto}.mtab{width:100%;border-collapse:collapse;font-size:16px}.mtab th,.mtab td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid #ccc;font-weight:400;vertical-align:top}.mtab th:last-child,.mtab td:last-child{padding-right:0}.mtab thead th{font-size:13px;font-weight:700;color:#555;padding-block:0 6px;border-bottom:2px solid #111}.mtab td:not(:last-child){white-space:nowrap}.mtab tbody tr{cursor:pointer}.mtab tbody th{white-space:nowrap}.mtab tbody th a{font-weight:600;color:inherit;text-decoration:none}.mtab tbody small{display:block;font-size:12px;color:#555;white-space:normal;max-width:110px}.mtab td.chg{font-weight:800}.mtab tbody td:last-child{padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44'%3E%3Cpath d='M4 5l17 17L4 39' fill='none' stroke='%23c5540f' stroke-width='9'/%3E%3C/svg%3E") no-repeat right 15px/10px 16px}.mfoot{font-size:14px;color:#555;margin:12px 0 0}
 .dchart{width:100%;height:auto;display:block;margin-top:6px}
 .shots{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}.shots th{text-align:left;font:900 12px "Inter Tight",sans-serif;border-bottom:2px solid #111;padding:4px 4px 4px 0}.shots td{padding:8px 4px 8px 0;border-bottom:1px solid #ddd}.shots tr[data-id]{cursor:pointer}.shots .best{background:#eef6f0;font-weight:700}
 .milk.svm{margin:14px 0 0}
@@ -849,14 +850,14 @@ ol.gls{list-style:none;margin:14px 0 0;padding:0}.gls li{display:grid;grid-templ
 /* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */
 /* Brew school (school/school.js) */
 .sch p{margin:10px 0 0}.sch h2{font-size:24px;margin:30px 0 10px}.sch .gh{display:flex;align-items:center;gap:12px}.sch .gh .mi{flex:none;width:52px;height:62px}.sch .gh .mi svg{width:100%;height:100%}.sch .hint{color:var(--mut)}
-.sch .dots{list-style:none;padding:0;margin:12px 0 0}.sch .dots li{position:relative;padding:5px 0 5px 20px}.sch .dots li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;background:#cf5a12}
+.sch .dots{list-style:none;padding:0;margin:12px 0 0}.sch .dots li{position:relative;padding:5px 0 5px 20px}.sch .dots li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;background:#c5540f}
 .sch .fix{margin:0;border-top:2px solid #111}.sch .fix div{padding:10px 0;border-bottom:1px solid #ccc}.sch .fix dt{font-weight:800}.sch .fix dd{margin:2px 0 0}
 .sch .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sch .facts div{border:2px solid #111;padding:8px 12px}.sch .facts small{display:block;font-weight:700;color:var(--mut);font-size:14px}.sch .facts b{font-weight:900;font-size:20px;letter-spacing:-.03em}
-.sch .help{margin-top:16px;border:2px solid #111;padding:0 14px}.sch .help summary{font-weight:800;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.sch .help summary::-webkit-details-marker{display:none}.sch .help summary::after{content:'+';font-size:24px;font-weight:900;color:#cf5a12}.sch .help[open] summary::after{content:'−'}.sch .help ol{margin:0 0 12px;padding-left:24px}.sch .help li{padding:4px 0}
+.sch .help{margin-top:16px;border:2px solid #111;padding:0 14px}.sch .help summary{font-weight:800;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}.sch .help summary::-webkit-details-marker{display:none}.sch .help summary::after{content:'+';font-size:24px;font-weight:900;color:#c5540f}.sch .help[open] summary::after{content:'−'}.sch .help ol{margin:0 0 12px;padding-left:24px}.sch .help li{padding:4px 0}
 .sch .btn{margin-top:16px}.sch .sug{margin-top:26px;padding:16px;background:#f3f3f1}.sch .sug label{display:block;font-weight:800;margin-bottom:8px}.sch .sug textarea{display:block;width:100%;border:2px solid #111;border-radius:0;background:#fff;color:#111;padding:10px 12px;font-size:16px;font-family:inherit;resize:vertical}.sch .sug p{margin:0}.sch .sug .err{margin-top:10px;font-weight:700}
 .sch .new{display:inline-block;background:#1f4d3a;color:#fff;font-size:13px;font-weight:800;letter-spacing:0;padding:2px 7px;vertical-align:middle}.sch .ml{color:inherit;font-weight:800}.sch .list[hidden]{display:none}.sch #bq{border-radius:0;border:2px solid #111;margin-bottom:14px}
 .sch .two>section:first-child>h2:first-child,.sch h2.mthi{margin-top:0}
-.sch .list.top3{margin-top:10px}.sch .next{margin-top:14px}.sch .kick{margin:0 0 4px}.sch p>.ml{display:inline-flex;align-items:center;min-height:44px}.sch .help .dots{margin:0 0 12px}.sch .help .dots li{padding-left:20px}.sch .ord{margin:12px 0 0;padding-left:24px}.sch .ord li{padding:5px 0}.sch .ord li::marker{font-weight:800;color:#cf5a12}
+.sch .list.top3{margin-top:10px}.sch .next{margin-top:14px}.sch .kick{margin:0 0 4px}.sch p>.ml{display:inline-flex;align-items:center;min-height:44px}.sch .help .dots{margin:0 0 12px}.sch .help .dots li{padding-left:20px}.sch .ord{margin:12px 0 0;padding-left:24px}.sch .ord li{padding:5px 0}.sch .ord li::marker{font-weight:800;color:#c5540f}
 /* a line under every heading (Erwin, 26 Dec); a list right below it leaves out its own */
 .les h2{padding-bottom:9px;border-bottom:2px solid #111;margin-bottom:8px}.les h2+.list>.item:first-child,.les h2+.fix{border-top:0}.les h2+.facts{margin-top:14px}
 @media (min-width:1000px){.sch .two{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-items:start}.sch .two>section{min-width:0}.sch .two>section>h2:first-child{margin-top:0}}
@@ -1051,9 +1052,9 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  #taste>#adv:empty::before,#tbox>#adv:empty::before{content:"Move a slider and your tips for next time appear here.";display:grid;place-items:center;text-align:center;height:100%;min-height:180px;box-sizing:border-box;padding:24px;background:#f3f6f4;color:var(--mut);font-size:18px}
  #p-result .wheel.sm{height:96px}#p-result .wheel.sm .wsp,#p-result .wheel.sm .wi{height:32px}#p-result .wheel.sm .wi,#p-result .wheel.sm .wi.on{line-height:32px;font-size:22px}#p-result .wheel.sm .wsel{top:32px;height:32px}#p-result .scaler~#taste{padding:16px 24px}#p-result .scaler~#taste>h2{font-size:30px}#p-result .scaler~#taste>.row{margin-top:14px!important}
  #tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}#adv>:first-child{margin-top:0}
- /* saved brew: recipe left, taste right */
- .band:has(>.wrap>.dl)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}.wrap>.dl{grid-template-columns:1fr 1fr;align-content:start;gap:10px 16px}
- .band:has(>.wrap>.dl)>.wrap>*{grid-column:1}.wrap>.dl~.sec.taste{grid-column:2;grid-row:1/5;margin:0;align-self:start}
+ /* saved brew: advice left, amounts right */
+ .band:has(>.wrap>.dl)>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto auto 1fr}.wrap>.dl{grid-template-columns:1fr 1fr;align-content:start;gap:10px 16px}
+ .band:has(>.wrap>.dl)>.wrap>*{grid-column:2}.band:has(>.wrap>.dl)>.wrap>.sec.taste{grid-column:1;grid-row:1/6;margin:0;align-self:start}.wrap>.sec.taste+.wyb{margin-top:0}
  .band.rhead:has(.svt){padding-block:4px 0}.svt{position:relative}.svt+.row{padding-right:0}.dl b{font-size:27px!important}
  /* instructions: preparation left, brewing right */
  #bw-ov:not([hidden]):not(:has(>div[hidden])){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}#bw-ov>*{grid-column:1/-1}#bw-ov:not(:has(>div[hidden]))>div{grid-column:1;grid-row:3/5}#bw-ov:not(:has(>div[hidden]))>.ins3{grid-column:2;grid-row:3}#bw-ov:not(:has(>div[hidden]))>.steps{grid-column:2;grid-row:4}
@@ -2122,7 +2123,7 @@ function advise(b,t){
 }
 
 /* ---------- drawings (style B: flat green and orange, no outlines) ---------- */
-const DG='#1f4d3a',DGD='#123327',DGL='#d9e6dd',DO='#cf5a12',DC='#5a3420',DCD='#3d2214',DW='#a9d3e6',DK_='#f1e3cc',DDK='#2b2b2b';
+const DG='#1f4d3a',DGD='#123327',DGL='#d9e6dd',DO='#c5540f',DC='#5a3420',DCD='#3d2214',DW='#a9d3e6',DK_='#f1e3cc',DDK='#2b2b2b';
 const LIQ=DC;
 const defs='';
 const fx=`<g id="fx" opacity="0"><circle cx="170" cy="30" r="18" fill="var(--acc)"/><g class="spin"><path d="M160 30a10 10 0 1 1 10 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 36l4 4-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`;
@@ -2405,12 +2406,11 @@ function brewAgain(b){if(b.method==='matcha'){track('brew_again',{rk:b.rk,m:'mat
 let tt;function toast(msg,act,fn){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button type="button" id="tb">${esc(act)}</button>`:''}`;t.hidden=false;if(act)$('#tb').onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?6000:3000)}
 
 /* ---------- views ---------- */
-const tstLine=b=>b.rated?`<span class="tst${wasGood(b)?' jr':''}">${esc(tasteWords(b))}</span>`:'';
-function brewRow(b){
-  if(b.method==='matcha')return `<a class="item" href="#brew-${esc(b.id)}"><span class="ic">${icon('matcha')}</span><span><span class="t">${esc(brewTitle(b))}</span><br><span class="s">${esc((MATCHA[b.rk]||MATCHA.matcha).title)} · ${esc(b.dose)} g / ${esc(b.water)} ml${tstLine(b)}</span></span><span class="r"><span class="mut">${esc(fmtShort(b.ts))}</span></span></a>`;
-  const m=METHODS[b.method]||METHODS.other;
-  return `<a class="item" href="#brew-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span><span class="t">${esc(brewTitle(b))}</span><br><span class="s">${esc(b.roaster||'')}${b.roaster?' · ':''}${esc(mName(b))} · ${b.cup?`${esc(cupS(b.mach).s[+b.str||0])} · ${esc(b.water)} ml`:isEsp(b)?`${esc(b.dose)} g → ${esc(b.water)} g${b.shot?' · '+esc(b.shot)+' s':''}`:`${esc(b.dose)} g / ${esc(b.water)} ${WU(b.method)}`}${b.grind?' · grind '+esc(b.grind):''}${tstLine(b)}</span></span><span class="r">${b.stars?`<b>${esc(b.stars)}/5</b><br>`:''}<span class="mut">${esc(fmtShort(b.ts))}</span></span></a>`;
-}
+/* By date: only the coffee, the method and how it tasted; the amounts are on the brew's own page (Erwin, 27 Dec) */
+function brewRow(b){const t=brewTitle(b),m=mineMeth(b);
+  return `<a class="item" href="#brew-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span><span class="t">${esc(t)}</span><br><span class="s">${[m===t?'':esc(m),b.rated?`<b class="tst${wasGood(b)?' jr':''}">${esc(tasteWords(b))}</b>`:''].filter(Boolean).join(' · ')}</span></span><span class="r"><span class="mut">${esc(fmtShort(b.ts))}</span></span></a>`}
+const monthOf=b=>new Date(b.ts).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const byMonth=l=>l.slice().sort((a,b)=>b.ts-a.ts).map((b,i,L)=>(i&&monthOf(b)===monthOf(L[i-1])?'':`<h2 class="mon">${esc(monthOf(b))}</h2>`)+brewRow(b)).join('');
 const needsSetup=()=>!S.prof.done&&!S.brews.length&&!S.prof.methods.length&&!S.prof.grinders.length&&!(navigator.webdriver&&!/welcome/.test(location.search));
 function startHref(){for(const m of myMethods()){const ek=easyKey(m);if(ek)return {h:'#easy-'+ek,m};const ks=ORDER.filter(k=>RECIPES[k].method===m);if(ks.length>1&&DEVICES.some(d=>d.k===m||d.key===m||d.id===m||d===m))return {h:'#method-'+m,m};if(ks.length)return {h:'#recipe-'+ks[0],m}}return null}
 const pRoot=()=>document.getElementById('welp')||app;
@@ -2689,17 +2689,25 @@ function showWelcome(force){
      ${fmHTML()}
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
      <div class="wbt"><button type="button" class="btn" id="wsave">Save to My equipment</button></div>
-     <p class="in">You can change this any time in your profile.</p></div>`;
+     <p class="in">You can change this any time in My equipment.</p></div>`;
     o.querySelectorAll('#pm [data-m]').forEach(b=>b.onclick=()=>{const k=b.dataset.m,on=S.prof.methods.includes(k),nm=needMach(k);if(!on)fmKeep(k);S.prof.methods=on?S.prof.methods.filter(x=>x!==k):[...S.prof.methods,k];mRemoved(k,on);saveProf();if(k==='espresso'||k==='moccamaster'){draw();if(nm)openMach(k);return}b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});
     methodFieldWire(draw);grinderPickWire(draw);machWire(draw);fmWire(draw);
     {const pa=o.querySelector('#pmadd');if(pa&&!wMore&&o.querySelector('#pm [data-m][hidden]')){const orig=pa.onclick;pa.onclick=()=>{wMore=true;o.querySelectorAll('#pm [data-m][hidden]').forEach(x=>x.hidden=false);orig()}}}
     const fin=how=>{if(how!=='skip')grinderCommitTyped();S.prof.done=1;saveProf();close();
       track('setup_done',{skip:how==='skip',how,m:S.prof.methods.length,g:S.prof.grinders.length,x:(S.prof.extra||[]).length});
       if(how==='brew'){const st=startHref();location.hash=st?st.h.slice(1):'suggestions'}
-      else{if(how==='save')toast('Saved in your profile.');if(view==='home')route()}};
+      else{if(view==='home')route();if(how==='save'&&!(view==='home'&&firstBrew()))toast('Saved in My equipment.')}};
     o.querySelector('#wsave').onclick=()=>fin('save');o.querySelector('#wskip').onclick=()=>fin('skip');
   };draw();
 }
+/* Right after the welcome: straight to a first brew (Erwin, 27 Dec). false = no recipe for their methods, so nothing to ask */
+const FIRSTN={espresso:'espresso',moccamaster:'filter coffee',frenchpress:'French press',phin:'phin coffee'};
+function firstBrew(){const st=startHref();if(!st)return false;
+  const n=FIRSTN[st.m]||METHODS[st.m].name,m=document.createElement('div');m.className='modal';m.id='first';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','fbh');
+  m.innerHTML=`<div class="mbox"><p id="fbh">Ready for your first ${esc(n)}?</p><small>We guide you step by step${st.m==='espresso'?'':', with a timer'}.</small><div class="col"><button class="btn" type="button" data-a="1">Make my first ${esc(n)} ›</button><button class="btn alt" type="button" data-a="0">Look around first</button></div></div>`;
+  const done=go=>{m.remove();document.removeEventListener('keydown',key);track('first_ask',{go,m:st.m});if(go)location.hash=st.h.slice(1);else toast('Saved in My equipment.')},key=e=>{if(e.key==='Escape')done(false)};
+  m.addEventListener('click',e=>{if(e.target===m)return done(false);const b=e.target.closest('button[data-a]');if(b)done(b.dataset.a==='1')});
+  document.addEventListener('keydown',key);document.body.appendChild(m);focusBox(m);return true}
 /* Pop-ups for returning visitors (Erwin, 23 Dec). Only on home, one per visit, 3 days between two, each shown once, skipped when already done.
    The welcome and "New since your last visit" go first and use up the visit. Order = POPS. Preview: ?pop=gear, home, save, acct, rate or share.
    Usage stats counts per pop-up: seen (pop_seen), tapped yes (pop_tap) and really done within 7 days (sql/stats-v4-pops.sql). */
@@ -2775,7 +2783,7 @@ async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cu
 /* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the cafe's. Made by tools/share-qr.mjs */
 const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
 /* Brew school (Erwin, 25 Dec): the same lessons as in Cupgrade Cafe, from school/. They load after the app itself, so it still starts fast. Raise ?v= here and in cafe.html after a change there */
-const SCHOOLJS=['recipes.js?v=1','brewers.js?v=3','icons.js?v=2','school.js?v=8'];let schoolP=null;
+const SCHOOLJS=['recipes.js?v=2','brewers.js?v=3','icons.js?v=3','school.js?v=9'];let schoolP=null;
 const schoolIn=new Set();/* a second try only gets what is still missing */
 const loadSchool=()=>schoolP=schoolP||SCHOOLJS.filter(f=>!schoolIn.has(f)).reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='school/'+f;s.onload=()=>{schoolIn.add(f);ok()};s.onerror=no;document.head.append(s)})),Promise.resolve()).catch(e=>{schoolP=null;throw e});
 /* fetched quietly once the app is up, so Brew school opens at once like the other pages (Erwin, 27 Dec). All four at the same time, and only used when they really are our files: hotel wifi can answer with a page of its own. Not when someone saves data */
@@ -2924,11 +2932,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.34.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='27 Dec 2026';
+const APPV='0.35.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='28 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.35.0',d:'28 Dec 2026',big:['A saved brew starts with what to do next time. The amounts are below it','My Brews, by date: just the coffee, the method and how it tasted, per month'],list:['After you choose your equipment, start your first brew right away','Buttons are a bit darker orange, so they’re easier to read','My Brews is calmer: only “Log a brew” is orange','Bigger buttons for your equipment','Coffee search: the origin is below the name','Delete is red now']},
  {v:'0.34.2',d:'27 Dec 2026',list:['Pick a coffee and you get your own last settings for it, also the grind','Tips: one cup that is off no longer changes a recipe that was just right before. The amount of coffee and the temperature learn from earlier brews too','A shot time or brew time is only saved when you set it','What you fill in under Log a brew, and an espresso shot you timed, stay when the app closes','Start another brew before you rated the last one? The last one goes to My Brews','Cupgrade open twice: both save their brews']},
  {v:'0.34.1',d:'27 Dec 2026',list:['AeroPress championships: the winner’s name is next to the year, with the city below it']},
  {v:'0.34.0',d:'27 Dec 2026',big:['Smarter tips: they now look at all your brews of a coffee. Sour at 24 and bitter at 20? Then we suggest 22','Your brew is safe: close the app or take a call, and a line at the top brings you back to the timer or the rating','Log a brew: “Just log it” takes the amounts from last time, so you only rate it'],list:['My Brews, by date: see how each brew tasted','The timer stays right when your phone locks or you switch apps','Works better with a screen reader']},
@@ -3073,7 +3082,7 @@ function renderSuggestions(){
   const devs=shownDevices();/* iced tea: only after someone asked for it, see TEA */
   setTimeout(()=>{askWire();tryWire()},0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
   <section class="band"><div class="wrap">${tryHTML()}<div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
-   return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a>${S.prof.tea?`<a class="item dev" href="#icedtea"><span class="ic">${TEAICON}</span><span><span class="t">Iced tea</span><br><span class="s">Fresh and not too sweet · ${Object.keys(TEA).length} ways</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.cacao?`<a class="item dev" href="#cacao"><span class="ic">${CACAOICON}</span><span><span class="t">Ceremonial cacao</span><br><span class="s">Hot chocolate from pure cacao</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.mate?`<a class="item dev" href="#mate"><span class="ic">${MATEICON}</span><span><span class="t">Mate</span><br><span class="s">The Argentinian way, to share</span></span><span class="r">${CHEV}</span></a>`:''}</div>
+   return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a>${S.prof.tea?`<a class="item dev" href="#icedtea"><span class="ic">${TEAICON}</span><span><span class="t">Iced tea</span><br><span class="s">Fresh and not too sweet · ${Object.keys(TEA).length} ways</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.cacao?`<a class="item dev" href="#cacao"><span class="ic">${CACAOICON}</span><span><span class="t">Ceremonial cacao</span><br><span class="s">Hot chocolate from pure cacao</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.mate?`<a class="item dev" href="#mate"><span class="ic">${MATEICON}</span><span><span class="t">Mate</span><br><span class="s">The Argentinian way, to share</span></span><span class="r">${CHEV}</span></a>`:''}</div>
    </div>${ASK}</section>`;
 }
 const ASK=`<div class="ask" id="ask"><button type="button" class="btn ghost" id="askb">Missing a recipe? Tell us</button></div>`;
@@ -3094,8 +3103,8 @@ function milkHTML(){const CAP=300,col={e:'#5a3420',m:'#efe2cc',f:'#f6f1e8'};
 function renderMethod(d){
   const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];const ek=easyKey(d);
   app.innerHTML=`<section class="band rhead"><div class="wrap" style="display:flex;align-items:center;gap:12px"><span class="ic mic">${icon(d)}</span><h1>${esc(m.name)}</h1></div>${d==='espresso'?`<div class="wrap"><div class="esnote" style="margin:14px 0 0"><b>Espresso works differently.</b> ${isCup(myMach())?'Pick a strength and an amount':'Weigh coffee in, drink out, and time the shot'}. Change one thing at a time until it tastes right.</div></div>`:''}</section>
-  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to ${d==='moccamaster'?'filter coffee':'the '+esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a></div></section>`:''}
-  <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(d==='espresso'&&CUPML[k]&&isCup(myMach())?(k==='espresso'?'Start here. ':r.desc+' ')+'About '+cupMl(myMach(),k)+' ml.':k==='espresso'?espDesc(r):r.desc)}</span></span>${r.tmin&&!isCup(myMach())?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
+  ${ek?`<section class="band ezcard-b"><div class="wrap"><a class="item opt ezitem" id="ezcard" href="#easy-${ek}"><span><span class="t ezbadge">Beginner’s guide</span><span class="s">New to ${d==='moccamaster'?'filter coffee':'the '+esc(m.name)}? Simple steps with a timer</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></span></a></div></section>`:''}
+  <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(d==='espresso'&&CUPML[k]&&isCup(myMach())?(k==='espresso'?'Start here. ':r.desc+' ')+'About '+cupMl(myMach(),k)+' ml.':k==='espresso'?espDesc(r):r.desc)}</span></span>${r.tmin&&!isCup(myMach())?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
 }
 /* Beginner's guide: one simple screen per step for the method's main hot recipe. Coffee is always in whole grams (Erwin, 25 Dec), other recipes keep decimals. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
 const easyKey=d=>ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
@@ -3104,7 +3113,7 @@ const GRIND_FEEL={'Fine':'like fine table salt','Medium-fine':'like table salt',
 const easyWater=(rc,m)=>rc.method==='moccamaster'?'Cold water in the tank. The machine heats it.':m.temp==null?'Hot water from the kettle':m.temp>=98?'Just boiled, straight from the kettle':'Boiled, then left for a minute';
 function easyGet(k){try{return JSON.parse(localStorage.getItem('ss.easy')||'{}')[k]||null}catch(e){return null}}
 function easySet(k,v){try{const o=JSON.parse(localStorage.getItem('ss.easy')||'{}');o[k]=v;localStorage.setItem('ss.easy',JSON.stringify(o))}catch(e){}}
-/* drawn icons for the guide's last screen (review item 19), flat style like the method illustrations */const EZI={weak:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 17h28v2a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#d8b088"/></svg>',good:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><circle cx="22" cy="17" r="15" fill="#1f4d3a"/><circle cx="22" cy="17" r="10" fill="#fff"/><circle cx="22" cy="17" r="5" fill="#cf5a12"/></svg>',bitter:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 8h28v11a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#3a2214"/></svg>'};
+/* drawn icons for the guide's last screen (review item 19), flat style like the method illustrations */const EZI={weak:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 17h28v2a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#d8b088"/></svg>',good:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><circle cx="22" cy="17" r="15" fill="#1f4d3a"/><circle cx="22" cy="17" r="10" fill="#fff"/><circle cx="22" cy="17" r="5" fill="#c5540f"/></svg>',bitter:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 8h28v11a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#3a2214"/></svg>'};
 function renderEasy(key){
   let rc=RECIPES[key],fm=myFM();const m=METHODS[rc.method],FM=rc.method==='moccamaster',batch=BATCH.includes(rc.method),q=s=>app.querySelector(s);
   const sv=easyGet(key)||{},ratio=rc.water/(sv.dose&&sv.water?sv.dose*rc.water/sv.water:rc.dose);
@@ -3212,8 +3221,8 @@ function bkUI(redraw){const t=bkAt(),h=app.querySelector('#bkh');if(DB||window.c
 }
 /* a pop-up takes the focus itself, so no button opens with an orange frame; Tab goes to the first button */
 function focusBox(m){const x=m.querySelector('.mbox');x.tabIndex=-1;x.focus()}
-function askConfirm(q,sub,yes,no){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-  m.innerHTML=`<div class="mbox"><p>${esc(q)}</p>${sub?`<small>${esc(sub)}</small>`:''}<div class="row"><button class="btn alt" type="button" data-a="0">${esc(no)}</button><button class="btn" type="button" data-a="1">${esc(yes)}</button></div></div>`;
+function askConfirm(q,sub,yes,no,red){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  m.innerHTML=`<div class="mbox"><p>${esc(q)}</p>${sub?`<small>${esc(sub)}</small>`:''}<div class="row"><button class="btn alt" type="button" data-a="0">${esc(no)}</button><button class="btn${red?' del':''}" type="button" data-a="1">${esc(yes)}</button></div></div>`;
   const done=v=>{m.remove();document.removeEventListener('keydown',key);res(v)};const key=e=>{if(e.key==='Escape')done(false)};
   m.addEventListener('click',e=>{if(e.target===m)return done(false);const b=e.target.closest('button[data-a]');if(b)done(b.dataset.a==='1')});
   document.addEventListener('keydown',key);document.body.appendChild(m);focusBox(m)})}
@@ -3657,7 +3666,7 @@ function renderEspresso(key){
   preset();if(RS){({dose,target,grind,grinder,roast,cfName,cfRoaster,shot,out,shotSet,timed}=RS.s);tasted=!!RS.tasted;Object.assign(taste,RS.taste)}
   /* the shot you pulled is kept until you save it */
   const keepS=()=>{if(br||q('#p-result')?.hidden)return;coffeeNow();if(ACT&&!(ACT.k==='s'&&ACT.key===key))actFile();actSet({k:'s',key,done:1,s:{dose,target,grind,grinder,roast,cfName,cfRoaster,shot,out,shotSet,timed},tasted:tasted?1:0,taste:{...taste},b:cur()})};
-  const STG=['setup','shot','result'],STL={setup:'Setup',shot:'Shot',result:'Taste'};
+  const STG=['setup','shot','result'],STL={setup:'Setup',shot:'Shot',result:'Result'};
   app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap"><h1>${esc(rc.title)}</h1><p class="by${br?' ag':''}">${br?'For your '+esc(MK.title):esc(rc.by)}</p></div></section>
   <div id="p-setup" class="panel"><section class="band rhead" style="padding-top:4px" id="setfull"><div class="wrap">
    <div class="esdial" id="esdial" hidden></div>
@@ -3704,7 +3713,7 @@ function renderEspresso(key){
     {const bt=q('#btemp');bt.innerHTML=`<span>Grind <b>${GB}</b></span><span>In <b>${r1(dose)} g</b> · Out <b>${Math.round(target)} g</b></span>`}
     q('#prep').innerHTML=espPrep(rc,MX,lever).map(p=>`<li>${esc(p.replace('{D}',r1(dose)+' g'))}</li>`).join('');
     const d=q('#esdial'),sh=cfName?shotsOf({coffee:cfName,roaster:cfRoaster,grinder}):[];d.hidden=!sh.length;
-    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Dialled in':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`}
+    if(sh.length){const p=sh[sh.length-1],found=sh.some(x=>x.sweet);d.innerHTML=`<a href="#dial-${esc(p.id)}"><span><b>${found?'Dialled in':'Dialling in'}: ${esc(cfName)}</b><small>${sh.length} shot${sh.length>1?'s':''} so far · last ${esc(fmtShort(p.ts))}${p.shot?' · '+esc(p.shot)+' s':''}${p.useNext&&p.next?' · suggestions applied':''}</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></a>`}
     q('#tk1').textContent=lo+' s';q('#tk2').textContent=hi+' s';q('#tk1').style.left=(lo/TMAX*100)+'%';q('#tk2').style.left=(hi/TMAX*100)+'%';
     const win=q('#tbar .win');win.style.left=(lo/TMAX*100)+'%';win.style.width=((hi-lo)/TMAX*100)+'%';
     S.rs[key]={dose,target,grinder,mach};saveLocal();paintShot();
@@ -3785,7 +3794,7 @@ function renderCup(key,ag){
   function preset(){const sh=shotsOf({coffee:cfName,roaster:cfRoaster,grinder,cup:1}).filter(b=>b.rk===key),p=ag?ag.b:sh[sh.length-1],n=p?.useNext&&p.next?p.next:p;
     str=clamp(+(n?.str??D.str),0,C.s.length-1);ml=clamp(+n?.water||D.water,...cupRg(C,key,0));const pb=S.brews.find(b=>b.cup&&b.grinder===grinder&&(b.grind||b.next?.grind));grind=pb?String(pb.useNext&&pb.next?.grind||pb.grind||''):'';if(p?.roast&&!roast)roast=p.roast}
   preset();
-  const STG=['setup','shot','result'],STL={setup:'Setup',shot:'Brew',result:'Taste'};
+  const STG=['setup','shot','result'],STL={setup:'Setup',shot:'Brew',result:'Result'};
   app.innerHTML=`<section class="band rhead mini" id="rtitle"><div class="wrap"><h1>${esc(rc.short==='Double'?'Espresso':rc.title)}</h1><p class="by${br?' ag':''}">${br?'For your '+esc(MK.title):'On your '+esc(mach)}</p></div></section>
   <div id="p-setup" class="panel"><section class="band rhead" style="padding-top:4px" id="setfull"><div class="wrap">
    <div class="rgs"><div class="rg rcf"><label for="in-cf">Coffee</label><span class="cw"><input id="in-cf" placeholder="Which coffee? Search or add" autocomplete="off"></span></div>${machPick('in-m',mach)}<label class="rg" for="in-ro">Roast <select id="in-ro"><option value="">Not sure</option>${RKEYS.map(k=>`<option value="${k}">${ROAST[k].n}</option>`).join('')}</select></label></div>
@@ -3846,8 +3855,8 @@ function renderDial(b){
   <section class="band"><div class="wrap">
   <svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your shots: time against taste"><rect x="24" y="10" width="${W-36}" height="${H-42}" fill="#fafaf8" stroke="#111" stroke-width="2"/>
    <rect x="${X(lo)}" y="${Y(.6)}" width="${X(hi)-X(lo)}" height="${Y(-.6)-Y(.6)}" fill="#dcebdf" stroke="#1f4d3a" stroke-width="2"/><text x="${(X(lo)+X(hi))/2}" y="${Y(.6)-5}" text-anchor="middle" font-size="12" font-weight="800" fill="#1f4d3a">just right</text>
-   ${pts.length>1?`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#cf5a12" stroke-width="2" stroke-dasharray="4 4"/>`:''}
-   ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="11" fill="${p.s?'#1f4d3a':p.r?'#cf5a12':'#999'}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${p.i}</text>`).join('')}
+   ${pts.length>1?`<polyline points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#c5540f" stroke-width="2" stroke-dasharray="4 4"/>`:''}
+   ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="11" fill="${p.s?'#1f4d3a':p.r?'#c5540f':'#999'}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${p.i}</text>`).join('')}
    <text x="28" y="24" font-size="11" fill="#666">bitter</text><text x="28" y="${H-38}" font-size="11" fill="#666">sour</text><text x="24" y="${H-18}" font-size="11" fill="#666">${T0} s</text><text x="${W-12}" y="${H-18}" text-anchor="end" font-size="11" fill="#666">${T1} s</text><text x="${W/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="#666">shot time</text></svg>
   <table class="shots"><tr><th>#</th><th>Day</th><th>Grind</th><th>In → out</th><th>Time</th><th>Taste</th></tr>${sh.map((x,i)=>{const f=x.rated?+x.taste?.flavor||0:null;return `<tr class="${x.sweet?'best':''}" data-id="${esc(x.id)}"><td>${i+1}</td><td>${esc(fmtShort(x.ts))}</td><td>${esc(x.grind||'–')}</td><td>${esc(r1(x.dose))} → ${esc(x.water)} g</td><td>${x.shot?esc(x.shot)+' s':'–'}</td><td class="${f==null?'':f===0?'okc':'bad'}">${f==null?'–':esc(ESL.flavor.l[f+2])}</td></tr>`}).join('')}</table>
   ${found?`<div class="found"><b>Dialled in after ${sh.indexOf(found)+1} shot${sh.indexOf(found)?'s':''}!</b><span>${esc(r1(found.dose))} g in, ${esc(found.water)} g out${found.grind?', grind '+esc(found.grind):''}${found.shot?', '+esc(found.shot)+' s':''}</span></div>`:`<p class="hint" style="margin-top:12px">Pull the next shot whenever you like: Espresso remembers where you were with this coffee.</p>`}
@@ -4199,16 +4208,17 @@ function renderMatchaBrew(b){
   const rc=MATCHA[b.rk]||MATCHA.matcha,rk=MATCHA[b.rk]?b.rk:'matcha',v=b.per||{g:rc.g,t:rc.t,wh:30},just=JUST===b.id,good=b.mq==='good';
   app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,'')}
    <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:60px;height:60px;background:#eef3ef;display:grid;place-items:center">${icon('matcha').replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(b.mat||rc.title)}</h1><p class="by">${esc([b.mat?rc.title:'',fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Make again${b.useNext&&JSON.stringify(b.next)!==JSON.stringify(v)?' with changes':''} ›</button>`}<div id="mtx"></div>${justLines(b)}</div></section>
-  <section class="band"><div class="wrap"><div class="dl"><div><span>Matcha</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Temperature</span><b>${esc(b.per?matT(b.per):b.temp)} °C</b></div>${b.milk?`<div><span>Milk</span><b>${esc(b.milk)} ml</b></div>`:''}${b.cups>1?`<div><span>Cups</span><b>${esc(b.cups)}</b></div>`:''}</div>
-   ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}
-   <div class="sec taste"><h2>How it tasted</h2><p class="mtsaid${good?' good':''}">${esc((MATT.find(x=>x[0]===b.mq)||['',''])[1])}</p><div class="eztip ${good?'good':'weak'}">${esc(matTip(rk,v,b.mq,b.tin,b.mat))}</div>${matBuy(b.mq,b.tin,b.mat)}</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="sec taste"><h2>How it tasted</h2><p class="mtsaid${good?' good':''}">${esc((MATT.find(x=>x[0]===b.mq)||['',''])[1])}</p><div class="eztip ${good?'good':'weak'}">${esc(matTip(rk,v,b.mq,b.tin,b.mat))}</div>${matBuy(b.mq,b.tin,b.mat)}</div>
+   <h2 class="wyb">What you made</h2>
+   <div class="dl"><div><span>Matcha</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ml</b></div><div><span>Temperature</span><b>${esc(b.per?matT(b.per):b.temp)} °C</b></div>${b.milk?`<div><span>Milk</span><b>${esc(b.milk)} ml</b></div>`:''}${b.cups>1?`<div><span>Cups</span><b>${esc(b.cups)}</b></div>`:''}</div>
+   ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}</div></section>`;
   const x=$('#mtx');
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
   $('#bedit').onclick=()=>{if(x.innerHTML){x.innerHTML='';return}const st={k:b.mq,tin:b.tin||''};
     x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div id="mtq2"></div><label class="fl" style="margin-top:16px">Note<textarea id="mtnt" rows="3">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="mtaok">Save changes</button><button class="btn ghost sm" type="button" id="mtnx">Cancel</button></div>`;
     const ok=$('#mtaok');matAsk($('#mtq2'),rk,v,b.mat,st,()=>{ok.disabled=st.k==='earthy'&&!st.tin});$('#mtnx').onclick=()=>x.innerHTML='';
     ok.onclick=async()=>{const ch=st.k!==b.mq||(st.tin||'')!==(b.tin||'');await putBrew({...b,notes:$('#mtnt').value.trim(),...(ch?matRated(rk,v,st):{})});if(ch)track('taste_change',{rk,t:st.k==='good'?'good':'off'});route();toast('Changes saved.')}};
-  $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it'))return;
+  $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it',true))return;
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
@@ -4249,7 +4259,7 @@ const cofGroups=gs=>{const m=new Map();gs.forEach(g=>{const k=cofKey(g[0]);m.has
 function mineCard(gs,twin){const b=gs[0][0],n=cofName(b),mat=b.method==='matcha';
   return `<section class="mcard"><h2 class="mcn${n?'':' none'}">${n?esc(n):mat?'No matcha filled in':'No coffee filled in'}${twin&&!mat&&b.coffee&&b.roaster?`<small>${esc(b.roaster)}</small>`:''}</h2>${gs.map(mineRow).join('')}</section>`}
 function mineRow(g){const b=g[0],M=mineMeth(b),v=b.method==='matcha'?'Make':'Brew';
-  return `<div class="mrow"><a href="#mine-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span class="mrt"><b>${esc(M)}${CHEV}</b><small>${todayLine(b,todayOf(b))}</small></span></a><button type="button" class="btn" data-again="${esc(b.id)}" aria-label="${esc([v,cofName(b),M,'again'].filter(Boolean).join(' '))}">${v} ›</button></div>`}
+  return `<div class="mrow"><a href="#mine-${esc(b.id)}"><span class="ic">${icon(b.method)}</span><span class="mrt"><b>${esc(M)}${CHEV}</b><small>${todayLine(b,todayOf(b))}</small></span></a><button type="button" class="btn alt" data-again="${esc(b.id)}" aria-label="${esc([v,cofName(b),M,'again'].filter(Boolean).join(' '))}">${v} ›</button></div>`}
 /* log it with the amounts of last time (with the suggested change): straight to the taste, Setup and Brew are filled in */
 const canLog=b=>b.method!=='matcha'&&!b.mtaste&&!ownRec(b)?.mix;
 function justLog(b){const v=againOf(b),E=isEsp(b)&&!b.cup;track('log_again',{m:b.method});pendingDraft={jump:1,method:b.method,roaster:b.roaster||'',coffee:b.coffee||'',grinder:b.grinder||'',grind:v.grind,dose:b.cup?'':v.dose,water:E&&!(b.rated&&b.useNext)?espTarget(b):v.water,temp:v.temp??'',roast:b.roast||'',btime:'',shot:'',was:Object.fromEntries(Object.keys(v.ch).filter(k=>v.ch[k]).map(k=>[k,[v[k],k==='water'&&E?espTarget(b):b[k]]])),mx:b.mx||'',fmach:b.fmach||(b.method==='moccamaster'?fmOf(b):''),mach:b.mach||'',rk:b.rk||'',...(b.cup?{cup:1,str:v.str}:{}),taste:{strength:0,flavor:0,finish:0},rated:false};if(location.hash==='#log'){renderLog(null);actBar();app.scrollTop=0}else location.hash='log'}
@@ -4294,7 +4304,7 @@ function renderMy(){
   const draw2=()=>{const q=norm(MB.q.trim()),rows=S.brews.filter(b=>mbMatch(b,MB.st,q)),on=Object.values(MB.st).some(s=>s.size)||q,C=MB.by!=='date',bl=$('#bl');
     /* a search finds rows; a row still starts from its last brew */
     const has=C&&new Set(rows.map(mineKey)),gs=C?mineGroups(S.brews).filter(g=>has.has(mineKey(g[0]))):[],cs=cofGroups(gs),nm=cs.map(c=>norm(cofName(c[0][0])));
-    bl.className=C?'mcards':'list';bl.innerHTML=!rows.length?'<p class="mut">No brews match.</p>':C?cs.map((c,i)=>mineCard(c,nm.filter(x=>x===nm[i]).length>1)).join(''):rows.map(brewRow).join('');
+    bl.className=C?'mcards':'list';bl.innerHTML=!rows.length?'<p class="mut">No brews match.</p>':C?cs.map((c,i)=>mineCard(c,nm.filter(x=>x===nm[i]).length>1)).join(''):byMonth(rows);
     bl.querySelectorAll('[data-again]').forEach(x=>x.onclick=()=>brewAgain(S.brews.find(b=>b.id===x.dataset.again)));
     app.querySelectorAll('.mby button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.by===(C?'coffee':'date')));
     const op=MB.open||!!on;$('#mbar').hidden=!op;$('#mfind').setAttribute('aria-expanded',op);$('#mfind').classList.toggle('on',op);
@@ -4572,11 +4582,12 @@ function renderBrew(b){
   app.innerHTML=`<section class="band rhead"><div class="wrap">${svTop(b,ez?'':'#edit-'+esc(b.id))}
    <div class="row" style="gap:14px;margin-top:4px;flex-wrap:nowrap"><span class="ic" style="flex:none;width:60px;height:60px;background:#eef3ef;display:grid;place-items:center">${icon(b.method).replace('viewBox','width="46" height="46" viewBox')}</span><div><h1>${esc(brewTitle(b))}</h1><p class="by">${esc([b.coffee?b.roaster:'',mName(b),fmtDate(b.ts)].filter(Boolean).join(' · '))}</p></div></div>${just?'':`<button class="btn svag" type="button" id="again">Brew again${b.useNext?' with changes':''} ›</button>`}<div id="ezx"></div>${justLines(b)}</div></section>
   <section class="band"><div class="wrap">
-   <div class="dl">${b.cup?`<div><span>Strength</span><b>${esc(cupS(b.mach).s[+b.str||0])}</b></div><div><span>In the cup</span><b>${esc(b.water)} ml</b></div>`:isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}${b.cup?'':`<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div>`}${b.cup&&cupS(b.mach).fix?'':`<div><span>Grind</span><b>${esc(b.grind||'–')}</b></div>`}<div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temperature</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
-   ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}
    <div class="sec taste">${b.easy&&b.rated&&!mrc?easySaid():mrc?`<h2>${a.good?'A keeper':'Next time'}</h2>${mixSec()}`:b.rated?`<h2>${a.good?'A keeper':'Next time'}</h2><div style="margin-top:8px">${Object.keys(BSL).map(meter).join('')}</div>${advHTML(a,b.method,3,'',b)}`:`<h2>Not rated yet</h2><p class="mut" style="margin-top:6px">Tasted it? Rate it to get tips for the next cup.</p><a class="btn" style="margin-top:12px" href="#edit-${esc(b.id)}">Rate this brew ›</a>`}</div>
    ${isEsp(b)&&b.rated&&a?.good?saveTip(b):''}
-   ${isEsp(b)&&!b.cup?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Dialled in!':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg></a>`:''}
+   <h2 class="wyb">What you brewed</h2>
+   <div class="dl">${b.cup?`<div><span>Strength</span><b>${esc(cupS(b.mach).s[+b.str||0])}</b></div><div><span>In the cup</span><b>${esc(b.water)} ml</b></div>`:isEsp(b)?`<div><span>Dose in</span><b>${esc(b.dose)} g</b></div><div><span>Yield out</span><b>${esc(b.water)} g</b></div>${b.shot?`<div><span>Time</span><b>${esc(b.shot)} s</b></div>`:''}`:`<div><span>Coffee</span><b>${esc(b.dose)} g</b></div><div><span>Water</span><b>${esc(b.water)} ${WU(b.method)}</b></div>`}${b.cup?'':`<div><span>Ratio</span><b>1:${esc(RT(b.water/b.dose))}</b></div>`}${b.cup&&cupS(b.mach).fix?'':`<div><span>Grind</span><b>${esc(b.grind||'–')}</b></div>`}<div><span>Grinder</span><b style="font-size:16px">${esc(b.grinder||'–')}</b></div>${ROAST[b.roast]?`<div><span>Roast</span><b>${ROAST[b.roast].n}</b></div>`:''}${b.temp!==''&&b.temp!=null?`<div><span>Temperature</span><b>${esc(b.temp)} °C</b></div>`:''}${b.btime?`<div><span>Brew time</span><b>${mmss(b.btime)}</b></div>`:''}${b.stars?`<div><span>Rating</span><b>${esc(b.stars)}/5</b></div>`:''}</div>
+   ${b.notes?`<p data-raw style="margin-top:14px">${esc(b.notes)}</p>`:''}
+   ${isEsp(b)&&!b.cup?`<a class="esdial" href="#dial-${esc(b.id)}" style="margin-top:18px"><span><b>${shotsOf(b).some(x=>x.sweet)?'Dialled in!':'Dialling in this coffee'}</b><small>${shotsOf(b).length} shot${shotsOf(b).length>1?'s':''} on this grinder</small></span><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></a>`:''}
   </div></section>`;
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
   if(ez)$('#bedit').onclick=()=>{const x=$('#ezx');if(x.innerHTML){x.innerHTML='';return}
@@ -4590,7 +4601,7 @@ function renderBrew(b){
         if(b.rk&&S.brews.find(y=>y.rk===b.rk&&y.easy)?.id===b.id)easySet(b.rk,{dose:nd,water:+b.water});track('taste_change',{rk:b.rk||'',t:k==='good'?'good':'off'})}
       if(nb.notes!==(b.notes||''))track('brew_note',{rk:b.rk||''});await putBrew(nb);route();toast('Changes saved.')}};
 
-  $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it'))return;
+  $('#del').onclick=async()=>{if(!await askConfirm('Delete this brew?','You can undo it right after.','Delete','Keep it',true))return;
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
@@ -4665,7 +4676,7 @@ function openMenu(){
 function closeMenu(now){const m=document.getElementById('menu');if(!m)return;document.body.classList.remove('mnon');$('#mnb')?.setAttribute('aria-expanded','false');if(now)return m.remove();m.classList.remove('in');setTimeout(()=>m.remove(),220)}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('menu'))closeMenu()});
 addEventListener('hashchange',()=>closeMenu());
-const CHEV='<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg>';
 const FIND_SVG='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 13l5.5 5.5" stroke="currentColor" stroke-width="2.2"/></svg>';
 const FILTER_SVG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M6 12h12M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>';
 

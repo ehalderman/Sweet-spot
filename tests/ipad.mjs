@@ -38,7 +38,7 @@ await Promise.all(Object.entries(sizes).map(async ([n, [w, h]]) => {
   await go('matcha-matcha'); await st('brew'); await run(); const m1 = await at('#mt-nx'); await p.click('#mt-st'); await run(2000); await fits('matcha timer'); if (tab) ok(m1 === await at('#mt-nx'), n + ': matcha button stays in place');
   await go('recipe-espresso'); await st('shot'); await run(); await fits('shot'); await st('result'); await run(); await fits('espresso taste');
   await go('log'); await p.click('#lg-new'); await run(); await fits('log setup'); await st('brew'); await run(); await fits('log brew'); await st('result'); await run(); await fits('log result');
-  if (land) { await go('brew-a'); ok((await box('.dl')).r < (await box('.sec.taste')).x, n + ': saved brew in two columns') }
+  if (land) { await go('brew-a'); ok((await box('.sec.taste')).r < (await box('.dl')).x, n + ': saved brew in two columns') }
   // turning the iPad during a brew
   if (tab) { await go('recipe-v60'); await st('brew'); await p.click('#gdgo'); await p.click('#gnx'); await p.click('#gstart'); await run(5000); await p.setViewportSize({ width: h, height: w }); await run(1000); ok(/^0:0[5-7]$/.test(await p.textContent('#clk')), n + ': turning keeps the timer running'); await st('setup'); await run(); ok(/^15 g/.test(await p.textContent('#wh-d .wi.on')), n + ': turning keeps the amounts') }
 }));

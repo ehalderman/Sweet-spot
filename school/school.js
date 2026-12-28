@@ -3,7 +3,7 @@
 // The texts are ours; keep the advice the same as advise() in index.html. Special brewers: school/brewers.js, their drawings: school/icons.js.
 // The recipes, drawings and QR codes come from the app at home: school/recipes.js, made by tools/school.mjs.
 (function(){
-const $=s=>document.querySelector(s),CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#cf5a12" stroke-width="9"/></svg>';
+const $=s=>document.querySelector(s),CH='<svg viewBox="0 0 28 44" width="11" height="18" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg>';
 /* n name, s one line, i what it is, h how it works, t the taste, w who it suits, a tips, f what to change: [how it tastes, what helps]; b the recipe in BREW when it isn't its own */
 const SOUR='It’s sour',BIT='It’s bitter',WEAK='It’s watery',STRONG='It’s too strong';
 const G={
@@ -109,7 +109,7 @@ const FOAM={i:'A soft, cold layer for on top of an iced drink. It sinks in slowl
  f:[['Whipping cream','60 ml'],['Milk','30 ml'],['Syrup or sugar','1 tsp'],['Frothing','20 to 30 s']],
  o:['Take the cream and milk straight from the fridge. Plant-based whipping cream and soy milk work too.','Add a teaspoon of syrup or sugar, if you like.','Froth it cold for 20 to 30 seconds, until it’s thick but still pours.','Spoon it on your drink right away.'],
  t:['<b>Plant-based?</b> First whisk in a tiny pinch of xanthan gum. Then it holds longer.','<b>No milk frother?</b> Use a French press: move the plunger up and down about 40 times.','<b>Too stiff?</b> Stir in a splash of milk.','<b>Nice on</b> an iced matcha latte, iced coffee or cold brew.']};
-const PRESS='<svg viewBox="0 0 200 240"><rect x="30" y="218" width="140" height="14" rx="6" fill="#1f4d3a"/><rect x="142" y="70" width="14" height="152" fill="#1f4d3a"/><path d="M26 34L150 78" stroke="#cf5a12" stroke-width="16" stroke-linecap="round"/><rect x="82" y="58" width="12" height="40" fill="#1f4d3a"/><rect x="60" y="92" width="96" height="40" rx="4" fill="#1f4d3a"/><path d="M68 132h40l-6 16h-28z" fill="#cf5a12"/><path d="M62 172h52v22a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#d9e6dd"/><path d="M62 186h52v8a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#5a3420"/></svg>';
+const PRESS='<svg viewBox="0 0 200 240"><rect x="30" y="218" width="140" height="14" rx="6" fill="#1f4d3a"/><rect x="142" y="70" width="14" height="152" fill="#1f4d3a"/><path d="M26 34L150 78" stroke="#c5540f" stroke-width="16" stroke-linecap="round"/><rect x="82" y="58" width="12" height="40" fill="#1f4d3a"/><rect x="60" y="92" width="96" height="40" rx="4" fill="#1f4d3a"/><path d="M68 132h40l-6 16h-28z" fill="#c5540f"/><path d="M62 172h52v22a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#d9e6dd"/><path d="M62 186h52v8a20 20 0 0 1-20 20h-12a20 20 0 0 1-20-20z" fill="#5a3420"/></svg>';
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const dl=L=>`<dl class="fix">${L.map(([q,x])=>`<div><dt>“${q}”</dt><dd>${x}</dd></div>`).join('')}</dl>`,ul=L=>`<ul class="dots">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`,facts=L=>L.length?`<div class="facts">${L.map(([a,x])=>`<div><small>${a}</small><b>${x}</b></div>`).join('')}</div>`:'';
 const icon=k=>k==='manual'?PRESS:BREW[k].icon,brew=k=>({...BREW[G[k].b||k],...G[k].r});
