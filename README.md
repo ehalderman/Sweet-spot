@@ -80,6 +80,8 @@ Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-
 
 `MACHX` in `index.html` holds what the espresso screens say per machine: heating up, temperature per roast, dose, how to save a shot. Only put in facts from the maker's manual, with the source in `data/espresso-machines.json`; a machine without an entry gets the general advice. Bean-to-cup machines (`super` in `MACHDB`) use `renderCup()` and `cupAdvise()`, and their brews have `cup: 1`, `mach`, `str` and ml in `water`.
 
+The nunc. is sold with its own grinder, so choosing either adds both (`nunc. grinder` works like a built-in one). It has two modes, `S.prof.nmode`: Manual is a normal espresso machine; in Dynamic (`cup.auto`) the machine sets everything, so a brew only has the drink (`str`: ristretto, espresso, lungo) and the taste, and no amounts are ever shown or saved. Its tips are in `autoAdvise()`: brew the same once more first, then another drink, then Manual.
+
 ## Filter machines
 
 The method key is still `moccamaster`, because saved brews use it; people see “Filter machine”. `FMX` in `index.html` holds the prep, steps and second tip per machine, and `fmRec()` puts them into the recipe. Sources go in `data/filter-machines.json`. The user's machine is `S.prof.fmach`, a brew's own machine is `fmach`; brews without it are from before 0.22.0 and were made with a Moccamaster. `node tests/fm.mjs` checks every machine.

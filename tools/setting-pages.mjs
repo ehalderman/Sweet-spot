@@ -18,13 +18,13 @@ export const readSettings = () => {
     pots: (amounts[name] || [1000]).map(w => { const d = Math.round(w * 0.06), r = fmRec(base, name, w, d); return { w, d, prep: r.prep.map(s => s.replace('{W}', w + ' ml')), steps: r.steps.map(s => s.text), finish: r.finish } }) }));
   const esp = RECIPES.espresso, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const espresso = MACHDB.map(([name, built, type, aka]) => {
-    const X = MACHX[name] || {}, t = X.t, cup = type === 'super', g = MACHINES.find(m => m.name.replace(' (built-in)', '') === name), dose = X.dose || esp.dose, out = cup ? CUPML.espresso : Math.round(dose * esp.water / esp.dose), [lo, hi] = machWin(X, esp);
+    const X = MACHX[name] || {}, t = X.t, cup = type === 'super', g = MACHINES.find(m => (m.mach || m.name.replace(' (built-in)', '')) === name), dose = X.dose || esp.dose, out = cup ? CUPML.espresso : Math.round(dose * esp.water / esp.dose), [lo, hi] = machWin(X, esp);
     const set = t && !t.f && !/^Set by/.test(t.f || ''), roasts = [['light', 'Light roast'], ['medium', 'Medium roast'], ['dark', 'Dark roast']];
     return { name: name === 'Meticulous Meticulous' ? 'Meticulous' : name, key: name, aka: /^EC|^ECAM|^PL/.test(aka) ? '' : aka, model: /^EC|^ECAM|^PL/.test(aka) ? aka : '', cup, lever: type === 'lever', built, dose: cup ? 0 : dose, out, lo, hi, from: X.from || '',
       grind: [g?.start?.espresso ? `Start between ${range(g, 'espresso').replace(' to ', ' and ')}.` : '', g?.how || '', X.gr ? 'The maker suggests ' + (X.gr[''] && Object.keys(X.gr).length === 1 ? `${X.gr['']} to start.` : roasts.map(([k, n]) => `${X.gr[k] || X.gr['']} for a ${n.toLowerCase()}`).join(', ') + '.') : ''].filter(Boolean),
       temp: set ? roasts.map(([k, n]) => [n, cap(machTemp(X, k, ESPTEMP(k)))]) : [], ownDeg: !!(t && t.w && !t.d), tempFixed: t?.f || '',
-      heat: X.heat || '', weigh: [X.weigh ? X.weigh.replace(/ and set (it|that amount) here as your dose| Set that amount here as your dose\.?/, '').replace(', then set it here as your dose', '') : '', X.tamp || ''].filter(Boolean), pull: X.pull || '', save: X.save ? X.save.replace('{Y}', out).replace('{T} seconds', 'the number of seconds your shot took') : '',
-      strength: X.cup ? X.cup.s : null, after: X.cup?.after || '', note: X.cup?.note || '' } });
+      heat: (X.heat || '').replace('{D}', dose + ' g'), weigh: [X.weigh ? X.weigh.replace(/ and set (it|that amount) here as your dose| Set that amount here as your dose\.?/, '').replace(', then set it here as your dose', '') : '', X.tamp || ''].filter(Boolean), pull: X.pull || '', save: X.save ? X.save.replace('{Y}', out).replace('{T} seconds', 'the number of seconds your shot took') : '',
+      strength: X.cup && !X.cup.auto ? X.cup.s : null, after: X.cup?.after || '', note: X.cup?.auto ? 'These numbers are for Manual. In Dynamic the machine sets the grind, the dose and the temperature by itself.' : X.cup?.note || '' } });
   return { grinders, filter, espresso };
 };
 
