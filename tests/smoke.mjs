@@ -1,6 +1,6 @@
 // Smoke test for the main flows (replaces the old d, g, r, t, s, mg and pu scripts, 20 Dec 2026).
 // Run: node tests/smoke.mjs   (exit code 1 on any failed check)
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -29,7 +29,7 @@ ok(g0 !== await p.textContent('#gauge'), 'grind dial responds to Finer');
 // 4. Filter Result tab: one Save button, no checkbox, no "Add a note first" (review items 4)
 await p.goto(U + 'recipe-v60'); await p.waitForTimeout(300); await p.click('.stages [data-p=result]'); await p.waitForTimeout(150);
 ok(!(await p.$('#usenext')) && !(await p.$('#todraft')), 'Result tab has no checkbox and no note link');
-await p.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = -1; e.dispatchEvent(new Event('input')) }); await p.waitForTimeout(150);
+await rate(p, 'flavor', -1); await p.waitForTimeout(150);
 ok(/^Save to My Brews/.test(await p.textContent('#tolog')) && !(await p.$('#savehint')), 'Save button says "Save to My Brews", no subtext');
 await p.click('#tolog'); await p.waitForTimeout(500);
 const sv = await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews[0]);

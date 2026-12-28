@@ -1,6 +1,6 @@
 // AeroPress championships: list, winner pages, brew pages, grind estimates and history kept apart from everyday brews.
 // Run: node tests/wac.mjs   (exit code 1 on any failed check). Add -v to print every recipe and grind estimate.
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
 const V = process.argv.includes('-v');
 const b = await launch();
@@ -53,7 +53,7 @@ await p.selectOption('#in-ro', 'light'); ok(/90 °C/.test(await txt('#facts')), 
 await p.click('.stages [data-p=brew]'); await p.click('#gdgo'); ok(/90 °C/.test(await txt('#gbody')), 'guide shows the temperature');
 await p.click('#gnx'); await p.click('#gbody .gst button'); await p.waitForTimeout(1300); ok(/0:01/.test(await txt('#clk')) && !(await txt('#gbody')).includes('{'), 'guide runs');
 await p.click('#gx');await p.click('.stages [data-p=result]');
-await p.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = -1; e.dispatchEvent(new Event('input')) });
+await rate(p, 'flavor', -1);
 await p.click('#tolog'); await p.waitForTimeout(400);
 const sv = await p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews.find(x => x.rk === 'wac2026'));
 ok(sv && sv.next && +sv.next.temp === 90 && /92 °C/.test(sv.advice.find(a => a.then)?.x), 'one change first; the second tip goes 2 °C up from the winner’s temperature: ' + sv?.advice?.map(a => a.x).join(' | '));

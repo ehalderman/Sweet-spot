@@ -1,6 +1,6 @@
 // 0.21.0: espresso advice per machine: facts per machine, bean-to-cup flow, temperature tips, saving the shot on the machine.
 // Run: node tests/mach.mjs   (exit code 1 on any failed check)
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
@@ -10,7 +10,7 @@ async function open(mach, { grinders = ['Niche Zero'], w = 390, brews = [] } = {
   await p.addInitScript(({ mach, grinders, brews }) => { Object.defineProperty(navigator, 'webdriver', { value: false }); if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['espresso', 'v60'], grinders, mach, done: 1, ts: 2 }, brews })) }, { mach, grinders, brews });
   await p.goto(F + '#home'); await p.waitForTimeout(300); return p }
 const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(250) }, txt = (p, s) => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim());
-const slide = (p, id, v) => p.$eval('#sl-' + id, (e, v) => { e.value = v; e.dispatchEvent(new Event('input')) }, v), last = p => p.evaluate(() => T.S.brews.slice().sort((a, c) => c.ts - a.ts)[0]);
+const slide = rate, last = p => p.evaluate(() => T.S.brews.slice().sort((a, c) => c.ts - a.ts)[0]);
 
 // the lists fit together
 let p = await open('Jura E8', { grinders: ['Jura E8 (built-in)', 'Wilfa Svart'] });

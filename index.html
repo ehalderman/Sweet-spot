@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://cupgrade.app/">
 <link rel="canonical" href="https://cupgrade.app/">
-<meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, filter machines and French press that scale by coffee, water or cups. After brewing you rate strength, flavour and finish on sliders and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
+<meta name="claude:search" content="A mobile coffee brewing companion with guided, animated recipes for AeroPress, V60, filter machines and French press that scale by coffee, water or cups. After brewing you tap how it tasted and get advice on grind, dose and temperature. A brew log remembers coffees, roasters and grinders, with a tappable dial that mimics each grinder's own markings. Similar to a brew timer, coffee journal or barista recipe app.">
 <style>/* Inter and Inter Tight (SIL Open Font License), self-hosted */
 @font-face {
   font-family: 'Inter';
@@ -347,12 +347,6 @@ ul.prep{margin:0;padding-inline-start:18px;display:grid;gap:2px;font-size:15px;l
 @media(prefers-reduced-motion:reduce){.spin,.drip{animation:none}}
 /* taste */
 .taste{background:var(--card);border-radius:20px;padding:14px 16px}
-.sl{margin-top:8px}
-.sl .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.sl .h b{font-weight:600}.sl .h span{font-weight:600;color:var(--acct)}
-.sl input[type=range]{width:100%;accent-color:var(--acc);height:36px;margin:0}
-.taste .sl .ends{display:none}
-.sl .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-4px}
 .stars{display:flex;gap:6px;margin-top:6px}
 .stars button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:700}
 .stars button.on{background:var(--acc);color:#fff;border-color:transparent}
@@ -491,7 +485,7 @@ a.prof{color:#fff;border-radius:0;opacity:.72;height:56px;width:44px}a.prof[aria
 ol.steps{gap:0}ol.steps li{border-radius:0;background:#fff;border-top:1px solid #111;padding:5px 0}ol.steps li:last-child{border-bottom:1px solid #111}
 ol.steps li .tm{color:#111;font-weight:800}ol.steps li.on{background:#fff;color:#111;font-weight:800;border-top:2px solid #111;box-shadow:inset 4px 0 var(--acc);padding-left:10px}ol.steps li.on .tm{color:var(--acct)}
 .taste{background:#fff;border:2px solid #111;border-radius:0}
-.sl .h span{color:var(--acct);font-weight:800}.sl input[type=range]{accent-color:#111}
+.sl{margin-top:16px}.sl>b{display:block;font-weight:700;margin-bottom:6px}.tw{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.tw button{min-height:56px;border:2px solid #111;border-radius:0;background:#fff;color:#111;padding:4px 2px;font:800 14px/1.15 'Inter Tight',sans-serif;cursor:pointer}.tw button[aria-pressed=true]{background:#111;color:#fff}
 .stars button{border-radius:0;border:2px solid #111;font-weight:900}.stars button.on{background:#111;color:#fff}
 .adv div{border-radius:0;background:var(--card)}.adv div b{color:#111;font-weight:800}.adv div.first{outline:2px solid #111}.adv div.first b{color:var(--acct)}
 .nextbox{border-radius:0}.nextbox b{font-family:"Inter Tight";font-weight:900}.nextbox .nb{border-radius:0;font-weight:800}
@@ -546,7 +540,7 @@ body.is-home{min-height:0}body.is-home main{display:flex;flex-direction:column}
 .wi.on{font:900 19px/36px "Inter Tight",sans-serif;color:var(--ink)}
 .wi.best::after{position:absolute;top:50%;margin:-3.5px 0 0 5px}
 /* taste answers */
-.sl .h span.ok{color:#1f7a45}.sl .h span.bad{color:#c0392b}
+
 /* brew again card */
 .home .top{flex:1;display:flex;flex-direction:column;padding:24px max(5vw,20px) 22px;gap:18px}
 .home .top h1{padding:0;flex:none}
@@ -744,8 +738,8 @@ header.top .wrap{gap:4px}header.top nav.tabs a{padding-inline:7px;flex:none}head
 .ezb{display:flex;flex-direction:column}.ezclk{font:900 clamp(72px,24vw,110px)/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
 .ezs1{font:800 clamp(24px,7vw,30px)/1.15 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:12px 0 18px}.ezs2{font-size:16px;margin:4px 0 0}
 .ezb .pbar{margin:0 0 22px}
-.ezh{font-size:30px;margin:6px 0 14px}.ezf{display:flex;gap:10px}.ezf button{flex:1;border:2px solid var(--ink);background:#fff;padding:16px 4px;font:800 15px 'Inter Tight',sans-serif;color:var(--ink)}.ezf em{display:block;font-style:normal;font-size:30px;line-height:0;margin-bottom:8px}.ezf em svg{display:inline-block}
-.ezf button.on.good{background:var(--bean);border-color:var(--bean);color:#fff}.ezf button.on.weak,.ezf button.on.bitter{background:var(--acc);border-color:var(--acc);color:#fff}
+.ezh{font-size:30px;margin:6px 0 14px}
+
 .eztip{background:var(--card);border-left:5px solid var(--bean);padding:12px 14px;margin:14px 0 4px;font-size:15px;line-height:1.4}.eztip.weak,.eztip.bitter{border-color:var(--acc)}
 .btr{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-weight:700;font-size:15px}.btr span{flex:1;white-space:nowrap}.btr button{min-height:44px;padding:0 13px;border:2px solid #111;background:#fff;color:#111;font:800 15px 'Inter Tight',sans-serif;cursor:pointer}
 .keep{margin:12px 0 0;font-size:14px;color:var(--mut)}.keep a{color:var(--acct);font-weight:700;white-space:nowrap}
@@ -1024,10 +1018,10 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  /* matcha: the timer above the steps */
  #p-brew .wrap:has(>.mttb){display:flex;flex-direction:column}.mttb~.gls{margin-top:26px}
  .ezhd{height:230px}.ezclk{text-align:center}.ezclk{font-size:170px}.ezb .gst .gstart{height:140px;font-size:54px;width:min(100%,420px)}.ezb .gst{height:230px}.ezl2 li{font-size:25px;padding-left:34px}.ezl2 li:before{top:22px;width:12px;height:12px}.ezl2.big li{font-size:30px}.ezl2.big li:before{top:24px}.ezl2 li.op{font-size:19px}
- .ezh{font-size:40px}.ezf button{font-size:20px;padding-block:26px}.ezdone{font-size:23px}.mtq button{min-height:66px;font-size:20px}.ezsaid,.mtsaid{font-size:28px}
+ .ezh{font-size:40px}.ezdone{font-size:23px}.mtq button{min-height:66px;font-size:20px}.ezsaid,.mtsaid{font-size:28px}
  #p-shot .now{font-size:28px}#p-shot .row .btn{min-height:var(--gb);font-size:22px}#p-shot .clock{font-size:140px}#p-shot .stage{grid-template-columns:190px minmax(0,1fr);gap:28px}.btemp{font-size:18px}.btemp b{font-size:23px}.tbar .tk{font-size:15px}
  /* Result and saved brew */
- .taste h2{font-size:38px}.taste{padding:24px}.sl .h{font-size:20px}.sl{margin-top:14px}.nextbox{padding:18px 22px}.nextbox .nh{font-size:22px}.nt th,.nt .was,.nt .to{font-size:19px;padding-block:5px}.nt .now{font-size:27px}.nt .sm td,.nt .sm b{font-size:16px}.nwhy,.nthen,.nextbox .nthen b{font-size:17px}.adv{font-size:17px}.adv div{grid-template-columns:120px minmax(0,1fr)}.adv div b{font-size:17px}
+ .taste h2{font-size:38px}.taste{padding:24px}.sl>b{font-size:20px}.tw button{min-height:68px}.nextbox{padding:18px 22px}.nextbox .nh{font-size:22px}.nt th,.nt .was,.nt .to{font-size:19px;padding-block:5px}.nt .now{font-size:27px}.nt .sm td,.nt .sm b{font-size:16px}.nwhy,.nthen,.nextbox .nthen b{font-size:17px}.adv{font-size:17px}.adv div{grid-template-columns:120px minmax(0,1fr)}.adv div b{font-size:17px}
  .meter{grid-template-columns:150px minmax(0,1fr);font-size:18px;margin-top:12px}.meter small{font-size:13px}
  .dl{gap:16px;grid-template-columns:repeat(4,1fr)}.dl span{font-size:14px}.dl b{font-size:29px!important}.shots{font-size:17px}.shots th{font-size:15px}
 }
@@ -1047,9 +1041,9 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
  #fm .lp[data-p=setup]>*{grid-column:1}#fm .lp[data-p=setup]>.addg{grid-column:1/-1}#fm .lp[data-p=setup]>.lgg{grid-column:2;grid-row:1/6;align-self:start}#fm .lp[data-p=setup]:has(.addg:not([hidden]))>.lgg{display:none}
  #fm .lp[data-p=brew]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px}
  #fm .lp[data-p=brew]>*{grid-column:1;grid-row:2}#fm .lp[data-p=brew]>#psrc{grid-column:1/-1;grid-row:1;min-height:26px}#fm .lp[data-p=brew]>#rhint{grid-row:3}#fm .lp[data-p=brew]>#rhint+.sclr{grid-column:2}
- /* Result: sliders left with Save right under them (so it never moves), the advice right */
+ /* Result: answers left with Save right under them (so it never moves), the advice right */
  #taste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}#taste>*{grid-column:1}#taste>h2{grid-row:1}#taste>#tq{grid-row:2}#taste>.row{grid-row:3;margin-top:24px!important}#taste>.hint{grid-row:4}#taste>#adv{grid-column:2;grid-row:1/5}
- #taste>#adv:empty::before,#tbox>#adv:empty::before{content:"Move a slider and your tips for next time appear here.";display:grid;place-items:center;text-align:center;height:100%;min-height:180px;box-sizing:border-box;padding:24px;background:#f3f6f4;color:var(--mut);font-size:18px}
+ #taste>#adv:empty::before,#tbox>#adv:empty::before{content:"Tap how it tasted and your tips for next time appear here.";display:grid;place-items:center;text-align:center;height:100%;min-height:180px;box-sizing:border-box;padding:24px;background:#f3f6f4;color:var(--mut);font-size:18px}
  #p-result .wheel.sm{height:96px}#p-result .wheel.sm .wsp,#p-result .wheel.sm .wi{height:32px}#p-result .wheel.sm .wi,#p-result .wheel.sm .wi.on{line-height:32px;font-size:22px}#p-result .wheel.sm .wsel{top:32px;height:32px}#p-result .scaler~#taste{padding:16px 24px}#p-result .scaler~#taste>h2{font-size:30px}#p-result .scaler~#taste>.row{margin-top:14px!important}
  #tbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}#adv>:first-child{margin-top:0}
  /* saved brew: advice left, amounts right */
@@ -1092,7 +1086,7 @@ details.more>summary{cursor:pointer;font:800 15px 'Inter Tight',sans-serif;color
 .hint,.hint summary,.modal .mbox p.hint,.rhead .by,.rhead.mini .by,.rhead.mini .by.ag,.item .s,.item.opt .s,.again .ad,.again.sm .ad,#facts .again .ad,.facts>span,.facts>span b,.esdial small,.ezs,.mtcu .ezs,.ezc .mut,.ezn,.ezk,.ez .ezk,.meter span,.nt .sm td,.nt .sm b,.mfoot,.shx,.sha,.shw summary *,#cb-t,.rhead a.back,.gtop,.gtop .gx,.gsm,.fcn .lg,.fci span span,.fcr span span,.fci em,.mkey,.mgrid span,.esnote,.eswarn,.eztip,.adv,.adv b,.tips b,.mcn small,.mrt small,.mbox small,.modal .mbox small,.ncf small,.gdgo small,.rg,#setfull .rg,.rg label,.rg>span,.rcf label,label.rg,.lh,#fm .lh,#fm label.fl,label.fl,.fld label,.lgt,.lgh,.status,.note,.mut,.cbx button span,.ing small,.fcs span,.nwhy,.nthen,.nextbox .nthen b,.btemp span,.rnp h2 small,.fcmore{font-size:var(--t-small)!important}
 body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>span b,.mixl .mk,.shpg p,.mbox p.il,.il,.nt th,.nt .was,.nt .to,.tnums+*,.prose p,.rnp ul,.news ul,.stbl,.gls li,.gp,.gnote,.cbx button,.cbx button b,textarea,.search,label.fl input,label.fl select,label.fl textarea,.gfree,.mach input,.gpick input,.madd input,.mtp input,.fld input,.rg select,.rcf input,#setfull .rg select,#setfull .rcf input,.toast,.wrap td{font-size:var(--t-text)!important}
 .lb,.num .lb,.rside .lb,.num label,.num label span,.dl span,.tnums small,.cfg small,.cfg span,.cbr small,.meter small,.gtl span,.stages .sn,.stages.s4 .sn,.mnv,.cbx .cgh,.ib span,.mbox p.in,.welp .mbox p.in,#tmh span,.ft span,.ft i,.ft .gt em,#setfull #facts .ft i,.gnum span,.again .al,.again .al i,.fcn b,.fcl .fgh:not(.fgl),.sch .facts small,.new,.sch .new,.wrap table th,.gdone>span{font-size:var(--t-label)!important}
-.btn,.stages button,.ezf button,.mtq button{font-size:var(--t-btn)!important}
+.tw button{font-size:var(--t-small)!important}.btn,.stages button,.mtq button{font-size:var(--t-btn)!important}
 .btn.sm,.seg button,.seg#pm button,.seg#pg button,.welcome .seg button,.fsh .seg button,.mby button,.lnk,.chip,.stages.s4 button{font-size:var(--t-btn2)!important}
 .bbar .btn,.bbar .bbk,#p-shot .row .btn,.btn.ezgo{font-size:var(--t-bar)!important}
 @media (max-width:359px){/* no room on the narrowest phones */.bbar .btn,.bbar .bbk{font-size:16px!important}.stages button{font-size:15px!important}.stages.s4 button{font-size:13px!important}.stages.s4 .sn{font-size:11px!important}}
@@ -2037,10 +2031,12 @@ function wheel(box,vals,cur,fmt,onch,mark){
   return {set(v){const k=vals.reduce((bi,x,j)=>Math.abs(x-v)<Math.abs(vals[bi]-v)?j:bi,0);if(k===i)return;i=k;paint();go(k,false)}};
 }
 /* ---------- advice engine ---------- */
+/* How it tasted, in words you tap (Erwin, 28 Dec; sliders before that). l runs from -2 to 2. Taste shows all five words, the others the middle three:
+   their first and last word are only for brews saved with a slider. */
 const SL_=window.SL_={
- strength:{q:'How strong was it?',l:['Very watery','A bit weak','Just right','A bit strong','Way too strong'],e:['Watery','Good','Too strong']},
- flavor:{q:'How did it taste?',l:['Very sour','A bit sour','Balanced','A bit bitter','Harsh, bitter'],e:['Sour','Good','Harsh']},
- finish:{q:'How did it finish?',l:['Thin, hollow','A bit thin','Sweet, clean','A bit dry','Dry, astringent'],e:['Hollow','Sweet','Dry']}
+ flavor:{q:'How did it taste?',l:['Very sour','A bit sour','Just right','A bit bitter','Very bitter'],all:1},
+ strength:{q:'How strong was it?',l:['Very watery','Too weak','Just right','Too strong','Way too strong']},
+ finish:{q:'How did it finish?',l:['Thin, hollow','Hollow','Sweet, clean','Dry','Dry, astringent']}
 };
 /* One change per brew, so you learn what helped (Erwin, 23 Dec). out[0] is that change, with a short reason in why;
    the next best change is kept as {then:1} and shown as "If that isn’t enough". next holds only the first change. */
@@ -2932,11 +2928,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.35.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='28 Dec 2026';
+const APPV='0.36.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='28 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.36.0',d:'28 Dec 2026',big:['Say how it tasted by tapping words. No more sliders'],list:['The same for coffee, espresso, mixed drinks and the beginner’s guides']},
  {v:'0.35.0',d:'28 Dec 2026',big:['A saved brew starts with what to do next time. The amounts are below it','My Brews, by date: just the coffee, the method and how it tasted, per month'],list:['After you choose your equipment, start your first brew right away','Buttons are a bit darker orange, so they’re easier to read','My Brews is calmer: only “Log a brew” is orange','Bigger buttons for your equipment','Coffee search: the origin is below the name','Delete is red now']},
  {v:'0.34.2',d:'27 Dec 2026',list:['Pick a coffee and you get your own last settings for it, also the grind','Tips: one cup that is off no longer changes a recipe that was just right before. The amount of coffee and the temperature learn from earlier brews too','A shot time or brew time is only saved when you set it','What you fill in under Log a brew, and an espresso shot you timed, stay when the app closes','Start another brew before you rated the last one? The last one goes to My Brews','Cupgrade open twice: both save their brews']},
  {v:'0.34.1',d:'27 Dec 2026',list:['AeroPress championships: the winner’s name is next to the year, with the city below it']},
@@ -3113,7 +3110,8 @@ const GRIND_FEEL={'Fine':'like fine table salt','Medium-fine':'like table salt',
 const easyWater=(rc,m)=>rc.method==='moccamaster'?'Cold water in the tank. The machine heats it.':m.temp==null?'Hot water from the kettle':m.temp>=98?'Just boiled, straight from the kettle':'Boiled, then left for a minute';
 function easyGet(k){try{return JSON.parse(localStorage.getItem('ss.easy')||'{}')[k]||null}catch(e){return null}}
 function easySet(k,v){try{const o=JSON.parse(localStorage.getItem('ss.easy')||'{}');o[k]=v;localStorage.setItem('ss.easy',JSON.stringify(o))}catch(e){}}
-/* drawn icons for the guide's last screen (review item 19), flat style like the method illustrations */const EZI={weak:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 17h28v2a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#d8b088"/></svg>',good:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><circle cx="22" cy="17" r="15" fill="#1f4d3a"/><circle cx="22" cy="17" r="10" fill="#fff"/><circle cx="22" cy="17" r="5" fill="#c5540f"/></svg>',bitter:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 8h28v11a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#3a2214"/></svg>'};
+const EZW=[['weak','Too weak'],['good','Just right'],['bitter','Too bitter']];/* the beginner's answers */
+/* drawn icons for a saved beginner's brew (review item 19), flat style like the method illustrations */const EZI={weak:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 17h28v2a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#d8b088"/></svg>',good:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><circle cx="22" cy="17" r="15" fill="#1f4d3a"/><circle cx="22" cy="17" r="10" fill="#fff"/><circle cx="22" cy="17" r="5" fill="#c5540f"/></svg>',bitter:'<svg viewBox="0 0 44 34" width="44" height="34" aria-hidden="true"><path d="M33 11h3a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="4"/><path d="M5 6h28v13a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="currentColor" fill-opacity=".14"/><path d="M5 8h28v11a11 11 0 0 1-11 11h-6A11 11 0 0 1 5 19z" fill="#3a2214"/></svg>'};
 function renderEasy(key){
   let rc=RECIPES[key],fm=myFM();const m=METHODS[rc.method],FM=rc.method==='moccamaster',batch=BATCH.includes(rc.method),q=s=>app.querySelector(s);
   const sv=easyGet(key)||{},ratio=rc.water/(sv.dose&&sv.water?sv.dose*rc.water/sv.water:rc.dose);
@@ -3185,7 +3183,7 @@ function renderEasy(key){
   // Beginners change the amount of coffee first (easier than the grind): about 8% per brew, at least 1 g. Grind is the second tip.
   const nextDose=k=>ezNextDose(dose,k),tipOf=k=>ezTip(dose,k);
   function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
-     <div class="ezf">${[['weak',EZI.weak,'Too weak'],['good',EZI.good,'Just right'],['bitter',EZI.bitter,'Too bitter']].map(([k,e,l])=>`<button type="button" data-k="${k}" class="${pick===k?'on '+k:''}"><em>${e}</em>${l}</button>`).join('')}</div>
+     <div class="tw ezf">${EZW.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${pick===k}">${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
      </div>${bbar(['','Back','ez-rb'],`<button type="button" class="btn" id="ez-sv" ${pick?'':'disabled'}>Save to My Brews ›</button>`)}`;
     box.querySelectorAll('.ezf button').forEach(b=>b.onclick=()=>{pick=b.dataset.k;keep({done:1,pick});result()});
@@ -3530,8 +3528,8 @@ function timeNote(t,s,plan){if(!s||!plan)return '';const f=+t.flavor||0,fast=s<p
   const x=f<0&&fast?`It ran fast (${mmss(s)}, planned ${mmss(plan)}). That fits the sour taste: a finer grind slows it down.`:f>0&&slow?`It ran slow (${mmss(s)}, planned ${mmss(plan)}). That fits the bitter taste: a coarser grind speeds it up.`:'';
   return x}
 /* ---------- espresso (Erwin, 19 Dec): dose in, yield out, shot time; dial in shot by shot, over days if you like ---------- */
-const ESL={flavor:{q:'How did it taste?',l:['Very sour','A bit sour','Balanced','A bit bitter','Very bitter'],e:['Sour','Good','Bitter']},
- strength:{q:'How did it feel?',l:['Watery','A bit thin','Rich, syrupy','A bit heavy','Thick, muddy'],e:['Thin','Good','Heavy']}};
+const ESL={flavor:{q:'How did it taste?',l:SL_.flavor.l,all:1},
+ strength:{q:'How did it feel?',l:['Watery','Thin','Just right','Heavy','Thick, muddy']}};
 const tasteE=t=>(+t?.flavor||0)+(+t?.finish||0)*.6;
 const slFor=m=>m==='espresso'?ESL:SL_;
 const isEsp=b=>b&&b.method==='espresso';
@@ -3870,14 +3868,14 @@ const q2=s=>app.querySelector(s);
 ICON.espresso=ESPIC;
 
 /* mixed drinks: taste is about the balance of coffee, sweetness and texture, not the brew */
-const TEX={foam:{q:'How was the egg foam?',l:['Runny','A bit thin','Light and creamy','A bit heavy','Too thick'],e:['Thin','Good','Heavy'],
+const TEX={foam:{q:'How was the egg foam?',l:['Runny','Too thin','Light and creamy','Too heavy','Far too thick'],
    lo:'Whip the foam longer, until it is pale and holds a soft peak. A cold, fresh yolk whips best.',hi:'Whip a little less, or loosen the foam with a spoon of coffee.'},
- cream:{q:'How was the salted cream?',l:['Runny','A bit thin','Silky','A bit stiff','Too stiff'],e:['Thin','Good','Stiff'],
+ cream:{q:'How was the salted cream?',l:['Runny','Too thin','Silky','Too stiff','Far too stiff'],
    lo:'Whip the cream a little longer, until it just holds its shape.',hi:'Stop whipping earlier: it should still pour slowly, like melted ice cream.'},
- coconut:{q:'How was the coconut mix?',l:['Watery','A bit thin','Creamy','A bit heavy','Too thick'],e:['Thin','Good','Heavy'],
+ coconut:{q:'How was the coconut mix?',l:['Watery','Too thin','Creamy','Too heavy','Far too thick'],
    lo:'Use colder, crushed ice and blend a little shorter, or use coconut cream instead of milk.',hi:'Add a little more ice, or blend a bit longer.'}};
-function mixSL(rc){const o={sweet:{q:'How sweet was it?',l:['Not sweet at all','Not sweet enough','Just right','A bit too sweet','Far too sweet'],e:['Not sweet','Good','Too sweet']},
-  coffee:{q:'How much coffee came through?',l:['Hardly any','A bit milky','Just right','A bit strong','Far too strong'],e:['Too milky','Good','Too strong']}};
+function mixSL(rc){const o={sweet:{q:'How sweet was it?',l:['Not sweet at all','Not sweet enough','Just right','Too sweet','Far too sweet']},
+  coffee:{q:'How much coffee came through?',l:['Hardly any','Too milky','Just right','Too strong','Far too strong']}};
   if(rc.tex)o.tex=TEX[rc.tex];return o}
 function mixAdvise(rc,t,dose,water,ex){const out=[],nx={dose,water,ex:ex.slice()};const E=rc.extras||[];
   const sw=E.map((e,i)=>/condensed|honey/i.test(e.k)?i:-1).filter(i=>i>=0),milk=E.map((e,i)=>/coconut|cream/i.test(e.k)?i:-1).filter(i=>i>=0);
@@ -3891,8 +3889,9 @@ function mixAdvise(rc,t,dose,water,ex){const out=[],nx={dose,water,ex:ex.slice()
   const good=!out.length;if(good)out.push({k:'Keep it',x:'That sounds like a lovely drink. Brew it the same way next time.'});
   return{out,next:nx,good}}
 function tasteUI(box,taste,onch,SL=window.SL_){
-  box.innerHTML=Object.entries(SL).map(([k,s])=>`<div class="sl"><div class="h"><b><label for="sl-${k}">${esc(s.q)}</label></b><span id="lb-${k}"></span></div><input type="range" id="sl-${k}" min="-2" max="2" step="1" value="${+taste[k]||0}"><div class="ends"><span>${s.e[0]}</span><span>${s.e[1]}</span><span>${s.e[2]}</span></div></div>`).join('');
-  Object.keys(SL).forEach(k=>{const el=box.querySelector('#sl-'+k),lb=box.querySelector('#lb-'+k);const up=()=>{lb.textContent=SL[k].l[+el.value+2];lb.className=+el.value===0?'ok':'bad'};up();el.oninput=()=>{taste[k]=+el.value;up();onch()}});
+  box.innerHTML=Object.entries(SL).map(([k,s])=>`<div class="sl"><b id="lb-${k}">${esc(s.q)}</b><div class="tw" id="sl-${k}" role="group" aria-labelledby="lb-${k}">${(s.all?[-2,-1,0,1,2]:[-1,0,1]).map(v=>`<button type="button" data-v="${v}">${esc(s.l[v+2])}</button>`).join('')}</div></div>`).join('');
+  Object.entries(SL).forEach(([k,s])=>{const bs=box.querySelectorAll(`#sl-${k} button`),up=()=>{const v=+taste[k]||0,w=s.all?v:Math.sign(v);bs.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===w))};up();
+    bs.forEach(b=>b.onclick=()=>{taste[k]=+b.dataset.v;up();onch()})});
 }
 function nextHTML(rows,btn,title='Next time',after=''){const ch=rows.filter(r=>r.was!=null&&String(r.was)!==String(r.now)),same=rows.filter(r=>!(r.was!=null&&String(r.was)!==String(r.now)));if(!ch.length&&!after&&rows.every(r=>r.was!=null))return '';
   return `<div class="nextbox"><div class="nh">${title}${ch.length?', change '+(ch.length===1?'this':'these'):''}</div><table class="nt">${ch.map(r=>`<tr class="ch"><th>${esc(r.l)}</th><td class="was">${esc(r.was)}</td><td class="to">→</td><td class="now">${esc(r.now)}</td></tr>`).join('')}${same.length?`<tr class="sm"><td colspan="4">Keep the same: ${same.map(r=>`${esc(r.l.toLowerCase())} <b>${esc(r.now)}</b>`).join(', ')}</td></tr>`:''}</table>${after}${btn}</div>`}
@@ -4592,9 +4591,9 @@ function renderBrew(b){
   $('#again')&&($('#again').onclick=()=>brewAgain(b));
   if(ez)$('#bedit').onclick=()=>{const x=$('#ezx');if(x.innerHTML){x.innerHTML='';return}
     const t=b.taste||{},was=+t.strength<0?'weak':+t.flavor>0?'bitter':'good';let k=was;
-    x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div class="ezf">${[['weak','Too weak'],['good','Just right'],['bitter','Too bitter']].map(([k,l])=>`<button type="button" data-k="${k}"><em>${EZI[k]}</em>${l}</button>`).join('')}</div>
+    x.innerHTML=`<h3 style="margin:18px 0 8px">How was it?</h3><div class="tw ezf">${EZW.map(([k,l])=>`<button type="button" data-k="${k}">${l}</button>`).join('')}</div>
      <label class="fl" style="margin-top:16px">Note<textarea id="eznt" rows="3" placeholder="The coffee you used, or anything you noticed">${esc(b.notes||'')}</textarea></label><div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="eznok">Save changes</button><button class="btn ghost sm" type="button" id="eznx">Cancel</button></div>`;
-    const bs=x.querySelectorAll('.ezf button'),sel=()=>bs.forEach(y=>{const on=y.dataset.k===k;y.className=on?'on '+k:'';y.setAttribute('aria-pressed',on)});sel();bs.forEach(y=>y.onclick=()=>{k=y.dataset.k;sel()});
+    const bs=x.querySelectorAll('.ezf button'),sel=()=>bs.forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===k));sel();bs.forEach(y=>y.onclick=()=>{k=y.dataset.k;sel()});
     $('#eznx').onclick=()=>x.innerHTML='';
     $('#eznok').onclick=async()=>{let nb={...b,notes:$('#eznt').value.trim()};
       if(k!==was){const d=+b.dose,nd=ezNextDose(d,k);nb={...nb,taste:ezTaste(k),next:{...(b.next||{water:+b.water}),dose:nd},advice:k==='good'?[]:[{k:k==='weak'?'More coffee':'Less coffee',x:ezTip(d,k)}],useNext:k!=='good'};

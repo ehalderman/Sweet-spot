@@ -1,5 +1,5 @@
 // 0.34.0: tips that look at all your brews of a coffee, a brew that survives a reload, Just log it, taste in the list by date.
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const b = await launch(), U = 'http://sweet.test/';/* not file://, where the test browser sometimes forgets storage on a reload */
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = 'HID=history.state?.id||0;if(!HID)hNew();';
@@ -50,8 +50,8 @@ for (let i = 0; i < 20 && !await q.$('#gtt'); i++) { await q.click('#gnx'); awai
 await q.evaluate(() => location.hash = 'suggestions'); await q.waitForTimeout(300); ok(/How was your Standard V60/.test(await q.textContent('#act')), 'brewed but not rated: asks how it was');
 await q.evaluate(() => location.hash = 'recipe-v60'); await q.waitForTimeout(400); ok(await q.isVisible('#p-setup'), 'opening the recipe yourself starts at Setup');
 await q.goBack(); await q.waitForTimeout(300); await q.click('#actgo'); await q.waitForTimeout(400);
-await q.evaluate(() => { const e = document.querySelector('#sl-flavor'); e.value = 1; e.dispatchEvent(new Event('input')) }); await q.reload(); await q.waitForTimeout(600);
-ok(await q.isVisible('#sl-flavor') && await q.inputValue('#sl-flavor') === '1' && await q.isVisible('#adv .nextbox'), 'reload on the taste: the answer and the tip are still there');
+await rate(q, 'flavor', 1); await q.reload(); await q.waitForTimeout(600);
+ok(await q.isVisible('#sl-flavor') && await q.getAttribute('#sl-flavor [aria-pressed=true]', 'data-v') === '1' && await q.isVisible('#adv .nextbox'), 'reload on the taste: the answer and the tip are still there');
 await q.click('#tolog'); await q.waitForTimeout(400); const s2 = await q.evaluate(() => [T.S.brews[0].btime, T.S.brews[0].taste.flavor, localStorage.getItem('ss.act')]);
 ok(s2[0] >= 60 && s2[0] < 90 && s2[1] === 1 && s2[2] === null, 'saved with the brew time, and the line is gone');
 
