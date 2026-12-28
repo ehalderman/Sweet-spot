@@ -378,6 +378,19 @@
    "by": "maker's manual",
    "source": "https://cdn.shopify.com/s/files/1/0014/0584/5577/files/E1PrimaManual.pdf",
    "facts": "Purge at least 2 s before inserting the portafilter. Hold 1A and 1C for 5 s, then 1A/1C change the temperature. Three dose buttons"
+  },
+  "nunc.": {
+   "by": "maker's website",
+   "source": [
+    "https://nunc.coffee/en/pages/how-it-works",
+    "https://thebaristagame.de/siebtraeger/nunc-im-test-kann-kuenstliche-intelligenz-den-perfekten-espresso-bruehen/",
+    "https://www.more-magazine.com/reviews/nunc-siebtraegermaschine-test/"
+   ],
+   "also": [
+    "https://nunc.coffee/en/pages/any-landingpage",
+    "https://nunc.coffee/en/blogs/mag/die-10-haufigsten-fragen-zur-nunc"
+   ],
+   "facts": "Sold with its own grinder, which weighs the dose. Dynamic sets grind, dose, temperature, pressure and flow, and adjusts with every shot. Manual: grind, dose, ratio (to 1:4), temperature. Heats up in under a minute. Not known: how the grind is shown."
   }
  },
  "not_checked": []
