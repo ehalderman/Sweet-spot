@@ -122,6 +122,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Save brew | Log, store, keep | The button that adds a brew to My Brews. |
 | Log a brew | Add a brew | Adding a brew by hand, without a guided recipe. Its start screen has Set up a new brew, then Brew again. |
 | Better cups, one brew at a time | | The tagline: welcome pop-up and site description, not on the home screen. |
+| Very sour, A bit sour, Just right, A bit bitter, Very bitter | Sliders, pictures | How it tasted is always asked with words you tap (`tasteUI`). Every other question has three words. |
 | Result | Taste (as a step) | The third step of every recipe, espresso too. The second step is Shot for espresso, Brew for the rest. |
 | My equipment | Profile | The page with your methods, machines and grinders. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |

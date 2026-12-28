@@ -1,6 +1,6 @@
 // 0.20.0: one change per brew with a reason, "Better than last time?", "Saved only on this phone", Start brew, more grinders, calm pop-ups, darker small orange, weekly stock.
 // Run: node tests/r20.mjs   (exit code 1 on any failed check)
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
@@ -14,7 +14,7 @@ async function open({ brews = [], sess, stock, w = 390, h = 844, visits } = {}) 
   await p.addInitScript(({ brews, sess }) => { Object.defineProperty(navigator, 'webdriver', { value: false }); if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); if (sess) localStorage.setItem('mygrind.sess', JSON.stringify({ access_token: 'x', refresh_token: 'y', email: 't@t.nl', uid: 'u', expires_at: 4e9 }));
     localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Niche Zero'], done: 1, ts: 2 }, brews })) }, { brews, sess });
   await p.goto(F + '#home'); await p.waitForTimeout(400); return p }
-const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(300) }, slide = (p, id, v) => p.$eval('#sl-' + id, (e, v) => { e.value = v; e.dispatchEvent(new Event('input')) }, v);
+const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(300) }, slide = rate;
 
 // 3 and 4: every combination of answers gives one change, a reason, and never both at once
 let p = await open();

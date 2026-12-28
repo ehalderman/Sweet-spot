@@ -1,7 +1,7 @@
 // 0.33.0 (Erwin, 27 Dec 2026): Philips Baristina (a fixed grind), tidying up for people who already added it, cacao spices, Brew school without waiting. Run: node tests/r33.mjs
-import { launch } from './lib/browser.mjs'; import fs from 'fs';
+import { launch, rate } from './lib/browser.mjs'; import fs from 'fs';
 const b = await launch(), U = new URL('../index.html', import.meta.url).href, errs = [], T = Date.now(), M = 'Philips Baristina', G = M + ' (built-in)'; let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
-const wait = (p, n = 250) => p.waitForTimeout(n), at = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await wait(p) }, txt = (p, s = '#app') => p.innerText(s), slide = (p, id, v) => p.$eval('#sl-' + id, (e, v) => { e.value = v; e.dispatchEvent(new Event('input')) }, v), data = p => p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')));
+const wait = (p, n = 250) => p.waitForTimeout(n), at = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await wait(p) }, txt = (p, s = '#app') => p.innerText(s), slide = rate, data = p => p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')));
 const same = { coffee: 'Kii', roaster: 'Friedhats', roast: 'medium', rated: true, taste: { strength: 0, flavor: 1, finish: 0 }, notes: 'nice' };
 async function open(h, { w = 390, prof = {}, brews = [], gear = [] } = {}) { const p = await (await b.newContext({ viewport: { width: w, height: 844 } })).newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(h + ': ' + e.message)); await p.goto(U + '#home');
   await p.evaluate(d => { localStorage.setItem('mygrind.v1', JSON.stringify(d)); localStorage.setItem('ss.beta', '1') }, { brews, gear, rs: {}, prof: { methods: ['v60', 'espresso'], grinders: ['Wilfa Svart'], done: 1, ts: 2, ...prof } }); await p.goto(U + '#' + h); await p.reload(); await wait(p, 300); return p }

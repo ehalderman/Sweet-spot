@@ -1,6 +1,6 @@
 // 0.22.0: filter machines: pick your machine, steps and tips that fit it, a generic one for basic machines, and old Moccamaster brews stay as they are.
 // Run: node tests/fm.mjs   (exit code 1 on any failed check)
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
 const DATA = JSON.parse(fs.readFileSync(new URL('../data/filter-machines.json', import.meta.url), 'utf8'));
@@ -12,7 +12,7 @@ async function open(prof, { brews = [], w = 390, h = 844 } = {}) {
   await p.goto(F + '#home'); await p.waitForTimeout(300); return p }
 const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(250) }, txt = (p, s = '#app') => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim());
 const prof = p => p.evaluate(() => T.S.prof), last = p => p.evaluate(() => T.S.brews.slice().sort((a, c) => c.ts - a.ts)[0]);
-const slide = (p, id, v) => p.$eval('#sl-' + id, (e, v) => { e.value = v; e.dispatchEvent(new Event('input')) }, v);
+const slide = rate;
 
 // people who had the Moccamaster keep it
 const old = { id: 'o', ts: 5, method: 'moccamaster', rk: 'moccamaster', dose: 30, water: 500, temp: '', grind: '45', grinder: 'Niche Zero', roast: '', coffee: '', roaster: '', notes: '', stars: 0, rated: true, taste: { strength: 0, flavor: 1, finish: 0 } };

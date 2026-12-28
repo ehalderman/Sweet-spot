@@ -1,6 +1,6 @@
 // Whole flows from start to saved brew (22 Dec 2026). Replaces the old ag, cx, es, gs, lg2, lt, mxs, pf, ro, tb, vr, wh and wl scripts.
 // Run: node tests/flows.mjs   (exit code 1 on any failed check)
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 const b = await launch(), U = new URL('../index.html', import.meta.url).href + '#';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const prof = { methods: ['v60', 'aeropress', 'espresso', 'phin'], grinders: ['Wilfa Svart', 'Niche Zero'], done: 1, ts: 2 };
@@ -8,7 +8,7 @@ async function start(brews = []) {
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => errs.push(e.message));
   await p.goto(U + 'home'); await p.evaluate(d => localStorage.setItem('mygrind.v1', JSON.stringify(d)), { brews, gear: [], rs: {}, prof }); await p.reload(); await p.waitForTimeout(200);
   const w = ms => p.waitForTimeout(ms || 200), go = async h => { await p.goto(U + 'home'); await p.goto(U + h); await w() }, tab = async k => { await p.click(`.stages [data-p=${k}]`); await w() };
-  const taste = async (k, v) => { await p.evaluate(([k, v]) => { const e = document.querySelector('#sl-' + k); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })) }, [k, v]); await w(100) };
+  const taste = async (k, v) => { await rate(p, k, v); await w(100) };
   const pick = async (sel, t) => { await p.click(sel); await p.fill(sel, t); await w(100); await p.locator(sel).locator('xpath=..').locator('.cbx [role=option]').first().click(); await w() };
   return { p, w, go, tab, taste, pick, brews: () => p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')).brews), txt: s => p.textContent(s || 'main'), hash: () => p.evaluate(() => location.hash) } }
 

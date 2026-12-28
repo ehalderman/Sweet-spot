@@ -1,6 +1,6 @@
 // iPad layout (0.16.0): nothing sticks out, buttons keep their place, two columns in landscape, phones and split screen keep the phone layout.
 // Run: node tests/ipad.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const b = await launch(); let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
@@ -32,7 +32,7 @@ await Promise.all(Object.entries(sizes).map(async ([n, [w, h]]) => {
   await run(100000); ok(await p.evaluate(() => { const o = document.querySelector('.gls li.on').getBoundingClientRect(), s = document.querySelector('#bw-g .bbar').getBoundingClientRect(); return o.bottom <= s.top + 1 && o.top >= 56 }), n + ': current step in view after 100 s');
   for (let i = 0; i < 12 && !/Rate it/.test(await p.textContent('#gnx')); i++) await p.click('#gnx'); await run(); await fits('guided done'); if (tab) ok(p2 === await at('#gnx'), n + ': Rate it is where Next was');
   // result
-  await st('result'); await run(); const s0 = await at('#tolog'); await p.evaluate(() => { const e = document.querySelector('.sl input'); e.value = -2; e.dispatchEvent(new Event('input', { bubbles: true })) }); await run(); await fits('result'); if (land) { ok(s0 === await at('#tolog'), n + ': Save does not move when tips appear'); ok((await box('#adv')).x > (await box('#tq')).r, n + ': tips beside the sliders') }
+  await st('result'); await run(); const s0 = await at('#tolog'); await rate(p, 'flavor', -2); await run(); await fits('result'); if (land) { ok(s0 === await at('#tolog'), n + ': Save does not move when tips appear'); ok((await box('#adv')).x > (await box('#tq')).r, n + ': tips beside the answers') }
   // beginner's guide and matcha
   await go('easy-v60'); await p.click('#ez-go'); await run(); const e1 = await at('#ez-nx'); await p.click('#ez-nx'); await run(); await p.click('#ez-st'); await run(2000); await fits('guide timer'); if (tab) ok(e1 === await at('#ez-nx'), `${n}: guide keeps Next in place`);
   await go('matcha-matcha'); await st('brew'); await run(); const m1 = await at('#mt-nx'); await p.click('#mt-st'); await run(2000); await fits('matcha timer'); if (tab) ok(m1 === await at('#mt-nx'), n + ': matcha button stays in place');

@@ -1,5 +1,5 @@
 // 0.34.2: a second look at 0.34.0. No made-up times, a coffee brings its own settings, good cups count, two tabs, nothing you filled in gets lost.
-import { launch } from './lib/browser.mjs';
+import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const b = await launch(), U = 'http://sweet.test/', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = 'HID=history.state?.id||0;if(!HID)hNew();';
 if (!HTML.includes(HOOK)) throw new Error('hook not found');
@@ -10,7 +10,7 @@ const es = (id, days, grind, shot, flavor, o = {}) => br(id, days, grind, flavor
 const page = async c => { const p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().resourceType() !== 'document' ? r.abort() : r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={S,advise};' + HOOK) })); return p };
 const open = async (hash, brews) => { const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.addInitScript(d => { if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify(d)) }, { brews, gear: [], rs: {}, prof }); const p = await page(c); await p.goto(U + hash); await wait(p, 500); return p };
 const wait = (p, t = 350) => p.waitForTimeout(t), go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await wait(p) };
-const slide = (p, k, v) => p.evaluate(([k, v]) => { const e = document.querySelector('#sl-' + k); e.value = v; e.dispatchEvent(new Event('input')) }, [k, v]);
+const slide = rate;
 const last = p => p.evaluate(() => T.S.brews[0]), act = p => p.evaluate(() => JSON.parse(localStorage.getItem('ss.act') || 'null'));
 const brewed = async p => { await p.click('.stages [data-p=brew]'); await p.click('#gdgo'); await p.click('#gnx'); await p.click('#gstart'); for (let i = 0; i < 20 && !await p.$('.gdone'); i++) { await p.click('#gnx'); await wait(p, 60) } };
 
@@ -61,13 +61,13 @@ ok(s.method === 'v60' && s.coffee === 'Brazil Santos' && s.rated === false && s.
 await go(p, 'brew-' + s.id); ok(/Not rated/i.test(await p.textContent('#app')), 'and opens as not rated'); await p.context().close();
 
 // 5. What you fill in survives a reload
-p = await open('#log', two); await p.click('[data-log="0"]'); await wait(p); await p.focus('#sl-flavor'); await slide(p, 'flavor', 2); await p.click('#addn'); await p.fill('#f-notes', 'new filter'); await p.reload(); await wait(p, 700);
-ok(await p.isVisible('#sl-flavor') && await p.inputValue('#sl-flavor') === '2' && await p.inputValue('#f-notes') === 'new filter' && await p.isVisible('#adv .nextbox'), 'Log a brew: taste, note and tip are back');
+p = await open('#log', two); await p.click('[data-log="0"]'); await wait(p); await p.focus('#sl-flavor button'); await slide(p, 'flavor', 2); await p.click('#addn'); await p.fill('#f-notes', 'new filter'); await p.reload(); await wait(p, 700);
+ok(await p.isVisible('#sl-flavor') && await p.getAttribute('#sl-flavor [aria-pressed=true]', 'data-v') === '2' && await p.inputValue('#f-notes') === 'new filter' && await p.isVisible('#adv .nextbox'), 'Log a brew: taste, note and tip are back');
 await go(p, 'home'); ok(/isn’t saved yet/.test(await p.textContent('#act')), 'another page: a line that leads back'); await go(p, 'log'); ok(await p.isVisible('#act') && await p.isVisible('#lg-new'), 'also on the start of Log a brew');
 await p.click('#actgo'); await wait(p); ok(await p.isVisible('#sl-flavor') && await p.isHidden('#act'), 'Finish it opens it'); await p.click('#sv'); await wait(p); s = await last(p); ok(s.taste.flavor === 2 && s.notes === 'new filter' && !await act(p), 'saved once, and the line is gone', s);
 await go(p, 'log'); await p.click('#lg-new'); await wait(p); await go(p, 'home'); ok(await p.isHidden('#act'), 'only looking leaves no line');
 await go(p, 'recipe-espresso'); await p.click('.stages [data-p=shot]'); await p.click('#go'); await wait(p, 1200); await p.click('#go'); await wait(p, 900); await slide(p, 'flavor', 1); await p.reload(); await wait(p, 700);
-ok(await p.isVisible('#sl-flavor') && await p.inputValue('#sl-flavor') === '1', 'espresso: the shot and its taste are back'); await p.click('#tolog'); await wait(p); s = await last(p); ok(s.method === 'espresso' && s.timed && s.shot >= 1 && !await act(p), 'and it saves with its time', s);
+ok(await p.isVisible('#sl-flavor') && await p.getAttribute('#sl-flavor [aria-pressed=true]', 'data-v') === '1', 'espresso: the shot and its taste are back'); await p.click('#tolog'); await wait(p); s = await last(p); ok(s.method === 'espresso' && s.timed && s.shot >= 1 && !await act(p), 'and it saves with its time', s);
 await p.context().close();
 
 // 6. Two tabs
