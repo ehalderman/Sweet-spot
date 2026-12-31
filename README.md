@@ -6,7 +6,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved, by coffee (with what to brew today) or by date.
-- **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Chemex, Kalita Wave and Moka pot.
+- **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Vietnamese phin, Hario Switch, Clever Dripper, filter cone, Chemex, Kalita Wave, moka pot, cezve, Origami, Orea, siphon and OXO Rapid Brewer. The less common ones are behind More.
 - **My equipment**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Save to My equipment), then offers a first brew.
 
 The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
@@ -129,9 +129,9 @@ Use these words in every screen, button and message, so the app says one thing o
 | My equipment | Profile | The page with your methods, machines and grinders. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
 | Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
-| Iced tea | | A drink next to matcha, hidden until someone asks for it with “Missing a recipe? Tell us” (`TEA` in `index.html`). |
-| Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, hidden like iced tea (`renderCacao` in `index.html`, opens with `#cacao`). |
-| Mate | | For fun, hidden like iced tea (`renderMate` in `index.html`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
+| Iced tea | | A drink like matcha, under More (`TEA` in `index.html`). |
+| Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, under More (`renderCacao` in `index.html`, opens with `#cacao`). |
+| Mate | | For fun, under More (`renderMate` in `index.html`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
 | What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | If that isn’t enough | Also, Try too | The second tip in the Next time box. We only ever change one thing per brew. |
@@ -147,7 +147,9 @@ Use these words in every screen, button and message, so the app says one thing o
 | Brew school | Brew guide, course, training | The lessons per method, in the menu of both apps. |
 | Lesson 1 to 6 | Good to know, chapter, module | The numbered parts of Brew school: Start brewing at home, Beans, Grinding, Water, Methods, Taste and fix. |
 | Extras | Bonus | The last part of Brew school, without a number: make your own syrup, and cold foam. |
-| Special brewers | More, other | The part of Brew school with less common brewers. |
+| More | Other, Extra methods | The last row of Recipe suggestions (`renderMore`, `#more`): methods in `MORE_M`, drinks and extras in `DRINKS`, one search field. A method in My equipment also stands on the first list. A new method needs a source, and an entry in `METHODS`, `RECIPES`, `ORDER`, `DEVICES`, `MORE_M`, `MDESC`, `GLIKE`, `XLV` and `XDRAW`. |
+| Filter cone | Melitta, hand filter | The classic cone that takes Melitta-style paper, whatever the brand. |
+| Special brewers | Other | The part of Brew school with less common brewers. |
 | More recipes | Advanced | The list of a method’s other recipes, under the Beginner’s guide. |
 | Standard AeroPress, Iced V60… | Simple AeroPress, Hot, One-cup | A recipe's name. The method page shows the short word (Standard, Iced, Diluted…); the recipe itself shows that word plus the method. Each method's main hot recipe is “Standard”. |
 | Just log it › | Quick log, Log again | Adds a brew with the amounts of last time and goes straight to the taste. On Log a brew and on a coffee’s page. |

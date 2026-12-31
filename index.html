@@ -606,6 +606,7 @@ main#app:has(.bbar){padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .agsum dd small{display:block;font:600 13px "Inter Tight",sans-serif;letter-spacing:0;color:var(--mut)}
 .agsum .ch dd{color:#1f7a45}.agsum .ch dd small:last-child{color:#1f7a45}
 .agsum .row{margin-top:20px}
+.moreh{margin:22px 0 0;font-size:var(--t-head)!important}#mq{margin:0}
 /* opening animation: the cup lands, its arrow grows until the screen is orange, then the app opens (script next to #splash) */
 #splash{position:fixed;inset:0;z-index:100;overflow:hidden;background:#1f4d3a;}
 #splash.out{opacity:0;transition:opacity .28s ease}#splash svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1154,6 +1155,14 @@ const METHODS={
  moka:{name:'Moka pot',ratio:100,serving:150,temp:null,grind:'Fine'},
  phin:{name:'Vietnamese phin',ratio:200,serving:100,temp:95,grind:'Medium-fine'},
  espresso:{name:'Espresso machine',ratio:500,serving:36,temp:93,grind:'Fine'},
+ switch:{name:'Hario Switch',ratio:83,serving:240,temp:100,grind:'Medium-fine'},
+ clever:{name:'Clever Dripper',ratio:67,serving:300,temp:100,grind:'Coarse'},
+ cone:{name:'Filter cone',ratio:60,serving:250,temp:98,grind:'Medium-fine'},
+ origami:{name:'Origami',ratio:62,serving:340,temp:98,grind:'Medium-fine'},
+ orea:{name:'Orea',ratio:60,serving:200,temp:99,grind:'Medium-fine'},
+ siphon:{name:'Siphon',ratio:67,serving:300,temp:null,grind:'Medium'},
+ oxo:{name:'OXO Rapid Brewer',ratio:125,serving:160,temp:100,grind:'Fine'},
+ cezve:{name:'Cezve',ratio:100,serving:70,temp:null,grind:'Very fine'},
  coldbrew:{name:'Cold brew',ratio:100,serving:250,temp:null,grind:'Coarse'},
  other:{name:'Other',ratio:60,serving:250,temp:null,grind:''}
 };
@@ -1420,6 +1429,108 @@ const RECIPES={
    {at:120,end:130,type:'cool',text:'Sputtering? Cool the base under a cold tap.'},
    {at:130,end:140,type:'serve',text:'Stir the coffee in the pot, then pour.'}],
   finish:'Done. Too strong? Add a splash of hot water.'},
+ /* Methods under More (Erwin, 31 Dec 2026). Sources: switch = Hario's own recipe, quoted on kurasu.kyoto/blogs/kurasu-journal/switch; switchhy = honestcoffeeguide.com and outpostcoffee.com (pour times); clever and cezve = europeancoffeetrip.com;
+    cone = our own, inside the times of revelatorcoffee.com; origami = stumptowncoffee.com; orea = the brew guide on slowpoursupply.co; siphon = bluebottlecoffee.com; oxo = OXO's own how-to page.
+    shut = seconds in which nothing can run into the cup (valve closed, or still steeping). fixT = the recipe sets the temperature, not the roast. ezw = the water line in the beginner's guide */
+ switch:{method:'switch',shut:[0,120],desc:'Steep 2 minutes, then open. Start here.',short:'Standard',title:'Standard Hario Switch',by:'Hario’s own recipe',dose:20,water:240,
+  tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, about the same as for a V60.',
+  prep:['Put the paper filter in and open the switch. Rinse with hot water and tip that water away.','Close the switch, add the coffee and shake it level.'],
+  steps:[
+   {at:0,end:20,type:'pour',to:1,text:'Pour in all {W}, wetting all the coffee.'},
+   {at:20,end:120,type:'wait',text:'Leave it to steep, with the switch closed.'},
+   {at:120,end:125,type:'open',text:'Open the switch.'},
+   {at:125,end:190,type:'drain',text:'Let it all run through.'}],
+  finish:'Done. Take the cone off, swirl and pour.'},
+ switchhy:{method:'switch',shut:[75,105],fixT:1,desc:'First a pour-over, then a cooler steep',short:'Hybrid',title:'Hybrid Hario Switch',by:'Inspired by Tetsu Kasuya’s hybrid method',dose:20,water:280,tempText:'93 °C, then 70 °C',
+  tempNote:'Start at 93 °C. For the last pour the water is 70 °C, which keeps the cup soft and sweet.',grindNote:'Medium-fine, a little finer than for a V60.',
+  prep:['Put the paper filter in and open the switch. Rinse with hot water and tip that water away.','Leave the switch open. Add the coffee and shake it level.','Heat the water to 93 °C, and keep some cold water next to you.'],
+  steps:[
+   {at:0,end:15,type:'pour',to:60/280,text:'With the switch open, pour {P21.43} to wet all the coffee.'},
+   {at:15,end:30,type:'wait',text:'Let it run through.'},
+   {at:30,end:45,type:'pour',to:120/280,text:'Pour up to {P42.86}.'},
+   {at:45,end:75,type:'wait',text:'Add cold water to your kettle until it’s at 70 °C.'},
+   {at:75,end:80,type:'close',text:'Close the switch.'},
+   {at:80,end:95,type:'pour',to:1,text:'Pour the cooler water, up to {W}.'},
+   {at:95,end:105,type:'wait',text:'Let it steep.'},
+   {at:105,end:110,type:'open',text:'Open the switch.'},
+   {at:110,end:180,type:'drain',text:'Let it drain. Aim to finish around 3:00.'}],
+  finish:'Done. Too strong? Add a little hot water.'},
+ clever:{method:'clever',shut:[0,375],desc:'Steep, then set it on your cup',short:'Standard',title:'Standard Clever Dripper',by:'After European Coffee Trip',dose:20,water:300,
+  tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Coarse, like for a French press. Runs too slowly? Go coarser.',
+  prep:['Fold the paper filter along its seams and put it in.','Rinse it with hot water, then set the Clever on a cup to let that water out. Empty the cup.','Set the Clever on your scale, add the coffee and shake it level.'],
+  steps:[
+   {at:0,end:20,type:'pour',to:1,text:'Pour in all {W}, wetting all the coffee.'},
+   {at:20,end:120,type:'wait',text:'Put the lid on and let it steep.'},
+   {at:120,end:130,type:'stir',text:'Take the lid off and stir gently.'},
+   {at:130,end:370,type:'wait',text:'Put the lid back on and wait.'},
+   {at:370,end:375,type:'open',text:'Set it on your cup or jug. It opens by itself.'},
+   {at:375,end:435,type:'drain',text:'Let it all run through.'}],
+  finish:'Done. Lift it off the cup and it closes again.'},
+ cone:{method:'cone',desc:'The classic cone, with Melitta-style paper',short:'Standard',title:'Standard filter cone',by:'Our take on the classic hand pour',dose:15,water:250,
+  tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, about the same as for a V60.',
+  prep:['Fold the paper filter along its seams, so it sits well in the cone.','Rinse it with hot water, then tip that water away.','Add the coffee and shake it level.'],
+  steps:[
+   {at:0,end:10,type:'pour',to:'bloom',text:'Bloom: pour {B} to wet all the coffee.'},
+   {at:10,end:40,type:'wait',text:'Let it bloom.'},
+   {at:40,end:70,type:'pour',to:0.6,text:'Pour slow circles up to {P60}.'},
+   {at:70,end:90,type:'wait',text:'Pause and let it drop a little.'},
+   {at:90,end:115,type:'pour',to:1,text:'Pour gently up to {W}. Stay off the paper.'},
+   {at:115,end:210,type:'drain',text:'Let it drain. Aim to finish around 3:30.'}],
+  finish:'Done. Remove the filter, swirl and pour.'},
+ origami:{method:'origami',desc:'Fast and clean, for a big mug',short:'Standard',title:'Standard Origami',by:'After Stumptown’s Origami guide',dose:21,water:340,
+  tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, about the same as for a V60.',
+  prep:['Set the Origami in its holder and put a paper filter in. Cone and wavy filters both fit.','Rinse it with hot water, then tip that water away.','Add the coffee and shake it level.'],
+  steps:[
+   {at:0,end:10,type:'pour',to:50/340,text:'Bloom: pour {P14.71} to wet all the coffee.'},
+   {at:10,end:20,type:'stir',text:'Stir gently, so nothing stays dry.'},
+   {at:20,end:45,type:'wait',text:'Let it bloom.'},
+   {at:45,end:60,type:'pour',to:200/340,text:'Pour a spiral up to {P58.82}.'},
+   {at:60,end:90,type:'wait',text:'Let it drop a little.'},
+   {at:90,end:105,type:'pour',to:280/340,text:'Pour up to {P82.35}.'},
+   {at:105,end:120,type:'wait',text:'Pause again.'},
+   {at:120,end:135,type:'pour',to:1,text:'Last pour up to {W}.'},
+   {at:135,end:190,type:'drain',text:'Let it drain. Aim to finish around 3:00 to 3:15.'}],
+  finish:'Done. Remove the filter, swirl and pour.'},
+ orea:{method:'orea',desc:'Three calm pours on a flat bottom',short:'Standard',title:'Standard Orea',by:'After the Orea brew guide',dose:12,water:200,
+  tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Medium-fine, about the same as for a V60.',
+  prep:['Put in the paper that fits your Orea: wavy or flat.','Rinse it with hot water, then tip that water away.','Add the coffee and shake it level.'],
+  steps:[
+   {at:0,end:35,type:'pour',to:0.3,text:'Slowly pour {P30}, in small circles from the middle.'},
+   {at:35,end:55,type:'wait',text:'Let it bloom.'},
+   {at:55,end:75,type:'pour',to:0.7,text:'Pour small circles up to {P70}.'},
+   {at:75,end:105,type:'wait',text:'Let it drop a little.'},
+   {at:105,end:120,type:'pour',to:1,text:'Last pour up to {W}.'},
+   {at:120,end:155,type:'drain',text:'Let it drain. Aim to finish around 2:35.'}],
+  finish:'Done. Remove the filter, swirl and pour.'},
+ siphon:{method:'siphon',shut:[0,90],desc:'Coffee with a show, clean and aromatic',short:'Standard',title:'Standard siphon',by:'After Blue Bottle’s siphon guide',dose:20,water:300,tempText:'85 to 90 °C',ezw:'Hot from the kettle, into the lower bowl',
+  tempNote:'85 to 90 °C in the upper bowl. Turn the heat low once the water has gone up.',grindNote:'Medium, a little finer than for a filter machine.',
+  prep:['Soak the filter in warm water for 5 minutes, then hook it into the upper bowl.','Fill the lower bowl with {W} of hot water and dry the outside.','Set the upper bowl on top and light the burner.','Wait until the water has gone up, then turn the heat low.'],
+  steps:[
+   {at:0,end:10,type:'stir',to:1,text:'Add the coffee and gently push it under the water.'},
+   {at:10,end:80,type:'wait',text:'Let it steep.'},
+   {at:80,end:90,type:'stir',text:'Take the heat away and stir ten times.'},
+   {at:90,end:150,type:'drain',text:'Wait until the coffee has run back down.'}],
+  finish:'Done. The glass is very hot: only hold the handle.'},
+ oxo:{method:'oxo',shut:[0,120],desc:'A strong concentrate in under 3 minutes',short:'Standard',title:'Standard OXO Rapid Brewer',by:'After OXO’s own guide',dose:20,water:160,
+  tempNote:'Hot water, up to boiling. Set your roast above and the temperature follows.',grindNote:'Fine: coarser than for espresso, finer than for a pour-over.',
+  prep:['Put the coffee in the basket and press it down firmly and evenly.','Screw the basket under the water chamber and set both on the jug.'],
+  steps:[
+   {at:0,end:15,type:'pour',to:1,text:'Pour {W} of hot water into the chamber.'},
+   {at:15,end:25,type:'seal',text:'Screw the pump on top.'},
+   {at:25,end:120,type:'wait',text:'Leave it to steep.'},
+   {at:120,end:150,type:'press',text:'Unlock the pump and press it 4 to 5 times, until it stops dripping.'}],
+  finish:'Done. It’s strong: add two to three times as much hot water or milk.'},
+ cezve:{method:'cezve',shut:[0,160],desc:'Turkish coffee, without a filter',short:'Standard',title:'Standard cezve coffee',by:'After European Coffee Trip',dose:7,water:70,tempText:'60 °C to start',ezw:'Warm, about 60 °C',gnote:'Finer than for espresso, almost powder. Not every grinder can do this',
+  tempNote:'Start with water of 60 °C. It heats up further on the stove.',grindNote:'Very fine, finer than for espresso.',
+  prep:['Heat the water to about 60 °C.','Put the coffee in the cezve.'],
+  steps:[
+   {at:0,end:10,type:'pour',to:1,text:'Slowly pour {W} of water over the coffee.'},
+   {at:10,end:25,type:'stir',text:'Stir well, until there are no lumps.'},
+   {at:25,end:150,type:'heat',text:'Put it on the heat, and don’t stir any more.'},
+   {at:150,end:160,type:'cool',text:'Foam almost at the rim? Take it off, before it boils.'},
+   {at:160,end:170,type:'serve',text:'Slowly pour it into a small cup.'},
+   {at:170,end:260,type:'wait',text:'Let the grounds sink to the bottom.'}],
+  finish:'Done. Leave the last sip: that’s where the grounds are.'},
  phin:{method:'phin',rev:2,desc:'Strong and bold, drop by drop',short:'Black',title:'Black phin coffee (cà phê đen)',by:'After Sử Quán Roastery, Hanoi',dose:20,water:120,
   tempNote:'90 to 96 °C, just off the boil. For very dark robusta, stay at the low end.',grindNote:'Medium-fine: too fine and the phin stalls.',
   prep:['Warm the phin and your cup with hot water.','Add the coffee to the phin and shake it level.'],
@@ -1651,16 +1762,17 @@ function renderChamp(w){
    <p class="hint" style="margin-top:18px">Sources: ${[...(w.r?[WP+'recipes']:[]),...w.src].map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${u===WP+'recipes'?'official recipes':esc(new URL(u).hostname.replace(/^www\./,''))}</a>`).join(', ')}</p></div></section>`;
   $('#wacsim')&&($('#wacsim').onclick=()=>simSheet(w));$('#wacig')&&$('#wacig').addEventListener('click',()=>track('champ_ig',{y:w.y}));
 }
-const ORDER=['v60','v60iced','aeropress','apiced','apconc','apcold','moccamaster','frenchpress','fpcold','chemex','kalita','moka','phin','phinshot','phinsua','phinegg','phincoco','phinsalt','espresso','ristretto','lungo'];
-const DEVICES=['espresso','v60','aeropress','moccamaster','frenchpress','phin','chemex','kalita','moka'];/* order set by Erwin 21 Dec */
-/* the line under a method in Recipe suggestions, short enough for one line on an iPhone (Erwin, 24 Dec) */const MDESC={espresso:'A shot, then milk drinks',aeropress:'A quick 3-minute steep',frenchpress:'Clean and sludge-free',phin:'Strong, drop by drop'};
+const ORDER=['v60','v60iced','aeropress','apiced','apconc','apcold','moccamaster','frenchpress','fpcold','chemex','kalita','moka','switch','switchhy','clever','cone','origami','orea','siphon','oxo','cezve','phin','phinshot','phinsua','phinegg','phincoco','phinsalt','espresso','ristretto','lungo'];
+const DEVICES=['espresso','v60','aeropress','moccamaster','frenchpress','phin','switch','clever','cone','chemex','kalita','moka','cezve','origami','orea','siphon','oxo'];/* order set by Erwin 21 Dec */
+/* the line under a method in Recipe suggestions, short enough for one line on an iPhone (Erwin, 24 Dec) */const MDESC={espresso:'A shot, then milk drinks',aeropress:'A quick 3-minute steep',frenchpress:'Clean and sludge-free',phin:'Strong, drop by drop',switch:'A V60 that can also steep',clever:'Steeps, then drains on your cup',cone:'The classic, Melitta style',chemex:'Bright and clean, for two',kalita:'Three gentle, easy pours',moka:'Strong, from the stove',cezve:'Turkish coffee, no filter',origami:'A folded cone, fast and clean',orea:'Pour-over with a flat bottom',siphon:'Coffee with a show',oxo:'Strong coffee with a hand pump'};
 const DRAWAS={chemex:'v60',kalita:'v60'};
-/* Methods parked for now (Erwin, 19 Dec): hidden until someone asks for one, then added to their methods. */
-const HIDDEN_M=['chemex','kalita','moka','coldbrew'];/* cold brew is a drink, not a method (Erwin, 23 Dec): only found by typing it */
-const UNLOCK={chemex:/chemex/i,kalita:/kalita|\bwave\b/i,moka:/\bmoka\b|mokka|stove ?top|bialetti/i};
-const shownDevices=()=>DEVICES.filter(d=>!HIDDEN_M.includes(d)||(S.prof.methods||[]).includes(d));
-function unlockMethod(text){const k=Object.keys(UNLOCK).find(k=>UNLOCK[k].test(String(text||'')));if(!k)return null;
-  if(!S.prof.methods.includes(k)){S.prof.methods=[...S.prof.methods,k];S.prof.ts=Date.now();saveProf()}track('unlock_'+k);return k}
+/* cold brew is a drink, not a method (Erwin, 23 Dec): only found by typing it in My equipment */
+const HIDDEN_M=['coldbrew'];
+/* Methods behind More in Recipe suggestions (Erwin, 31 Dec): one of these in My equipment also stands on the first list */
+const MORE_M=['phin','switch','clever','cone','chemex','kalita','moka','cezve','origami','orea','siphon','oxo'];
+const shownDevices=()=>DEVICES.filter(d=>!MORE_M.includes(d)||(S.prof.methods||[]).includes(d));
+/* a grinder without its own range for a method uses that of a method with about the same grind; the cezve has none, most grinders can't go that fine */
+const GLIKE={phin:'aeropress',switch:'v60',cone:'v60',origami:'v60',orea:'v60',clever:'frenchpress',siphon:'moccamaster',oxo:'moka'},gRange=(g,m)=>g?.start?.[m]||g?.start?.[GLIKE[m]]||null;
 
 /* ---------- roast levels ---------- */
 const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:99},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:88}};
@@ -1970,7 +2082,7 @@ function scaleOf(g){
   const range=(a,b)=>a<0||b<0||!pos[a]||!pos[b]?'':`${word} ${pos[a].l} to ${pos[b].l}`;
   const o={pos,find,say,range,unit,flip:!!sp.flip,zones:sp.zones||null};SC.set(k,o);return o;
 }
-function startText(g,method){const r=g?.start?.[method]||(method==='phin'&&g?.start?.aeropress);if(!r)return '';const sc=scaleOf(g);return sc.range(sc.find(r[0]),sc.find(r[1]))}
+function startText(g,method){const r=gRange(g,method);if(!r)return '';const sc=scaleOf(g);return sc.range(sc.find(r[0]),sc.find(r[1]))}
 function grinderOptions(sel,withAdd,method){
   const pg=myGrinders().map(norm),all0=allGrinders().filter(g=>!g.built||method==='espresso'||!method&&norm(g.name)===norm(sel||'')),own=all0.filter(g=>pg.includes(norm(g.name))),all=all0.filter(g=>!pg.includes(norm(g.name))),top=all.filter(g=>g.top),mine=all.filter(g=>g.custom),rest=all.filter(g=>!g.top&&!g.custom);
   const o=g=>`<option value="${esc(g.name)}"${g.name.toLowerCase()===String(sel||'').toLowerCase()?' selected':''}>${esc(g.name)}</option>`;
@@ -1983,7 +2095,7 @@ function gauge(box,g,method,label,onch){
     box.innerHTML=`<input id="f-grind" class="gfree" value="${esc(label||'')}" placeholder="${g&&g.scale?.t==='free'&&g.top?'Grind setting, e.g. 2 marks past the logo':'Grind setting'}" aria-label="Grind setting">${g?.how?`<p class="hint">${esc(g.how)}</p>`:''}`;
     box.querySelector('#f-grind').oninput=e=>onch(e.target.value.trim(),null);return}
   let cur=sc.find(label);
-  const st0=g.start?.[method]||(method==='phin'?g.start?.aeropress:null);const rng=st0?st0.map(x=>sc.find(x)):null;
+  const st0=gRange(g,method);const rng=st0?st0.map(x=>sc.find(x)):null;
   const order=sc.pos.map((p,i)=>i);if(sc.flip)order.reverse();
   const fin=`<button type="button" class="btn alt sm" data-d="-1" aria-label="Finer">${sc.flip?'Finer ›':'‹ Finer'}</button>`,coa=`<button type="button" class="btn alt sm" data-d="1" aria-label="Coarser">${sc.flip?'‹ Coarser':'Coarser ›'}</button>`;
   const zt=sc.zones?'zoned':'';
@@ -2110,7 +2222,7 @@ function advise(b,t){
     if(nd!==next.dose||L?.stop){if(Math.abs(s)>Math.abs(e)&&!both)c.unshift(d);else c.push(d)}
   }
   if(dir&&b.cold)c.push({k:'Time',x:b.method==='frenchpress'?(dir==='finer'?'Leave it in the fridge a few hours longer.':'Take it out of the fridge a few hours sooner.'):(dir==='finer'?'Stir 20 seconds longer.':'Stir 20 seconds less.'),why:tw,set:{}});
-  else if(dir&&(b.method==='aeropress'||b.method==='frenchpress'))c.push({k:'Time',x:dir==='finer'?'Steep 30 to 60 seconds longer.':'Steep 30 seconds less.',why:tw,set:{}});
+  else if(dir&&(['aeropress','frenchpress','clever'].includes(b.method)||b.method==='switch'&&b.rk!=='switchhy'))c.push({k:'Time',x:dir==='finer'?'Steep 30 to 60 seconds longer.':'Steep 30 seconds less.',why:tw,set:{}});
   if(F&&dir&&F.tip[dir])c.push({k:'Machine',x:F.tip[dir],why:tw,set:{}});
   /* the grind is as good as it gets: more water takes more out of the coffee, less water takes less */
   if(shut&&!c.some(o=>Object.keys(o.set).length)&&next.water){const nw=Math.round(next.water*(dir==='finer'?1.06:.94)/5)*5;c.unshift({k:dir==='finer'?'More water':'Less water',x:`Use ${nw} ${WU(b.method)} of water instead of ${next.water} ${WU(b.method)}.`,why:lw,set:{water:nw}})}
@@ -2260,6 +2372,23 @@ const ICON={
  matcha:ICS(`<path d="M14 118 h172 q0 84 -58 96 h-56 q-58 -12 -58 -96z" fill="${DG}"/><ellipse cx="100" cy="118" rx="86" ry="19" fill="${DGD}"/><ellipse cx="100" cy="121" rx="73" ry="13" fill="#8fb84a"/><g transform="translate(149 4) rotate(24) scale(1)"><path d="M-17 60 h34 l13 62 q1 6 -5 6 h-50 q-6 0 -5 -6z" fill="#f1e3cc"/><path d="M-8 64 L-14 126 M0 64 V126 M8 64 L14 126" stroke="#e2b98a" stroke-width="4" stroke-linecap="round"/><rect x="-16" y="0" width="32" height="54" rx="7" fill="#e2b98a"/><rect x="-20" y="50" width="40" height="13" rx="6" fill="${DO}"/></g><path d="M32 116 H168 Q180 134 100 134 Q20 134 32 116z" fill="#8fb84a"/><rect x="66" y="210" width="68" height="14" rx="5" fill="${DGD}"/>`),
  other:ICS(`<g fill="none" stroke="${DG}" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M86 100 q-10 -14 0 -28 t0 -26"/><path d="M110 100 q-10 -14 0 -28 t0 -24"/></g><path d="M146 136 q30 0 30 24 t-32 24" fill="none" stroke="${DO}" stroke-width="14" stroke-linecap="round"/><path d="M46 116 h104 v50 q0 50 -52 50 q-52 0 -52 -50z" fill="${DO}"/><rect x="56" y="122" width="84" height="12" rx="6" fill="${DC}"/>`)
 };
+/* The methods under More: one drawing for the list (coffee halfway) and for the timer (levels move). XLV = [bottom of the cup, height, bottom of the brewer, height] in the drawing.
+   Switch, Clever, Orea, siphon, OXO and cezve are the drawings of Brew school (school/icons.js), made from the makers' photos */
+const XLV={switch:[232,46,118,75],clever:[0,0,162,96],cone:[232,58,0,0],origami:[232,58,0,0],orea:[232,64,0,0],siphon:[184,44,100,56],oxo:[0,0,186,54],cezve:[0,0,0,0]};
+const XDRAW=(k,cu,le,id)=>{const [cb,ch,lb,lh]=XLV[k],G2='#2f6d53',SL='#b3c3b9',SH='#d0dcd4',HI='#eef4f0',O2='#e5793a',ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,p=(d,c)=>`<path d="${d}" fill="${c}"/>`,r=(x,y,w,h,c,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${rx?` rx="${rx}"`:''}/>`;
+ const clip=(n,d)=>`<clipPath id="${id+n}"><path d="${d}"/></clipPath>`,lvl=(i,n,b,h,f)=>`<rect${id==='x'?` id="${i}"`:''} x="0" y="${b-h*f}" width="200" height="${h*f}" fill="${DC}" clip-path="url(#${id+n})"/>`,cup=()=>lvl('cup','c',cb,ch,cu),lv=()=>lvl('lv','l',lb,lh,le),dp=(x,y)=>id==='x'?drp(x,y):'';
+ const jug=`<path d="M144 184 q22 2 20 22 q-2 14 -22 14" fill="none" stroke="${DG}" stroke-width="9" stroke-linecap="round"/>`+clip('c','M58 172 Q54 230 100 232 Q146 230 142 172 Z')+p('M58 172 Q54 230 100 232 Q146 230 142 172 Z',DGL)+cup();
+ return {
+ switch:()=>{const mg='M62 172h76v50q0 10 -10 10h-56q-10 0 -10 -10z',cn='M35 43h130l-39 75h-52z';return clip('c',mg)+clip('l',cn)+ln('M136 184h12q8 0 8 8v12q0 8 -8 8h-12',DGL,7)+p(mg,DGL)+cup()+dp(100,190)+r(84,160,32,22,DGD,3)+p('M22 18h156l-52 100h-52z',DGL)+lv()+[[40,84],[66,92],[92,100],[118,109],[144,117]].map(a=>ln(`M${a[0]} 24Q${a[0]+(a[0]<92?26:14)} 66 ${a[1]} 114`,HI,3)).join('')+r(16,12,168,9,SH,4.5)+ln('M134 146L172 134',O2,9)+p('M70 112h60v12q0 20 26 28q6 2 6 8v2h-124v-2q0 -6 6 -8q26 -8 26 -28z',DG)+r(34,156,132,10,DGD,5)},
+ clever:()=>{const w='M95 60q34 0 44 82l-5 20h-78l-5 -20q10 -82 44 -82z';return clip('l',w)+ln('M154 48q38 0 38 42q0 42 -52 42',DG,9)+r(58,14,72,16,DGD,7)+p('M22 34h146l-34 128h-78z',DG)+p(w,G2)+lv()+r(14,26,162,11,DGD,5.5)+p('M28 194q0 -30 38 -36h58q38 6 38 36v12h-134z',DG)+p('M66 158q0 -36 29 -36q29 0 29 36z',DG)+r(38,190,24,28,DGD,11)+r(128,190,24,28,DGD,11)+r(14,214,162,13,DO,6.5)},
+ cone:()=>jug+dp(100,178)+ln('M150 74q30 -2 28 22q-4 24 -38 24',DG,10)+p('M40 48h120l-4 12h-112z',DK_)+p('M34 58h132l-38 88h-56z',DG)+[54,77,100,123,146].map(x=>ln(`M${x} 70L${100+(x-100)*.42} 138`,DGD,3)).join('')+r(28,54,144,9,DGD,4.5)+r(46,146,108,13,DG,6)+r(66,157,68,9,DGD,4),
+ origami:()=>{const n=8,w=136/n;return jug+dp(100,178)+Array.from({length:n},(_,i)=>{const x=32+i*w,y=k=>k%2?36:46,b=u=>100+(u-100)*.24;return p(`M${x} ${y(i)}L${x+w} ${y(i+1)}L${b(x+w)} 158L${b(x)} 158z`,i%2?G2:DG)}).join('')+p('M57 108h86l-6 14h-74z',O2)+r(46,104,108,10,DO,5)},
+ orea:()=>{const j='M44 136h112v84q0 12 -12 12h-88q-12 0 -12 -12z';return clip('c',j)+ln('M156 154h10q9 0 9 9v22q0 9 -9 9h-10',DGL,8)+p(j,DGL)+cup()+dp(100,168)+p('M14 20h172l-32 108h-108z',DG)+p('M30 20h15l28 108h-14z',G2)+p('M52 134h96l-6 26h-84z',DGD)+r(22,126,156,11,O2,5.5)},
+ siphon:()=>{const u='M52 26h80v58q0 16 -16 16h-48q-16 0 -16 -16z',d='M54 146a38 38 0 1 0 76 0a38 38 0 1 0 -76 0z';return clip('c',d)+clip('l',u)+ln('M100 122h52q14 0 14 14v84',SL,8)+r(156,140,20,72,DGD,8)+r(156,166,20,6,SL)+r(26,216,150,14,DGD,7)+p('M62 184h60l-6 32h-48z',SL)+[74,86,98,109].map(x=>r(x,192,5,16,'#8a9f94',2)).join('')+r(56,178,72,9,SH,4.5)+p(d,DGL)+cup()+r(88,112,8,62,HI,2)+r(78,98,28,18,DGD,4)+r(74,116,36,9,SL,4)+p(u,DGL)+lv()+r(60,32,6,54,HI,3)+r(46,10,92,20,DG,7)},
+ oxo:()=>clip('l','M56 126h88v60h-88z')+r(88,20,24,40,DGD)+r(62,8,76,16,SL,8)+r(68,8,56,7,SH,3.5)+p('M64 50q0 -6 6 -6h60q6 0 6 6v48q12 4 12 14v14h-96v-14q0 -10 12 -14z',DG)+r(74,52,8,42,G2,4)+r(56,126,88,60,DGL)+lv()+r(64,132,6,48,HI,3)+r(52,122,96,9,DGD,3)+r(54,182,92,8,DGD,3)+r(56,192,88,5,G2,2)+r(52,198,96,30,DGD,7),
+ cezve:()=>ln('M128 92L188 44',O2,15)+p('M64 96h66l-4 28q32 24 30 74q-1 32 -30 32h-58q-29 0 -30 -32q-2 -50 30 -74z',DG)+p('M66 132q-18 24 -16 66q1 16 12 20q-6 -46 14 -86z',G2)+p('M46 82h96q6 0 4 6l-8 12h-82l-14 -10q-4 -8 4 -8z',G2)+`<ellipse cx="98" cy="82" rx="47" ry="11" fill="${DGD}"/><ellipse cx="98" cy="82" rx="40" ry="8" fill="${DC}"/><ellipse cx="90" cy="81" rx="14" ry="3" fill="#a9713f"/>`
+ }[k]()};
+Object.keys(XLV).forEach(k=>{ICON[k]=ICS(XDRAW(k,.6,.6,'i'+k));SVG[k]=()=>`<svg viewBox="0 0 200 240" role="img" aria-label="${METHODS[k].name}">${XDRAW(k,0,0,'x')}${fx}</svg>`});
 const icon=m=>ICON[m]||ICON.other;
 
 /* ---------- animation state ---------- */
@@ -2269,6 +2398,7 @@ function model(rc,dose,water){
   const pour=t=>{let p=0;for(const s of steps){if(s.toF==null)continue;if(t>=s.end)p=s.toF;else if(t>s.at){p=p+(s.toF-p)*(t-s.at)/(s.end-s.at);break}else break}return p};
   const stepAt=t=>steps.find(s=>t>=s.at&&t<s.end)||(t>=T?null:steps[0]);
   const cup=t=>{const m=DRAWAS[rc.method]||rc.method;
+    if(rc.shut){const [a,b]=rc.shut,k=pour(a)*.92;return t<a?Math.min(pour(t)*.92,k*clamp((t-8)/(a-8))):t<b?k:k+(.92-k)*clamp((t-b)/(T-b))}
     if(m==='moka'){const s=steps.find(x=>x.type==='brew');return t<s.at?0:clamp((t-s.at)/(s.end-s.at))}
     if(m==='aeropress'){const s=steps.find(x=>x.type==='press');return t<s.at?0:clamp((t-s.at)/(s.end-s.at))}
     if(m==='frenchpress'){const s=steps.find(x=>x.type==='serve');return t<s.at?0:clamp((t-s.at)/(s.end-s.at))*0.92}
@@ -2290,6 +2420,7 @@ function draw(box,rc,M,t){
     q('#kt').setAttribute('opacity',pouring?1:0);q('#strm').setAttribute('height',Math.max(0,top-6))}
   if(m==='moka'){setRect(q('#cup'),148,c*52);setRect(q('#tk'),233,(1-c)*70);
     q('#fl').setAttribute('opacity',st&&['heat','brew'].includes(st.type)?1:0);q('#dp').setAttribute('opacity',st&&st.type==='brew'?1:0)}
+  if(XLV[m]){const [cb,ch,lb,lh]=XLV[m];setRect(q('#cup'),cb,c*ch);setRect(q('#lv'),lb,clamp(L)*lh);q('#dp')?.setAttribute('opacity',(c>0.01&&L>0.01&&!(rc.shut&&t>=rc.shut[0]&&t<rc.shut[1]))?1:0)}
   if(m==='v60'){const top=138-clamp(L/0.55)*86;setRect(q('#lv'),138,138-top);setRect(q('#cup'),230,c*58);
     q('#bed').setAttribute('y',p>0?112-Math.min(6,p*20):112);
     q('#dp').setAttribute('opacity',(c>0.01&&L>0.01)?1:0);
@@ -2371,6 +2502,7 @@ function route(){
   if(h==='championships'){view='champs';track('champ_open',{});return renderChamps()}
   if(h.startsWith('champion-')&&wacOf(h.slice(9))){view='champ';track('champ_view',{y:+h.slice(9)});return renderChamp(wacOf(h.slice(9)))}
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
+  if(h==='more'){view='more';return renderMore()}
   if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=WASBACK||view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
   if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
@@ -2599,7 +2731,7 @@ function grinderPickWire(redraw){
   const inp=pRoot().querySelector('#pgs');combo(inp,()=>allGrinders().filter(g=>!g.built&&!myGrinders().some(x=>norm(x)===norm(g.name))).map(g=>({v:g.name,sub:g.custom?'Added by you':''})),(v,isNew)=>{v=String(v||'').trim();if(!v)return;
     if(isNew){smartAdd(v,'grinder',redraw);return}addGrinder(v);redraw()},'grinder')}
 /* ---------- smart equipment search (Erwin 22 Dec): one matcher for methods, espresso machines and grinders, so a typo or the wrong field still ends up right ---------- */
-const MALIAS={aeropress:['aeropress'],v60:['v60','hario v60','pour over'],moccamaster:['filter machine','filter coffee machine'],frenchpress:['french press','cafetiere','coffee press','press pot'],chemex:['chemex'],kalita:['kalita wave','kalita'],moka:['moka pot','mokka pot','bialetti','stovetop','percolator'],phin:['vietnamese phin','phin'],espresso:['espresso machine','espressomachine','espresso'],coldbrew:['cold brew']};
+const MALIAS={aeropress:['aeropress'],v60:['v60','hario v60','pour over'],moccamaster:['filter machine','filter coffee machine'],frenchpress:['french press','cafetiere','coffee press','press pot'],chemex:['chemex'],kalita:['kalita wave','kalita'],moka:['moka pot','mokka pot','bialetti','stovetop','percolator','caffettiera'],phin:['vietnamese phin','phin'],espresso:['espresso machine','espressomachine','espresso'],coldbrew:['cold brew'],switch:['hario switch','v60 switch'],clever:['clever dripper'],cone:['filter cone','melitta','melitta cone','bee house'],origami:['origami dripper'],orea:['orea'],siphon:['syphon','vacuum pot'],oxo:['oxo rapid brewer','rapid brewer'],cezve:['ibrik','turkish coffee pot','turkish coffee','briki']};
 const GFILL=new Set('coffee koffie machine maker grinder grinders filter pot the my a an with brewer dripper hand manual electric for and'.split(' '));
 const gtok=s=>norm(String(s||'').replace(/[’'`]/g,'')).split(/[^a-z0-9]+/).filter(Boolean);
 function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
@@ -2615,7 +2747,7 @@ function gscore(q,c,within){const qt=gtok(q),ct=gtok(c),qs=qt.join(''),cs=ct.joi
 /* what a typed name most likely is: {kind, k or name, label, sure} or null. from = the field it was typed in, which wins a tie */
 function gearFind(text,from){if(!norm(text)||/nespresso|senseo|dolce ?gusto|tassimo|^\s*brew\s*$/i.test(text))return [];
   const C=[],add=(kind,id,label,names,within,x)=>{const s=Math.min(...names.filter(Boolean).map(n=>gscore(text,n,within)))+(kind===from||kind==='extra'&&from==='method'?0:0.01);if(s<9)C.push({kind,id,label,s,...x})};
-  Object.entries(MALIAS).forEach(([k,a])=>add('method',k,METHODS[k].name,[METHODS[k].name,...a],true));
+  Object.entries(MALIAS).forEach(([k,a])=>from!=='method'&&(k==='oxo'&&!/rapid/i.test(text)||k==='cone'&&!/cone/i.test(text))?0/* OXO and Melitta make grinders and machines too */:add('method',k,METHODS[k].name,[METHODS[k].name,...a],k!=='cone'));
   (S.prof.extra||[]).forEach(x=>add('extra',x,x,[x]));
   Object.entries(FMX).forEach(([n,x])=>{if(n!==FMG||from==='fm')add('fm',n,n,[n,...x.aka],n==='Moccamaster')});
   machList().forEach(i=>{const al=(i.sub==='Added by you'?'':i.sub).replace(/\(.*?\)/,'').split(' / ');add('machine',i.m,i.m,[i.m,...al,...(/ \/ /.test(i.m)?i.m.split(' / ').slice(0,1):[])],false,{item:i})});
@@ -2687,7 +2819,7 @@ function showWelcome(force){
      <h2 id="welh">Ready for a <i>Cupgrade</i>?</h2>
      <p class="tagl">Better cups, one brew at a time</p>
      <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
-     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${shownDevices().map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
+     <div><h3>What do you brew with?</h3><div class="seg" id="pm">${DEVICES.filter(k=>!MORE_M.includes(k)||mm.includes(k)||WEL_HIDE.includes(k)).map(k=>{const hide=WEL_HIDE.includes(k)&&!mm.includes(k)&&!wMore;return `<button type="button" data-m="${k}" class="${mm.includes(k)?'on':''}" aria-pressed="${mm.includes(k)}"${hide?' hidden':''}>${esc(METHODS[k].name)}</button>`}).join('')}${ex.map(x=>`<button type="button" class="on" disabled>${esc(x)}</button>`).join('')}${methodFieldHTML(pmOpen)}</div>
      ${machHTML()}
      ${fmHTML()}
      <div><h3>Which grinder do you use?</h3>${grinderPickHTML(true)}</div>
@@ -2786,7 +2918,7 @@ async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cu
 /* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the cafe's. Made by tools/share-qr.mjs */
 const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
 /* Brew school (Erwin, 25 Dec): the same lessons as in Cupgrade Cafe, from school/. They load after the app itself, so it still starts fast. Raise ?v= here and in cafe.html after a change there */
-const SCHOOLJS=['recipes.js?v=2','brewers.js?v=3','icons.js?v=3','school.js?v=9'];let schoolP=null;
+const SCHOOLJS=['recipes.js?v=3','brewers.js?v=4','icons.js?v=4','school.js?v=10'];let schoolP=null;
 const schoolIn=new Set();/* a second try only gets what is still missing */
 const loadSchool=()=>schoolP=schoolP||SCHOOLJS.filter(f=>!schoolIn.has(f)).reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='school/'+f;s.onload=()=>{schoolIn.add(f);ok()};s.onerror=no;document.head.append(s)})),Promise.resolve()).catch(e=>{schoolP=null;throw e});
 /* fetched quietly once the app is up, so Brew school opens at once like the other pages (Erwin, 27 Dec). All four at the same time, and only used when they really are our files: hotel wifi can answer with a page of its own. Not when someone saves data */
@@ -2884,7 +3016,7 @@ async function renderStats(){
     Object.keys(RECIPES).forEach(k=>{if(easyKey(RECIPES[k].method)===k||G[k])add(rmap[k],'Beginner’s guide',G[k])});
     [...Object.keys(RECIPES),...Object.keys(MATCHA)].forEach(k=>add(rmap[k],(RECIPES[k]||MATCHA[k]).short,R[k]));
     [...new Set([...Object.keys(R),...Object.keys(G)])].filter(k=>!rmap[k]).forEach(k=>{if(R[k])add('other',k,R[k]);if(G[k])add('other',k+' guide',G[k])});
-    const ms=[...new Set([...DEVICES,'matcha',...Object.keys(by),...Object.keys(M)])].filter(m=>tot(m)||(by[m]&&!HIDDEN_M.includes(m))).sort((a,b)=>tot(b)-tot(a));
+    const ms=[...new Set([...DEVICES,'matcha',...Object.keys(by),...Object.keys(M)])].filter(m=>tot(m)||(by[m]&&!HIDDEN_M.includes(m)&&!MORE_M.includes(m))).sort((a,b)=>tot(b)-tot(a));
     const of=(a,b)=>a+(b?` <small>${pct(a,b)}</small>`:'');
     const none=ms.filter(m=>!tot(m)).map(m=>METHODS[m]?.name||m);
     return (ms.filter(tot).map(m=>`<div class="gsd"><table class="stbl pops"><tr><th></th><th>Opened</th><th>Finished</th></tr><tr class="mt"><td>${esc(METHODS[m]?.name||'Other')}</td><td>${tot(m)}</td><td></td></tr>${(by[m]||[]).filter(x=>x.open).sort((a,b)=>b.open-a.open).map(x=>`<tr><td>${esc(x.n)}</td><td>${of(x.open,tot(m))}</td><td>${of(x.done,x.open)}</td></tr>`).join('')}<tr class="nf"><td>Went no further</td><td>${of(M[m]?.only||0,tot(m))}</td><td></td></tr></table></div>`).join('')||'<p class="hint">Nothing opened yet.</p>')+(none.length?`<p class="hint" id="notyet">Not opened yet: ${esc(none.join(', '))}</p>`:'')};
@@ -2916,6 +3048,7 @@ async function renderStats(){
    <h3>Coming back</h3>${bars({'Came back on another day':H?.days2||0,'Saved brews on 2 or more days':H?.brew2||0,'Used Brew again':H?.again||0},1,Math.max(1,N))}
    <h3>How the coffee tasted</h3>${tasteHTML(d.taste)}
    <h3>Methods and recipes</h3>${hint('Counted in phones. Finished means the timer ran to the end, the shot was timed or the matcha was made.')}${pathHTML(Q)}
+   <h3>More</h3>${hint('Times people opened the More list, and what they tapped there. Every tap counts, also twice on one phone.')}${bars({'Opened More':n('more_open'),...Object.fromEntries(Object.keys(E).filter(k=>k.startsWith('more_pick_')).sort((a,b)=>E[b]-E[a]).map(k=>{const x=k.slice(10);return [METHODS[x]?.name||DRINKS.find(y=>y.k===x)?.n||x,+E[k]]})),'Searches without a result':n('more_miss')},1)}
    <h3>Devices and where people come from</h3><h4>Devices</h4>${bars(named(H?.devices,k=>DN[k]||k))}${N>devN?`<p class="hint">${ppl(N-devN)} came before we recorded this.</p>`:''}<h4>Came from</h4>${hint('Many apps and typed addresses don’t tell us, so this is only a part.')}${bars(named(H?.from,k=>k.replace('café','cafe')))}
    ${Z?`<h3>Sharing</h3>${hint('Times people shared the app. “Handed over” means the phone passed the link to an app such as WhatsApp; we can’t see which app, or whether the message was sent.')}${bars({'Opened Share Cupgrade':Z.page||0,'Tapped Share':Z.tap||0,'Handed over':Z.sent||0,'Copied the link':Z.copy||0},1)}<h4>Phones that came in</h4>${bars({'Through a shared link':Z.link||0,'QR code on Share Cupgrade':Z.qr||0,'QR code in a cafe':Z.cafe||0},1)}`:''}
    <h3>More details</h3>
@@ -2935,11 +3068,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.37.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='28 Dec 2026';
+const APPV='0.38.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='31 Dec 2026';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.38.0',d:'31 Dec 2026',big:['New: More, with recipes for the Hario Switch, Clever Dripper, siphon and other brewers','Iced tea, cacao, mate and your own syrup are easy to find now'],list:['Search all methods and drinks in one place','Also new: filter cone, Origami, Orea, OXO Rapid Brewer and cezve','Chemex, Kalita Wave and moka pot are back, and Vietnamese phin moved to More. It stays on your first list if it’s in My equipment','Brew school: a lesson about the Hario Switch']},
  {v:'0.37.0',d:'28 Dec 2026',big:['New espresso machine: nunc., together with its grinder'],list:['Choose Dynamic or Manual on the nunc., each with its own tips','AeroPress championships: the winner’s gear and water, where we know them']},
  {v:'0.36.0',d:'28 Dec 2026',big:['Say how it tasted by tapping words. No more sliders'],list:['The same for coffee, espresso, mixed drinks and the beginner’s guides']},
  {v:'0.35.0',d:'28 Dec 2026',big:['A saved brew starts with what to do next time. The amounts are below it','My Brews, by date: just the coffee, the method and how it tasted, per month'],list:['After you choose your equipment, start your first brew right away','Buttons are a bit darker orange, so they’re easier to read','My Brews is calmer: only “Log a brew” is orange','Bigger buttons for your equipment','Coffee search: the origin is below the name','Delete is red now']},
@@ -3022,11 +3156,11 @@ function whatsNew(){const K='ss.rel',force=/[?&]news\b/.test(location.search),se
   const done=a=>{set();m.remove();document.removeEventListener('keydown',key);removeEventListener('hashchange',gone);track('news_close',{a});if(a==='all')location.hash='release-notes'},key=e=>{if(e.key==='Escape')done('ok')},gone=()=>done('nav');
   m.addEventListener('click',e=>{if(e.target===m||e.target.closest('#newsok'))done('ok');else if(e.target.closest('#newsall'))done('all')});document.addEventListener('keydown',key);addEventListener('hashchange',gone);
   document.body.appendChild(m);focusBox(m);track('news_seen',{n:L.length});return true}
-function renderPrivacy(){app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 25 December 2026</p></div></section><section class="band"><div class="wrap prose">
+function renderPrivacy(){app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 31 December 2026</p></div></section><section class="band"><div class="wrap prose">
 <p>Cupgrade is a small coffee app made by Erwin Halderman in the Netherlands. This page explains what the app stores, why, and what you can do about it. Questions: <a href="mailto:hello@cupgrade.app">hello@cupgrade.app</a>.</p>
 <h3>Without an account</h3><p>Your brews, grinders, roasts and settings stay in this browser on your phone. Nobody else can see them. Clearing your browser data or losing your phone deletes them, so save a backup file now and then (Menu › My account).</p>
 <h3>With an account (optional)</h3><p>We store your email address, your password (encrypted, we can't read it), and a copy of your brews and settings, so they are safe and the same on every phone or tablet. This is stored by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in Frankfurt, Germany (EU). We only use your email to sign you in and to send account emails, such as a password reset. We never sell it or send newsletters.</p>
-<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee, which pop-ups you saw, the 1 to 5 rating you give, your type of device (such as iPhone or computer), the name of the website you came from (or that you opened a shared link or scanned a QR code), whether you shared the app, whether you tapped something, errors in the app, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
+<h3>Anonymous usage</h3><p>To learn what to improve, the app counts actions such as "recipe started", "brew saved" or "setup done", with details such as the recipe, the brew method and the grinder model. Each phone gets a random code instead of a name, so we can count how many phones use the app without knowing who you are. Counts can include coffee and roaster names, the links you tap on a roaster page, what you search for in Find coffee and under More, which pop-ups you saw, the 1 to 5 rating you give, your type of device (such as iPhone or computer), the name of the website you came from (or that you opened a shared link or scanned a QR code), whether you shared the app, whether you tapped something, errors in the app, and your country. The app guesses your country from your phone's time zone (you can change it under Menu › Country and units); it never asks for your location. No names, emails or notes are sent this way. Usage data is deleted after 12 months.</p>
 <h3>Suggestions and feedback</h3><p>When you add a grinder, roaster, coffee, method or recipe that is not in the app, that name is sent to us so we can add it for everyone. When you suggest a roaster, your country goes with it. When you send feedback, we receive your note, the name you type (optional), the page you were on, the last pages you visited, your phone type and screen size and, if you leave it ticked, a screenshot of the screen. Check the screenshot before sending: it shows what was on screen.</p>
 <h3>Hosting</h3><p>The website runs on GitHub Pages. Like every website host, GitHub briefly logs visitors' IP addresses for security. The fonts are stored with the app itself, so no data goes to Google.</p>
 <h3>Your rights</h3><p>You can save all your data as a file (Menu › My account › Save backup), delete your account and its online data (Menu › My account › Delete my account), or email us to see, correct or delete anything we have about you. You can also complain to your data protection authority (in the Netherlands, the Autoriteit Persoonsgegevens).</p>
@@ -3084,16 +3218,41 @@ function renderHome(){/* Erwin 21 Dec: three blocks, no heading, no numbers. 22 
    ${hb('','#my-brews','hb-my','My','Brews','All your saved brews')}</section>`;
 }
 function renderSuggestions(){
-  const devs=shownDevices();/* iced tea: only after someone asked for it, see TEA */
+  const devs=shownDevices();MOREQ='';/* the rest is behind More. Drinks people asked for before 0.38.0 stay on this list */
   setTimeout(()=>{askWire();tryWire()},0);app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Recipe suggestions</h1></div></section>
-  <section class="band"><div class="wrap">${tryHTML()}<div class="list">${devs.map(d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d),m=METHODS[d];
-   return `<a class="item dev" href="${ks.length>1||easyKey(d)?'#method-'+d:'#recipe-'+ks[0]}"><span class="ic">${icon(d)}</span><span><span class="t">${esc(m.name)}</span><br><span class="s">${esc(MDESC[d]||RECIPES[ks[0]].desc)}${ks.length>1?' · '+ks.length+' ways':''}</span></span><span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></span></a>`}).join('')}<a class="item dev" href="#matcha"><span class="ic">${icon('matcha')}</span><span><span class="t">Matcha</span><br><span class="s">Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways</span></span><span class="r">${CHEV}</span></a>${S.prof.tea?`<a class="item dev" href="#icedtea"><span class="ic">${TEAICON}</span><span><span class="t">Iced tea</span><br><span class="s">Fresh and not too sweet · ${Object.keys(TEA).length} ways</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.cacao?`<a class="item dev" href="#cacao"><span class="ic">${CACAOICON}</span><span><span class="t">Ceremonial cacao</span><br><span class="s">Hot chocolate from pure cacao</span></span><span class="r">${CHEV}</span></a>`:''}${S.prof.mate?`<a class="item dev" href="#mate"><span class="ic">${MATEICON}</span><span><span class="t">Mate</span><br><span class="s">The Argentinian way, to share</span></span><span class="r">${CHEV}</span></a>`:''}</div>
+  <section class="band"><div class="wrap">${tryHTML()}<div class="list">${devs.map(d=>devRow(devItem(d))).join('')}${DRINKS.filter(x=>x.k==='matcha'||S.prof[x.f]).map(devRow).join('')}<a class="item dev" id="more" href="#more"><span class="ic">${ICON.switch}</span><span><span class="t">More</span><br><span class="s">Hario Switch, phin, iced tea…</span></span><span class="r">${CHEV}</span></a></div>
    </div>${ASK}</section>`;
 }
+/* More (Erwin, 31 Dec 2026): every method and drink that isn't on the first list, with a search that finds the others too. Expose more, to see what people open: more_open, and more_pick_<key> per item, are in Usage stats */
+const DRINKS=[{k:'matcha',h:'matcha',n:'Matcha',a:'green tea latte',get s(){return `Not coffee, but we love it too · ${Object.keys(MATCHA).length} ways`},get ic(){return icon('matcha')}},
+ {k:'icedtea',f:'tea',h:'icedtea',n:'Iced tea',a:'ice tea ijsthee eistee cold brew tea',get s(){return `Fresh and not too sweet · ${Object.keys(TEA).length} ways`},get ic(){return TEAICON}},
+ {k:'cacao',f:'cacao',h:'cacao',n:'Ceremonial cacao',a:'hot chocolate milk chocolademelk kakaw kakao',s:'Hot chocolate from pure cacao',get ic(){return CACAOICON}},
+ {k:'mate',f:'mate',h:'mate',n:'Mate',a:'yerba bombilla terere',s:'The Argentinian way, to share',get ic(){return MATEICON}},
+ {k:'syrup',h:'school-syrup',n:'Make your own syrup',a:'vanilla caramel sugar cheong siroop',s:'For iced drinks and milk drinks',get ic(){return SYRUPICON}}];
+const SYRUPICON=ICS(`<rect x="84" y="12" width="32" height="26" rx="6" fill="${DO}"/><path d="M82 36h36v34q0 10 12 18q18 12 18 34v94q0 14 -14 14h-68q-14 0 -14 -14v-94q0 -22 18 -34q12 -8 12 -18z" fill="${DGL}"/><path d="M52 128h96v88q0 14 -14 14h-68q-14 0 -14 -14z" fill="#c9772b"/><rect x="52" y="146" width="96" height="50" fill="${DG}"/><path d="M100 152q18 22 18 28a18 12 0 0 1 -36 0q0 -6 18 -28z" fill="${DK_}"/>`);
+const devItem=d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d);return {k:d,h:ks.length>1||easyKey(d)?'method-'+d:'recipe-'+ks[0],n:METHODS[d].name,a:(MALIAS[d]||[]).join(' '),s:(MDESC[d]||RECIPES[ks[0]].desc)+(ks.length>1?' · '+ks.length+' ways':''),ic:icon(d)}};
+const devRow=x=>`<a class="item dev" href="#${x.h}" data-k="${x.k}"><span class="ic">${x.ic}</span><span><span class="t">${esc(x.n)}</span><br><span class="s">${esc(x.s)}</span></span><span class="r">${CHEV}</span></a>`;
+/* what the search finds: words anywhere in the name, the other names or the line below; else a method with a small spelling mistake */
+function moreFind(q){const w=gtok(q),all=[...DEVICES.map(devItem),...DRINKS];if(!w.length)return [];const hit=all.filter(x=>{const t=gtok([x.n,x.a,x.s].join(' ')),j=t.join('');return w.every(y=>t.some(u=>u.startsWith(y)))||w.join('').length>3&&j.includes(w.join(''))});
+  if(hit.length)return hit;const near=gearFind(q,'method').filter(c=>c.kind==='method'&&c.id!=='coldbrew').slice(0,2).map(c=>c.id);return all.filter(x=>near.includes(x.k))}
+let MOREQ='';const moreMiss=new Set();
+function renderMore(){track('more_open');const on=new Set(shownDevices()),M=DEVICES.filter(d=>!on.has(d)).map(devItem),D=DRINKS.filter(x=>x.k!=='matcha'&&!S.prof[x.f]);let tm=0;
+  app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>More</h1></div></section>
+  <section class="band"><div class="wrap"><input class="search" id="mq" type="search" placeholder="Search a method or drink" aria-label="Search a method or drink" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"><div id="ml"></div><p class="hint" id="mn" role="status"></p></div>${ASK}</section>`;
+  const i=app.querySelector('#mq'),list=L=>`<div class="list">${L.map(devRow).join('')}</div>`,draw=()=>{MOREQ=i.value;const q=MOREQ.trim(),L=moreFind(q),none=q&&!L.length;clearTimeout(tm);
+    app.querySelector('#ml').innerHTML=!q?(M.length?'<h2 class="moreh">Methods</h2>'+list(M):'')+'<h2 class="moreh">Drinks and extras</h2>'+list(D):L.length?list(L):'';
+    app.querySelector('#mn').textContent=none?'We don’t have this one yet. Tell us below, and we’ll look at it.':'';
+    /* searched and not found: counted once, after they stopped typing */
+    if(none&&q.length>2&&!moreMiss.has(norm(q)))tm=setTimeout(()=>{if(!i.isConnected)return;moreMiss.add(norm(q));track('more_miss',{q:q.slice(0,40)})},2000)};
+  i.value=MOREQ;i.oninput=draw;draw();askWire();
+  app.querySelector('#ml').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)track('more_pick_'+a.dataset.k,{q:MOREQ.trim()?1:0})})}
 const ASK=`<div class="ask" id="ask"><button type="button" class="btn ghost" id="askb">Missing a recipe? Tell us</button></div>`;
 function askWire(){const b=app.querySelector('#askb');if(!b)return;b.onclick=()=>{const w=app.querySelector('#ask');w.innerHTML='<label class="fl">What are you looking for?<textarea id="askt" rows="3" placeholder="A recipe, a method, a drink…"></textarea></label><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="asks">Send</button><button type="button" class="btn ghost sm" id="askc">Cancel</button></div>';
-  const t=w.querySelector('#askt');t.focus();w.querySelector('#askc').onclick=()=>{w.outerHTML=ASK;askWire()};
-  w.querySelector('#asks').onclick=async()=>{const v=t.value.trim();if(!v)return t.focus();if(TEAASK.test(v)){suggest('recipe',v,{from:view,unlocked:'icedtea'});if(!S.prof.tea){S.prof.tea=1;saveProf();track('unlock_icedtea')}renderSuggestions();toast('Iced tea added to your recipes.');return}if(asksCacao(v)){suggest('recipe',v,{from:view,unlocked:'cacao'});if(!S.prof.cacao){S.prof.cacao=1;saveProf();track('unlock_cacao')}renderSuggestions();toast('Ceremonial cacao added to your recipes.');return}if(asksMate(v)){suggest('recipe',v,{from:view,unlocked:'mate'});if(!S.prof.mate){S.prof.mate=1;saveProf();track('unlock_mate')}renderSuggestions();toast('Mate added to your recipes.');return}const uk=unlockMethod(v);if(uk){suggest('recipe',v,{from:view,unlocked:uk});renderSuggestions();toast(METHODS[uk].name+' added to your methods and Recipes.');return}const ok=await suggest('recipe',v,{from:view});if(ok){w.innerHTML='<p class="hint" style="padding:10px 0">Thanks! We read every request.</p>'}else toast(SB_ON?'Could not send. Try again when you are online.':'Requests are sent from the website version.')}}}
+  const t=w.querySelector('#askt');if(view==='more'&&MOREQ.trim()&&!moreFind(MOREQ).length)t.value=MOREQ.trim();t.focus();w.querySelector('#askc').onclick=()=>{w.outerHTML=ASK;askWire()};
+  w.querySelector('#asks').onclick=async()=>{const v=t.value.trim();if(!v)return t.focus();const have=askHave(v);if(have){track('ask_have',{k:have.k});location.hash=have.h;toast('We have that one. Here it is.');return}const ok=await suggest('recipe',v,{from:view});if(ok){w.innerHTML='<p class="hint" style="padding:10px 0">Thanks! We read every request.</p>'}else toast(SB_ON?'Could not send. Try again when you are online.':'Requests are sent from the website version.')}}}
+/* asked for something that is in the app: open it */
+const ASKM={chemex:/chemex/i,kalita:/kalita/i,moka:/\bmoka\b|mokka|stove ?top|bialetti/i,phin:/\bphin\b|vietnam/i,switch:/(hario|v60) switch|^\s*switch\s*$/i,clever:/clever/i,cone:/melitta|filter cone/i,origami:/origami/i,orea:/\borea\b/i,siphon:/s[iy]phon|vacuum pot/i,oxo:/rapid brewer|\boxo\b/i,cezve:/cezve|ibrik|turkish|turkse/i};
+function askHave(v){const d=k=>DRINKS.find(x=>x.k===k);if(TEAASK.test(v))return d('icedtea');if(asksCacao(v))return d('cacao');if(asksMate(v))return d('mate');if(/syrup|siroop/i.test(v))return d('syrup');const m=Object.keys(ASKM).find(k=>ASKM[k].test(v));return m?devItem(m):null}
 /* milk drinks at a glance (Erwin, 19 Dec): no recipes, just what is in the cup */
 const MILKD=[['Espresso','A single shot','about 30 ml',[[30,'e']]],['Macchiato','Shot, spoon of foam','about 50 ml',[[35,'e'],[15,'f']]],['Cortado','Double, equal milk','about 120 ml',[[40,'e'],[70,'m'],[10,'f']]],['Flat white','Double, silky milk','about 160 ml',[[40,'e'],[110,'m'],[10,'f']]],['Cappuccino','Double, milk, thick foam','about 180 ml',[[40,'e'],[70,'m'],[70,'f']]],['Latte','Double, lots of milk','about 300 ml',[[40,'e'],[230,'m'],[30,'f']]]];
 function milkHTML(){const CAP=300,col={e:'#5a3420',m:'#efe2cc',f:'#f6f1e8'};
@@ -3114,8 +3273,8 @@ function renderMethod(d){
 /* Beginner's guide: one simple screen per step for the method's main hot recipe. Coffee is always in whole grams (Erwin, 25 Dec), other recipes keep decimals. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
 const easyKey=d=>ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
 const spoons=g=>{const s=Math.max(0.5,Math.round(g/5*2)/2);return 'about '+String(s).replace('.5','½').replace(/^0½/,'½')+(s>1?' tablespoons':' tablespoon')};
-const GRIND_FEEL={'Fine':'like fine table salt','Medium-fine':'like table salt','Medium':'like sand','Medium-coarse':'like coarse sand','Coarse':'like sea salt'};
-const easyWater=(rc,m)=>rc.method==='moccamaster'?'Cold water in the tank. The machine heats it.':m.temp==null?'Hot water from the kettle':m.temp>=98?'Just boiled, straight from the kettle':'Boiled, then left for a minute';
+const GRIND_FEEL={'Fine':'like fine table salt','Very fine':'like flour','Medium-fine':'like table salt','Medium':'like sand','Medium-coarse':'like coarse sand','Coarse':'like sea salt'};
+const easyWater=(rc,m)=>rc.ezw?rc.ezw:rc.method==='moccamaster'?'Cold water in the tank. The machine heats it.':m.temp==null?'Hot water from the kettle':m.temp>=98?'Just boiled, straight from the kettle':'Boiled, then left for a minute';
 function easyGet(k){try{return JSON.parse(localStorage.getItem('ss.easy')||'{}')[k]||null}catch(e){return null}}
 function easySet(k,v){try{const o=JSON.parse(localStorage.getItem('ss.easy')||'{}');o[k]=v;localStorage.setItem('ss.easy',JSON.stringify(o))}catch(e){}}
 const EZW=[['weak','Too weak'],['good','Just right'],['bitter','Too bitter']];/* the beginner's answers */
@@ -3130,7 +3289,7 @@ function renderEasy(key){
   setSteps(null);track('easy_open',{rk:key});
   app.innerHTML=`<section class="band rhead mini"><div class="wrap"><h1>${esc(m.name)}</h1><p class="ezk">Beginner’s guide</p></div></section><section class="band ez" style="padding-top:12px"><div id="ez"></div></section>`;
   const box=q('#ez');
-  const fillT=s=>s.replace('{W}',Math.round(water)+' '+WU(rc.method)).replace('{B}',Math.round(Math.min(0.35*water,dose*2.5))+' g').replace(/\{P(\d+)\}/g,(_,n)=>Math.round(water*n/100)+' g').replace(/\{A\}/g,rc.add?Math.round(water*rc.add.f/5)*5+' g':'').replace(/\{E\d\}/g,'');
+  const fillT=s=>s.replace('{W}',Math.round(water)+' '+WU(rc.method)).replace('{B}',Math.round(Math.min(0.35*water,dose*2.5))+' g').replace(/\{P([\d.]+)\}/g,(_,n)=>Math.round(water*n/100)+' g').replace(/\{A\}/g,rc.add?Math.round(water*rc.add.f/5)*5+' g':'').replace(/\{E\d\}/g,'');
   const rcNow=()=>{rc=fmRec(RECIPES[key],fm,water,dose)};rcNow();let M=model(rc,dose,water);
   // Screens: all prep on one "Get ready" screen, then steps grouped until a screen lasts at least 40 s. A screen with only hands-on steps (stir, press...) has no timer.
   // Timed screens start by themselves; waits say how long. The finish line shows on the result.
@@ -3252,7 +3411,7 @@ function renderProfile(){pmOpen=false;
   };draw();
 }
 const BATCH=['moccamaster','frenchpress','chemex'];
-const readyTxt=rc=>'Ready when you are. Tap Start brew '+({moccamaster:'as you switch it on.',moka:'as you put it on the heat.'}[rc.method]||'as you pour.');
+const readyTxt=rc=>'Ready when you are. Tap Start brew '+({moccamaster:'as you switch it on.',moka:'as you put it on the heat.',siphon:'as you add the coffee.'}[rc.method]||'as you pour.');
 /* A brew that is going on, or that you didn't rate yet, is kept on the phone: a reload, a call or a wrong tap doesn't lose it.
    k: 'r' recipe or 'e' beginner's guide, key: recipe, at: when the clock started, T: planned seconds, done: brewed, not saved. The strip under the logo bar brings you back. */
 const ACTK='ss.act';let ACT=null,ACTGO=true/* the first page after opening the app counts as coming back */;try{ACT=JSON.parse(localStorage.getItem(ACTK)||'null')}catch(e){}
@@ -3275,7 +3434,7 @@ let actT=0;function actBar(){const bar=$('#act'),a=actLive();clearInterval(actT)
   $('#actx').onclick=()=>{const was=ACT;actClear();actBar();toast('Brew forgotten.','Undo',()=>{actSet(was);actBar()})};
   if(run&&a.k==='r'){const tk=()=>{const e=$('#actt');if(!e||!actRuns(a))return actBar();e.textContent=mmss((Date.now()-a.at)/1000)};tk();actT=setInterval(tk,1000)}}
 function renderRecipe(key){
-  let rc=RECIPES[key];const m=METHODS[rc.method],FM=rc.method==='moccamaster',W=rc.wy?wacOf(rc.wy):null;
+  let rc=RECIPES[key];const m=rc.fixT?{...METHODS[rc.method],temp:null}:METHODS[rc.method],FM=rc.method==='moccamaster',W=rc.wy?wacOf(rc.wy):null;
   const RS=againCtx||baseRet||baseBack||cfPick?null:actFor('r',key);/* the brew you left */
   /* championship recipes keep the winner's temperature and have their own history, so they never mix with the everyday AeroPress */
   const tFor=ro=>rc.temp??roastTemp(rc.method,ro),mine=b=>b.method===rc.method&&(W?b.rk===key:!isWac(b)),startOf=g=>W?wacStart(g,rc):startText(g,rc.method);
@@ -3355,7 +3514,7 @@ function renderRecipe(key){
     q('#in-r').value=Math.round(water/dose*2)/2;q('#rt').textContent='1:'+RT(water/dose);
     const g=grinderBy(grinder),gs=startOf(g);
     const TB=rc.tempText?esc(rc.tempText):rc.cold?'Cold':temp!=null?esc(temp)+'&nbsp;°C':'Set by machine',TS=FM&&rc.tempText?'Set it in your brew profile':W?`The winner used ${rc.temp}&nbsp;°C`:ROAST[roast]&&temp!=null&&!rc.cold?`${ROAST[roast].t[0]}–${ROAST[roast].t[1]}&nbsp;°C for ${esc(ROAST[roast].l)}`:rc.cold?'Cold water from the tap or fridge':'',
-      GB=ag&&ag.grind?esc(ag.grind):gs?esc(gs.replace(/ \([^)]*\)/g,'')):esc(rc.grind||m.grind),GS=W&&gs&&!(ag&&ag.grind)?(wacGrind(g,rc).exact?'The winner’s own setting':`Our estimate for your ${esc(g.name)}`):(ag&&ag.grind)||gs?`${esc(rc.grind||m.grind)}, on your ${esc(g?g.name:'grinder')}`:'Pick your grinder for an exact setting';
+      GB=ag&&ag.grind?esc(ag.grind):gs?esc(gs.replace(/ \([^)]*\)/g,'')):esc(rc.grind||m.grind),GS=W&&gs&&!(ag&&ag.grind)?(wacGrind(g,rc).exact?'The winner’s own setting':`Our estimate for your ${esc(g.name)}`):(ag&&ag.grind)||gs?`${esc(rc.grind||m.grind)}, on your ${esc(g?g.name:'grinder')}`:rc.gnote||'Pick your grinder for an exact setting';
     // No roast picked: show the whole range on the Setup tile (Erwin, 20 Dec); the brew screen keeps one number.
     const anyR=!W&&!ROAST[roast]&&!rc.tempText&&!rc.cold&&temp!=null&&m.temp!=null,TBf=anyR?'84–100&nbsp;°C':TB,TSf=anyR?'Depends on the roast. Pick yours above.':TS;
     {const bt=q('#btemp');if(bt)bt.innerHTML=`<span>Temp <b>${TB}</b></span><span>Grind <b>${myGrind?esc(myGrind):GB}</b></span>`}
@@ -3416,7 +3575,7 @@ function renderRecipe(key){
      The last step waits for Done; the done screen shows the total time, which can be corrected, and it is saved with the brew. */
   let gi=-1,tEnd=0,ticks=new Set(),gEditing=false,cs=0;
   /* the total time only means something where the drawdown sets it (Erwin 21 Dec): pour-overs and phin */
-  const TIMEM=['v60','chemex','kalita','phin'].includes(rc.method);
+  const TIMEM=BTM(rc.method);
   const fillTxt=s=>fill(esc(s));
   const NS=()=>M.steps.length;
   const gStep=()=>{if(!running&&t===0)return 0;const st=M.stepAt(t);return st?M.steps.indexOf(st):NS()-1};
@@ -3929,7 +4088,7 @@ function advHTML(a,method,max=3,btn='',cur=null){
   ${a.good?'':`<div class="nextbox">Next time: <b>${esc(n.dose)} g</b> coffee · <b>${esc(n.water)} ${WU(method)}</b> water${n.grind?` · grind <b>${esc(n.grind)}</b>`:''}${n.temp!=null&&m.temp!=null?` · <b>${esc(n.temp)} °C</b>`:''}${btn}</div>`}`;
 }
 
-/* ---------- iced tea (Erwin, 27 Dec 2026): hidden until someone asks for it under Recipe suggestions, then S.prof.tea keeps it in their list. A drink like matcha, not a coffee method: it stays out of My equipment, Log a brew and My Brews.
+/* ---------- iced tea (Erwin, 27 Dec 2026): under More since 31 Dec. S.prof.tea is from people who asked for it before that, and keeps it on their first list. A drink like matcha, not a coffee method: it stays out of My equipment, Log a brew and My Brews.
    Sources: valleyoftea.com and arborteas.com (amounts and times), extension.sdstate.edu (cold brewed tea: always in the fridge; herbal tea only with boiling water). ---------- */
 const TEAASK=/\biced?[ -]?teas?\b|\bijs ?thee\b|\beistee\b|\bcold[ -]?brew(ed)?[ -]teas?\b/i;
 const TEAICON=ICS(`<path d="M126 8 L146 14 L118 108 L98 102z" fill="${DO}"/><path d="M36 62 h128 l-15 160 h-98z" fill="${DGL}"/><path d="M41 92 h118 l-12 120 h-94z" fill="#c9772b"/><rect x="58" y="100" width="36" height="36" rx="6" transform="rotate(-10 76 118)" fill="#f1e3cc" opacity=".75"/><rect x="104" y="114" width="36" height="36" rx="6" transform="rotate(14 122 132)" fill="#f1e3cc" opacity=".75"/><circle cx="160" cy="62" r="28" fill="#f2c230"/><circle cx="160" cy="62" r="20" fill="#fbe58a"/><path d="M160 42v40M140 62h40M146 48l28 28M174 48l-28 28" stroke="#f2c230" stroke-width="4"/>`);
@@ -3973,7 +4132,7 @@ function renderTeaRecipe(k){
     idle(false)}
   setup();setSteps(STG,STL,'setup',setStage);
 }
-/* ---------- mate (Erwin, 27 Dec 2026), for fun: hidden like iced tea, S.prof.mate keeps it in the list after someone asks for it. The page opens from a link too, and #mate-for-Name says hello: the name is only in the link, never in this code.
+/* ---------- mate (Erwin, 27 Dec 2026), for fun: under More, like iced tea (S.prof.mate keeps it on the first list of people who asked for it before). The page opens from a link too, and #mate-for-Name says hello: the name is only in the link, never in this code.
    Sources: turismo.buenosaires.gob.ar (steps, 70-80 °C), lanacion.com.ar "ocho claves para cebar" (dry top, slow pouring, temperature), solsalute.com (soaking, first one for the cebador, gracias). ---------- */
 const MATEASK=/(^|[^a-z])(mate|yerba|bombilla|terere)([^a-z]|$)/,asksMate=v=>MATEASK.test(String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase());
 const MATEICON=ICS(`<path d="M112 92 L150 14" stroke="${DGD}" stroke-width="10" stroke-linecap="round"/><path d="M150 14 L170 10" stroke="${DO}" stroke-width="12" stroke-linecap="round"/><path d="M58 92 h84 q32 40 22 84 q-12 50 -64 50 q-52 0 -64 -50 q-10 -44 22 -84z" fill="${DG}"/><path d="M34 150 q66 22 132 0 l0 18 q-66 22 -132 0z" fill="${DO}"/><path d="M62 90 q8 -34 34 -30 q30 4 42 30z" fill="#8fb84a"/><rect x="50" y="86" width="100" height="14" rx="7" fill="${DGL}"/>`);
@@ -3992,7 +4151,7 @@ function renderMate(name){
    <h2>In good company</h2><ul class="dots">${round.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h2>Make it your own</h2><p>Argentinians love to mix dried herbs (<i lang="es">yuyitos</i>) or dried peel through the yerba. It makes the taste softer and smells amazing.</p><ul class="dots">${mix.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h2>Not quite right?</h2>${tips.map(([a,x])=>`<p class="eztip"><b>${a}.</b> ${x}</p>`).join('')}</div></section>`}
-/* ---------- ceremonial cacao (Erwin, 27 Dec 2026): hidden like iced tea and mate, S.prof.cacao keeps it in the list. The recipe is Erwin's own, per cup; the way without a frother, the spices and the caution come from wildchildcacao.com (recipes, how much to drink) and purekakaw.com (how to make cacao drinks), the origins from purekakaw.com/pages/select-cacao-origin and Wild Child. No health claims. ---------- */
+/* ---------- ceremonial cacao (Erwin, 27 Dec 2026): under More, like iced tea and mate. The recipe is Erwin's own, per cup; the way without a frother, the spices and the caution come from wildchildcacao.com (recipes, how much to drink) and purekakaw.com (how to make cacao drinks), the origins from purekakaw.com/pages/select-cacao-origin and Wild Child. No health claims. ---------- */
 const asksCacao=v=>/(^|[^a-z])(cacao|kakaw|kakao|hot choco[a-z]*|choco[a-z]* ?(milk|melk)|warme choco[a-z]*)([^a-z]|$)/.test(String(v).toLowerCase());
 const CACAOICON=ICS(`<path d="M146 104 h14 q24 0 24 28 q0 34 -40 34" fill="none" stroke="${DG}" stroke-width="13"/><path d="M34 78 h114 v84 q0 46 -46 46 h-22 q-46 0 -46 -46z" fill="${DG}"/><path d="M34 128 h114 v16 h-114z" fill="${DO}"/><rect x="26" y="68" width="130" height="18" rx="9" fill="#5a3420"/><path d="M104 70 L132 18" stroke="#a5673f" stroke-width="13" stroke-linecap="round"/>`);
 function renderCacao(){let n=1;const top=4;
@@ -4340,7 +4499,7 @@ function refreshLists(){}
 const LOGM=()=>[...DEVICES,...Object.keys(METHODS).filter(k=>!DEVICES.includes(k))].filter(k=>METHODS[k]).map(k=>[k,METHODS[k]]);
 let logNew=false;/* set when "Set up a new brew" was tapped on the Add a brew start */
 /* Erwin 22 Dec: brew time only where it tells you something: pour-over drawdown and phin drip time (espresso has its shot time) */
-const BTM=m=>['v60','chemex','kalita','phin'].includes(m);
+const BTM=m=>['v60','chemex','kalita','phin','switch','cone','origami','orea'].includes(m);
 function renderLog(edit){
   const cb=S.brews.filter(b=>b.method!=='matcha'),last=cb[0]||{};/* coffee only */
   /* Erwin 22 Dec: starts with Set up a new brew (big orange box), then Brew again with your last 3 different brews (coffee + method) */
@@ -4359,7 +4518,7 @@ function renderLog(edit){
   if(!edit){useMach(d.mach);modeOf(d)}let lm=d.mach||'',lfm=d.method==='moccamaster'?edit?fmOf(edit):d.fmach||myFM():myFM();/* the machine of this brew: of an espresso you edit, and of a filter brew */
   const mk=d.method;const cupM=()=>method==='espresso'&&(edit?(d.cup&&lm):isCup(myMach())&&myMach())||'';/* bean-to-cup: strength and ml */const autoM=()=>!!(cupM()&&cupS(cupM()).auto);/* nunc. in Dynamic: only the drink */
   /* Erwin 21 Dec: "Log a brew" Setup works like a recipe's Setup: method on top, then coffee, roast, grinder, the wheels and the grind setting */
-  const mOpts=LOGM().filter(([k])=>k!=='other'&&(!HIDDEN_M.includes(k)||k===mk||mm.includes(k)));
+  const mOpts=LOGM().filter(([k])=>k!=='other'&&(k!=='coldbrew'||k===mk||mm.includes(k)));
   const mShown=k=>k===mk||(mm.length?mm.includes(k):DEVICES.slice(0,4).includes(k));
   /* Erwin 22 Dec: method is a dropdown to save space; your methods first, the rest under "More methods", then "+ Add" */
   const mOptsHTML=(cur=mk,mxv=d.mx)=>{const a=mOpts.filter(([k])=>mShown(k)),b=mOpts.filter(([k])=>!mShown(k)),o=([k,m])=>`<option value="${k}"${k===cur?' selected':''}>${esc(m.name)}</option>`;
@@ -4671,7 +4830,7 @@ const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lo
 const cafeOn=()=>{try{return localStorage.getItem('ss.cafe')==='1'}catch(e){return false}};
 const ownRows=()=>ADM&&SESS?[['stats','Usage stats',h=>h==='stats'],...(cafeOn()?[['cafe.html','Cupgrade Cafe',()=>false]]:[])]:[];
 const askOwner=()=>sbFetch('/rest/v1/rpc/is_admin',{method:'POST',body:'{}'}).then(a=>{ADM=a===true});
-function menuSec(h){return /^(recipe-|suggestions|method-|easy-|matcha|cacao|mate$|mate-for-|icedtea|champion)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|mine-|log|brew-|edit-|dial-)/.test(h)?'m':''}
+function menuSec(h){return /^(recipe-|suggestions|more$|method-|easy-|matcha|cacao|mate$|mate-for-|icedtea|champion)/.test(h)?'s':/^(coffees|coffee-|roaster-)/.test(h)?'c':/^(my-brews|mine-|log|brew-|edit-|dial-)/.test(h)?'m':''}
 function openMenu(){
   if(document.getElementById('menu'))return closeMenu();
   const h=(location.hash||'#home').slice(1),s=menuSec(h),b=$('#mnb');

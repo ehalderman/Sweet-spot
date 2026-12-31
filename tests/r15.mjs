@@ -24,9 +24,9 @@ for (const touch of [false, true]) { const p = await page({ hasTouch: touch, isM
   ok((await p.inputValue('#in-cf')) === was && !(await list(p)), `${T}: tap outside brings back the earlier coffee`); ok(!(await p.$('#menu')) && (await p.evaluate(() => location.hash)) === h0, `${T}: that tap doesn't press the menu button`);
   await at(...m); await p.waitForTimeout(300); ok(!!(await p.$('#menu')), `${T}: the next tap does`); await p.keyboard.press('Escape');
   // enter still adds; tapping outside doesn't
-  await go(p, 'profile'); if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.click('#pmi'); await p.fill('#pmi', 'Clever dripper'); await at(195, 60); await p.waitForTimeout(250);
+  await go(p, 'profile'); if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.click('#pmi'); await p.fill('#pmi', 'Balance brewer'); await at(195, 60); await p.waitForTimeout(250);
   ok((await p.inputValue('#pmi')) === '' && !(await p.evaluate(() => (T_.S.prof.extra || []).length)), `${T}: nothing added after a tap outside`);
-  if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.fill('#pmi', 'Clever dripper'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); ok(await p.evaluate(() => (T_.S.prof.extra || []).includes('Clever dripper')), `${T}: Enter adds it`);
+  if (await p.isVisible('#pmadd')) await p.click('#pmadd'); await p.fill('#pmi', 'Balance brewer'); await p.keyboard.press('Enter'); await p.waitForTimeout(250); ok(await p.evaluate(() => (T_.S.prof.extra || []).includes('Balance brewer')), `${T}: Enter adds it`);
   // × is not "outside"
   if (await p.isVisible('#mach .seg .add')) await p.click('#mach .seg .add'); await p.fill('#mchi', 'gagg'); await p.click('.mach .cbx button[data-k="0"]'); await p.waitForTimeout(250); const mv = await p.textContent('#mach .seg'); await p.click('#mach .seg [data-m^=Gaggia]'); await p.waitForTimeout(200); ok(/Gaggia/.test(mv) && !/Gaggia/.test(await p.textContent('#mach')), `${T}: tapping a chosen machine removes it`);
   // hint

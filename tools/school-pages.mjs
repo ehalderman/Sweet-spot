@@ -5,7 +5,7 @@
 // key in school.js: [name of the page, how it is called in a sentence, title for Google]
 const M = {
   v60: ['v60', 'a V60', 'How to brew with a V60'], aeropress: ['aeropress', 'an AeroPress', 'How to use an AeroPress'], chemex: ['chemex', 'a Chemex', 'How to brew with a Chemex'],
-  kalita: ['kalita-wave', 'a Kalita Wave', 'How to brew with a Kalita Wave'], frenchpress: ['french-press', 'a French press', 'How to use a French press'], moka: ['moka-pot', 'a moka pot', 'How to use a moka pot'],
+  kalita: ['kalita-wave', 'a Kalita Wave', 'How to brew with a Kalita Wave'], switch: ['hario-switch', 'a Hario Switch', 'How to brew with a Hario Switch'], frenchpress: ['french-press', 'a French press', 'How to use a French press'], moka: ['moka-pot', 'a moka pot', 'How to use a moka pot'],
   moccamaster: ['filter-machine', 'a filter machine', 'How to make better coffee with a filter machine'], espresso: ['espresso-machine', 'an espresso machine', 'How to make espresso'],
   manual: ['manual-espresso', 'a manual espresso maker', 'How to make espresso by hand'], phin: ['vietnamese-phin', 'a Vietnamese phin', 'How to use a Vietnamese phin'], coldbrew: ['cold-brew', 'cold brew', 'How to make cold brew'] };
 // the taste as school.js names it, then: page, question, description for Google, the short answer, why it happens, good to know
