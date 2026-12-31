@@ -182,7 +182,7 @@ function brewer(app,x){if(x.hide)O.found(x.n);
 /* h = the part of the address after #: school, school-start (a lesson), school-fix, school-v60, school-special, school-b-siphon, school-extras, school-syrup, school-foam. OLD = addresses from 0.28.0 */
 const PAGE={start,beans,grind,water,methods,taste,fix,special,extras,syrup,foam},OLD={'k-how':'start','k-buy':'start','k-beans':'beans','k-fresh':'beans','k-grind':'grind','k-water':'water','k-taste':'taste','b-switch':'switch'};
 function open(app,h,o){O={cafe:false,send:async()=>false,seen(){},found(){},gear:null,...o};const k=h.slice(7),x=h.startsWith('school-b-')&&BREWERS.find(b=>b.id===h.slice(9));
-  if(k&&!Object.hasOwn(PAGE,k)&&!x&&!Object.hasOwn(G,k)){location.replace('#school'+(Object.hasOwn(OLD,k)?'-'+OLD[k]:''));return}
+  if(k&&!Object.hasOwn(PAGE,k)&&!x&&!Object.hasOwn(G,k)){(O.swap||(x=>location.replace('#'+x)))('school'+(Object.hasOwn(OLD,k)?'-'+OLD[k]:''));return}
   if(k!=='special'&&!x)Q='';O.seen(k||'list');x?brewer(app,x):!k?list(app):Object.hasOwn(PAGE,k)?PAGE[k](app):one(app,k)}
 /* pages: the lessons for the web pages in brew-school/, made by tools/recipe-pages.mjs */
 window.SCHOOL={open,keys:Object.keys(G),lessons:LES.map(x=>x[0]),pages:()=>({INTRO:WEB,SAY,BASIC,BASICS,PRACTISE,L:Object.keys(G).map(k=>({k,...G[k],icon:icon(k),brew:brew(k)}))})};
