@@ -142,7 +142,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Saved only on this phone. Keep it safe › | Not backed up | The quiet line after saving without an account (or tablet, computer). |
 | Next time | Apply, go-to, Use next time | The box of suggested changes. Saving always uses them, so there is no checkbox. |
 | g, ml | | Water in grams for everything you weigh; ml only for filter machines and the moka pot, which you fill by volume. |
-| Beginner’s guide | Easy mode, simple mode | The orange card at the top of each method page: amounts in grams with tablespoons behind, one step at a time, one taste question. |
+| Beginner’s guide | Easy mode, simple mode | The orange card at the top of a method page (not for the methods in `NOGUIDE`, which have one standard recipe and open it straight away): amounts in grams with tablespoons behind, one step at a time, one taste question. |
 | Championships, champion | WAC, winners | The World AeroPress Championship pages at the bottom of the AeroPress list. A recipe there is “2024 winning AeroPress”, “inspired by” the winner. |
 | Brew school | Brew guide, course, training | The lessons per method, in the menu of both apps. |
 | Lesson 1 to 6 | Good to know, chapter, module | The numbered parts of Brew school: Start brewing at home, Beans, Grinding, Water, Methods, Taste and fix. |
