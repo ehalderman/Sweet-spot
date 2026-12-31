@@ -5,7 +5,7 @@ import { createRequire } from 'module'; import fs from 'fs'; import path from 'p
 const { chromium } = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/')('playwright'), qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
-const KEYS = { v60: 'v60', aeropress: 'aeropress', chemex: 'chemex', kalita: 'kalita', frenchpress: 'frenchpress', moka: 'moka', moccamaster: 'moccamaster', espresso: 'espresso', phin: 'phin', coldbrew: 'fpcold' };
+const KEYS = { v60: 'v60', aeropress: 'aeropress', chemex: 'chemex', kalita: 'kalita', switch: 'switch', frenchpress: 'frenchpress', moka: 'moka', moccamaster: 'moccamaster', espresso: 'espresso', phin: 'phin', coldbrew: 'fpcold' };
 const b = await chromium.launch(), p = await b.newPage();
 await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__B={RECIPES,icon,WU,extraAmt};' + HOOK) }) : r.abort());
 await p.goto('http://sweet.test/#home');

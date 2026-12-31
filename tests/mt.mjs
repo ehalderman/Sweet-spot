@@ -16,7 +16,7 @@ await p.evaluate(() => localStorage.setItem('mygrind.v1', JSON.stringify({ brews
 await p.reload(); await w();
 
 await p.goto(U + 'suggestions'); await w();
-ok((await p.$$eval('.item.dev', a => a.at(-1).getAttribute('href'))) === '#matcha', 'matcha is last in the recipes list'); await shot('list');
+ok((await p.$$eval('.item.dev', a => a.at(-2).getAttribute('href'))) === '#matcha', 'matcha is last in the recipes list, before More'); await shot('list');
 await p.goto(U + 'matcha'); await w(); ok((await p.$$('.item.opt')).length === 3, 'three matcha recipes');
 
 // make one cup through to the result: all steps on one screen, whisk timer on top
