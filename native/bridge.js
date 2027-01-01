@@ -78,7 +78,7 @@
   }
   const timers = () => { const c = document.querySelector('#te-clk'), m = c && /^(\d+):(\d\d)$/.exec(c.textContent.trim()); return m ? [{ at: Date.now() + (m[1] * 60 + +m[2]) * 1000, title: 'Iced tea', body: 'Take the tea out.' }] : [] };
   const IDS = Array.from({ length: 20 }, (_, i) => ({ id: 100 + i }));
-  const clear = () => quiet(Notes.cancel({ notifications: IDS }));
+  const clear = () => { quiet(Notes.cancel({ notifications: IDS })); quiet(Notes.removeAllDeliveredNotifications()) }; // the planned ones, and those already on the phone
   async function away() {
     keepCopy(); const L = plan(Date.now()).concat(timers()).slice(0, 20); if (!L.length) return;
     if ((await Notes.checkPermissions()).display !== 'granted') return;
@@ -94,7 +94,7 @@
     if (await askConfirm('Want a message when the next step starts?', 'Handy if you open another app during a brew.', 'Yes', 'No thanks')) await Notes.requestPermissions();
   }
   App.addListener('pause', () => quiet(away()));
-  App.addListener('resume', () => clear());
+  App.addListener('resume', clear);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepCopy() });
   clear();
 
