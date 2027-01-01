@@ -61,3 +61,7 @@ begin
   ) into r;
   return r;
 end $function$;
+
+-- as it is in the live database: not for visitors without an account (the function itself also checks that you are an owner)
+revoke all on function public.admin_stats(integer) from public, anon;
+grant execute on function public.admin_stats(integer) to authenticated;
