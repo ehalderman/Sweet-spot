@@ -2,6 +2,11 @@
 // Home, Recipe suggestions, More and the page of one method
 
 /* one card for a past brew, the same on Add a brew (Brew again) and on a recipe's Setup (Last time) (Erwin 21 Dec) */
+/* say how it tasted, so nobody goes back to a grind that was sour without knowing (Erwin, 1 Jan 2027) */
+const lastSaid = b => {
+  const n = 'Your last ' + mName(b);
+  return !b.rated ? n : tasteOf(b) === 'good' ? n + ' was just right' : n + ' tasted ' + low1(tasteWords(b));
+};
 function againCard(b, v, o = {}) {
   const mn = mName(b),
     hl = (k, t) => (v.ch && v.ch[k] ? `<b>${t}</b>` : t);

@@ -1,5 +1,5 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// Privacy page, the beta welcome and the Feedback button
+// Privacy page and the Feedback button
 
 function renderPrivacy() {
   app.innerHTML = `<section class="band rhead"><div class="wrap"><h1>Privacy</h1><p class="hint" style="margin:4px 0 0">Last updated 1 January 2027</p></div></section><section class="band"><div class="wrap prose">
@@ -79,56 +79,6 @@ function fbButton() {
   b.setAttribute('aria-label', 'Send feedback');
   document.getElementById('mnb').before(b);
   b.onclick = openFeedback;
-}
-function betaWelcome() {
-  const force = /[?&]beta\b/.test(location.search);
-  if (!force && (navigator.webdriver || QRCAFE)) return;
-  try {
-    if (!force && localStorage.getItem('ss.beta')) return;
-  } catch (e) {}
-  const fb = document.getElementById('fbk');
-  if (!fb) return;
-  const ico = fb.querySelector('svg').outerHTML;
-  const o = document.createElement('div');
-  o.className = 'beta';
-  o.setAttribute('role', 'dialog');
-  o.setAttribute('aria-modal', 'true');
-  o.setAttribute('aria-labelledby', 'beta-h');
-  o.innerHTML = `<i class="ar" aria-hidden="true"></i><div class="bx"><span class="tag">BETA</span><h2 id="beta-h">Thanks for testing Cupgrade!</h2>
-   <p>This is an early version, so some things may be rough or change. What you tell me shapes what comes next.</p>
-   <div class="fb"><i aria-hidden="true">${ico}</i><span>Spot a bug or have an idea? Tap the <b>orange button</b> at the top, any time. It sends a screenshot of where you are, so a few words is enough.</span></div>
-   <p class="sig">Erwin</p><button type="button" class="btn" id="beta-ok">Let’s brew ›</button></div>`;
-  document.body.append(o);
-  document.body.classList.add('betaon');
-  const pageBg = c => {
-    document.documentElement.style.background = c;
-    document.body.style.background = c;
-  };
-  if (!document.getElementById('splash')) pageBg('#7c7c7c');
-  const place = () => {
-    const r = fb.getBoundingClientRect(),
-      a = o.querySelector('.ar');
-    o.style.setProperty('--bt', document.querySelector('header.top').getBoundingClientRect().bottom + 'px');
-    a.style.left = r.left + r.width / 2 + 'px';
-    a.style.top = o.querySelector('.bx').getBoundingClientRect().top - 11 + 'px';
-  };
-  place();
-  addEventListener('resize', place);
-  const close = () => {
-    try {
-      localStorage.setItem('ss.beta', '1');
-    } catch (e) {}
-    o.remove();
-    pageBg('');
-    document.body.classList.remove('betaon');
-    removeEventListener('resize', place);
-    track('beta_seen');
-    if (view === 'home') setTimeout(() => showWelcome(), 250);
-  };
-  o.querySelector('#beta-ok').onclick = close;
-  o.onclick = e => {
-    if (e.target === o) close();
-  };
 }
 async function openFeedback() {
   const b = document.getElementById('fbk');

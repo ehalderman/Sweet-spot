@@ -2,7 +2,7 @@
 // Pop-ups for returning visitors, sharing, Brew school loading, "Something new to try"
 
 /* Pop-ups for returning visitors (Erwin, 23 Dec). Only on home, one per visit, 3 days between two, each shown once, skipped when already done.
-   The welcome and "New since your last visit" go first and use up the visit. Order = POPS. Preview: ?pop=gear, home, save, acct, rate or share.
+   The welcome and "New since your last visit" go first and use up the visit. Order = POPS. Preview: ?pop=equip (the equipment questions, in welcome.js), gear, home, save, acct, rate or share.
    Usage stats counts per pop-up: seen (pop_seen), tapped yes (pop_tap) and really done within 7 days (sql/stats-v4-pops.sql). */
 function visitCount() {
   try {
@@ -117,7 +117,7 @@ async function popNext() {
     return;
   }
   if (navigator.webdriver) return;
-  if (welcomeOpen() || document.querySelector('.beta')) return popUsed();
+  if (welcomeOpen()) return popUsed();
   if (needsSetup() || document.querySelector('.modal,#menu,.fbo')) return;
   try {
     if (sessionStorage.getItem('ss.popv')) return;

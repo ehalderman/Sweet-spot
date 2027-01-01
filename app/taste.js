@@ -100,7 +100,9 @@ function mixAdvise(rc, t, dose, water, ex) {
   if (good) out.push({ k: 'Keep it', x: 'That sounds like a lovely drink. Brew it the same way next time.' });
   return { out, next: nx, good };
 }
-function tasteUI(box, taste, onch, SL = window.SL_) {
+/* Nothing is chosen in advance, so "Just right" is only saved when somebody taps it or another answer (Erwin, 1 Jan 2027). rated: the answers are already given, show them all */
+function tasteUI(box, taste, onch, SL = window.SL_, rated = false) {
+  const told = new Set(rated ? Object.keys(SL) : Object.keys(SL).filter(k => +taste[k]));
   box.innerHTML = Object.entries(SL)
     .map(
       ([k, s]) =>
@@ -112,19 +114,22 @@ function tasteUI(box, taste, onch, SL = window.SL_) {
       up = () => {
         const v = +taste[k] || 0,
           w = s.all ? v : Math.sign(v);
-        bs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === w));
+        bs.forEach(b => b.setAttribute('aria-pressed', told.has(k) && +b.dataset.v === w));
       };
     up();
     bs.forEach(
       b =>
         (b.onclick = () => {
           taste[k] = +b.dataset.v;
+          told.add(k);
           up();
           onch();
         })
     );
   });
 }
+/* the button that saves says so when nothing was tapped */
+const saveTxt = tasted => (tasted ? 'Save to My Brews ›' : 'Save without taste ›');
 function nextHTML(rows, btn, title = 'Next time', after = '') {
   const ch = rows.filter(r => r.was != null && String(r.was) !== String(r.now)),
     same = rows.filter(r => !(r.was != null && String(r.was) !== String(r.now)));

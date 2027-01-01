@@ -355,7 +355,8 @@ function route() {
   setTimeout(() => {
     showWelcome(h === 'welcome');
     if (actShow(actLive())) return;
-    /* a brew is waiting: no pop-ups now */ whatsNew() ? popUsed() : popNext();
+    /* a brew is waiting: no pop-ups now */ if (askGear()) return popUsed();
+    whatsNew() ? popUsed() : popNext();
   }, 0);
 }
 /* Going back returns to where you were on that page; a page you open anew starts at the top (Erwin, 23 Dec).
@@ -542,16 +543,5 @@ const needsSetup = () =>
   !S.prof.methods.length &&
   !S.prof.grinders.length &&
   !(navigator.webdriver && !/welcome/.test(location.search));
-function startHref() {
-  for (const m of myMethods()) {
-    const ek = easyKey(m);
-    if (ek) return { h: '#easy-' + ek, m };
-    const ks = ORDER.filter(k => RECIPES[k].method === m);
-    if (ks.length > 1 && DEVICES.some(d => d.k === m || d.key === m || d.id === m || d === m))
-      return { h: '#method-' + m, m };
-    if (ks.length) return { h: '#recipe-' + ks[0], m };
-  }
-  return null;
-}
 const pRoot = () => document.getElementById('welp') || app;
 /* "Does your espresso machine grind the beans itself?" (Erwin, 21 Dec): asked in the welcome and Profile once Espresso is ticked */

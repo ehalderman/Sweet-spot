@@ -3,7 +3,7 @@
 
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */
 const WU = m => (m === 'moccamaster' || m === 'moka' ? 'ml' : 'g');
-const APPV = '0.41.0';
+const APPV = '0.42.0';
 /* bump on every release; shown in Profile and sent with feedback */ const APPD = '1 Jan 2027';
 try {
   localStorage.removeItem('ss.logo');
@@ -12,6 +12,16 @@ try {
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES = [
+  {
+    v: '0.42.0',
+    d: '1 Jan 2027',
+    list: [
+      'One short welcome: pick a recipe first, we ask about your equipment after your first brew',
+      'How was it? Nothing is chosen for you any more, and you can save without taste',
+      'Your last brew in a recipe now says how it tasted',
+      'Log a brew: the first button says Next'
+    ]
+  },
   {
     v: '0.41.0',
     d: '1 Jan 2027',
@@ -659,7 +669,7 @@ function whatsNew() {
     return false;
   }
   if (!force) {
-    if (navigator.webdriver || document.querySelector('.beta') || view !== 'home') return false;
+    if (navigator.webdriver || view !== 'home') return false;
     if (needsSetup() || (!seen && visitCount() < 2 && !S.brews.length)) {
       set();
       return false;

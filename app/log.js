@@ -107,7 +107,7 @@ function renderLog(edit) {
      <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
      <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
     <div class="fl lgg"><span class="lh">Grind setting</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div>
-    ${bbar(null, goBtn('brew', edit ? 'Next' : 'Start brew'))}
+    ${bbar(null, goBtn('brew', 'Next'))}
    </div>
    <div class="lp f" data-p="brew" hidden>
     <p class="hint lgt" id="psrc"></p>
@@ -126,7 +126,7 @@ function renderLog(edit) {
     <div id="tbox"><div id="tq"></div><div id="adv"></div></div></div>
    <button type="button" class="lnk" id="addn" ${d.notes || d.note ? 'hidden' : ''}>+ Add a note (optional)</button>
    <label class="fl" id="nbox" ${d.notes || d.note ? '' : 'hidden'}><textarea id="f-notes" aria-label="Note" placeholder="Brew time, filter, anything to remember">${esc(d.notes || d.note || '')}</textarea></label>
-   ${bbar(['brew', 'Brew'], `<button class="btn" type="submit" id="sv">${edit ? 'Save changes' : 'Save to My Brews ›'}</button>`)}</div>
+   ${bbar(['brew', 'Brew'], `<button class="btn savt" type="submit" id="sv">${edit ? 'Save changes' : saveTxt(d.rated)}</button>`)}</div>
   </form></div></section>
   <nav class="stages" aria-label="Brew log steps"><button type="button" data-p="setup" aria-pressed="true">Setup</button><button type="button" data-p="brew">Brew</button><button type="button" data-p="result">Result</button></nav>`;
   /* Erwin 22 Dec: Setup = method, coffee, roast, grinder, grind; the Brew tab holds the wheels */
@@ -138,11 +138,6 @@ function renderLog(edit) {
   };
   const lstep = n => {
     if (n === 'result') {
-      const r = app.querySelector('#f-rated');
-      if (r && !r.checked) {
-        r.checked = true;
-        r.dispatchEvent(new Event('change'));
-      }
       if (d.jump) lgSum();
     }
     app.querySelectorAll('.lp').forEach(e => (e.hidden = e.dataset.p !== n));
@@ -293,6 +288,7 @@ function renderLog(edit) {
   }
   function adv() {
     keepLog();
+    if (!edit) q('#sv').textContent = saveTxt(tasted);
     if (!tasted) {
       q('#adv').innerHTML = '';
       return;
@@ -314,7 +310,8 @@ function renderLog(edit) {
         tasted = true;
         adv();
       },
-      slFor(method)
+      slFor(method),
+      tasted
     );
   tUI();
   /* Erwin 21 Dec: "+ Add" shows the other methods and asks what else people brew with, so we learn what they use */
@@ -447,6 +444,7 @@ function renderLog(edit) {
       }
     }
     d.taste = { strength: 0, flavor: 0, finish: 0 };
+    tasted = q('#f-rated').checked = false; /* other questions, so the answers start again */
     tUI();
     dial();
     touched ? wheels() : preset();

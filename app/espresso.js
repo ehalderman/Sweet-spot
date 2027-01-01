@@ -1056,7 +1056,8 @@ function renderEspresso(key) {
       tasted = true;
       adv();
     },
-    ESL
+    ESL,
+    tasted
   );
   const coffeeNow = () => {
     const v = q('#in-cf').value.trim();
@@ -1118,7 +1119,8 @@ function renderEspresso(key) {
           tasted = true;
           adv();
         },
-        ESL
+        ESL,
+        tasted
       );
       t = 0;
       WD.set(r1(dose));
@@ -1329,7 +1331,8 @@ function renderCup(key, ag) {
         tasted = true;
         adv();
       },
-      ESL
+      ESL,
+      tasted
     );
   tUI();
   if (AU)
