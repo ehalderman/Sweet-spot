@@ -2403,7 +2403,7 @@ const XDRAW=(k,cu,le,id)=>{const [cb,ch,lb,lh]=XLV[k],G2='#2f6d53',SL='#b3c3b9',
  switch:()=>{const mg='M62 172h76v50q0 10 -10 10h-56q-10 0 -10 -10z',cn='M35 43h130l-39 75h-52z';return clip('c',mg)+clip('l',cn)+ln('M136 184h12q8 0 8 8v12q0 8 -8 8h-12',DGL,7)+p(mg,DGL)+cup()+dp(100,190)+r(84,160,32,22,DGD,3)+p('M22 18h156l-52 100h-52z',DGL)+lv()+[[40,84],[66,92],[92,100],[118,109],[144,117]].map(a=>ln(`M${a[0]} 24Q${a[0]+(a[0]<92?26:14)} 66 ${a[1]} 114`,HI,3)).join('')+r(16,12,168,9,SH,4.5)+ln('M134 146L172 134',O2,9)+p('M70 112h60v12q0 20 26 28q6 2 6 8v2h-124v-2q0 -6 6 -8q26 -8 26 -28z',DG)+r(34,156,132,10,DGD,5)},
  clever:()=>{const w='M95 60q34 0 44 82l-5 20h-78l-5 -20q10 -82 44 -82z';return clip('l',w)+ln('M154 48q38 0 38 42q0 42 -52 42',DG,9)+r(58,14,72,16,DGD,7)+p('M22 34h146l-34 128h-78z',DG)+p(w,G2)+lv()+r(14,26,162,11,DGD,5.5)+p('M28 194q0 -30 38 -36h58q38 6 38 36v12h-134z',DG)+p('M66 158q0 -36 29 -36q29 0 29 36z',DG)+r(38,190,24,28,DGD,11)+r(128,190,24,28,DGD,11)+r(14,214,162,13,DO,6.5)},
  cone:()=>jug+dp(100,178)+ln('M150 74q30 -2 28 22q-4 24 -38 24',DG,10)+p('M40 48h120l-4 12h-112z',DK_)+p('M34 58h132l-38 88h-56z',DG)+[54,77,100,123,146].map(x=>ln(`M${x} 70L${100+(x-100)*.42} 138`,DGD,3)).join('')+r(28,54,144,9,DGD,4.5)+r(46,146,108,13,DG,6)+r(66,157,68,9,DGD,4),
- origami:()=>{const n=8,w=136/n;return jug+dp(100,178)+Array.from({length:n},(_,i)=>{const x=32+i*w,y=k=>k%2?36:46,b=u=>100+(u-100)*.24;return p(`M${x} ${y(i)}L${x+w} ${y(i+1)}L${b(x+w)} 158L${b(x)} 158z`,i%2?G2:DG)}).join('')+p('M57 108h86l-6 14h-74z',O2)+r(46,104,108,10,DO,5)},
+ origami:()=>{const n=10,w=148/n;return jug+dp(100,176)+Array.from({length:n},(_,i)=>{const x=26+i*w,y=k=>k%2?52:60,b=u=>100+(u-100)*.4;return p(`M${x} ${y(i)}L${x+w} ${y(i+1)}L${b(x+w)} 140L${b(x)} 140z`,i%2?G2:DG)}).join('')+p('M70 146h60l-3 14h-54z',O2)+r(38,136,124,13,DO,6.5)},
  orea:()=>{const j='M44 136h112v84q0 12 -12 12h-88q-12 0 -12 -12z';return clip('c',j)+ln('M156 154h10q9 0 9 9v22q0 9 -9 9h-10',DGL,8)+p(j,DGL)+cup()+dp(100,168)+p('M14 20h172l-32 108h-108z',DG)+p('M30 20h15l28 108h-14z',G2)+p('M52 134h96l-6 26h-84z',DGD)+r(22,126,156,11,O2,5.5)},
  siphon:()=>{const u='M52 26h80v58q0 16 -16 16h-48q-16 0 -16 -16z',d='M54 146a38 38 0 1 0 76 0a38 38 0 1 0 -76 0z';return clip('c',d)+clip('l',u)+ln('M100 122h52q14 0 14 14v84',SL,8)+r(156,140,20,72,DGD,8)+r(156,166,20,6,SL)+r(26,216,150,14,DGD,7)+p('M62 184h60l-6 32h-48z',SL)+[74,86,98,109].map(x=>r(x,192,5,16,'#8a9f94',2)).join('')+r(56,178,72,9,SH,4.5)+p(d,DGL)+cup()+r(88,112,8,62,HI,2)+r(78,98,28,18,DGD,4)+r(74,116,36,9,SL,4)+p(u,DGL)+lv()+r(60,32,6,54,HI,3)+r(46,10,92,20,DG,7)},
  oxo:()=>clip('l','M56 126h88v60h-88z')+r(88,20,24,40,DGD)+r(62,8,76,16,SL,8)+r(68,8,56,7,SH,3.5)+p('M64 50q0 -6 6 -6h60q6 0 6 6v48q12 4 12 14v14h-96v-14q0 -10 12 -14z',DG)+r(74,52,8,42,G2,4)+r(56,126,88,60,DGL)+lv()+r(64,132,6,48,HI,3)+r(52,122,96,9,DGD,3)+r(54,182,92,8,DGD,3)+r(56,192,88,5,G2,2)+r(52,198,96,30,DGD,7),
@@ -2527,8 +2527,8 @@ function route(){
   if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=WASBACK||view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
   if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
-  if(h.startsWith('method-')&&METHODS[h.slice(7)]){view='method';track('method_open',{m:h.slice(7)});return renderMethod(h.slice(7))}
-  if(h.startsWith('easy-')&&RECIPES[h.slice(5)]){const k=h.slice(5);if(easyKey(RECIPES[k].method)!==k){location.replace('#recipe-'+k);return}view='easy';return renderEasy(k)}
+  if(h.startsWith('method-')&&METHODS[h.slice(7)]){const d=h.slice(7),one=devItem(d).h;view='method';track('method_open',{m:d});if(one!==h)return swapTo(one);/* one recipe: no page to choose on */return renderMethod(d)}
+  if(h.startsWith('easy-')&&RECIPES[h.slice(5)]){const k=h.slice(5);if(easyKey(RECIPES[k].method)!==k)return swapTo('recipe-'+k);view='easy';return renderEasy(k)}
   if(h==='profile'){view='profile';return renderProfile()}
   if(h==='my-brews'){view='my-brews';return renderMy()}
   if(h.startsWith('mine-')){const b=S.brews.find(x=>x.id===h.slice(5));view=b?'mine':'my-brews';return b?renderMine(b):renderMy()}
@@ -2539,8 +2539,18 @@ function route(){
 }
 /* Going back returns to where you were on that page; a page you open anew starts at the top (Erwin, 23 Dec).
    Every page in the browser history gets a number. If the page we arrive at already has one, we came back to it. */
-let HID=0,WASBACK=false;const SPOT={},hNew=()=>{HID=Date.now()+Math.random();history.replaceState({...history.state,id:HID},'')};
-addEventListener('hashchange',()=>{if(HID)SPOT[HID]={y:app.scrollTop,s:flow?.cur};const id=history.state?.id;WASBACK=!!id;if(id)HID=id;else hNew();
+let HID=0,WASBACK=false,SWAP=false,ATH='';const SPOT={},hNew=tr=>{HID=Date.now()+Math.random();history.replaceState({...history.state,id:HID,tr:tr||[]},'')};
+/* Every page also knows the pages before it (tr: [address, title], oldest first), so a ‹ link really goes back instead of opening the page again (Erwin, 31 Dec). swapTo replaces the page we're on, so it isn't one of them */
+let TR=[];const swapTo=h=>{SWAP=true;location.replace('#'+h)};
+/* ‹ Brew school and so on: to the page you came from, with its name. Not to a form or a guide, and not from lesson to lesson: then the link keeps its own page, and goes back to it if it's one of the pages before */
+const NOBACK=/^(log|edit-|dial-|easy-|account|welcome|home$)/,LESSON=/^school-(start|beans|grind|water|methods|taste)$/;
+function backLink(){const a=app.querySelector('a.back');if(!a||a.dataset.own)return;a.dataset.own=a.getAttribute('href').slice(1);const p=TR[TR.length-1],h=location.hash.slice(1);
+  if(p&&p[1]&&!NOBACK.test(p[0])&&!(LESSON.test(p[0])&&LESSON.test(h))&&p[0]!==a.dataset.own){a.setAttribute('href','#'+p[0]);a.textContent='‹ '+(p[1].length>30?p[1].slice(0,28).trim()+'…':p[1])}}
+new MutationObserver(backLink).observe(app,{childList:true});
+app.addEventListener('click',e=>{const a=e.target.closest('a.back');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href').slice(1),i=TR.findLastIndex?TR.findLastIndex(x=>x[0]===h):TR.map(x=>x[0]).lastIndexOf(h);
+  if(i>=0){e.preventDefault();history.go(i-TR.length)}});
+addEventListener('hashchange',()=>{if(HID)SPOT[HID]={y:app.scrollTop,s:flow?.cur};const id=history.state?.id;WASBACK=!!id;const was=[ATH,(app.querySelector('h1')?.textContent||'').trim()];
+  if(id){HID=id;TR=history.state.tr||[]}else{if(!SWAP)TR=[...TR,was].slice(-20);hNew(TR)}SWAP=false;ATH=(location.hash||'#home').slice(1);
   SCROLLTO=0;route();actBar();const o=WASBACK&&SPOT[HID];WASBACK=false;app.scrollTop=SCROLLTO||(o&&o.s===flow?.cur?o.y:0);SCROLLTO=0});
 let pendingDraft=null,againCtx=null,baseRet=null,baseBack=null;
 const rkOf=b=>RECIPES[b.rk]&&RECIPES[b.rk].method===b.method?b.rk:(ORDER.find(k=>RECIPES[k].method===b.method&&!RECIPES[k].cold)||ORDER.find(k=>RECIPES[k].method===b.method)||null);
@@ -2939,12 +2949,12 @@ async function shareApp(from){const n=k=>from&&track(k,{p:from}),url='https://cu
 /* Share Cupgrade (Erwin, 25 Dec): a QR code to show and a button to send the link. The code opens cupgrade.app/?s=qr, so its visits are counted apart from the cafe's. Made by tools/share-qr.mjs */
 const SHAREQR=[33,"M4 4h7v1h-7zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h2v1h-2zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h9v1h-9zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM16 11h1v1h-1zM19 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h1v1h-1zM15 12h4v1h-4zM20 12h2v1h-2zM23 12h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM12 13h7v1h-7zM20 13h1v1h-1zM22 13h1v1h-1zM28 13h1v1h-1zM5 14h2v1h-2zM9 14h2v1h-2zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h2v1h-2zM21 14h2v1h-2zM27 14h2v1h-2zM6 15h1v1h-1zM8 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM17 15h5v1h-5zM23 15h2v1h-2zM5 16h1v1h-1zM9 16h4v1h-4zM16 16h3v1h-3zM20 16h3v1h-3zM25 16h1v1h-1zM27 16h2v1h-2zM6 17h1v1h-1zM8 17h2v1h-2zM12 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM12 18h1v1h-1zM15 18h4v1h-4zM21 18h4v1h-4zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM10 20h3v1h-3zM18 20h1v1h-1zM20 20h7v1h-7zM12 21h1v1h-1zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM28 21h1v1h-1zM4 22h7v1h-7zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h5v1h-5zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h3v1h-3zM17 24h2v1h-2zM20 24h6v1h-6zM27 24h1v1h-1zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h5v1h-5zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM13 26h2v1h-2zM18 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h2v1h-2zM16 27h2v1h-2zM20 27h2v1h-2zM25 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h5v1h-5zM23 28h1v1h-1zM27 28h2v1h-2z"];
 /* Brew school (Erwin, 25 Dec): the same lessons as in Cupgrade Cafe, from school/. They load after the app itself, so it still starts fast. Raise ?v= here and in cafe.html after a change there */
-const SCHOOLJS=['recipes.js?v=3','brewers.js?v=4','icons.js?v=4','school.js?v=10'];let schoolP=null;
+const SCHOOLJS=['recipes.js?v=3','brewers.js?v=4','icons.js?v=4','school.js?v=11'];let schoolP=null;
 const schoolIn=new Set();/* a second try only gets what is still missing */
 const loadSchool=()=>schoolP=schoolP||SCHOOLJS.filter(f=>!schoolIn.has(f)).reduce((p,f)=>p.then(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='school/'+f;s.onload=()=>{schoolIn.add(f);ok()};s.onerror=no;document.head.append(s)})),Promise.resolve()).catch(e=>{schoolP=null;throw e});
 /* fetched quietly once the app is up, so Brew school opens at once like the other pages (Erwin, 27 Dec). All four at the same time, and only used when they really are our files: hotel wifi can answer with a page of its own. Not when someone saves data */
 const warmSchool=()=>{if(!/^http/.test(location.protocol)||navigator.connection?.saveData)return;setTimeout(()=>Promise.all(SCHOOLJS.map(f=>fetch('school/'+f).then(r=>{if(!r.ok||!/javascript/.test(r.headers.get('content-type')))throw 0;return r.text()}))).then(loadSchool).catch(()=>{}),1000)};
-function renderSchool(h){const go=()=>SCHOOL.open(app,h,{send:t=>suggest('other',t,{what:'Brew school'}),found:n=>suggest('other',n,{what:'Brew school search'}),seen:k=>track('school_open',{p:k.slice(0,30)}),/* where to start on their own grinder, for Grinding */gear:()=>{const g=grinderBy(defGrinder('','v60'));if(!g||g.built)return null;const r=['espresso','aeropress','v60','moccamaster','frenchpress'].map(m=>[METHODS[m].name,startText(g,m)]).filter(x=>x[1]);return r.length?{n:g.name,r}:null}});
+function renderSchool(h){const go=()=>SCHOOL.open(app,h,{swap:swapTo,send:t=>suggest('other',t,{what:'Brew school'}),found:n=>suggest('other',n,{what:'Brew school search'}),seen:k=>track('school_open',{p:k.slice(0,30)}),/* where to start on their own grinder, for Grinding */gear:()=>{const g=grinderBy(defGrinder('','v60'));if(!g||g.built)return null;const r=['espresso','aeropress','v60','moccamaster','frenchpress'].map(m=>[METHODS[m].name,startText(g,m)]).filter(x=>x[1]);return r.length?{n:g.name,r}:null}});
   if(window.SCHOOL)return go();
   app.innerHTML='<section class="band rhead"><div class="wrap"><h1>Brew school</h1></div></section><section class="band"><div class="wrap sch"><p class="hint" role="status"></p></div></section>';
   /* only when it takes a while */const wait=app.querySelector('.hint');setTimeout(()=>{if(!wait.textContent)wait.textContent='Loading…'},500);
@@ -2972,7 +2982,7 @@ let acctMode='',CONFIRM='';/* CONFIRM = email of a new account that still has to
 /* back from login.html or signup.html: say what happened, once */
 function afterLogin(){let a=null;try{a=JSON.parse(sessionStorage.getItem('ss.after')||'null');sessionStorage.removeItem('ss.after')}catch(e){}
   if(/[?&]forgot\b/.test(location.search)&&!SESS)acctMode='forgot';
-  if(/^[^#]*\?(forgot)?(#|$)/.test(location.href))history.replaceState(null,'',location.pathname+location.hash);
+  if(/^[^#]*\?(forgot)?(#|$)/.test(location.href))history.replaceState(history.state,'',location.pathname+location.hash);
   if(!a)return;if(a.t==='confirm'){CONFIRM=a.email||'';track('signup');return}
   if(!SESS)return;track(a.t==='new'?'signup':'login');syncNow().then(()=>toast(a.t==='new'?'Account created. Your brews are backed up.':'Logged in. Your brews are synced.'))}
 const AERR=m=>/invalid login/i.test(m)?'Email or password is wrong.':/already registered|already exists/i.test(m)?'That email already has an account. Log in instead.':/not confirmed/i.test(m)?'Confirm your email first. Check your inbox.':/password/i.test(m)&&/(6|8|short|weak)/i.test(m)?'Choose a longer password (8 characters or more).':/fetch|network/i.test(m)?'No connection. Try again when you are online.':m;
@@ -3094,7 +3104,8 @@ try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}ca
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
- {v:'0.39.0',d:'1 Jan 2027',big:['19 more roasters from Belgium, with their coffees','New coffees from roasters now appear in the app by themselves every week'],list:['Find coffee: every country has its own heading, tap it to see its roasters']},
+ {v:'0.39.0',d:'1 Jan 2027',big:['17 more roasters from Belgium, with their coffees','New coffees from roasters now appear in the app by themselves every week'],list:['Find coffee: every country has its own heading, tap it to see its roasters']},
+ {v:'0.38.1',d:'31 Dec 2026',list:['The link back on top of a page goes to the page you came from','Tapping twice by accident no longer takes you two pages back','Brewers with one recipe open it straight away','The Origami drawing looks like the real one']},
  {v:'0.38.0',d:'31 Dec 2026',big:['New: More, with recipes for the Hario Switch, Clever Dripper, siphon and other brewers','Iced tea, cacao, mate and your own syrup are easy to find now'],list:['Search all methods and drinks in one place','Also new: filter cone, Origami, Orea, OXO Rapid Brewer and cezve','Chemex, Kalita Wave and moka pot are back, and Vietnamese phin moved to More. It stays on your first list if it’s in My equipment','Brew school: a lesson about the Hario Switch']},
  {v:'0.37.0',d:'28 Dec 2026',big:['New espresso machine: nunc., together with its grinder'],list:['Choose Dynamic or Manual on the nunc., each with its own tips','AeroPress championships: the winner’s gear and water, where we know them']},
  {v:'0.36.0',d:'28 Dec 2026',big:['Say how it tasted by tapping words. No more sliders'],list:['The same for coffee, espresso, mixed drinks and the beginner’s guides']},
@@ -3293,7 +3304,9 @@ function renderMethod(d){
   <section class="band"><div class="wrap">${ek?'<h2 class="ezmore">More recipes</h2>':''}<div class="list">${ks.map(k=>{const r=RECIPES[k];return `<a class="item opt" href="#recipe-${k}"><span><span class="t">${esc(r.short)}</span><br><span class="s">${esc(d==='espresso'&&CUPML[k]&&isCup(myMach())?(k==='espresso'?'Start here. ':r.desc+' ')+(cupS(myMach()).auto?'':'About '+cupMl(myMach(),k)+' ml.'):k==='espresso'?espDesc(r):r.desc)}</span></span>${r.tmin&&!isCup(myMach())?`<span class="ratio">1:${r1(r.water/r.dose)}</span>`:''}<span class="r"><svg class="chev" viewBox="0 0 28 44" aria-hidden="true"><path d="M4 5l17 17L4 39" fill="none" stroke="#c5540f" stroke-width="9"/></svg></span></a>`}).join('')}${d==='aeropress'?`<a class="item opt" id="champs" href="#championships"><span><span class="t">Championships</span><br><span class="s">Every world champion since 2008, and their brews</span></span><span class="r">${CHEV}</span></a>`:''}</div></div></section>${d==='espresso'?milkHTML():''}`;
 }
 /* Beginner's guide: one simple screen per step for the method's main hot recipe. Coffee is always in whole grams (Erwin, 25 Dec), other recipes keep decimals. Grams first, tablespoons behind (1 level tablespoon of ground coffee ≈ 5 g). */
-const easyKey=d=>ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
+/* No guide for these (Erwin, 31 Dec): they have one standard recipe, and Brew with guidance already leads you through it. Moka pot and phin keep theirs */
+const NOGUIDE=['switch','clever','cone','chemex','kalita','cezve','origami','orea','siphon','oxo'];
+const easyKey=d=>NOGUIDE.includes(d)?null:ORDER.find(k=>{const r=RECIPES[k];return r.method===d&&!r.cold&&!r.add&&!r.mix&&!r.tmin&&r.steps})||null;
 const spoons=g=>{const s=Math.max(0.5,Math.round(g/5*2)/2);return 'about '+String(s).replace('.5','½').replace(/^0½/,'½')+(s>1?' tablespoons':' tablespoon')};
 const GRIND_FEEL={'Fine':'like fine table salt','Very fine':'like flour','Medium-fine':'like table salt','Medium':'like sand','Medium-coarse':'like coarse sand','Coarse':'like sea salt'};
 const easyWater=(rc,m)=>rc.ezw?rc.ezw:rc.method==='moccamaster'?'Cold water in the tank. The machine heats it.':m.temp==null?'Hot water from the kettle':m.temp>=98?'Just boiled, straight from the kettle':'Boiled, then left for a minute';
@@ -4804,6 +4817,11 @@ function renderBrew(b){
     const copy={...b};await delBrew(b.id);location.hash='my-brews';toast('Brew deleted.','Undo',()=>{putBrew(copy);route()})};
 }
 
+/* Tapping fast while a page changes (Erwin, 31 Dec). Two taps don't count: a finger that came down on the page before, and a second tap on the same spot right after the page changed (‹ on the next page sits right under it) */
+{let last=null,down=null,at=0;addEventListener('hashchange',()=>{at=performance.now()});
+ addEventListener('touchstart',e=>{const t=e.touches[0],n=performance.now();down={x:t.clientX,y:t.clientY,h:location.href,twice:!!last&&n-at<400&&at>=last.t&&Math.hypot(t.clientX-last.x,t.clientY-last.y)<40}},{passive:true,capture:true});
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')down=null},true);
+ addEventListener('click',e=>{const d=down;down=null;if(!d||!e.detail)return;if(d.twice||d.h!==location.href){e.preventDefault();e.stopImmediatePropagation();return}last={x:d.x,y:d.y,t:performance.now()}},true)}
 /* swipe in from the left edge to go back. Never ours and the phone's own at the same time, that went back two pages (Erwin, 20 and 22 Dec).
    - Safari tab on an iPhone or iPad: Safari does it, we do nothing.
    - Home-screen app on an iPhone or iPad: ours. After the phone's own swipe taps reacted slowly there (Erwin, 23 Dec), so we stop that one
@@ -4823,7 +4841,7 @@ function renderBrew(b){
    if(!mv&&Math.max(Math.abs(dx),Math.abs(dy))>8)mv=Math.abs(dx)>Math.abs(dy)?1:2;/* 1 = going back, 2 = scrolling */
    if(mv===2&&app.contains(tgt))app.scrollTop-=t.clientY-ly;ly=t.clientY},{passive:true});
  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],go=mv===1&&t.clientX-sx>FAR&&location.href===href,el=!mv&&tgt;end();
-   if(go)back();else if(el)el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))},{passive:true});/* stopping the first touch also stops the tap, so give it back */
+   if(go)back();else if(el&&location.href===href)el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))},{passive:true});/* stopping the first touch also stops the tap, so give it back */
  addEventListener('touchcancel',end,{passive:true})}
  addEventListener('touchstart',()=>{},{passive:true});}/* iPhones only show :active when the page listens for touches */
 (function(){const h=location.hash;if(!/access_token=|error_description=/.test(h))return;const p=new URLSearchParams(h.slice(1));
@@ -4831,7 +4849,7 @@ function renderBrew(b){
     sbFetch('/auth/v1/user').then(u=>{if(SESS&&u){SESS.email=u.email;SESS.uid=u.id;setSess(SESS)}syncNow();const un=acctMode==='newpw'&&view==='account'&&document.querySelector('#username');if(un){un.value=SESS?.email||'';un.closest('.fld').hidden=!un.value}else if(view==='account')renderAccount()}).catch(()=>{});
     setTimeout(()=>toast(acctMode==='newpw'?'Choose a new password.':'Email confirmed. You are logged in.'),300)}
   else setTimeout(()=>toast((p.get('error_description')||'That link did not work.').replace(/\+/g,' ')),300);
-  history.replaceState(null,'',location.pathname+location.search+'#account')})();
+  history.replaceState(history.state,'',location.pathname+location.search+'#account')})();
 /* ---------- ☰ menu (Erwin 21 Dec): the top bar is only the logo, Feedback and ☰; every page lives in the menu ---------- */
 let ADM=null;
 const MENU=()=>[/* Erwin 21 Dec: same order as home; Find coffee moves to the lower part */
@@ -5022,7 +5040,7 @@ function renderRoaster(name){
 const addedByMe=x=>S.gear.some(g=>g.kind==='coffee'&&norm(g.name)===norm(x.name))||S.brews.some(b=>norm(b.coffee)===norm(x.name));
 const mainRecipe=m=>ORDER.find(k=>{const r=RECIPES[k];return r.method===m&&!r.cold&&!r.add&&!r.mix&&!r.base})||ORDER.find(k=>RECIPES[k].method===m);
 function renderCoffee(k){
-  const p=unkey(k);if(!p){location.replace('#coffees');return}
+  const p=unkey(k);if(!p)return swapTo('coffees');
   const[rn,cn]=p,x=coffeeRows().find(y=>norm(y.r)===norm(rn)&&norm(y.name)===norm(cn));
   if(!x){app.innerHTML=`<section class="band"><div class="wrap"><p class="mut">We can’t find this coffee any more.</p><a class="lnk" href="#coffees">‹ Find coffee</a></div></section>`;return}
   const I=RINFO[x.r]||{},mine=S.brews.filter(b=>norm(b.coffee)===norm(x.name)&&(!b.roaster||norm(b.roaster)===norm(x.r)));
@@ -5156,13 +5174,13 @@ const RINFO={
  'Brandmeester’s':{web:'https://www.brandmeesters.nl',shop:'https://shop.brandmeesters.nl/koffie/',about:'Roastery in Boesingheliede',ig:'brandmeesters',shops:[S_('Brandmeesters','Maasstraat 84','Amsterdam','Mo-Su 8-17')]}
 };
 
-HID=history.state?.id||0;if(!HID)hNew();
+HID=history.state?.id||0;if(!HID)hNew();TR=history.state.tr||[];ATH=(location.hash||'#home').slice(1);
 tidyGear();afterLogin();route();fbButton();ACTGO=false;actBar();betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.bys')&&d.open){const rk=(location.hash.match(/^#recipe-(.+)$/)||[])[1];if(rk)track('bys_open',{rk})}},true);
-/* Send feedback in the menu of the recipe and grinder pages (recipes/menu.js) */if(/[?&]feedback\b/.test(location.search)&&SB_ON){history.replaceState(null,'',location.pathname+location.hash);setTimeout(openFeedback,600)}
+/* Send feedback in the menu of the recipe and grinder pages (recipes/menu.js) */if(/[?&]feedback\b/.test(location.search)&&SB_ON){history.replaceState(history.state,'',location.pathname+location.hash);setTimeout(openFeedback,600)}
 warmSchool();
-if(QRCAFE||QRSHARE)history.replaceState(null,'',location.pathname+location.hash);
-if(SHARED_LINK){track('share_open');history.replaceState(null,'',location.pathname+location.hash)}
+if(QRCAFE||QRSHARE)history.replaceState(history.state,'',location.pathname+location.hash);
+if(SHARED_LINK){track('share_open');history.replaceState(history.state,'',location.pathname+location.hash)}
 track('app_open',{...(CO?{co:CO}:{}),dev:DEVT,...(cameFrom()?{from:cameFrom()}:{}),acct:!!SESS,brews:Math.min(S.brews.length,999),pwa:matchMedia('(display-mode: standalone)').matches});if(SESS)syncNow();
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SESS)syncNow()});
 }
