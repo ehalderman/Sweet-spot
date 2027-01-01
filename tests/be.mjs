@@ -1,6 +1,6 @@
 // 0.39.0: new coffees from the shops (tools/coffee.mjs, add in data/stock.json), Belgian roasters, a heading per country in Find coffee.
 // Run: node tests/be.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
-import fs from 'fs'; import { launch } from './lib/browser.mjs'; import { judge, coffees, clean } from '../tools/coffee.mjs'; import { match, compare } from '../tools/stock.mjs';
+import fs from 'fs'; import { launch } from './lib/browser.mjs'; import { judge, coffees, clean } from '../tools/coffee.mjs'; import { match, compare, get } from '../tools/stock.mjs';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 // what counts as coffee
 const J = (n, type = '', tags = [], sizes = [], body = '') => judge({ n, type, tags, sizes, body }, 'X');
@@ -12,6 +12,10 @@ ok(clean('*New* KENYA AA Roasters 250g', '') === 'Kenya AA Roasters' && clean('M
 ok(coffees([{ n: 'Kenya AA 250g', type: 'coffee', ok: false, u: 'a' }, { n: 'KENYA AA 1kg', type: 'coffee', ok: true, u: 'b' }]).yes.map(y => y.ok + y.u).join() === 'trueb', 'two sizes are one coffee, for sale if one is');
 ok(match('Kimuli Washed Filter', [{ n: 'FILTER - Uganda Kimuli WASHED' }, { n: 'ESPRESSO - Uganda Kimuli WASHED' }]).length === 1 && match('Decaf Ethiopia', [{ n: 'Decaf | Ethiopië Gewassen' }]).length === 1 && !match('Brazil Santos', [{ n: 'Brazil Dutra' }]).length, 'same words in another order or language are the same coffee');
 ok(compare([['Old']], [{ n: 'New', ok: true }], -1).out.join() === 'Old', 'an old list can be replaced when the shop clearly sells coffee');
+ok(clean('L&amp;#8216;Or &amp; Co') === 'L‘Or & Co', 'double HTML codes are decoded');
+{ const real = globalThis.fetch, w = []; let n = 0; const say = (status, h = {}) => new Response(status === 200 ? '{"a":1}' : '', { status, headers: h });
+  globalThis.fetch = async () => n++ ? say(200) : say(429, { 'retry-after': '60' }); const a = await get('https://x.test/p', ms => w.push(ms)); ok(a?.a === 1 && w.join() === '60000', 'a busy shop is asked again after the time it names');
+  n = 0; globalThis.fetch = async () => { n++; return say(429, { 'retry-after': '9999' }) }; const b = await get('https://x.test/p', ms => w.push(ms)); ok(b === null && n === 3 && w[1] === 70000, 'three tries, never longer than 70 seconds'); globalThis.fetch = real }
 // the app
 const b = await launch(), F = 'http://sweet.test/', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace('route();fbButton();', () => 'window.T={ROASTERS,RINFO};route();fbButton();');
 const open = async (timezoneId, stock) => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId })).newPage(); p.on('pageerror', e => errs.push(e.message));

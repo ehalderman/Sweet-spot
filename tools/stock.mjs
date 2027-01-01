@@ -23,8 +23,14 @@ export function compare(coffees, products, minShare = 0.4) {
 export function links(coffees, products, origin) { const host = h => h.replace(/^www\./, ''), own = u => { try { const x = new URL(u); return x.protocol === 'https:' && host(x.hostname) === host(new URL(origin).hostname) } catch (e) { return false } };
   return Object.fromEntries(coffees.map(c => [c[0], match(c[0], products).filter(p => own(p.u)).sort((a, b) => b.ok - a.ok || a.n.length - b.n.length)[0]?.u]).filter(x => x[1])) }
 
-async function get(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
-  try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; coffee-stock-check)', Accept: 'application/json' } }); if (!r.ok) return null; return JSON.parse(await r.text()) } catch (e) { return null } finally { clearTimeout(t) } }
+// a shop that says "too many requests" (429) gets the time it asks for, up to 70 seconds, and two more tries; then it goes in BUSY, so it isn't mistaken for a shop without a list
+const BUSY = new Set(), rest = ms => new Promise(go => setTimeout(go, ms));
+export async function get(url, wait = rest) { const host = new URL(url).host;
+  for (let n = 0; n < 3; n++) { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+    try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; coffee-stock-check)', Accept: 'application/json' } });
+      if (r.status === 429 || r.status === 503) { BUSY.add(host); clearTimeout(t); if (n < 2) await wait(Math.min(70, +r.headers.get('retry-after') || 30) * 1000); continue }
+      BUSY.delete(host); return r.ok ? JSON.parse(await r.text()) : null } catch (e) { return null } finally { clearTimeout(t) } }
+  return null }
 async function shop(origin) {
   const all = []; for (let n = 1; n <= 4; n++) { const j = await get(`${origin}/products.json?limit=250&page=${n}`); if (!Array.isArray(j?.products)) break; all.push(...j.products.map(p => ({ n: p.title, u: p.handle ? origin + '/products/' + p.handle : '', ok: (p.variants || []).some(v => v.available), type: p.product_type, tags: [].concat(p.tags || []).flatMap(t => String(t).split(',')), sizes: (p.variants || []).flatMap(v => v.title === 'Default Title' ? [] : [v.title, v.grams ? v.grams + ' g' : '']), body: p.body_html }))); if (j.products.length < 250) break }
   if (all.length) return { kind: 'Shopify', all };
@@ -42,7 +48,7 @@ async function main() {
     const found = s ? sorted(s.all, x.name) : { yes: [], maybe: [] }, sale = found.yes.filter(y => y.ok);
     // our names don't match any more: with 3 clear coffees for sale it is still their coffee shop, and our list is what got old
     const c = s && (compare(known, s.all) || (sale.length >= 3 ? compare(known, s.all, -1) : null));
-    if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' : 'the shop has no list we can read'}`); return }
+    if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' : x.urls.some(u => BUSY.has(new URL(u).host)) ? 'the shop was too busy to answer (429), last week’s stock stays' : 'the shop has no list we can read'}`); return }
     const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; if (a.includes(b) || b.includes(a)) return true; const x = words(a), y = words(b), in2 = (p, q) => p.length > 1 && p.every(w => q.includes(w)); return in2(x, y) || in2(y, x) }, fresh = sale.filter(y => ![...known, ...x.own].some(k => same(k[0], y.name)));
     const add = [...(was?.add || []).filter(a => known.includes(a)), ...fresh.map(y => [y.name, y.origin, 1, y.roast])], all = [...known, ...fresh.map(y => [y.name, y.origin, 1, y.roast])]; added += fresh.length;
     const u = links(all, s.all, at); for (const y of fresh) if (!u[y.name] && y.u) Object.assign(u, links([[y.name]], [{ n: y.name, ok: true, u: y.u }], at));
