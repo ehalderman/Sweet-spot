@@ -1203,7 +1203,7 @@ const GRINDERS=[
  {id:"baratza-virtuoso-",name:"Baratza Virtuoso+",kind:'Electric',scale:{t:'num',min:1,max:40},step:2,how:"Numbered 1 (fine) to 40 (coarse).",start:{aeropress:["10", "14"],v60:["14", "18"],moccamaster:["16", "20"],frenchpress:["26", "30"],chemex:["18", "22"],kalita:["15", "18"],moka:["8", "12"]},src:["baratza", "hcg"]},
  {id:"baratza-vario",name:"Baratza Vario",kind:'Electric',scale:{t:'num',min:1,max:10},unit:'macro',step:1,how:"Left lever is macro 1 to 10, right lever micro A to W. Note the macro number here and the micro letter in your notes (most filter brews sit around micro M).",start:{aeropress:["3", "4"],v60:["4", "6"],moccamaster:["6", "7"],frenchpress:["9", "10"],chemex:["7", "9"],kalita:["5", "6"],moka:["2", "3"]},src:["baratza"]},
  {id:"breville-sage-smart-grinder-pro",name:"Breville / Sage Smart Grinder Pro",kind:'Electric',scale:{t:'num',min:1,max:60},step:2,how:"60 numbered settings, 1 is finest.",start:{aeropress:["25", "35"],v60:["30", "40"],moccamaster:["38", "46"],frenchpress:["50", "58"],chemex:["40", "48"],kalita:["32", "40"],moka:["18", "24"]},src:["hcg"]},
- {id:"timemore-sculptor-078",name:"Timemore Sculptor 078",kind:'Electric',scale:{t:'num',min:0,max:18},step:0.5,how:"Stepless dial; filter coffee sits in the upper half.",start:{aeropress:["2", "4"],v60:["3", "5"],moccamaster:["4", "6"],frenchpress:["8", "12"],chemex:["4", "6"],kalita:["3", "5"],moka:["1", "2"]},src:["hcg"]},
+ {id:"timemore-sculptor-078",name:"Timemore Sculptor 078",kind:'Electric',scale:{t:'num',min:0,max:18},step:0.5,how:"Stepless dial numbered 0 to 18. A lower number is finer.",start:{aeropress:["2", "4"],v60:["3", "5"],moccamaster:["4", "6"],frenchpress:["8", "12"],chemex:["4", "6"],kalita:["3", "5"],moka:["1", "2"]},src:["hcg"]},
  {id:"oxo-brew-conical",name:"OXO Brew Conical",kind:'Electric',scale:{t:'num',min:1,max:15},step:1,how:"15 main settings, 1 is finest.",start:{aeropress:["5", "7"],v60:["6", "8"],moccamaster:["8", "10"],frenchpress:["12", "15"],chemex:["8", "10"],kalita:["6", "8"],moka:["4", "5"]},src:["hcg"]},
  {id:"varia-vs3",name:"Varia VS3",kind:'Electric',scale:{t:'num',min:0,max:19},step:0.5,how:"Stepless dial numbered 0 to 19 (Gen 2).",start:{aeropress:["4", "6"],v60:["5", "7"],moccamaster:["6", "8"],frenchpress:["9", "13"],chemex:["6", "8"],kalita:["5", "7"],moka:["3", "5"]},src:["hcg"]},
  {id:"mahlk-nig-x54",name:"Mahlkönig X54",kind:'Electric',scale:{t:'num',min:1,max:35},step:1,how:"Numbered dial, 1 is finest.",start:{aeropress:["12", "18"],v60:["14", "20"],moccamaster:["18", "24"],frenchpress:["25", "32"],chemex:["18", "24"],kalita:["15", "20"],moka:["8", "12"]},src:["hcg"]},
@@ -1364,7 +1364,7 @@ const RECIPES={
    {at:115,end:135,type:'wait',text:'Let the grounds settle.'},
    {at:135,end:165,type:'press',text:'Press slowly onto the ice in 30 sec.'}],
   finish:'Done. Stir, and add more ice if you like.'},
- apconc:{method:'aeropress',grind:'Fine',desc:'A strong shot topped up with hot water',short:'Diluted',title:'Diluted AeroPress',by:'A strong shot, topped up with hot water',dose:18,water:90,add:{k:'Top up',f:1.5},
+ apconc:{method:'aeropress',gk:'fineap',grind:'Fine',desc:'A strong shot topped up with hot water',short:'Diluted',title:'Diluted AeroPress',by:'A strong shot, topped up with hot water',dose:18,water:90,add:{k:'Top up',f:1.5},
   tempNote:'Just off the boil for light roasts. Set your roast above and the temperature follows.',grindNote:'Fine. Finer than for a V60, so the short brew still extracts well.',
   prep:['Put a paper filter in the cap and lock it on.','Stand the AeroPress on a large mug and add the coffee.','Keep {A} of hot water ready for topping up.'],
   steps:[
@@ -1374,7 +1374,7 @@ const RECIPES={
    {at:25,end:75,type:'wait',text:'Leave it to steep.'},
    {at:75,end:105,type:'press',text:'Press firmly but slowly.'}],
   finish:'Done. Top up with {A} hot water to taste.'},
- apcold:{method:'aeropress',grind:'Fine',desc:'Cold water and a one-minute stir',short:'Cold press',cold:true,title:'AeroPress cold press',by:'Cold water and a long stir instead of heat',dose:18,water:100,add:{k:'Cold water or ice',f:1},
+ apcold:{method:'aeropress',gk:'fineap',grind:'Fine',desc:'Cold water and a one-minute stir',short:'Cold press',cold:true,title:'AeroPress cold press',by:'Cold water and a long stir instead of heat',dose:18,water:100,add:{k:'Cold water or ice',f:1},
   tempNote:'Cold or room-temperature water. No kettle needed.',grindNote:'Fine, like table salt. Cold water extracts slowly.',
   prep:['Put a paper filter in the cap and lock it on.','Stand the AeroPress on a glass and add the coffee.'],
   steps:[
@@ -1384,7 +1384,7 @@ const RECIPES={
    {at:75,end:120,type:'wait',text:'Let it settle.'},
    {at:120,end:150,type:'press',text:'Press slowly into the glass.'}],
   finish:'Done. Add {A} of cold water or ice, to taste.'},
- fpcold:{method:'frenchpress',grind:'Coarse',desc:'Overnight in the fridge, mixed 1:1',short:'Cold brew',cold:true,title:'French press cold brew',by:'Steep overnight in the fridge, dilute to drink',dose:60,water:500,add:{k:'Dilute with',f:1},
+ fpcold:{method:'frenchpress',gk:'coldbrew',grind:'Coarse',desc:'Overnight in the fridge, mixed 1:1',short:'Cold brew',cold:true,title:'French press cold brew',by:'Steep overnight in the fridge, dilute to drink',dose:60,water:500,add:{k:'Dilute with',f:1},
   tempNote:'Cold water, straight from the tap.',grindNote:'Coarse, like breadcrumbs.',
   prep:['Put the coffee in the empty press.'],
   steps:[
@@ -1772,7 +1772,9 @@ const HIDDEN_M=['coldbrew'];
 const MORE_M=['phin','switch','clever','cone','chemex','kalita','moka','cezve','origami','orea','siphon','oxo'];
 const shownDevices=()=>DEVICES.filter(d=>!MORE_M.includes(d)||(S.prof.methods||[]).includes(d));
 /* a grinder without its own range for a method uses that of a method with about the same grind; the cezve has none, most grinders can't go that fine */
-const GLIKE={phin:'aeropress',switch:'v60',cone:'v60',origami:'v60',orea:'v60',clever:'frenchpress',siphon:'moccamaster',oxo:'moka'},gRange=(g,m)=>g?.start?.[m]||g?.start?.[GLIKE[m]]||null;
+const GLIKE={phin:'aeropress',switch:'v60',cone:'v60',origami:'v60',orea:'v60',clever:'frenchpress',siphon:'moccamaster',oxo:'moka',fineap:'aeropress'},
+/* Hoffmann's French press takes a medium grind, like a filter machine; start.frenchpress is the coarse range, which cold brew and the Clever use. gk on a recipe: the range it needs when that is not its method's */
+ GAS={frenchpress:'moccamaster',coldbrew:'frenchpress',fineap:'moka'},gRange=(g,m)=>g?.start?.[GAS[m]||m]||g?.start?.[GLIKE[m]]||null,gKey=b=>RECIPES[b?.rk]?.gk||b?.gk||b?.method;
 
 /* ---------- roast levels ---------- */
 const ROAST={light:{n:'Light',l:'light roast',t:[94,100],d:99},omni:{n:'Omni',l:'omni roast',t:[92,98],d:95},medium:{n:'Medium',l:'medium roast',t:[90,95],d:93},espresso:{n:'Espresso',l:'espresso roast',t:[88,94],d:91},dark:{n:'Dark',l:'dark roast',t:[84,90],d:88}};
@@ -2077,7 +2079,7 @@ function scaleOf(g){
   if(sp.t==='marks')pos=sp.marks.map(x=>typeof x==='string'?{m:x==='.'?'•':x,l:x}:x);
   const unit=g.unit||(sp.t==='clicks'?'clicks':'');
   const find=l=>{l=String(l??'').trim();if(!l)return -1;let i=pos.findIndex(p=>p.l===l);if(i<0&&(sp.t==='num'||sp.t==='clicks')){const v=Math.round(parseFloat(l));i=pos.findIndex(p=>+p.l===v)}if(i<0&&sp.t==='rnt'){const v=l.split('.').map(Number);i=pos.findIndex(p=>p.l.split('.').map(Number).join('.')===v.join('.'))}return i};
-  const say=i=>i<0||!pos[i]?'':(sp.t==='zones'?'dot ':'')+pos[i].l+(unit?' '+unit:'')+(pos[i].z?' ('+pos[i].z.toLowerCase()+')':'');
+  const say=i=>i<0||!pos[i]?'':(sp.t==='zones'?'dot ':'')+pos[i].l+(unit?' '+(unit==='clicks'&&pos[i].l==='1'?'click':unit):'')+(pos[i].z?' ('+pos[i].z.toLowerCase()+')':'');
   const word=sp.t==='zones'?'Dots':sp.t==='clicks'?'Clicks':'Dial';
   const range=(a,b)=>a<0||b<0||!pos[a]||!pos[b]?'':`${word} ${pos[a].l} to ${pos[b].l}`;
   const o={pos,find,say,range,unit,flip:!!sp.flip,zones:sp.zones||null};SC.set(k,o);return o;
@@ -2089,13 +2091,13 @@ function grinderOptions(sel,withAdd,method){
   return `<option value="">Choose your grinder</option>${own.length?`<optgroup label="My grinders">${own.map(o).join('')}</optgroup>`:''}<optgroup label="Popular with coffee lovers">${top.map(o).join('')}</optgroup>${mine.length?`<optgroup label="Grinders you added">${mine.map(o).join('')}</optgroup>`:''}<optgroup label="More grinders">${rest.map(o).join('')}</optgroup>${withAdd?'<option value="__add">+ Add your own grinder…</option>':''}`;
 }
 /* the dial: a ring you scroll under a fixed pointer; the reading follows as it turns */
-function gauge(box,g,method,label,onch){
+function gauge(box,g,method,label,onch,gk=method){
   const sc=g?scaleOf(g):null;
   if(!sc||!sc.pos.length){
     box.innerHTML=`<input id="f-grind" class="gfree" value="${esc(label||'')}" placeholder="${g&&g.scale?.t==='free'&&g.top?'Grind setting, e.g. 2 marks past the logo':'Grind setting'}" aria-label="Grind setting">${g?.how?`<p class="hint">${esc(g.how)}</p>`:''}`;
     box.querySelector('#f-grind').oninput=e=>onch(e.target.value.trim(),null);return}
   let cur=sc.find(label);
-  const st0=gRange(g,method);const rng=st0?st0.map(x=>sc.find(x)):null;
+  const st0=gRange(g,gk);const rng=st0?st0.map(x=>sc.find(x)):null;
   const order=sc.pos.map((p,i)=>i);if(sc.flip)order.reverse();
   const fin=`<button type="button" class="btn alt sm" data-d="-1" aria-label="Finer">${sc.flip?'Finer ›':'‹ Finer'}</button>`,coa=`<button type="button" class="btn alt sm" data-d="1" aria-label="Coarser">${sc.flip?'‹ Coarser':'Coarser ›'}</button>`;
   const zt=sc.zones?'zoned':'';
@@ -2116,7 +2118,7 @@ function gauge(box,g,method,label,onch){
   }
   const center=(i,smooth)=>{const el=byI.get(i);if(!el)return;strip.scrollTo({left:el.offsetLeft+el.offsetWidth/2-strip.clientWidth/2,behavior:smooth&&!reduced?'smooth':'auto'})};
   let raf=0;
-  strip.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const mid=strip.scrollLeft+strip.clientWidth/2;let best=cur,bd=1e9;for(const c of cells){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=+c.dataset.i}}
+  strip.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!strip.clientWidth)return;/* you left the page while it was still turning: it would write 0 on the next page */const mid=strip.scrollLeft+strip.clientWidth/2;let best=cur,bd=1e9;for(const c of cells){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=+c.dataset.i}}
     if(best!==cur){cur=best;paint();onch(sc.pos[cur].l,cur)}})},{passive:true});
   strip.onclick=e=>{const c=e.target.closest('.pm');if(c)center(+c.dataset.i,true)};
   const nudge=d=>{const base=cur>=0?cur:0;center(clamp(base+d,0,sc.pos.length-1),true)};
@@ -2155,7 +2157,10 @@ const SL_=window.SL_={
 /* One change per brew, so you learn what helped (Erwin, 23 Dec). out[0] is that change, with a short reason in why;
    the next best change is kept as {then:1} and shown as "If that isn’t enough". next holds only the first change. */
 const WHY={sour:'Sour often means too little was extracted.',bitter:'Bitter often means too much was extracted.',thin:'A thin finish often means too little was extracted.',dry:'A dry finish often means too much was extracted.',
-  weak:'Watery often means too little coffee for the water.',strong:'Too strong often means too much coffee for the water.',uneven:'Sour and dry together often means the water ran through unevenly.'};
+  weak:'Watery often means too little coffee for the water.',strong:'Too strong often means too much coffee for the water.',uneven:'Sour and dry together often means the water ran through unevenly.',uneven2:'Bitter and thin together often means the water ran through unevenly.'};
+/* sour and dry, or bitter and thin: part of the coffee gave too much and part too little. What evens that out depends on the brewer */
+const EVEN={aeropress:'Stir until all the coffee is wet, and press slowly.',phin:'Level the coffee before you put the press on top, and don’t push it down hard.',moka:'Level the coffee in the basket without pressing it, and use lower heat.',oxo:'Level the coffee before you start, and pump slowly.',cezve:'Stir until there are no dry lumps left, and use lower heat.',
+  ...Object.fromEntries(['frenchpress','clever','switch','siphon','coldbrew'].map(k=>[k,'Make sure all the coffee gets wet, and stir it well once.']))};
 /* Advice that remembers (0.34.0): earlier brews of the same coffee, on the same grinder and with about the same amounts, show which settings
    were already too sour, too bitter or just right. So the tip goes in between, or back to the good one, and never up and down between the same two. */
 function triedBefore(b,k){if(!b.coffee||!b.grinder)return [];const n=x=>norm(b[x]||''),now=b.ts||Date.now(),E=isEsp(b),own=x=>ownRec(x)?x.rk:'',near=(x,y,p)=>!(x>0&&y>0)||Math.abs(x/y-1)<=p,
@@ -2182,14 +2187,14 @@ function advise(b,t){
   const m=METHODS[b.method]||METHODS.other, g=grinderBy(b.grinder);
   const s=+t.strength||0,f=+t.flavor||0,a=+t.finish||0;
   const next={dose:+b.dose||0,water:+b.water||0,temp:b.temp===''||b.temp==null?null:+b.temp,grind:b.grind||''};
-  const e=f+(a*0.6);
+  const e=tasteE(t);
   if(!s&&!f&&!a){return{out:[{k:'Keep it',x:'That sounds like a great cup. Brew it the same way next time.'}],next,good:true}}
   {const p=proven(b,y=>tTag(y)==='good');if(p)return{...p,next}}
   const F=b.method==='moccamaster'?fmX(fmOf(b)):null;
   const c=[];/* possible changes, best first: k and x to show, set = what it changes in next */let lw='',shut=false;/* lw: what earlier brews say about the grind; shut: no setting left to try */
   const dir=e<=-0.9?'finer':e>=0.9?'coarser':null,tw=f<0?WHY.sour:f>0?WHY.bitter:a<0?WHY.thin:WHY.dry;
   // channeling / uneven
-  if(f<=-1&&a>=1)c.push({k:'Technique',x:F?F.level||'Shake the basket level before you start, and stir gently once after the first water.':'Pour more gently and swirl to level the bed.',why:WHY.uneven,set:{}});
+  if(f<=-1&&a>=1||f>=1&&a<=-1){const w=f<0?WHY.uneven:WHY.uneven2;c.push({k:'Technique',x:F?F.level||'Shake the basket level before you start, and stir gently once after the first water.':EVEN[b.method]||'Pour more gently and swirl to level the bed.',why:EVEN[b.method]?w.replace('the water ran through unevenly','the coffee and water mixed unevenly'):w,set:{}})}
   // grind
   if(dir){
     const n=Math.abs(e)>=1.8?2:1;let x=`Grind ${dir}${n>1?' by a clear step':' by a little'}.`,to='',end=false;
@@ -2211,25 +2216,30 @@ function advise(b,t){
       if(L){why=learnSay(L,x=>x+' °C',f<0?'sour':'bitter',f<0?'bitter':'sour','leave the temperature');lr=true;nt=L.stop?null:clamp(L.to,lo,hi);if(L.stop&&!lw){shut=true;lw=why.replace('leave the temperature','the temperature is right. Change something else')}}}
     if(nt!=null&&nt!==next.temp)c.push({lr,k:'Temperature',x:`Use ${nt>next.temp?'hotter':'slightly cooler'} water: ${nt} °C instead of ${next.temp} °C.`,s:`water of ${nt} °C.`,why,set:{temp:nt}})}
   // strength via ratio
-  if(s!==0&&next.dose&&next.water){
+  if(s&&b.method==='moka'){/* a moka basket is always full, so its dose stays the same */
+    const d={k:'Technique',x:s<0?'Fill the basket to the top, without pressing.'+(dir?'':' Already full? Grind a little finer.'):'Add a little hot water to your cup.',why:s<0?WHY.weak:'A moka pot makes strong coffee, and the basket should stay full.',set:{}};
+    if(!dir||(s<0)!==(dir==='finer'))c.unshift(d);else c.push(d)}
+  else if(s!==0&&next.dose&&next.water){
     const pct=s<0?(s<=-2?0.12:0.06):-(s>=2?0.12:0.06),gr=x=>x/2+' g',L=learnFrom(triedBefore(b,'dose').map(y=>({p:Math.round(y.dose*2),w:-Math.sign(+y.taste?.strength||0)||(tTag(y)==='good'?0:null),b:y})).filter(y=>y.w!=null),Math.round(next.dose*2),s<0?1:-1,2),
       nd=L?.stop?next.dose:L?L.to/2:r5(next.dose*(1+pct)),why=L?learnSay(L,gr,s<0?'weak':'strong',s<0?'strong':'weak','change the water a little instead'):s<0?WHY.weak:WHY.strong;
     /* half a gram apart already: a little water does the rest */
     const nw=L?.stop?Math.max(5,Math.round(next.water*(s<0?.98:1.02)/5)*5)||next.water:0,nw2=nw===next.water?next.water+(s<0?-5:5):nw,u=WU(b.method);
     const d=L?.stop?{k:s<0?'Less water':'More water',x:`Use ${nw2} ${u} of water instead of ${next.water} ${u}.`,why,lr:true,set:{water:nw2}}:{k:s<0?'More coffee':'Less coffee',x:`Use ${nd} g of coffee instead of ${next.dose} g.`,s:`${nd} g of coffee.`,why,lr:!!L,set:{dose:nd}};
-    // finer also makes a stronger cup and coarser a weaker one, so the grind goes first when that fits both
-    const both=(s<0&&dir==='finer')||(s>0&&dir==='coarser');
-    if(nd!==next.dose||L?.stop){if(Math.abs(s)>Math.abs(e)&&!both)c.unshift(d);else c.push(d)}
+    // finer also makes a stronger cup and coarser a weaker one, so the grind goes first when that fits both.
+    // Sour and strong, or bitter and weak: the grind makes one of the two worse, and the amount of coffee helps both
+    const both=(s<0&&dir==='finer')||(s>0&&dir==='coarser'),opp=(s>0&&dir==='finer')||(s<0&&dir==='coarser');
+    if(nd!==next.dose||L?.stop){if(opp||Math.abs(s)>Math.abs(e)&&!both)c.unshift(d);else c.push(d)}
   }
   if(dir&&b.cold)c.push({k:'Time',x:b.method==='frenchpress'?(dir==='finer'?'Leave it in the fridge a few hours longer.':'Take it out of the fridge a few hours sooner.'):(dir==='finer'?'Stir 20 seconds longer.':'Stir 20 seconds less.'),why:tw,set:{}});
   else if(dir&&(['aeropress','frenchpress','clever'].includes(b.method)||b.method==='switch'&&b.rk!=='switchhy'))c.push({k:'Time',x:dir==='finer'?'Steep 30 to 60 seconds longer.':'Steep 30 seconds less.',why:tw,set:{}});
+  else if(dir==='coarser'&&b.method==='moka')c.push({k:'Time',x:'Use lower heat, and take it off as soon as it sputters.',why:tw,set:{}});
   if(F&&dir&&F.tip[dir])c.push({k:'Machine',x:F.tip[dir],why:tw,set:{}});
   /* the grind is as good as it gets: more water takes more out of the coffee, less water takes less */
   if(shut&&!c.some(o=>Object.keys(o.set).length)&&next.water){const nw=Math.round(next.water*(dir==='finer'?1.06:.94)/5)*5;c.unshift({k:dir==='finer'?'More water':'Less water',x:`Use ${nw} ${WU(b.method)} of water instead of ${next.water} ${WU(b.method)}.`,why:lw,set:{water:nw}})}
   if(shut&&c[0]&&!c[0].lr&&!('dose' in c[0].set)){c[0].why=lw;c[0].lr=true}
   if(!c.length)return{out:[{k:'Small tweak',x:e<0?'Grind a touch finer.':e>0?'Grind a touch coarser.':'Nearly there. Change one small thing.',why:tw}],next,good:false};
-  Object.assign(next,c[0].set);
-  return{out:[{k:c[0].k,x:c[0].x,why:c[0].why,...(c[0].lr?{lr:1}:{})},...(c[1]?[{k:c[1].k,x:c[1].s||c[1].x,then:1}]:[])],next,good:false};
+  Object.assign(next,c[0].set);const d2=c.find(o=>o.k!==c[0].k);
+  return{out:[{k:c[0].k,x:c[0].x,why:c[0].why,...(c[0].lr?{lr:1}:{})},...(d2?[{k:d2.k,x:d2.s||d2.x,then:1}]:[])],next,good:false};
 }
 
 /* ---------- drawings (style B: flat green and orange, no outlines) ---------- */
@@ -3078,11 +3088,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.38.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='31 Dec 2026';
+const APPV='0.38.2';/* bump on every release; shown in Profile and sent with feedback */const APPD='1 Jan 2027';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.38.2',d:'1 Jan 2027',list:['All recipes checked against their sources','French press: the grind setting for your grinder is now medium, as in the recipe. It used to be too coarse','Too sour and too strong, or bitter and weak? The tip now changes the amount of coffee first','Tips for uneven brews now fit your brewer','Moka pot: tips keep the basket full','Espresso: a better tip for a shot that runs fast but tastes bitter, or slow but sour','Too sweet egg coffee: the tip now really uses less']},
  {v:'0.38.1',d:'31 Dec 2026',list:['The link back on top of a page goes to the page you came from','Tapping twice by accident no longer takes you two pages back','Brewers with one recipe open it straight away','The Origami drawing looks like the real one']},
  {v:'0.38.0',d:'31 Dec 2026',big:['New: More, with recipes for the Hario Switch, Clever Dripper, siphon and other brewers','Iced tea, cacao, mate and your own syrup are easy to find now'],list:['Search all methods and drinks in one place','Also new: filter cone, Origami, Orea, OXO Rapid Brewer and cezve','Chemex, Kalita Wave and moka pot are back, and Vietnamese phin moved to More. It stays on your first list if it’s in My equipment','Brew school: a lesson about the Hario Switch']},
  {v:'0.37.0',d:'28 Dec 2026',big:['New espresso machine: nunc., together with its grinder'],list:['Choose Dynamic or Manual on the nunc., each with its own tips','AeroPress championships: the winner’s gear and water, where we know them']},
@@ -3296,7 +3307,7 @@ function renderEasy(key){
   let rc=RECIPES[key],fm=myFM();const m=METHODS[rc.method],FM=rc.method==='moccamaster',batch=BATCH.includes(rc.method),q=s=>app.querySelector(s);
   const sv=easyGet(key)||{},ratio=rc.water/(sv.dose&&sv.water?sv.dose*rc.water/sv.water:rc.dose);
   let water=sv.water&&batch?sv.water:rc.water,dose=Math.round(water/ratio),stage='setup',i=0,running=false,left=0,endAt=0,raf=null,wl=null,pick=null,started=false;const ticks=new Set();
-  const gname=defGrinder('',rc.method),g=grinderBy(gname),gs=g?startText(g,rc.method):'',gw=rc.grind||m.grind;
+  const gname=defGrinder('',rc.method),g=grinderBy(gname),gs=g?startText(g,gKey(rc)):'',gw=rc.grind||m.grind;
   const RS=actFor('e',key);if(RS){dose=RS.dose;water=RS.water;fm=RS.fm||fm}
   const keep=o=>actSet({k:'e',key,dose,water,fm,i,endAt,done:0,...o});
   setSteps(null);track('easy_open',{rk:key});
@@ -3361,7 +3372,7 @@ function renderEasy(key){
   const tasteOf=ezTaste;
   const advOf=k=>advise({method:rc.method,cold:false,dose,water,temp:m.temp,roast:'',grind:'',grinder:gname||''},tasteOf(k));
   // Beginners change the amount of coffee first (easier than the grind): about 8% per brew, at least 1 g. Grind is the second tip.
-  const nextDose=k=>ezNextDose(dose,k),tipOf=k=>ezTip(dose,k);
+  const nextDose=k=>ezNextDose(dose,k,rc.method),tipOf=k=>ezTip(dose,k,rc.method),moka=rc.method==='moka';
   function result(){box.innerHTML=`<div class="wrap">${rc.finish?`<p class="ezdone">${esc(fillT(rc.finish))}</p>`:''}<h2 class="ezh">How was it?</h2>
      <div class="tw ezf">${EZW.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${pick===k}">${l}</button>`).join('')}</div>
      ${pick?`<div class="eztip ${pick}">${esc(tipOf(pick))}</div>`:''}
@@ -3369,9 +3380,9 @@ function renderEasy(key){
     box.querySelectorAll('.ezf button').forEach(b=>b.onclick=()=>{pick=b.dataset.k;keep({done:1,pick});result()});
     q('#ez-rb').onclick=()=>{stage='brew';const L=list();i=L.length-1;running=false;left=0;brew()};
     q('#ez-sv').onclick=async()=>{if(!pick)return;
-      const taste=tasteOf(pick),a=advOf(pick),ndose=nextDose(pick);a.next={...a.next,dose:ndose,temp:m.temp??null,grind:''};if(pick!=='good')a.out=[{k:pick==='weak'?'More coffee':'Less coffee',x:tipOf(pick)}];
+      const taste=tasteOf(pick),a=advOf(pick),ndose=nextDose(pick);a.next={...a.next,dose:ndose,temp:m.temp??null,grind:''};if(pick!=='good')a.out=[{k:moka?'Technique':pick==='weak'?'More coffee':'Less coffee',x:tipOf(pick)}];
       easySet(key,{dose:ndose,water});
-      const b={method:rc.method,dose,water,temp:m.temp??'',roast:'',grinder:gname||'',grind:'',coffee:'',roaster:'',rk:key,...(FM?{fmach:fm}:{}),easy:true,id:uid(),ts:Date.now(),notes:'',stars:0,rated:true,taste,next:a.next,advice:a.out,useNext:pick!=='good'};
+      const b={method:rc.method,dose,water,temp:m.temp??'',roast:'',grinder:gname||'',grind:'',coffee:'',roaster:'',rk:key,...(FM?{fmach:fm}:{}),easy:true,id:uid(),ts:Date.now(),notes:'',stars:0,rated:true,taste,next:a.next,advice:a.out,useNext:pick!=='good'&&!moka};
       actClear();await putBrew(b);track('brew_saved',{m:b.method,g:b.grinder,rated:true,rk:key,src:'easy',t:pick==='good'?'good':'off'});JUST=b.id;location.hash='brew-'+b.id}}
   if(!RS)return setup();
   rcNow();M=model(rc,dose,water);if(RS.done){stage='result';pick=RS.pick||null;return result()}
@@ -3450,7 +3461,7 @@ function renderRecipe(key){
   let rc=RECIPES[key];const m=rc.fixT?{...METHODS[rc.method],temp:null}:METHODS[rc.method],FM=rc.method==='moccamaster',W=rc.wy?wacOf(rc.wy):null;
   const RS=againCtx||baseRet||baseBack||cfPick?null:actFor('r',key);/* the brew you left */
   /* championship recipes keep the winner's temperature and have their own history, so they never mix with the everyday AeroPress */
-  const tFor=ro=>rc.temp??roastTemp(rc.method,ro),mine=b=>b.method===rc.method&&(W?b.rk===key:!isWac(b)),startOf=g=>W?wacStart(g,rc):startText(g,rc.method);
+  const tFor=ro=>rc.temp??roastTemp(rc.method,ro),mine=b=>b.method===rc.method&&(W?b.rk===key:!isWac(b)),startOf=g=>W?wacStart(g,rc):startText(g,gKey(rc));
   const ag=againCtx&&againCtx.key===key?againCtx:null;againCtx=null;
   let fm=ag?fmOf(ag.b):myFM();
   const br=baseRet&&RECIPES[baseRet.key]?.base===key?baseRet:null,bb=baseBack&&baseBack.key===key?baseBack:null;baseBack=null;if(!br)baseRet=null;
@@ -3466,7 +3477,7 @@ function renderRecipe(key){
   if(roast&&saved.temp==null&&m.temp!=null&&!rc.cold)temp=tFor(roast);
   let last=ag?{...ag.b,grind:ag.grind,dose:ag.dose,water:ag.water}:S.brews.find(mine);const lastC=last||S.brews.find(b=>b.method===rc.method);
   let cfName=lastC?.coffee||'',cfRoaster=lastC?.roaster||'',lastMix=null;
-  const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>mine(b)&&b.grind&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
+  const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>mine(b)&&b.grind&&gKey(b)===gKey(rc)&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
   let myGrind=grindFor(grinder);if(bb){if(bb.grind)myGrind=bb.grind;if(bb.coffee){cfName=bb.coffee;cfRoaster=bb.roaster||''}}
   if(cfPick&&!ag&&!bb){cfName=cfPick.coffee;cfRoaster=cfPick.roaster;if(cfPick.roast&&ROAST[cfPick.roast]){roast=cfPick.roast;if(m.temp!=null&&!rc.cold)temp=tFor(roast)}const o=ownBrew();if(o)takeOwn(o)}cfPick=null;
   /* a coffee you brewed this way before brings its own amounts, temperature, roast and grind, with our suggested change */
@@ -3564,7 +3575,7 @@ function renderRecipe(key){
   q('#in-r').oninput=e=>{const r=+e.target.value;RR=r;if(doseTouched)water=snap(dose*r);else dose=r1(water/r);sync()};
   q('#in-g').onchange=e=>{grinder=e.target.value;myGrind=grindFor(grinder);if(!q('#gbox').hidden)openGauge();sync()};
   const gotGrinder=g=>{const s=q('#in-g');s.innerHTML=grinderOptions(g,false,rc.method);s.onchange({target:{value:g}})};
-  function openGauge(){const gb=q('#gbox');gb.hidden=false;if(noGrinder(grinder)){askGrinder(gb,rc.method,gotGrinder);return}{const g=grinderBy(grinder),wg=W&&wacGrind(g,rc);if(wg&&!myGrind)myGrind=wg.l;gauge(gb,wg?{...g,start:{aeropress:[wg.l,wg.l]},src:null}:g,rc.method,myGrind,l=>{myGrind=l||'';sync()})}}
+  function openGauge(){const gb=q('#gbox');gb.hidden=false;if(noGrinder(grinder)){askGrinder(gb,rc.method,gotGrinder);return}{const g=grinderBy(grinder),wg=W&&wacGrind(g,rc);if(wg&&!myGrind)myGrind=wg.l;gauge(gb,wg?{...g,start:{aeropress:[wg.l,wg.l]},src:null}:g,rc.method,myGrind,l=>{myGrind=l||'';sync()},wg?rc.method:gKey(rc))}}
   q('#facts').addEventListener('click',e=>{if(e.target.closest('#uselast')){/* Erwin 21 Dec: one tap to take the last brew's amounts and grind */
       RR=null;dose=+last.dose||dose;water=+last.water||water;doseTouched=true;const gs=q('#in-g');
       if(last.grinder&&gs&&[...gs.options].some(o=>o.value===last.grinder)){grinder=last.grinder;gs.value=grinder}
@@ -3696,7 +3707,7 @@ function renderRecipe(key){
   let rT=!!RS?.tasted;const radv=()=>{if(!rT){q('#adv').innerHTML='';saveHint(false);return}const a=advise(cur(),taste),tn=a.good?'':timeNote(taste,tEnd,M.T);q('#adv').innerHTML=advHTML(a,rc.method,1,'',cur())+(tn?`<div class="adv tips"><div><b>Brew time</b><span>${esc(tn)}</span></div></div>`:'');saveHint(!a.good&&!a.same)};
   tasteUI(q('#tq'),taste,()=>{rT=true;keep({done:1,tEnd,tasted:1,taste:{...taste}});radv()});radv();
   q('#tolog').onclick=()=>{const a=advise(cur(),taste),nx=applied&&!a.good&&!a.same;
-    if(nx){S.rs[key]={dose:a.next.dose,water,temp:a.next.temp!=null?a.next.temp:temp,grinder,roast,rev:rc.rev};saveLocal()}
+    if(nx){S.rs[key]={dose:a.next.dose,water:a.next.water||water,temp:a.next.temp!=null?a.next.temp:temp,grinder,roast,rev:rc.rev};saveLocal()}
     saveGuided({rated:true,taste:{...taste},next:a.next,advice:a.out,useNext:nx},nx?'Brew saved. Its suggestions will be used next time.':'')};
   sync();resume();
 }
@@ -3710,7 +3721,8 @@ function timeNote(t,s,plan){if(!s||!plan)return '';const f=+t.flavor||0,fast=s<p
 /* ---------- espresso (Erwin, 19 Dec): dose in, yield out, shot time; dial in shot by shot, over days if you like ---------- */
 const ESL={flavor:{q:'How did it taste?',l:SL_.flavor.l,all:1},
  strength:{q:'How did it feel?',l:['Watery','Thin','Just right','Heavy','Thick, muddy']}};
-const tasteE=t=>(+t?.flavor||0)+(+t?.finish||0)*.6;
+/* the finish counts less than the taste, unless it is the only sign */
+const tasteE=t=>(+t?.flavor||0)+(+t?.finish||0)*(+t?.flavor?.6:1);
 const slFor=m=>m==='espresso'?ESL:SL_;
 const isEsp=b=>b&&b.method==='espresso';
 const espTarget=b=>+b.target||+b.water||0;
@@ -3743,19 +3755,22 @@ function espAdvise(b,t){
     if(L)lw=learnSay(L,x=>x+' g',d<0?'thin':'heavy',d<0?'heavy':'thin','change the grind a little instead');
     if(L?.stop){grind(d<0?'finer':'coarser',d<0?' for a fuller shot':' for a lighter shot');return}
     const ny=L?L.to:Math.round(w0*(d<0?.9:1.1));out.push(d<0?{k:'More body',x:`Stop a little sooner, at ${ny} g, for a thicker shot.`}:{k:'Lighter',x:`Let it run a little longer, to ${ny} g, for a lighter shot.`});next.water=ny};
-  if(f<0){if(fast||!sh)grind('finer',fast?`: it ran fast${tx}`:'');else{const ny=mid(Math.round(tg*(f<=-2?1.15:1.1)),1);next.water=ny;out.push({k:'Longer shot',x:`The time${tx} is fine, so let it run longer: stop at ${ny} g instead of ${tg} g.`})}}
-  else if(f>0){if(slow||!sh)grind('coarser',slow?`: it ran slow${tx}`:'');else{const ny=mid(Math.round(tg*(f>=2?0.85:0.9)),-1);next.water=ny;out.push({k:'Shorter shot',x:`The time${tx} is fine, so stop sooner: at ${ny} g instead of ${tg} g.`})}}
+  const odd=f<0&&slow||f>0&&fast;/* slow but sour, or fast but bitter: the water found a channel, so even out the coffee first */
+  if(odd){out.push({k:'Technique',x:'Break up the clumps, level the coffee and tamp flat.'},{k:'Grind',x:slow?'Grind a little coarser, to bring the time down.':'Grind a little finer, to slow the shot down.',then:1})}
+  else if(f<0){if(fast||!sh&&s<=0)grind('finer',fast?`: it ran fast${tx}`:'');else{const ny=mid(Math.round(tg*(f<=-2?1.15:1.1)),1);next.water=ny;out.push({k:'Longer shot',x:sh?`The time${tx} is fine, so let it run longer: stop at ${ny} g instead of ${tg} g.`:`Let it run longer: stop at ${ny} g instead of ${tg} g.`})}}
+  else if(f>0){if(slow||!sh&&s>=0)grind('coarser',slow?`: it ran slow${tx}`:'');else{const ny=mid(Math.round(tg*(f>=2?0.85:0.9)),-1);next.water=ny;out.push({k:'Shorter shot',x:sh?`The time${tx} is fine, so stop sooner: at ${ny} g instead of ${tg} g.`:`Stop sooner: at ${ny} g instead of ${tg} g.`})}}
   // Taste and body asking for opposite yields (bitter + heavy, sour + thin): one grind change fixes both, keep the yield.
   const yk=out.find(o=>o.k==='Longer shot'||o.k==='Shorter shot');
   if(yk&&((s<0&&yk.k==='Longer shot')||(s>0&&yk.k==='Shorter shot'))){out.splice(out.indexOf(yk),1);next.water=tg;lw='';grind(f<0?'finer':'coarser',f<0?' for a sweeter, fuller shot':' for a smoother, lighter shot')}
+  else if(odd){}
+  else if(!f&&(s<0&&fast||s>0&&slow))grind(fast?'finer':'coarser',`: it ran ${fast?'fast':'slow'}${tx}`)
   else if(s<0&&!out.some(o=>o.k==='Shorter shot'))body(-1)
   else if(s>0&&!out.some(o=>o.k==='Longer shot'))body(1)
   // one change per shot: when both the grind and the yield would move, the yield waits
   {const y=out.find(o=>o.k==='More body'||o.k==='Lighter');if(y&&out[0]!==y){y.then=1;if(out[0].k==='Grind'||/ coffee$/.test(out[0].k))next.water=tg}}
   if(f&&!out.some(o=>o.then)){const x=tempTip(machX(b.mach||myMach()),b.roast,f<0);if(x)out.push({k:'Temperature',x,then:1})}
-  if(out[0]&&lw){out[0].why=lw;out[0].lr=1}else if(out[0])out[0].why=f<0?WHY.sour:f>0?WHY.bitter:s<0?'A thin shot often has too much water for the coffee.':'A heavy shot often has too little water for the coffee.';
+  if(out[0]&&lw){out[0].why=lw;out[0].lr=1}else if(out[0])out[0].why=odd?`${slow?'Slow but sour':'Fast but bitter'} often means the water found a channel through the coffee.`:f<0?WHY.sour:f>0?WHY.bitter:s<0&&fast?'A shot that runs fast often tastes thin.':s>0&&slow?'A shot that runs slow often tastes heavy.':s<0?'A thin shot often has too much water for the coffee.':'A heavy shot often has too little water for the coffee.';
   const act=+b.water;if(tg&&act&&Math.abs(act-tg)>=3)out.push({k:'Weigh it',x:`You got ${act} g out. Stop the shot when the scale reads ${next.water} g.`});
-  if(fast&&f>0)out.push({k:'Even it out',x:'Fast and bitter can mean the water found a channel. Break up clumps and tamp level.'});
   return{out,next,good:false}}
 /* a bean-to-cup machine with a fixed grind (Philips Baristina; Erwin, 27 Dec): boost, amount and roast are all you can change. Boost and new beans: Philips' manual; light beans taste thin: Seattle Coffee Gear; the rest is general coffee advice */
 function cupFix(b,t){
@@ -4069,11 +4084,13 @@ function mixSL(rc){const o={sweet:{q:'How sweet was it?',l:['Not sweet at all','
   coffee:{q:'How much coffee came through?',l:['Hardly any','Too milky','Just right','Too strong','Far too strong']}};
   if(rc.tex)o.tex=TEX[rc.tex];return o}
 function mixAdvise(rc,t,dose,water,ex){const out=[],nx={dose,water,ex:ex.slice()};const E=rc.extras||[];
+  /* always a step you can measure: small amounts are rounded, so go on until the amount really changes */
+  const amt=(i,v)=>extraAmt(rc,i,water,v),step=(i,f)=>{let v=ex[i]*f;for(let n=0;n<12&&amt(i,v)===amt(i,ex[i]);n++)v*=f<1?.9:1.1;return amt(i,v)===amt(i,ex[i])?ex[i]:v};
   const sw=E.map((e,i)=>/condensed|honey/i.test(e.k)?i:-1).filter(i=>i>=0),milk=E.map((e,i)=>/coconut|cream/i.test(e.k)?i:-1).filter(i=>i>=0);
-  if(t.sweet){const f=1-0.25*t.sweet;sw.forEach(i=>nx.ex[i]=Math.max(0.2,ex[i]*f));const i=sw[0];
-    out.push({k:t.sweet>0?'Less sweet':'Sweeter',x:i!=null?`Use ${extraAmt(rc,i,water,nx.ex[i])} of ${E[i].k.toLowerCase()} instead of ${extraAmt(rc,i,water,ex[i])}.`:''})}
+  if(t.sweet){const f=1-0.25*t.sweet;sw.forEach(i=>nx.ex[i]=step(i,Math.max(.2,f)));const i=sw[0];
+    out.push({k:t.sweet>0?'Less sweet':'Sweeter',x:i==null?'':nx.ex[i]===ex[i]?`Leave out the ${E[i].k.toLowerCase()}.`:`Use ${extraAmt(rc,i,water,nx.ex[i])} of ${E[i].k.toLowerCase()} instead of ${extraAmt(rc,i,water,ex[i])}.`})}
   if(t.coffee<0){nx.dose=r1(dose+2*-t.coffee);nx.water=Math.round(nx.dose*water/dose);out.push({k:'More coffee',x:`Make a bigger shot: ${nx.dose} g of coffee with ${nx.water} ${WU(rc.method)} of water. Keep the rest the same.`})}
-  else if(t.coffee>0){if(milk.length){milk.forEach(i=>nx.ex[i]=ex[i]*(1+0.25*t.coffee));out.push({k:'Softer',x:`Use ${extraAmt(rc,milk[0],water,nx.ex[milk[0]])} of ${E[milk[0]].k.toLowerCase()} to round off the coffee.`})}
+  else if(t.coffee>0){if(milk.length){milk.forEach(i=>nx.ex[i]=step(i,1+0.25*t.coffee));out.push({k:'Softer',x:`Use ${extraAmt(rc,milk[0],water,nx.ex[milk[0]])} of ${E[milk[0]].k.toLowerCase()} to round off the coffee.`})}
     else{nx.dose=r1(Math.max(6,dose-2*t.coffee));nx.water=Math.round(nx.dose*water/dose);out.push({k:'Less coffee',x:`Make a smaller shot: ${nx.dose} g of coffee with ${nx.water} ${WU(rc.method)} of water.`})}}
   if(t.tex&&TEX[rc.tex])out.push({k:rc.tex==='foam'?'The foam':rc.tex==='cream'?'The cream':'The coconut mix',x:t.tex<0?TEX[rc.tex].lo:TEX[rc.tex].hi});
   if(nx.water!==water)nx.ex=nx.ex.map(v=>v*water/nx.water);
@@ -4585,7 +4602,7 @@ function renderLog(edit){
   refreshLists();
   const val=()=>({method,roaster:q('#f-roaster').value.trim(),coffee:q('#f-coffee').value.trim(),grinder:q('#f-grinder').value==='__add'?'':q('#f-grinder').value,grind:grindVal,dose:parseFloat(q('#f-dose').value)||'',water:parseFloat(q('#f-water').value)||'',temp:method==='espresso'||q('#f-temp').value===''?'':+q('#f-temp').value,roast,notes:q('#f-notes').value,...(method==='espresso'?{shot:shSet?+q('#f-shot').value||'':'',target:d.target&&d.method==='espresso'?d.target:parseFloat(q('#f-water').value)||'',...(cupM()?{cup:1,mach:cupM(),str:+q('#f-str').value||0,dose:'',shot:'',target:'',...(autoM()?{water:''}:{})}:{mach:edit?lm:myMach()})}:{btime:btSet&&BTM(method)?+q('#f-btime').value||'':''}),...(method==='moccamaster'?{fmach:lfm}:{}),...(method==='other'&&mx?{mx}:{})});
   /* your last brew with this method and grinder: of this coffee if there is one */
-  function lastOn(){const g=norm(q('#f-grinder').value||''),L=S.brews.filter(b=>b.method===method&&b.grind&&!b.cup===!cupM()&&norm(b.grinder||'')===g&&(!edit||b.id!==edit.id));return L.find(sameCof)||L[0]}
+  function lastOn(){const g=norm(q('#f-grinder').value||''),L=S.brews.filter(b=>b.method===method&&b.grind&&(isWac(b)||gKey(b)===method)&&!b.cup===!cupM()&&norm(b.grinder||'')===g&&(!edit||b.id!==edit.id));return L.find(sameCof)||L[0]}
   function sameCof(b){const c=norm(q('#f-coffee').value.trim()),r=norm(q('#f-roaster').value.trim());return !!c&&norm(b.coffee||'')===c&&(!r||!b.roaster||norm(b.roaster)===r)}
   /* what you fill in is kept until you save, unless another brew is waiting */
   let used=false,at='setup';['pointerdown','keydown','input'].forEach(k=>q('#fm').addEventListener(k,()=>{used=true}));q('#f-notes').addEventListener('input',()=>keepLog());
@@ -4734,9 +4751,11 @@ function renderLog(edit){
 }
 
 const ezTaste=k=>({strength:k==='weak'?-1:0,flavor:k==='bitter'?1:0,finish:0});
-const ezNextDose=(dose,k)=>{const step=Math.max(1,Math.round(dose*0.08));return k==='weak'?Math.round(dose+step):k==='bitter'?Math.round(Math.max(1,dose-step)):dose};
+const ezNextDose=(dose,k,m)=>{if(m==='moka')return dose;/* its basket is always full */const step=Math.max(1,Math.round(dose*0.08));return k==='weak'?Math.round(dose+step):k==='bitter'?Math.round(Math.max(1,dose-step)):dose};
 const ezHowMuch=dd=>dd<1.5?'a little':dd<=3.5?'about half a tablespoon':spoons(dd);
-function ezTip(dose,k){if(k==='good')return 'Great. We’ll start from the same recipe next time.';const d=ezNextDose(dose,k),dd=Math.abs(d-dose);
+function ezTip(dose,k,m){if(k==='good')return 'Great. We’ll start from the same recipe next time.';
+  if(m==='moka')return k==='weak'?'Weak often means the basket wasn’t full. Fill it to the top next time, without pressing. Still weak after that? Grind a little finer.':'Bitter often means the pot got too hot. Use lower heat next time, and take it off as soon as it sputters. Still bitter after that? Grind a little coarser.';
+  const d=ezNextDose(dose,k),dd=Math.abs(d-dose);
   return k==='weak'?`Weak often means too little coffee. Use ${d} g of coffee next time (${ezHowMuch(dd)} more). Still weak after that? Grind a little finer.`
     :`Bitter is often just too strong. Use ${d} g of coffee next time (${ezHowMuch(dd)} less). Still bitter after that? Grind a little coarser.`}
 /* Erwin 22 Dec: Edit, Delete and Done are icons on the top line of a saved brew; e = edit link, or '' for a button that opens the panel */
@@ -4787,7 +4806,7 @@ function renderBrew(b){
     const bs=x.querySelectorAll('.ezf button'),sel=()=>bs.forEach(y=>y.setAttribute('aria-pressed',y.dataset.k===k));sel();bs.forEach(y=>y.onclick=()=>{k=y.dataset.k;sel()});
     $('#eznx').onclick=()=>x.innerHTML='';
     $('#eznok').onclick=async()=>{let nb={...b,notes:$('#eznt').value.trim()};
-      if(k!==was){const d=+b.dose,nd=ezNextDose(d,k);nb={...nb,taste:ezTaste(k),next:{...(b.next||{water:+b.water}),dose:nd},advice:k==='good'?[]:[{k:k==='weak'?'More coffee':'Less coffee',x:ezTip(d,k)}],useNext:k!=='good'};
+      if(k!==was){const d=+b.dose,nd=ezNextDose(d,k,b.method),moka=b.method==='moka';nb={...nb,taste:ezTaste(k),next:{...(b.next||{water:+b.water}),dose:nd},advice:k==='good'?[]:[{k:moka?'Technique':k==='weak'?'More coffee':'Less coffee',x:ezTip(d,k,b.method)}],useNext:k!=='good'&&!moka};
         if(b.rk&&S.brews.find(y=>y.rk===b.rk&&y.easy)?.id===b.id)easySet(b.rk,{dose:nd,water:+b.water});track('taste_change',{rk:b.rk||'',t:k==='good'?'good':'off'})}
       if(nb.notes!==(b.notes||''))track('brew_note',{rk:b.rk||''});await putBrew(nb);route();toast('Changes saved.')}};
 
