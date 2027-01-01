@@ -1,16 +1,17 @@
 // Offline mode (opens without internet after one visit), the welcome title and the "Dialled in" wording. Run: node tests/off.mjs
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HTML = appHtml();
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 
 const re = new RegExp(HTML.match(/'serviceWorker' in navigator&&\/(.+?)\/\.test\(location\.hostname\)/)[1]), live = fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim();
 ok(re.test(live) && re.test('www.' + live), 'offline mode is on at the live address: ' + live);
 ok(!re.test('claude.ai') && !re.test('notcupgrade.app'), 'and off at other addresses');
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
 const got = []; const srv = http.createServer((q, r) => { got.push(q.url); let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith(path.sep)) f += 'index.html';
   if (!f.startsWith(root + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) });
 await new Promise(go => srv.listen(0, '127.0.0.1', go));

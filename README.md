@@ -11,7 +11,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 
 New to the code? Start with the [guide to the code](docs/code-guide.md).
 
-The whole app is one file, `index.html`. Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
+The app is `index.html` plus the files in `app/`: data, styles and one file per subject (see the [guide to the code](docs/code-guide.md)). Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
 ## Tests
 
@@ -45,18 +45,18 @@ The standard for the whole project (Erwin, 26 Dec 2026), in px on an iPhone and 
 | Label above a number | 12 | 15 | `--t-label` |
 | Button, small button, button in the bottom bar | 16, 15, 17 | 19, 17, 20 | `--t-btn`, `--t-btn2`, `--t-bar` |
 
-They are variables in the block “Text sizes” at the end of the styles in `index.html`, and the same list is in `cafe/cafe.css`, `auth.css` and `recipes/recipes.css`. Exceptions: amounts, timers, signs such as × and +, the blocks on the home page, the logo, and buttons on phones under 360 px wide. `tests/sizes.mjs` measures every page and fails on any other size, and on a heading bigger than the title.
+They are variables in `app/styles/text-sizes.css`, and the same list is in `cafe/cafe.css`, `auth.css` and `recipes/recipes.css`. Exceptions: amounts, timers, signs such as × and +, the blocks on the home page, the logo, and buttons on phones under 360 px wide. `tests/sizes.mjs` measures every page and fails on any other size, and on a heading bigger than the title.
 
 ## Recipe pages and roaster stock
 
-- `recipes/`, `grinders/`, `machines/`, `brew-school/`, `drawings/`, `roasters/` and `sitemap.xml` are made from `index.html` and `school/school.js`, so Google can find them. The pages about one taste (“Why is my coffee sour?”) are written in `tools/school-pages.mjs`. A roaster gets a page from 3 coffees on (`tools/roaster-pages.mjs`). After changing a recipe, grinder, machine, drawing, lesson, roaster or coffee run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
+- `recipes/`, `grinders/`, `machines/`, `brew-school/`, `drawings/`, `roasters/` and `sitemap.xml` are made from the app and `school/school.js`, so Google can find them. The pages about one taste (“Why is my coffee sour?”) are written in `tools/school-pages.mjs`. A roaster gets a page from 3 coffees on (`tools/roaster-pages.mjs`). After changing a recipe, grinder, machine, drawing, lesson, roaster or coffee run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
 - `sitemap.xml` has the date each page’s own text last changed; the tool keeps the old date when only the shared top or bottom changed. `.github/workflows/indexnow.yml` uses those dates to tell Bing (not Google) what changed, each time the site is published.
 - `drawings/*.png` are the pictures for sharing and for Google, made from the `.svg` ones. After a drawing changed, run `node tools/share-pictures.mjs` too.
 - The look of these pages is in `recipes/recipes.css`, which the tool puts inside every page. That way a visitor from Google sees the page after one download.
 - `404.html` is the page for an address that doesn’t exist, made by the same tool.
 - `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, and adds new ones by itself when the shop clearly sells them as coffee (`tools/coffee.mjs`: category, bag weight, country of origin, translated to English). Doubtful names, and coffees sold out for more than 3 months, are only printed in the run's summary. It never removes one. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
 - `data/links.json`: the same pages for the shops the tool can't read, looked up by hand. No page known: the button opens the shop.
-- The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `index.html`.
+- The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `app/menu.js`.
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
 - `sql/limits-v1.sql`: how many suggestions, feedback messages and usage events the database accepts per hour and per day, against bots.
 
@@ -68,7 +68,7 @@ Links tell us where people come from: `?s=share` is a shared link, `?s=qr` the Q
 
 One change per brew, so people learn what helped. `advise()` returns that change first, with a short reason (`why`), and the next best one marked `then`, shown as “If that isn’t enough”. `next` only holds the first change.
 
-Tips look at your earlier brews too (`triedBefore()`, `learnFrom()` in `index.html`): same coffee, grinder and method, about the same amounts, last 60 days. Sour at one setting and bitter at another: try in between. A setting that was just right wins. Nothing left in between: keep the grind and change something else. Then `advice[0].lr` is 1 and `why` says which brews it comes from.
+Tips look at your earlier brews too (`triedBefore()`, `learnFrom()` in `app/advice.js`): same coffee, grinder and method, about the same amounts, last 60 days. Sour at one setting and bitter at another: try in between. A setting that was just right wins. Nothing left in between: keep the grind and change something else. Then `advice[0].lr` is 1 and `why` says which brews it comes from.
 
 Which change comes first: sour and weak, or bitter and strong, is the grind, because that helps both. Sour and strong, or bitter and weak, is the amount of coffee, because the grind would make one of the two worse. Sour and dry, or bitter and thin, is an uneven brew: `EVEN` has the tip per brewer. A moka pot keeps its dose, because the basket must be full. An espresso that runs fast but tastes bitter, or slow but sour, has a channel. Test: `tests/r410.mjs`.
 
@@ -82,17 +82,17 @@ Log a brew keeps what you fill in the same way, and an espresso shot once it has
 
 ## Grinder data
 
-Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-grinder charts. The sources are listed in `GSRC` in `index.html` and linked in the app. `start.frenchpress` is the coarse range, for cold brew and the Clever. The French press recipe is medium (Hoffmann), so `gRange()` gives it the filter machine's range. A recipe that needs another range than its method says so with `gk`.
+Grind starting ranges combine the makers' guides with Honest Coffee Guide's per-grinder charts. The sources are listed in `GSRC` in `app/data/grinders.js` and linked in the app. `start.frenchpress` is the coarse range, for cold brew and the Clever. The French press recipe is medium (Hoffmann), so `gRange()` gives it the filter machine's range. A recipe that needs another range than its method says so with `gk`.
 
 ## Espresso machines
 
-`MACHX` in `index.html` holds what the espresso screens say per machine: heating up, temperature per roast, dose, how to save a shot. Only put in facts from the maker's manual, with the source in `data/espresso-machines.json`; a machine without an entry gets the general advice. Bean-to-cup machines (`super` in `MACHDB`) use `renderCup()` and `cupAdvise()`, and their brews have `cup: 1`, `mach`, `str` and ml in `water`.
+`MACHX` in `app/data/espresso-machines.js` holds what the espresso screens say per machine: heating up, temperature per roast, dose, how to save a shot. Only put in facts from the maker's manual, with the source in `data/espresso-machines.json`; a machine without an entry gets the general advice. Bean-to-cup machines (`super` in `MACHDB`) use `renderCup()` and `cupAdvise()`, and their brews have `cup: 1`, `mach`, `str` and ml in `water`.
 
 The nunc. is sold with its own grinder, so choosing either adds both (`nunc. grinder` works like a built-in one). It has two modes, `S.prof.nmode`: Manual is a normal espresso machine; in Dynamic (`cup.auto`) the machine sets everything, so a brew only has the drink (`str`: ristretto, espresso, lungo) and the taste, and no amounts are ever shown or saved. Its tips are in `autoAdvise()`: brew the same once more first, then another drink, then Manual.
 
 ## Filter machines
 
-The method key is still `moccamaster`, because saved brews use it; people see “Filter machine”. `FMX` in `index.html` holds the prep, steps and second tip per machine, and `fmRec()` puts them into the recipe. Sources go in `data/filter-machines.json`. The user's machine is `S.prof.fmach`, a brew's own machine is `fmach`; brews without it are from before 0.22.0 and were made with a Moccamaster. `node tests/fm.mjs` checks every machine.
+The method key is still `moccamaster`, because saved brews use it; people see “Filter machine”. `FMX` in `app/data/filter-machines.js` holds the prep, steps and second tip per machine, and `fmRec()` puts them into the recipe. Sources go in `data/filter-machines.json`. The user's machine is `S.prof.fmach`, a brew's own machine is `fmach`; brews without it are from before 0.22.0 and were made with a Moccamaster. `node tests/fm.mjs` checks every machine.
 
 ## Countries and °F
 
@@ -136,10 +136,10 @@ Use these words in every screen, button and message, so the app says one thing o
 | Result | Taste (as a step) | The third step of every recipe, espresso too. The second step is Shot for espresso, Brew for the rest. |
 | My equipment | Profile | The page with your methods, machines and grinders. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
-| Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `index.html`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
-| Iced tea | | A drink like matcha, under More (`TEA` in `index.html`). |
-| Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, under More (`renderCacao` in `index.html`, opens with `#cacao`). |
-| Mate | | For fun, under More (`renderMate` in `index.html`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
+| Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `app/popups.js`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
+| Iced tea | | A drink like matcha, under More (`TEA` in `app/drinks.js`). |
+| Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, under More (`renderCacao` in `app/drinks.js`, opens with `#cacao`). |
+| Mate | | For fun, under More (`renderMate` in `app/drinks.js`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
 | What Hug the Tea suggests | | A matcha brand’s own recipe, in a box under ours. |
 | Find a similar coffee, Coffees like this one | | The button on a champion’s page and the pop-up it opens. |
 | If that isn’t enough | Also, Try too | The second tip in the Next time box. We only ever change one thing per brew. |
@@ -192,7 +192,7 @@ Screens with steps: the steps are on top under the title, with the current one g
 
 ## Release notes
 
-With every version bump (`APPV`), add an entry on top of `RELNOTES` in `index.html`. Put the 0 to 4 changes worth a pop-up in `big`; a release without `big` shows no pop-up.
+With every version bump (`APPV`), add an entry on top of `RELNOTES` in `app/release-notes.js`. Put the 0 to 4 changes worth a pop-up in `big`; a release without `big` shows no pop-up.
 
 ## Copyright
 

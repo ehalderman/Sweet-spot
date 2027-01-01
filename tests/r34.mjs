@@ -1,13 +1,13 @@
 // 0.34.0: tips that look at all your brews of a coffee, a brew that survives a reload, Just log it, taste in the list by date.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
 const b = await launch(), U = 'http://sweet.test/';/* not file://, where the test browser sometimes forgets storage on a reload */
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = 'HID=history.state?.id||0;if(!HID)hNew();';
-if (!HTML.includes(HOOK)) throw new Error('hook not found');/* gives the tests advise() and the saved brews */
+/* gives the tests advise() and the saved brews */
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const prof = { methods: ['v60', 'espresso'], grinders: ['Comandante C40 MK4'], done: 1, ts: 2 }, D = 864e5, N = Date.now();
 const br = (id, days, grind, flavor, o = {}) => ({ id, ts: N - days * D, method: 'v60', rk: 'v60', coffee: 'Kenya Kii', roaster: 'Friedhats', roast: 'light', dose: 15, water: 250, temp: 100, grinder: 'Comandante C40 MK4', grind: String(grind), rated: true, taste: { strength: 0, flavor, finish: 0 }, useNext: false, ...o });
-const open = async (hash, brews, ctx) => { const c = ctx || await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.setDefaultTimeout(10000); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().resourceType() !== 'document' ? r.abort() : r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={S,advise};' + HOOK) })); if (!ctx) await p.addInitScript(d => { if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify(d)) }, { brews, gear: [], rs: {}, prof }); await p.goto(U + hash); await p.waitForTimeout(400); return p };
+const open = async (hash, brews, ctx) => { const c = ctx || await b.newContext({ viewport: { width: 390, height: 844 } }), p = await c.newPage(); p.setDefaultTimeout(10000); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().resourceType() !== 'document' ? r.abort() : r.fulfill({ contentType: 'text/html', body: appHtml('window.T={S,advise}') })); if (!ctx) await p.addInitScript(d => { if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify(d)) }, { brews, gear: [], rs: {}, prof }); await p.goto(U + hash); await p.waitForTimeout(400); return p };
 
 // 1. Tips
 const p = await open('#home', []);

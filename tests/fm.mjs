@@ -1,13 +1,14 @@
 // 0.22.0: filter machines: pick your machine, steps and tips that fit it, a generic one for basic machines, and old Moccamaster brews stay as they are.
 // Run: node tests/fm.mjs   (exit code 1 on any failed check)
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
+const b = await launch(), F = 'http://sweet.test/';
 const DATA = JSON.parse(fs.readFileSync(new URL('../data/filter-machines.json', import.meta.url), 'utf8'));
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 async function open(prof, { brews = [], w = 390, h = 844 } = {}) {
   const x = await b.newContext({ viewport: { width: w, height: h } }), p = await x.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(e.message));
-  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={FMX,FMG,fmRec,fmOf,mName,myFM,advise,gearMatch,RECIPES,S};' + HOOK) }); return r.abort() });
+  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: appHtml('window.T={FMX,FMG,fmRec,fmOf,mName,myFM,advise,gearMatch,RECIPES,S}') }); return r.abort() });
   await p.addInitScript(({ prof, brews }) => { if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, brews, prof: { done: 1, ts: 1, grinders: ['Niche Zero'], ...prof } })) }, { prof, brews });
   await p.goto(F + '#home'); await p.waitForTimeout(300); return p }
 const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(250) }, txt = (p, s = '#app') => p.$eval(s, e => e.textContent.replace(/\s+/g, ' ').trim());

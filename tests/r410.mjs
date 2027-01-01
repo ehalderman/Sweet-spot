@@ -1,10 +1,11 @@
 // 0.41.0 (Erwin, 1 Jan 2027): recipes and tips checked against their sources. The grind range fits the recipe, and each tip helps the taste without making the other half worse. Run: node tests/r410.mjs
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", F = 'http://sweet.test/', b = await launch(), errs = [];
+const F = 'http://sweet.test/', b = await launch(), errs = [];
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); p.on('pageerror', e => errs.push(e.message));
-await p.route('**/*', r => r.request().url().startsWith(F) ? r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={RECIPES,GRINDERS,METHODS,advise,espAdvise,mixAdvise,startText,gKey,scaleOf,ezTip,ezNextDose,S};' + HOOK) }) : r.abort());
+await p.route('**/*', r => r.request().url().startsWith(F) ? r.fulfill({ contentType: 'text/html', body: appHtml('window.T={RECIPES,GRINDERS,METHODS,advise,espAdvise,mixAdvise,startText,gKey,scaleOf,ezTip,ezNextDose,S}') }) : r.abort());
 await p.addInitScript(() => { if (localStorage.getItem('mygrind.v1')) return; const B = { ts: Date.now() - 864e5, rated: true, taste: {}, roast: '', coffee: 'Test', grinder: 'Comandante C40 MK4' };
   localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['frenchpress', 'moka'], grinders: ['Comandante C40 MK4'], done: 1, ts: 2 }, brews: [{ ...B, id: 'c', method: 'frenchpress', rk: 'fpcold', dose: 60, water: 500, grind: '34' }] })) });
 await p.goto(F + '#home'); await p.waitForTimeout(400); const go = async h => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(300) };
@@ -18,7 +19,7 @@ await go('recipe-frenchpress'); const fp = await p.textContent('#gt'); ok(!/34/.
 const nw = await p.evaluate(() => { const G = n => T.GRINDERS.find(g => g.name === n), t = (n, m) => T.startText(G(n), m); return { eu: t('Eureka Mignon Specialita', 'v60'), ka: t('KitchenAid Artisan (5KCG0702)', 'espresso'), op: t('Fellow Opus 2', 'v60'),
   order: ['Eureka Mignon Specialita', 'Fellow Opus 2', 'Baratza Encore ESP Pro', 'Mavo Phantox Pro', 'Comandante C60 Baracuda', 'Breville / Sage Dose Control Pro', 'Wilfa Svart Aroma', 'Wilfa Balance', 'KitchenAid Artisan (5KCG0702)'].filter(n => { const g = G(n), s = g && T.scaleOf(g); return !g || !['aeropress', 'v60', 'moccamaster', 'frenchpress', 'chemex', 'kalita', 'moka'].every(m => { const [a, b] = g.start[m].map(s.find); return a >= 0 && b > a }) }) } });
 ok(nw.eu === 'Dial 1+0.5 to 1+3' && nw.ka === 'Dial 8 to 7.5' && nw.op === 'Dial 5 to 7' && !nw.order.length, `new grinders have settings on their own dial, fine to coarse (${nw.eu}, ${nw.ka}, ${nw.op}) ${nw.order}`);
-{ const q = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); q.on('pageerror', e => errs.push(e.message)); await q.route('**/*', r => r.request().url().startsWith(F) ? r.fulfill({ contentType: 'text/html', body: HTML }) : r.abort());
+{ const q = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage(); q.on('pageerror', e => errs.push(e.message)); await q.route('**/*', r => r.request().url().startsWith(F) ? r.fulfill({ contentType: 'text/html', body: appHtml() }) : r.abort());
   await q.addInitScript(() => localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Eureka Mignon Specialita'], done: 1, ts: 2 }, brews: [{ id: 'e', ts: Date.now() - 864e5, rated: true, taste: {}, roast: '', coffee: 'Test', grinder: 'Eureka Mignon Specialita', method: 'v60', rk: 'v60', dose: 15, water: 250, grind: '2 marks past the logo' }] })));
   await q.goto(F + '#recipe-v60'); await q.waitForTimeout(500); await q.click('#gt'); await q.waitForTimeout(300); ok(await q.inputValue('#f-grind') === '2 marks past the logo', 'Eureka: words saved before it had a dial stay as they are'); await q.context().close() }
 // the tips

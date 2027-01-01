@@ -1,0 +1,486 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* The Brew step with guidance */
+
+/* ---------- Brew tab with guidance (Erwin, 21 Dec) ---------- */
+.gdgo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 18px;
+  border: 0;
+  background: var(--acc);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.gdgo span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.gdgo b {
+  font:
+    900 22px/1.1 'Inter Tight',
+    sans-serif;
+}
+.gdgo small {
+  font:
+    700 13px/1.2 'Inter Tight',
+    sans-serif;
+  color: #ffe9dc;
+}
+.gdgo i {
+  font:
+    900 36px/1 'Inter Tight',
+    sans-serif;
+  font-style: normal;
+}
+.gdgo[hidden] {
+  display: none;
+}
+#p-brew .gdgo {
+  position: sticky;
+  z-index: 3;
+  box-shadow:
+    0 -40px 0 #fff,
+    0 10px 0 #fff;
+}
+main#app:has(#p-brew:not([hidden]) #bw-ov:not([hidden])) #rtitle {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #fff;
+}
+.insh {
+  margin: 20px 0 0;
+  padding-top: 10px;
+  border-top: 2px solid #111;
+  font:
+    900 22px/1.12 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.ins3 {
+  margin: 16px 0 8px;
+  font:
+    800 20px/1.12 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+ol.insp {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.gtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font:
+    800 13px 'Inter Tight',
+    sans-serif;
+  color: #555;
+}
+.gtop .gx {
+  color: #555;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 6px 0;
+}
+.gseg {
+  display: flex;
+  gap: 3px;
+  margin: 6px 0 0;
+}
+.gseg i {
+  flex: 1;
+  height: 5px;
+  background: #e2e2e2;
+}
+.gseg i.dn {
+  background: var(--bean);
+}
+.gseg i.on {
+  background: var(--bean);
+  outline: 2px solid var(--bean);
+}
+.gk {
+  margin: 18px 0 0;
+  font:
+    800 12px 'Inter Tight',
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bean);
+}
+.gh {
+  margin: 4px 0 0;
+  font:
+    900 clamp(24px, 7.5vw, 30px)/1.12 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.gh b {
+  color: var(--acc);
+}
+.gp {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.gnote {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid #111;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #444;
+}
+.gtl {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 2px solid #111;
+  margin: 16px 0 0;
+}
+.gtl div {
+  padding: 10px 6px;
+  text-align: center;
+  border-left: 2px solid #111;
+}
+.gtl div:first-child {
+  border-left: 0;
+}
+.gtl b {
+  display: block;
+  font:
+    900 22px/1.1 'Inter Tight',
+    sans-serif;
+}
+.gtl span {
+  font:
+    800 12px 'Inter Tight',
+    sans-serif;
+  color: #555;
+}
+.gck {
+  list-style: none;
+  margin: 16px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gck button {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  text-align: left;
+  font:
+    600 17px/1.35 'Inter Tight',
+    sans-serif;
+  color: #111;
+  cursor: pointer;
+}
+.gck i {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #111;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font:
+    900 16px 'Inter Tight',
+    sans-serif;
+  font-style: normal;
+  color: #fff;
+}
+.gck button[aria-pressed='true'] i {
+  background: var(--bean);
+  border-color: var(--bean);
+}
+.gst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 18px 0 4px;
+}
+.gstart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(100%, 300px);
+  height: 96px;
+  border: 0;
+  background: var(--acc);
+  color: #fff;
+  font:
+    900 40px 'Inter Tight',
+    sans-serif;
+  cursor: pointer;
+}
+.gstart svg {
+  width: 34px;
+  height: 34px;
+}
+.gsm {
+  margin: 8px 0 0;
+  font:
+    700 13px/1.3 'Inter Tight',
+    sans-serif;
+  color: #555;
+  text-align: center;
+}
+.gclk {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin: 14px 0 0;
+}
+.ganim {
+  background: var(--card);
+  aspect-ratio: 5/6;
+}
+.ganim svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gclk .clock {
+  font-size: clamp(64px, 21vw, 92px);
+  text-align: center;
+}
+.gclk .pbar {
+  margin-top: 8px;
+}
+.gclk .pbar i {
+  background: var(--acc);
+}
+.gclk .gsm {
+  text-align: center;
+}
+.gcur {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid #111;
+}
+.gtg {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 2px solid #111;
+  font:
+    700 16px 'Inter Tight',
+    sans-serif;
+}
+.gtg:empty {
+  display: none;
+}
+.gtg b {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--acc);
+}
+ol.gls {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.gls li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  padding: 6px 0;
+  border-bottom: 1px solid #e2e2e2;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.gls li:last-child {
+  border-bottom: 0;
+}
+.gls i {
+  font-style: normal;
+  font-weight: 900;
+}
+.gls .tm {
+  font-weight: 800;
+}
+.gls li.dn .tm {
+  color: #1f7a45;
+}
+.gls li.on {
+  color: var(--acct);
+  font-weight: 900;
+}
+.gls li.nx {
+  color: #767676;
+}
+.gdone {
+  background: var(--bean);
+  color: #fff;
+  text-align: center;
+  padding: 20px 16px;
+  margin: 16px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gdone > span {
+  font:
+    800 12px 'Inter Tight',
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfe3d8;
+}
+.gdone > b {
+  font:
+    900 84px/1 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin-top: 6px;
+}
+.gdone em {
+  font:
+    800 15px 'Inter Tight',
+    sans-serif;
+  font-style: normal;
+  margin-top: 8px;
+}
+.gtb .gdone {
+  height: 118px;
+  margin: 0;
+  padding: 4px 12px;
+  box-sizing: border-box;
+  justify-content: center;
+}
+.gtb .gdone > b {
+  font-size: 54px;
+  margin-top: 2px;
+}
+.gtb .gdone > b.gdt {
+  font-size: 34px;
+  margin: 0;
+}
+.gtb .gdone em {
+  margin-top: 4px;
+}
+.gfix {
+  display: block;
+  width: 100%;
+  margin: 14px 0 18px;
+  border: 2px solid #111;
+  background: none;
+  color: #111;
+  padding: 8px 14px;
+  font:
+    800 14px 'Inter Tight',
+    sans-serif;
+  cursor: pointer;
+  min-height: 40px;
+}
+.gfw {
+  margin: 0 auto 18px;
+  background: #fff;
+  color: #111;
+  width: 160px;
+}
+.ezb.gd .pbar i {
+  background: var(--acc);
+}
+/* Start and the running clock take the same space, so the step list never moves (Erwin, 21 Dec) */
+.ezhd {
+  height: 150px;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ezhd .ezclk {
+  margin: 0;
+}
+.ezb .ezhd .pbar {
+  margin: 8px 0 0;
+}
+.gtb {
+  height: 150px;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.gtb .gst,
+.gtb .gclk {
+  height: auto !important;
+  margin: 0 !important;
+}
+.gst,
+.gclk {
+  height: 150px;
+  margin: 14px 0 0 !important;
+  box-sizing: border-box;
+}
+.gst {
+  justify-content: center;
+}
+.gclk {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.ganim {
+  width: 96px;
+  height: 116px;
+  aspect-ratio: auto;
+}
+/* Erwin 21 Dec: timer and Back/Next take less height and stay on top while the step list scrolls under them */
+.gtb {
+  height: 118px;
+  margin: 10px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--bg);
+  padding-bottom: 8px;
+  box-sizing: content-box;
+}
+.gtb .gst,
+.gtb .gclk {
+  height: 118px !important;
+}
+.gtb .gclk {
+  grid-template-columns: 80px minmax(0, 1fr);
+}
+.gtb .ganim {
+  width: 80px;
+  height: 96px;
+}
+.gtb .gclk .clock {
+  font-size: clamp(56px, 18vw, 80px);
+}
+.gtb .gstart {
+  height: 80px;
+  font-size: 34px;
+}
+.gh1 {
+  margin-top: 16px;
+}
+.gprep {
+  margin-top: 16px !important;
+}
+.gprep .tm {
+  color: #555;
+}
+
+/* bottom bar (Erwin liked the mock-up): white, current tab bold with an orange bar on top, finished tabs a green ✓ */

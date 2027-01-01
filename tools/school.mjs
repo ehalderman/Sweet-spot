@@ -1,14 +1,14 @@
-// Makes school/recipes.js for Brew school: per method the drawing and the starting recipe from index.html, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
+// Makes school/recipes.js for Brew school: per method the drawing and the starting recipe from the app, and the QR code that opens that recipe on a guest's phone. The app is the only source: never edit that file by hand.
 // Run after changing one of these recipes: node tools/school.mjs      Only check: node tools/school.mjs --check
 // QR codes: tools/lib/qrcode.cjs (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence). Phones never download it, only the finished codes.
+import { appHtml } from './lib/app.mjs';
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import { chromium } from './lib/playwright.mjs';
 const qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs');
-const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const KEYS = { v60: 'v60', aeropress: 'aeropress', chemex: 'chemex', kalita: 'kalita', switch: 'switch', frenchpress: 'frenchpress', moka: 'moka', moccamaster: 'moccamaster', espresso: 'espresso', phin: 'phin', coldbrew: 'fpcold' };
 const b = await chromium.launch(), p = await b.newPage();
-await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__B={RECIPES,icon,WU,extraAmt};' + HOOK) }) : r.abort());
+await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: appHtml('window.__B={RECIPES,icon,WU,extraAmt}') }) : r.abort());
 await p.goto('http://sweet.test/#home');
 const o = await p.evaluate(KEYS => {
   const { RECIPES, icon, WU } = __B, r5 = x => Math.round(x * 2) / 2, mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');

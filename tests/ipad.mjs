@@ -1,8 +1,9 @@
 // iPad layout (0.16.0): nothing sticks out, buttons keep their place, two columns in landscape, phones and split screen keep the phone layout.
 // Run: node tests/ipad.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = appHtml();
 const b = await launch(); let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const D = 864e5, now = Date.now(), B = (id, d, o) => ({ id, ts: now - d * D, method: 'v60', dose: 15, water: 250, temp: 96, coffee: 'Kii', roaster: 'Friedhats', grinder: 'Wilfa Svart', grind: '18', roast: 'light', rated: true, rk: 'v60', taste: { strength: 0, flavor: 1, finish: 0 }, ...o });
 const seed = { gear: [], rs: {}, prof: { methods: ['v60', 'espresso', 'phin'], grinders: ['Wilfa Svart'], done: 1, ts: 2 }, brews: [B('a', 1), B('m', 2, { method: 'matcha', rk: 'matcha', mq: 'bitter', per: { g: 2, t: 80, wh: 30 }, dose: 2, water: 60 })] };

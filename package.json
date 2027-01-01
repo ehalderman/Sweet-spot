@@ -7,7 +7,8 @@
     "postinstall": "playwright install chromium",
     "start": "node tools/serve.mjs",
     "test": "node tests/all.mjs",
-    "make": "node tools/make.mjs"
+    "make": "node tools/make.mjs",
+    "format": "prettier --write app"
   },
-  "devDependencies": { "playwright": "1.63.0" }
+  "devDependencies": { "playwright": "1.63.0", "prettier": "3.10.3" }
 }

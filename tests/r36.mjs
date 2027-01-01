@@ -1,8 +1,9 @@
 // 0.36.0: how it tasted is asked with words you tap, the same way everywhere.
 // Run: node tests/r36.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const b = await launch(), HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), U = 'http://sweet.test/', errs = [];
+const b = await launch(), HTML = appHtml(), U = 'http://sweet.test/', errs = [];
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const X = o => ({ ts: Date.now() - 864e5, method: 'v60', rk: 'v60', dose: 15, water: 250, temp: 96, coffee: 'Las Marias', roaster: 'Manhattan', grinder: 'Wilfa Svart', grind: '18', roast: 'light', rated: true, taste: { strength: 0, flavor: 0, finish: 0 }, ...o });
 const SEED = { gear: [], rs: {}, prof: { methods: ['v60', 'espresso'], grinders: ['Wilfa Svart'], done: 1, ts: 2 }, brews: [X({ id: 'old', taste: { strength: 2, flavor: -2, finish: 0 } }), X({ id: 'easy', easy: true, coffee: '', roaster: '', taste: { strength: -1, flavor: 0, finish: 0 }, next: { dose: 16, water: 250 }, useNext: true })] };
