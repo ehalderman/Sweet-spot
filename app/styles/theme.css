@@ -1924,6 +1924,9 @@ main#app:has(.intro) {
   line-height: 1;
   cursor: pointer;
 }
+.welp .gq1 h3 {
+  display: none;
+}
 .welp .wbt {
   display: grid;
   gap: 10px;

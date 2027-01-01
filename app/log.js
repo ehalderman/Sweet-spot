@@ -967,6 +967,7 @@ function renderLog(edit) {
       c: b.coffee || '',
       r: b.roaster || ''
     });
+    if (edit) brewed = null; /* changing an old brew is not a brew */
     JUST = b.id;
     location.hash = 'brew-' + b.id;
     if (!SESS && bkSince() >= 10 && Date.now() - bkAt() > 30 * 864e5)

@@ -35,14 +35,20 @@ if (SHARED_LINK) {
   track('share_open');
   history.replaceState(history.state, '', location.pathname + location.hash);
 }
-track('app_open', {
-  ...(CO ? { co: CO } : {}),
-  dev: DEVT,
-  ...(cameFrom() ? { from: cameFrom() } : {}),
-  acct: !!SESS,
-  brews: Math.min(S.brews.length, 999),
-  pwa: matchMedia('(display-mode: standalone)').matches
-});
+let updated = false; /* a new version that loaded by itself is the same visit */
+try {
+  updated = sessionStorage.getItem('ss.upd') === '1';
+  if (updated) sessionStorage.setItem('ss.upd', '2');
+} catch (e) {}
+if (!updated)
+  track('app_open', {
+    ...(CO ? { co: CO } : {}),
+    dev: DEVT,
+    ...(cameFrom() ? { from: cameFrom() } : {}),
+    acct: !!SESS,
+    brews: Math.min(S.brews.length, 999),
+    pwa: matchMedia('(display-mode: standalone)').matches
+  });
 if (SESS) syncNow();
 addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && SESS) syncNow();

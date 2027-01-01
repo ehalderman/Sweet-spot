@@ -21,12 +21,11 @@ for (const [w, h] of [[390, 844], [320, 568], [1180, 820]]) { const p = await op
   await p.click('#wpick'); await p.waitForTimeout(300); ok(await hash(p) === '#suggestions' && !await p.$('#welp'), w + ': Pick a recipe opens the recipes');
   await go(p, 'home'); ok(!await p.$('#welp'), w + ': back on home without a brew: nothing asked');
   await go(p, 'recipe-v60'); await stage(p, 'result'); await p.click('#tolog'); await p.waitForTimeout(300); await go(p, 'home');
-  ok(await p.isVisible('#welp #pm') && await p.$eval('#pm [data-m=v60]', e => e.classList.contains('on')), w + ': after the first brew it asks, with V60 already on');
+  ok(await p.isVisible('#welp #pgs') && /Which grinder do you use for your V60/.test(await txt(p, '#welh')), w + ': after the first brew it asks for the grinder');
   await p.click('#wskip'); await p.waitForTimeout(200); await go(p, 'home'); ok(!await p.$('#welp'), w + ': asked only once'); await p.close() }
 { let p = await open(null, '?welcome'); await p.click('#wlook'); await p.waitForTimeout(200); ok(!await p.$('.modal') && await p.isVisible('#hb-log'), 'Look around first stays on home'); await p.reload(); await p.waitForTimeout(300); ok(!await p.$('#welp'), 'and the welcome does not come back'); await p.close();
   p = await open(SEED([X({ id: 'a' })]), '?welcome'); ok(!await p.$('.modal'), 'people with their equipment in are not asked'); await p.close();
-  p = await open(SEED([X({ id: 'a' })], { grinders: [] }), '?welcome'); ok(!await p.$('.modal'), 'nor people who skipped it in the old welcome'); await p.close();
-  p = await open(SEED([X({ id: 'a' })], { grinders: [], done: 0 }), '?welcome'); ok(await p.isVisible('#welp #wsave'), 'someone who started on a recipe page is asked after the brew'); await p.close() }
+  p = await open(SEED([X({ id: 'a' })], { grinders: [] }), '?welcome'); ok(!await p.$('.modal'), 'nor people without a grinder who only open the app'); await p.close(); }
 
 // 2: nothing chosen in advance
 { const p = await open(SEED());

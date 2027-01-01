@@ -49,7 +49,7 @@ ok(await state() === 'false,false,true' && !(await saved()).fresh, 'a new versio
 broken = '';
 await p.reload(); await p.waitForTimeout(1500);
 ok(await state() === 'false,false,true' && (await saved()).fresh, 'slow connection: the old version shows, the new one is saved in full');
-ok(/A new version of Cupgrade is ready/.test(await p.innerText('body')), 'and the app offers it');
+ok(await p.evaluate(() => FRESH), 'and the app knows, to load it on the way to another page (r421)');
 await new Promise(go => { srv.close(go); srv.closeAllConnections() });
 await p.reload(); await p.waitForSelector('.hb', { timeout: 15000 }).catch(() => {});
 ok(await state() === 'true,true,true', 'without internet the new version opens, with the new file');

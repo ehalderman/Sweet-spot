@@ -114,7 +114,7 @@ async function sbFetch(path, opt = {}, auth = true) {
 /* taste outcome for stats: good when every answer was in the middle */
 const tTag = b => (!b.rated ? 'none' : Object.values(b.mtaste || b.taste || {}).every(v => !+v) ? 'good' : 'off');
 function track(name, props = {}) {
-  countFin(name, props.rk);
+  countFin(name, props.rk, props);
   if (navigator.webdriver) return;
   try {
     fetch(SB.url + '/rest/v1/events', {

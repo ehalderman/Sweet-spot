@@ -2,7 +2,7 @@
 // Pop-ups for returning visitors, sharing, Brew school loading, "Something new to try"
 
 /* Pop-ups for returning visitors (Erwin, 23 Dec). Only on home, one per visit, 3 days between two, each shown once, skipped when already done.
-   The welcome and "New since your last visit" go first and use up the visit. Order = POPS. Preview: ?pop=equip (the equipment questions, in welcome.js), gear, home, save, acct, rate or share.
+   The welcome and "New since your last visit" go first and use up the visit. Order = POPS. The question about a missing grinder or machine comes right after a brew, see welcome.js. Preview: ?pop=grinder, machine, filter, home, save, acct, rate or share.
    Usage stats counts per pop-up: seen (pop_seen), tapped yes (pop_tap) and really done within 7 days (sql/stats-v4-pops.sql). */
 function visitCount() {
   try {
@@ -37,7 +37,8 @@ function popSave(p) {
   } catch (e) {}
 }
 /* finished brews per recipe, also for people who never save (called from track) */
-function countFin(name, rk) {
+function countFin(name, rk, props) {
+  justBrewed(name, rk, props);
   if (!/^(recipe_done|easy_done|matcha_done|shot_timed)$/.test(name) || !rk) return;
   const p = popState();
   p.fin[rk] = (p.fin[rk] || 0) + 1;
@@ -64,23 +65,7 @@ const canHome = () =>
   !isPWA() &&
   (!!INSTALL ||
     ((IOS || /Android/.test(navigator.userAgent)) && !/FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent)));
-const noMethods = () => !S.prof.methods.length && !(S.prof.extra || []).length;
 const POPS = {
-  gear: {
-    when: v => v >= 2 && (!S.prof.grinders.length || noMethods()),
-    show: () =>
-      askConfirm(
-        S.prof.grinders.length ? 'What do you brew with?' : 'Which grinder do you use?',
-        S.prof.grinders.length
-          ? 'Add your brew methods, and we fill them in for you.'
-          : 'Add it, and we suggest a grind setting for every recipe.',
-        S.prof.grinders.length ? 'Add them' : 'Add it',
-        'Not now'
-      ),
-    yes: () => {
-      location.hash = 'profile';
-    }
-  },
   /* an iPhone home screen app starts empty, so people with saved brews get the account pop-up first and this one only when signed in */
   home: { when: v => v >= 2 && canHome() && !(IOS && everSaved() && !SESS), show: popHome },
   save: {

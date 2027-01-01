@@ -7,7 +7,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved, by coffee (with what to brew today) or by date.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Vietnamese phin, Hario Switch, Clever Dripper, filter cone, Chemex, Kalita Wave, moka pot, cezve, Origami, Orea, siphon and OXO Rapid Brewer. The less common ones are behind More.
-- **My equipment**: your methods and grinders, so choices are pre-selected. New people get one short welcome that leads to the recipes; the app asks for the equipment after their first brew (`?welcome` and `?pop=equip` show the two).
+- **My equipment**: your methods and grinders, so choices are pre-selected. New people get one short welcome that leads to the recipes; after a brew the app asks for the one thing it misses, a grinder or a machine (`?welcome`, `?pop=grinder`, `?pop=machine` and `?pop=filter` show them).
 
 New to the code? Start with the [guide to the code](docs/code-guide.md).
 
@@ -136,7 +136,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | Result | Taste (as a step) | The third step of every recipe, espresso too. The second step is Shot for espresso, Brew for the rest. |
 | My equipment | Profile | The page with your methods, machines and grinders. |
 | Release notes, New since your last visit | Changelog, What’s new | The menu page with all changes, and the pop-up after an update (Got it / See full list of changes). |
-| Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `app/popups.js`, preview with `?pop=gear`, `home`, `save`, `acct`, `rate` or `share`. |
+| Not now | No, Later, Maybe later | The no-button of every pop-up that asks something. The yes-button says what it does (Create account, Share). Pop-ups for returning visitors: `POPS` in `app/popups.js`, preview with `?pop=home`, `save`, `acct`, `rate` or `share`. |
 | Iced tea | | A drink like matcha, under More (`TEA` in `app/drinks.js`). |
 | Ceremonial cacao | Hot chocolate from pure cacao | Erwin's own recipe, under More (`renderCacao` in `app/drinks.js`, opens with `#cacao`). |
 | Mate | | For fun, under More (`renderMate` in `app/drinks.js`). `#mate-for-Name` opens it with a greeting; the name is only in the link. |
