@@ -892,7 +892,7 @@ function renderEspresso(key) {
   const myClk = q('#clk');
   function paintShot() {
     if (!app.contains(myClk)) return;
-    if (running) t = (performance.now() - start) / 1000;
+    if (running) t = (Date.now() - start) / 1000;
     myClk.textContent = mmss(t);
     q('#tfill').style.width = Math.min(100, (t / TMAX) * 100) + '%';
     q('#tbar').classList.toggle('on', running || t > 0);
@@ -937,7 +937,7 @@ function renderEspresso(key) {
     if (!br) actFile();
     t = 0;
     running = true;
-    start = performance.now();
+    start = Date.now();
     track('recipe_start', { rk: key });
     q('#go').textContent = 'Stop shot';
     q('#go').classList.add('org');

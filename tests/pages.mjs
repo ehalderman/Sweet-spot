@@ -5,6 +5,7 @@ import { execFileSync } from 'child_process'; import { createHash } from 'crypto
 import { compare, match } from '../tools/stock.mjs'; import { MIN, MAIL } from '../tools/roaster-pages.mjs'; import { launch } from './lib/browser.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))); let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 let out = ''; try { out = execFileSync(process.execPath, [path.join(root, 'tools/recipe-pages.mjs'), '--check'], { encoding: 'utf8' }) } catch (e) { out = e.stdout || e.message } ok(/^ok/.test(out), out.trim());
+{ let o = ''; try { o = execFileSync(process.execPath, [path.join(root, 'tools/store-pages.mjs'), '--check'], { encoding: 'utf8' }) } catch (e) { o = '' } ok(o, 'privacy.html and delete-account.html are up to date') }
 const read = f => fs.readFileSync(path.join(root, f), 'utf8'), pages = fs.readdirSync(path.join(root, 'recipes')).filter(f => f.endsWith('.html')), map = read('sitemap.xml');
 ok(pages.length > 20 && pages.every(f => map.includes('https://cupgrade.app/recipes/' + (f === 'index.html' ? '' : f) + '<')), pages.length + ' pages, all in the sitemap');
 ok(pages.filter(f => f !== 'index.html').every(f => { const t = read('recipes/' + f), ld = JSON.parse(/ld\+json">(.*?)<\/script>/.exec(t)[1]); return ld.recipeInstructions.length > 1 && ld.recipeIngredient.length > 0 && /href="\/#(recipe|matcha)-/.test(t) }), 'each page has its steps for Google and a way into the app');

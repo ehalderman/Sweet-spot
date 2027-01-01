@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cupgrade</string>
+    <string name="title_activity_main">Cupgrade</string>
+    <string name="package_name">app.cupgrade</string>
+    <string name="custom_url_scheme">app.cupgrade</string>
+</resources>
