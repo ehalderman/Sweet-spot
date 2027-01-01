@@ -35,7 +35,7 @@ export function schoolPages({ S, ICON }, { SITE, esc, head, foot, recipes }) {
   for (const [k, s] of Object.entries(ICON)) if (k !== 'other') files[`drawings/${k}.svg`] = svg(s);
   files['drawings/manual-espresso.svg'] = svg(S.L.find(g => g.k === 'manual').icon);
   const add = (name, title, desc, img, body) => { const url = SITE + D + (name ? name + '.html' : '');
-    files[D + (name || 'index') + '.html'] = head(title + ' | Cupgrade', desc, url, { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, image: [SITE + (img ? `drawings/${img}.svg` : 'icons/share.png')], mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Cupgrade', url: SITE }, publisher: { '@type': 'Organization', name: 'Cupgrade', url: SITE } }) + body + foot };
+    files[D + (name || 'index') + '.html'] = head(title + ' | Cupgrade', desc, url, { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, image: [SITE + (img ? `drawings/${img}.png` : 'icons/share.png')], mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Cupgrade', url: SITE }, publisher: { '@type': 'Organization', name: 'Cupgrade', url: SITE } }) + body + foot };
   for (const g of S.L) { if (!M[g.k]) throw new Error('Brew school has a new method, give it a page name in tools/school-pages.mjs: ' + g.k);
     const [slug, a, title] = M[g.k], b = g.brew, rec = has.has(b.key) ? `/recipes/${b.key}.html` : '';
     add(slug, title + ', and how to fix the taste', `${plain(g.i)} How it works, a recipe to start with, tips, and what to change when it tastes sour, bitter or watery.`, pic(g.k),

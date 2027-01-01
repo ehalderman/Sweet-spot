@@ -1,0 +1,26 @@
+# Tells Bing and the other search engines that use IndexNow (not Google) which pages changed, each time the site is published.
+# The pages come from the dates in sitemap.xml. By hand (Actions > IndexNow > Run workflow) it sends every page.
+# The key is public on purpose: the same text is in the key file in the root of the site, which proves the site is ours.
+name: IndexNow
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tell:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send the changed addresses
+        env:
+          KEY: 4b1b3bbdab09dc614bc300e6de5a638c
+          ALL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          since=$(date -u -d yesterday +%F); if [ "$ALL" = true ]; then since=0; fi
+          grep -o '<loc>[^<]*</loc><lastmod>[^<]*' sitemap.xml | sed 's/<loc>//; s/<.loc><lastmod>/ /' | awk -v s="$since" '$2 >= s {print $1}' > urls.txt
+          echo "$(wc -l < urls.txt) addresses"; if [ ! -s urls.txt ]; then exit 0; fi
+          jq -Rn --arg k "$KEY" '{host:"cupgrade.app",key:$k,urlList:[inputs]}' urls.txt > body.json
+          curl -sS --fail-with-body --retry 2 -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @body.json -w 'answer %{http_code}\n'
