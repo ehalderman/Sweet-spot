@@ -71,14 +71,17 @@ jobs:
         timeout-minutes: 15
         run: |
           set -x
+          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
+          trap 'lim 60 xcrun simctl shutdown all' EXIT # a pretend phone left running makes the whole machine crawl
+          sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available
           try() { # kind of device, name of the picture
             id=$(xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[][] | select(.name | test($k))][0].udid'); date
-            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"; date
-            xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app
-            xcrun simctl launch "$id" app.cupgrade; sleep 25; xcrun simctl io "$id" screenshot "build/$2.png"
-            xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
-            xcrun simctl shutdown "$id"; }
-          try '^iPhone .*Pro Max' iphone; try '^iPad Pro 13' ipad
+            lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; date
+            lim 120 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app
+            lim 120 xcrun simctl launch "$id" app.cupgrade; sleep 25; date; lim 60 xcrun simctl io "$id" screenshot "build/$2.png"
+            lim 60 xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
+            lim 60 xcrun simctl shutdown "$id"; }
+          try '^iPhone [0-9]+$' iphone; try '^iPad' ipad
           set +x; for f in build/*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 360 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
       - if: always()
         uses: actions/upload-artifact@v4
