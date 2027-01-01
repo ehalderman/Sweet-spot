@@ -37,6 +37,7 @@ await p.goto('about:blank'); for (const f of ['recipes', 'brewers', 'icons', 'sc
 await b.close();
 
 const low = s => s.charAt(0).toLowerCase() + s.slice(1), dot = s => /[.!?]$/.test(s) ? s : s + '.';
+const CSS = fs.readFileSync(path.join(root, 'recipes/recipes.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\.\.\/fonts/g, '/fonts').replace(/\n+/g, '\n').trim();
 const head = (title, desc, url, ld) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,6 +47,7 @@ const head = (title, desc, url, ld) => `<!DOCTYPE html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
+<meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Cupgrade">
 <meta property="og:title" content="${esc(title)}">
@@ -54,12 +56,12 @@ const head = (title, desc, url, ld) => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}icons/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/icons/icon-64.png">
-<link rel="stylesheet" href="/recipes/recipes.css?v=5">
+<style>${CSS}</style>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <header><div><a href="/" aria-label="Cupgrade, home"><svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg><span>C<b>up</b>grade <i>Beta</i></span></a><button type="button" id="mnb" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button></div></header>
 <main>
-`, foot = '<p>© 2026 Erwin Halderman. All rights reserved.</p>\n</main>\n<script src="/recipes/menu.js?v=2"></script>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
+`, foot = '</main>\n<footer><nav aria-label="More on Cupgrade"><a href="/recipes/">Recipes</a><a href="/grinders/">Grinder settings</a><a href="/machines/">Machine settings</a><a href="/brew-school/">Brew school</a><a href="/roasters/">Roasters</a></nav><p>© 2026 Erwin Halderman. All rights reserved.</p></footer>\n<script src="/recipes/menu.js?v=2"></script>\n</body>\n</html>\n', files = {}, url = r => SITE + 'recipes/' + r.key + '.html';
 // pages that people find with a name (Erwin, 27 Dec 2026: Google shows the French press page for "James Hoffmann French press recipe"). Always "inspired by": it is our page, not theirs
 const WEB = { frenchpress: { title: 'James Hoffmann-inspired French press recipe, step by step', h1: 'French press recipe, inspired by James Hoffmann',
   desc: 'A clean, sweet cup without sludge. 30 g coffee, 500 g water, about 10 minutes. See what to do at every step, and why it works.', lead: 'A clean, sweet cup without sludge. It takes about 10 minutes, and most of that is waiting.',
@@ -67,7 +69,7 @@ const WEB = { frenchpress: { title: 'James Hoffmann-inspired French press recipe
   src: 'This is our own version of the method James Hoffmann shows in <a href="https://www.youtube.com/watch?v=st571DYYTR8" target="_blank" rel="noopener">The Ultimate French Press Technique</a> on YouTube. Cupgrade isn’t connected to him.' } };
 for (const r of list) {
   const w = WEB[r.key], h1 = w?.h1 || r.name + ' recipe', amounts = r.facts.slice(0, 2).map(([k, v]) => v + ' ' + (k === 'Out' ? 'out' : k.toLowerCase())).join(', '), desc = w?.desc || `${dot(r.desc)} ${amounts}, with every step and time.`.replace(', with every step and time', r.steps.some(s => s[0]) ? ', with every step and time' : ', step by step');
-  const ld = { '@context': 'https://schema.org', '@type': 'Recipe', name: h1, description: desc, image: [SITE + `drawings/${r.m}.svg`, SITE + 'icons/share.png'], author: { '@type': 'Organization', name: 'Cupgrade', url: SITE }, recipeCategory: 'Drink', recipeYield: '1', ...(r.sec ? { totalTime: `PT${Math.floor(r.sec / 60)}M${r.sec % 60}S` } : {}),
+  const ld = { '@context': 'https://schema.org', '@type': 'Recipe', name: h1, description: desc, image: [SITE + `drawings/${r.m}.png`, SITE + `drawings/${r.m}.svg`], author: { '@type': 'Organization', name: 'Cupgrade', url: SITE }, recipeCategory: 'Drink', keywords: [...new Set([r.name, r.method, r.m === 'matcha' ? 'matcha recipe' : 'coffee recipe'])].join(', '), recipeYield: '1', ...(r.sec ? { totalTime: `PT${Math.floor(r.sec / 60)}M${r.sec % 60}S` } : {}),
     recipeIngredient: [...r.facts.filter(([k]) => /^(Coffee|Matcha|Water|Milk)$/.test(k)).map(([k, v]) => v + ' ' + k.toLowerCase()), ...r.need], recipeInstructions: [...r.prep, ...r.steps.map(s => s[1]), ...r.after].map(text => ({ '@type': 'HowToStep', text })) };
   const more = list.filter(x => x.method === r.method && x !== r);
   files['recipes/' + r.key + '.html'] = head(w ? w.title + ' | Cupgrade' : `${h1}: ${amounts} | Cupgrade`, desc, url(r), ld) + `<div class="top"><div><h1>${esc(h1)}</h1>
@@ -88,10 +90,25 @@ ${groups.map(g => `<h2 class="pic"><img src="/drawings/${list.find(r => r.method
 <p><a class="btn" href="/">Open Cupgrade ›</a></p>
 ` + foot;
 Object.assign(files, settingPages(settings, { root, SITE, esc, head, foot, recipes: list.map(r => r.key) }), schoolPages({ S, ICON }, { SITE, esc, head, foot, recipes: list.map(r => r.key) }), roasterPages(roasters, { SITE, esc, head, foot, recipes: list.map(r => r.key) }));
-files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE, ...Object.keys(files).filter(f => f.endsWith('.html')).map(f => SITE + f.replace(/index\.html$/, ''))].map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+// every page under a list gets its place in the site for Google (Cupgrade > Recipes > V60 recipe), and a page about one method its own picture when someone shares it (tools/share-pictures.mjs)
+const PART = { recipes: 'Recipes', grinders: 'Grinder settings', machines: 'Machine settings', 'brew-school': 'Brew school', roasters: 'Roasters' }, crumb = l => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: l.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+for (const f of Object.keys(files).filter(f => f.endsWith('.html'))) { const [d, n] = f.split('/'), h1 = /<h1>(.*?)<\/h1>/.exec(files[f])[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'), pic = /<div class="top">.*?<img src="\/drawings\/([\w-]+)\.svg"/s.exec(files[f])?.[1];
+  const l = [['Cupgrade', SITE], [PART[d], `${SITE}${d}/`], ...(n === 'index.html' ? [] : [[h1, SITE + f]])];
+  files[f] = files[f].replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(crumb(l)).replace(/</g, '\\u003c')}</script>\n</head>`); if (pic) files[f] = files[f].replace(`${SITE}icons/share.png">`, `${SITE}drawings/${pic}.png">`) }
 
-const DIRS = ['recipes', 'grinders', 'machines', 'brew-school', 'drawings', 'roasters'], pages = Object.keys(files).filter(f => f.endsWith('.html')).length; for (const d of DIRS) fs.mkdirSync(path.join(root, d), { recursive: true });
-const old = DIRS.flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => /\.(html|svg)$/.test(f)).map(f => d + '/' + f)).filter(f => !files[f]), stale = Object.keys(files).filter(f => { try { return fs.readFileSync(path.join(root, f), 'utf8') !== files[f] } catch (e) { return true } }).concat(old);
+// sitemap.xml says when each page last changed. Only its own text counts (what is in <main>), not the top or bottom that all pages share, so search engines can trust the date.
+const now = f => { try { return fs.readFileSync(path.join(root, f), 'utf8') } catch (e) { return '' } }, text = t => /<main>([\s\S]*?)<\/main>/.exec(t)?.[1].replace(/<p>© .*?<\/p>\n/, '') || '', today = new Date().toISOString().slice(0, 10), was = Object.fromEntries([...now('sitemap.xml').matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)</g)].map(m => [m[1], m[2]]));
+const appDate = new Date(/APPD='(.*?)'/.exec(html)[1] + ' UTC').toISOString().slice(0, 10), loc = f => SITE + f.replace(/index\.html$/, ''), row = (u, d) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`;
+files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[row(SITE, appDate), ...Object.keys(files).filter(f => f.endsWith('.html')).map(f => row(loc(f), was[loc(f)] && text(now(f)) === text(files[f]) ? was[loc(f)] : today))].join('\n')}\n</urlset>\n`;
+// GitHub Pages shows 404.html for an address that doesn't exist
+files['404.html'] = head('Page not found | Cupgrade', 'This page doesn’t exist.', SITE, null).replace(/<link rel="canonical".*\n<meta name="robots".*\n/, '<meta name="robots" content="noindex">\n').replace(/<meta property="og:.*\n|<meta name="twitter.*\n/g, '') + `<h1>This page doesn’t exist</h1>
+<p class="lead">It may have moved. Try one of these.</p>
+<ul><li><a href="/recipes/">Coffee and matcha recipes</a></li><li><a href="/grinders/">Coffee grinder settings</a></li><li><a href="/machines/">Coffee machine settings</a></li><li><a href="/brew-school/">Brew school</a></li><li><a href="/roasters/">Coffee roasters</a></li></ul>
+<p style="margin-top:24px"><a class="btn" href="/">Open Cupgrade ›</a></p>
+` + foot;
+
+const DIRS = ['recipes', 'grinders', 'machines', 'brew-school', 'drawings', 'roasters'], pages = Object.keys(files).filter(f => /\/.*\.html$/.test(f)).length; for (const d of DIRS) fs.mkdirSync(path.join(root, d), { recursive: true });
+const old = DIRS.flatMap(d => fs.readdirSync(path.join(root, d)).filter(f => /\.(html|svg)$/.test(f)).map(f => d + '/' + f)).filter(f => !files[f]), same = (f, t) => f === 'sitemap.xml' ? t.replace(/<lastmod>.*?<\/lastmod>/g, '') : t, stale = Object.keys(files).filter(f => same(f, now(f)) !== same(f, files[f])).concat(old);
 const holes = Object.entries(files).filter(([, t]) => /\{[A-Z]\d*\}|undefined|NaN/.test(t)).map(([f]) => f);
 if (holes.length) { console.log('FAIL a gap that was not filled in: ' + holes.join(' ')); process.exit(1) }
 if (check) { console.log(stale.length ? 'FAIL recipe pages are out of date, run node tools/recipe-pages.mjs: ' + stale.join(' ') : `ok   ${pages} recipe, grinder, machine, Brew school and roaster pages are up to date`); process.exit(stale.length ? 1 : 0) }
