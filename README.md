@@ -11,7 +11,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 
 New to the code? Start with the [guide to the code](docs/code-guide.md).
 
-The app is `index.html` plus the files in `app/`: data, styles and one file per subject (see the [guide to the code](docs/code-guide.md)). Outside Claude, brews are saved in the browser on each device (localStorage key `mygrind.v1`).
+The app is `index.html` plus the files in `app/`: data, styles and one file per subject (see the [guide to the code](docs/code-guide.md)). Brews are saved in the browser on each device (localStorage key `mygrind.v1`).
 
 ## Tests
 

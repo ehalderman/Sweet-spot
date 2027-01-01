@@ -1169,7 +1169,7 @@ function renderRecipe(key) {
     });
     JUST = b.id;
     location.hash = 'brew-' + b.id;
-    if (!DB && !SESS && bkSince() >= 10 && Date.now() - bkAt() > 30 * 864e5)
+    if (!SESS && bkSince() >= 10 && Date.now() - bkAt() > 30 * 864e5)
       toast('Brew saved. Time to back up your brews?', 'My account', () => (location.hash = 'account'));
     else toast(msg || 'Brew saved.');
   }

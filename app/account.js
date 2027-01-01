@@ -45,9 +45,7 @@ const passF = (label, ac, attrs = '') =>
   `<div class="fld"><label for="password">${label}</label><span class="pwb"><input id="password" name="password" type="password" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" ${attrs} required><button type="button" id="pweye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20L20 4"/></svg></button></span></div>`;
 function renderAccount() {
   let body = '';
-  if (!SB_ON)
-    body = `<p>Inside Claude, your brews already save to your Claude account. Accounts are for the website, cupgrade.app.</p>`;
-  else if (acctMode === 'newpw')
+  if (acctMode === 'newpw')
     body = `<form id="af" class="af" action="#" method="post"><h2>Choose a new password</h2>${userF(SESS?.email || '', true)}${passF('New password', 'new-password', 'minlength="8" passwordrules="minlength: 8;"')}<button type="submit" class="btn" id="ago">Save password</button></form>`;
   else if (SESS)
     body = `<div class="ast"><span class="aok${lastSync ? '' : ' wait'}" id="ast">${lastSync ? '✓ Synced ' + ago(lastSync) : 'Syncing…'}</span><span class="hint">Logged in as <b>${esc(SESS.email || '…')}</b></span></div><div class="row" style="gap:8px;margin-top:4px"><button type="button" class="btn ghost sm" id="aout">Log out</button></div><button type="button" class="lnk adel" id="adel">Delete my account</button>`;
@@ -56,12 +54,11 @@ function renderAccount() {
   /* logging in happens on its own pages, login.html and signup.html (Erwin, 23 Dec): iPhones did not recognise a form drawn inside the app */
   else
     body = `${CONFIRM ? `<div class="ast"><span class="aok">Almost done</span><span class="hint">Open the email we just sent to <b>${esc(CONFIRM)}</b> and tap the link.</span></div>` : ''}<div class="row" style="gap:8px"><a class="btn" id="alogin" href="login.html">Log in ›</a><a class="btn ghost" id="asignup" href="signup.html">Create account ›</a></div>`;
-  app.innerHTML = `<section class="band rhead"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${!SB_ON ? 'Your brews are saved to your Claude account.' : SESS ? 'Your brews are backed up and sync between your phones and tablets.' : 'You’re not logged in, so your brews are only on this device. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
+  app.innerHTML = `<section class="band rhead"><div class="wrap"><h1>My account</h1><p class="hint" style="margin:4px 0 0">${SESS ? 'Your brews are backed up and sync between your phones and tablets.' : 'You’re not logged in, so your brews are only on this device. An account is free and optional: it backs up your brews and lets you use them on your other phones and tablets.'}</p></div></section>
    <section class="band"><div class="wrap f" style="display:grid;gap:12px">${body}<p class="hint amsg" id="amsg" role="status"></p></div></section>
    <section class="band"${SESS ? ' hidden' : ''}><div class="wrap"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><h3>Backup file</h3><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" id="bks">Save backup</button><button type="button" class="btn ghost sm" id="bkr">Restore</button></div></div><input type="file" id="bkf" accept=".json,application/json" hidden><p class="hint" style="margin:4px 0 0" id="bkh"></p>
-   ${SB_ON ? '<p class="hint" style="margin-top:14px">Cupgrade counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p>' : ''}</div></section>`;
+   <p class="hint" style="margin-top:14px">Cupgrade counts anonymous use (which recipes are brewed, no names or emails) to improve the app. <a href="#privacy">Privacy</a></p></div></section>`;
   bkUI(renderAccount);
-  if (!SB_ON) return;
   const msg = t => {
       app.querySelector('#amsg').textContent = t;
     },

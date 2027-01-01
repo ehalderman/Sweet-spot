@@ -3,7 +3,7 @@
 
 /* ---------- storage ---------- */
 const LS = 'mygrind.v1';
-let S = { brews: [], gear: [], catalog: [], rs: {}, prof: { methods: [], grinders: [] } };
+let S = { brews: [], gear: [], rs: {}, prof: { methods: [], grinders: [] } };
 try {
   const j = JSON.parse(localStorage.getItem(LS) || '{}');
   S.brews = j.brews || [];
@@ -37,7 +37,7 @@ const saveLocalOnly = () => {
   }
 };
 /* nothing is kept on this device, and there is no account that keeps it: never say "saved" then */
-const lost = () => !DB && !SESS && (NOROOM || !!window.NOSTORE);
+const lost = () => !SESS && (NOROOM || !!window.NOSTORE);
 const lostTxt = () =>
   window.NOSTORE
     ? 'Your browser blocks storage, so this brew is gone when you close Cupgrade.'
@@ -48,7 +48,6 @@ const saveLocal = () => {
 };
 /* ---------- Cupgrade backend (website only): accounts, sync, suggestions, anonymous usage ---------- */
 const SB = { url: 'https://gjpvibbsuyjriwpzpejz.supabase.co', key: 'sb_publishable_xoek-GZvshDhY0LWvHAmbg_xA9l4nCH' };
-const SB_ON = !window.claude;
 const DEV = (() => {
   try {
     let d = localStorage.getItem('mygrind.dev');
@@ -116,7 +115,7 @@ async function sbFetch(path, opt = {}, auth = true) {
 const tTag = b => (!b.rated ? 'none' : Object.values(b.mtaste || b.taste || {}).every(v => !+v) ? 'good' : 'off');
 function track(name, props = {}) {
   countFin(name, props.rk);
-  if (!SB_ON || navigator.webdriver) return;
+  if (navigator.webdriver) return;
   try {
     fetch(SB.url + '/rest/v1/events', {
       method: 'POST',
@@ -320,7 +319,7 @@ function renderSettings() {
     };
     paint();
   };
-  if (SB_ON && SESS)
+  if (SESS)
     ADM === null
       ? askOwner()
           .then(own)
@@ -369,7 +368,7 @@ async function suggest(kind, text, extra = {}) {
   text = String(text || '')
     .trim()
     .slice(0, 500);
-  if (!text || !SB_ON) return false;
+  if (!text) return false;
   extra = { from: sgFrom(), ...extra };
   const k = 'mygrind.sg',
     seen = JSON.parse(localStorage.getItem(k) || '[]'),
@@ -393,7 +392,7 @@ let syncT = null,
   syncing = false,
   lastSync = +localStorage.getItem('mygrind.sync') || 0;
 function sbQueue() {
-  if (!SB_ON || !SESS) return;
+  if (!SESS) return;
   clearTimeout(syncT);
   syncT = setTimeout(syncNow, 2500);
 }
@@ -425,7 +424,7 @@ function mergeState(r) {
   return ch;
 }
 async function syncNow() {
-  if (!SB_ON || !SESS || syncing) return;
+  if (!SESS || syncing) return;
   syncing = true;
   try {
     await sbRefresh();
@@ -464,12 +463,6 @@ const ago = ts => {
   const m = Math.round((Date.now() - ts) / 60000);
   return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : fmtDate(ts);
 };
-let DB = null,
-  UID = null,
-  cloud = 'local',
-  synced = false;
-const brewsCol = () => DB.collection('data/users/' + UID);
-const gearCol = () => DB.doc('data/users/' + UID + '/profile').collection('gear');
 /* the app can be open twice: first take in what the other tab saved, so nothing is written over */
 function takeIn() {
   try {
@@ -507,26 +500,12 @@ async function putBrew(b) {
   try {
     navigator.storage?.persist?.().catch(() => {});
   } catch (e) {} /* ask the browser not to clear our storage */
-  if (DB && UID) {
-    try {
-      await brewsCol()
-        .doc(b.id)
-        .set(JSON.parse(JSON.stringify(b)));
-    } catch (e) {
-      toast('Saved on this device only. Cloud save failed.');
-    }
-  }
 }
 async function delBrew(id) {
   takeIn();
   S.brews = S.brews.filter(x => x.id !== id);
   (S.del = S.del || {})[id] = Date.now();
   saveLocal();
-  if (DB && UID) {
-    try {
-      await brewsCol().doc(id).delete();
-    } catch (e) {}
-  }
 }
 async function addGear(kind, name, extra) {
   name = String(name || '').trim();
@@ -538,121 +517,10 @@ async function addGear(kind, name, extra) {
   if (ex) Object.assign(ex, item);
   else S.gear.push(item);
   saveLocal();
-  if (DB && UID) {
-    try {
-      await gearCol().doc(key).set(item);
-    } catch (e) {}
-  }
 }
-(async () => {
-  try {
-    if (!window.claude?.use) return;
-    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-    if (!db) return;
-    try {
-      DB = db;
-      UID = user ? await user.id() : null;
-    } catch (e) {
-      UID = null;
-    }
-    DB.collection('catalog').onSnapshot(
-      s => {
-        S.catalog = s.docs.map(d => ({ ...d.data(), id: d.id }));
-        if (view === 'log' || view === 'edit') refreshLists();
-      },
-      () => {}
-    );
-    if (!UID) {
-      DB = null;
-      return;
-    }
-    cloud = 'cloud';
-    const local = S.brews.slice(),
-      lgear = S.gear.slice();
-    brewsCol().onSnapshot(
-      s => {
-        const rows = s.docs.filter(d => d.id !== 'profile').map(d => ({ ...d.data(), id: d.id }));
-        if (!s.metadata.fromCache && !synced) {
-          synced = true;
-          const have = new Set(rows.map(r => r.id));
-          (async () => {
-            for (const b of local)
-              if (!have.has(b.id)) {
-                try {
-                  await brewsCol().doc(b.id).set(b);
-                } catch (e) {}
-              }
-          })();
-          for (const b of local) if (!have.has(b.id)) rows.push(b);
-        }
-        if (rows.length || !s.metadata.fromCache) {
-          S.brews = rows.sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          saveLocal();
-          if (['home', 'my-brews', 'brew'].includes(view)) route();
-        }
-      },
-      () => {}
-    );
-    gearCol().onSnapshot(
-      s => {
-        const rows = s.docs.map(d => ({ ...d.data(), id: d.id }));
-        if (!s.metadata.fromCache) {
-          const have = new Set(rows.map(r => r.id));
-          (async () => {
-            for (const g of lgear)
-              if (!have.has(g.id)) {
-                try {
-                  await gearCol().doc(g.id).set(g);
-                } catch (e) {}
-              }
-          })();
-          for (const g of lgear) if (!have.has(g.id)) rows.push(g);
-        }
-        const pr = rows.find(r => r.id === 'profile-settings');
-        if (pr && (pr.ts || 0) >= (S.prof.ts || 0))
-          S.prof = {
-            ...S.prof,
-            methods: pr.methods || [],
-            grinders: pr.grinders || [],
-            roast: pr.roast || '',
-            roasts: pr.roasts || (pr.roast ? [pr.roast] : []),
-            rvar: pr.rvar || 0,
-            done: pr.done || S.prof.done || 0,
-            extra: S.prof.extra || [],
-            logo: pr.logo || S.prof.logo || '',
-            ts: pr.ts || 0
-          };
-        else if (!s.metadata.fromCache && (S.prof.ts || 0) > (pr?.ts || 0)) saveProf();
-        if (rows.length || !s.metadata.fromCache) {
-          S.gear = rows;
-          saveLocal();
-        }
-      },
-      () => {}
-    );
-  } catch (e) {}
-})();
-
 async function saveProf() {
   S.prof.ts = Date.now();
   saveLocal();
-  if (DB && UID) {
-    try {
-      await gearCol()
-        .doc('profile-settings')
-        .set({
-          id: 'profile-settings',
-          kind: 'profile',
-          methods: S.prof.methods.slice(),
-          grinders: S.prof.grinders.slice(),
-          roast: S.prof.roast || '',
-          roasts: S.prof.roasts || [],
-          rvar: S.prof.rvar || 0,
-          done: S.prof.done || 0,
-          ts: S.prof.ts
-        });
-    } catch (e) {}
-  }
 }
 const myMethods = () => S.prof.methods.filter(k => METHODS[k]);
 /* Erwin 21 Dec: logging a brew adds its method to your methods, unless you removed that method yourself before */
@@ -707,16 +575,4 @@ function defGrinder(fallback, method) {
       )[0];
   }
   return fallback || '';
-}
-function usualRoast(method) {
-  const c = {};
-  const add = b => {
-    if (b.roast && ROAST[b.roast]) c[b.roast] = (c[b.roast] || 0) + 1;
-  };
-  S.brews.filter(b => b.method === method).forEach(add);
-  if (!Object.keys(c).length) S.brews.forEach(add);
-  return (
-    Object.keys(c).sort((a, b) => c[b] - c[a])[0] ||
-    (ROAST[S.prof.roast] ? S.prof.roast : { phin: 'medium', moka: 'medium' }[method] || 'light')
-  );
 }

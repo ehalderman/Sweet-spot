@@ -10,11 +10,6 @@ function bkSince() {
 function bkUI(redraw) {
   const t = bkAt(),
     h = app.querySelector('#bkh');
-  if (DB || window.claude) {
-    app.querySelector('#bks').parentNode.hidden = true;
-    h.textContent = (S.brews.length ? S.brews.length + ' brews · ' : '') + 'saved to your Claude account';
-    return;
-  }
   h.textContent =
     (S.brews.length ? S.brews.length + (S.brews.length > 1 ? ' brews · ' : ' brew · ') : '') +
     (t

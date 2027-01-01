@@ -11,7 +11,6 @@ const DG = '#1f4d3a',
   DW = '#a9d3e6',
   DK_ = '#f1e3cc',
   DDK = '#2b2b2b';
-const LIQ = DC;
 const defs = '';
 const fx = `<g id="fx" opacity="0"><circle cx="170" cy="30" r="18" fill="var(--acc)"/><g class="spin"><path d="M160 30a10 10 0 1 1 10 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M166 36l4 4-4 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>`;
 const kettle = `<g id="kt" opacity="0"><rect id="strm" x="98" y="0" width="4" height="40" rx="2" fill="${DW}"/></g>`;

@@ -215,23 +215,9 @@ a.prof[aria-current] {
   font-weight: 900;
   letter-spacing: -0.035em;
 }
-.vc {
-  border-radius: 0 !important;
-  background: #fff !important;
-  color: #111 !important;
-  border: 2px solid #111;
-  font-weight: 800 !important;
-}
-.vc:hover {
-  background: #111 !important;
-  color: #fff !important;
-}
 .chip {
   border-radius: 0;
   border-color: #111;
-}
-.chip.acc {
-  background: var(--acc);
 }
 .stage .anim {
   border-radius: 0;
@@ -381,10 +367,6 @@ label.fl {
   background: #111;
   color: #fff;
   border-color: #111;
-}
-.seg button.av {
-  border-color: var(--acc);
-  color: var(--acct);
 }
 .cbx {
   border-radius: 0;
@@ -757,9 +739,6 @@ body.is-home main {
   padding: 0;
   flex: none;
 }
-.home.has-again .top h1 {
-  font-size: clamp(40px, 11vw, 52px);
-}
 .again {
   position: relative;
   display: flex;
@@ -884,84 +863,7 @@ body.is-home main {
 #facts .again .ad b {
   font-weight: 900;
 }
-.home.has-again .hb {
-  height: 180px;
-}
-.home.has-again .hb:last-child {
-  height: auto;
-  min-height: 220px;
-}
 /* brew screen for the counter */
-#p-brew.live .stage {
-  grid-template-columns: 28% minmax(0, 1fr);
-  grid-template-areas: 'clk clk' 'anim now' 'anim tgt' 'pb pb' 'nx nx' 'row row';
-  row-gap: 12px;
-  align-items: start;
-}
-#p-brew.live .stage > div:not(.anim) {
-  display: contents;
-}
-#p-brew.live .anim {
-  grid-area: anim;
-}
-#p-brew.live .clock {
-  grid-area: clk;
-  font-size: clamp(112px, 38vw, 160px);
-  line-height: 0.85;
-  text-align: center;
-}
-#p-brew.live .now {
-  grid-area: now;
-  margin: 0;
-  font-size: 24px;
-}
-#p-brew.live .target {
-  grid-area: tgt;
-  margin: 0;
-  font:
-    700 15px 'Inter Tight',
-    sans-serif;
-}
-#p-brew.live .target span {
-  display: block;
-}
-#p-brew.live .target b {
-  display: block;
-  font-size: 60px;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-#p-brew.live .pbar {
-  grid-area: pb;
-  height: 12px;
-  margin: 0;
-}
-#p-brew.live .next {
-  grid-area: nx;
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-}
-#p-brew.live .row {
-  grid-area: row;
-  margin: 4px 0 0 !important;
-}
-#p-brew.live .row .btn {
-  flex: 1;
-  padding-block: 18px;
-  font-size: 18px;
-}
-#p-brew.live #steps {
-  display: none;
-}
-#p-brew.live .next {
-  color: var(--mut);
-  border-top: 2px solid #111;
-  padding-top: 10px;
-}
-#p-brew.live .next:empty {
-  display: none;
-}
 /* steps on top, under the title; back and the way on in a bar at the bottom (Erwin, 25 Dec). Orange is only for buttons, so the current step is green */
 .rhead:has(.stages) {
   padding-bottom: 0 !important;
@@ -1656,14 +1558,6 @@ main#app:has(.bbar) {
 .band p a {
   color: var(--acct);
 }
-.aswap {
-  margin: 0;
-  font-size: 15px;
-}
-.aswap .lnk {
-  padding: 0;
-  font-size: 15px;
-}
 #fbk {
   color: #fff;
   background: none;
@@ -2149,20 +2043,6 @@ main#app:has(.intro) {
   max-height: 180px;
   overflow: auto;
 }
-.setup .wfl {
-  color: #fff;
-}
-.setup .wfl input {
-  background: #fff;
-  color: #111;
-  border-color: #fff;
-}
-.wmsg {
-  color: #ffd2b8 !important;
-}
-.wmsg:empty {
-  display: none;
-}
 .facts .ft {
   flex: 1 1 100%;
   display: grid;
@@ -2273,24 +2153,6 @@ main#app:has(.intro) {
 header.top {
   padding-top: env(safe-area-inset-top);
 }
-.unx {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  font:
-    800 15px 'Inter Tight',
-    sans-serif;
-  cursor: pointer;
-  color: #fff;
-}
-.unx input {
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: #c5540f;
-  flex: none;
-}
 .adv.tips {
   margin-top: 8px;
 }
@@ -2325,39 +2187,12 @@ header.top {
   color: #fff;
   text-decoration: underline;
 }
-.seg .brk {
-  display: none;
-}
-.setup .seg .brk {
-  display: block;
-  flex-basis: 100%;
-  height: 0;
-  margin-top: -6px;
-}
 .setup h3 small {
   font:
     600 14px Inter,
     sans-serif;
   color: #cfdcd3;
   letter-spacing: 0;
-}
-.af.wq {
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-}
-.af.wq input {
-  min-height: 44px;
-  border: 0;
-  padding: 0 12px;
-  font-size: 16px;
-  border-radius: 0;
-  background: #fff;
-  color: #111;
-}
-.setup .wmsg {
-  color: #ffd2b8;
-  margin: 6px 0 0;
 }
 .scaler.two {
   grid-template-columns: 1fr 1fr;
@@ -2592,9 +2427,6 @@ body.wel header.top .wrap {
   height: 8px;
   overflow: hidden;
 }
-.has-again .top {
-  flex: none;
-}
 .home .hb {
   flex: 1 1 auto;
 }
@@ -2764,15 +2596,6 @@ body.wel header.top .wrap {
   color: var(--acct);
   font-weight: 700;
 }
-.btn.ezgo {
-  width: 100%;
-  background: var(--acc);
-  font-size: 18px;
-  min-height: 56px;
-}
-.btn.ezgo:disabled {
-  opacity: 0.35;
-}
 .ezb {
   display: flex;
   flex-direction: column;
@@ -2784,17 +2607,6 @@ body.wel header.top .wrap {
   letter-spacing: -0.04em;
   margin: 12px 0 4px;
   font-variant-numeric: tabular-nums;
-}
-.ezs1 {
-  font:
-    800 clamp(24px, 7vw, 30px)/1.15 'Inter Tight',
-    sans-serif;
-  letter-spacing: -0.02em;
-  margin: 12px 0 18px;
-}
-.ezs2 {
-  font-size: 16px;
-  margin: 4px 0 0;
 }
 .ezb .pbar {
   margin: 0 0 22px;
@@ -3251,18 +3063,6 @@ body:has(.svt) .toast {
     padding-block: 14px 12px;
     gap: 10px;
   }
-  .home.has-again .top h1 {
-    font-size: 36px;
-  }
-  .home.has-again .hb {
-    height: auto;
-    min-height: 0;
-    padding-block: 14px;
-  }
-  .home.has-again .hb:last-child {
-    min-height: 0;
-    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  }
   .again {
     padding-block: 10px;
   }
@@ -3300,13 +3100,7 @@ body:has(.svt) .toast {
   .ezn {
     margin: 8px 0;
   }
-  .btn.ezgo {
-    min-height: 50px;
-  }
   .ezcard {
     padding: 12px 14px;
-  }
-  .ezt2 {
-    font-size: 24px;
   }
 }

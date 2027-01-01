@@ -294,8 +294,7 @@ function askWire() {
       const ok = await suggest('recipe', v, { from: view });
       if (ok) {
         w.innerHTML = '<p class="hint" style="padding:10px 0">Thanks! We read every request.</p>';
-      } else
-        toast(SB_ON ? 'Could not send. Try again when you are online.' : 'Requests are sent from the website version.');
+      } else toast('Could not send. Try again when you are online.');
     };
   };
 }

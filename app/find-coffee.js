@@ -10,15 +10,8 @@ const unkey = k => {
   return i < 0 ? null : [decodeURIComponent(k.slice(0, i)), decodeURIComponent(k.slice(i + 1))];
 };
 /* coffees read from the roasters' own shops; a third field 0 = seen before but out of stock now (kept 3 months, see roaster-data notes) */
-let SIc = null,
-  SIn = -1;
-const shopInfoC = () => {
-  if (!SIc || SIn !== S.catalog.length) {
-    SIc = shopInfo();
-    SIn = S.catalog.length;
-  }
-  return SIc;
-};
+let SIc = null;
+const shopInfoC = () => (SIc = SIc || shopInfo());
 function shopInfo() {
   const m = new Map();
   const add = (r, cs, checked) =>
@@ -27,7 +20,6 @@ function shopInfo() {
       m.set(norm(r) + '|' + norm(c[0]), { checked: checked || '', out: c[2] === 0, roast: c[3] || '' });
     });
   ROASTERS.forEach(r => add(r.name, r.coffees, r.checked));
-  S.catalog.forEach(r => add(r.name, r.coffees, r.checked));
   return m;
 }
 const COUNTRY = s => {
@@ -115,7 +107,7 @@ function applyStock(j) {
   FCROWS = null;
   return n;
 }
-if (/^https?:$/.test(location.protocol) && SB_ON)
+if (/^https?:$/.test(location.protocol))
   fetch('data/stock.json')
     .then(r => (r.ok ? r.json() : null))
     .then(j => {
@@ -488,7 +480,7 @@ function renderRoaster(name) {
     newCoffee('', r.name).then(nc => {
       if (nc) renderRoaster(r.name);
     });
-  $('#rc-fb').onclick = () => (SB_ON ? openFeedback() : toast('Feedback works on the website.'));
+  $('#rc-fb').onclick = () => openFeedback();
   track('roaster_view', { r: r.name.slice(0, 40) });
 }
 /* not in our list: the user typed it, or brewed with it */
@@ -552,7 +544,7 @@ function renderCoffee(k) {
     const bb = $('#cf-buy');
     if (bb) {
       bb.addEventListener('click', () => track('roaster_link', { k: 'buy', r: x.r.slice(0, 40) }));
-      if (!linkOf(x.r, x.name) && /^https?:$/.test(location.protocol) && SB_ON)
+      if (!linkOf(x.r, x.name) && /^https?:$/.test(location.protocol))
         handLinks().then(() => {
           const u = linkOf(x.r, x.name);
           if (u && bb.isConnected) bb.href = u;
