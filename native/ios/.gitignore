@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# made by "npx cap sync ios". Never commit it: GitHub can't publish the website when there is a link to a missing folder
+App/CapApp-SPM/symlinks
