@@ -1,7 +1,6 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
-// The welcome pop-up and the first brew
+// The welcome pop-up, and the equipment questions after the first brew
 
-/* welcome = one personal pop-up over home (Erwin, 20 Dec, after user research): methods + grinder, then Save or Brew now */
 const CUP =
   '<svg viewBox="32 46 142 112" aria-hidden="true"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/><path d="M58 112L88 82L118 112" fill="none" stroke="#cf5a12" stroke-width="16"/></svg>';
 let wMore = false;
@@ -9,9 +8,8 @@ const WEL_HIDE = ['phin'];
 function welcomeOpen() {
   return !!document.getElementById('welp');
 }
-function showWelcome(force) {
-  if (welcomeOpen() || document.querySelector('.beta')) return;
-  if (!force && !needsSetup()) return;
+/* the pop-up itself, over home. Returns the box and what closes it */
+function welBox() {
   const o = document.createElement('div');
   o.className = 'modal welp';
   o.id = 'welp';
@@ -20,19 +18,70 @@ function showWelcome(force) {
   o.setAttribute('aria-labelledby', 'welh');
   document.body.appendChild(o);
   document.body.classList.add('welon');
+  return [
+    o,
+    () => {
+      o.remove();
+      document.body.classList.remove('welon');
+    }
+  ];
+}
+const GEARQ = 'ss.gearq'; /* '1' = ask about the equipment after the first brew, '0' = asked */
+function gearQ(v) {
+  try {
+    if (v == null) return localStorage.getItem(GEARQ);
+    localStorage.setItem(GEARQ, v);
+  } catch (e) {}
+  return null;
+}
+/* One message for new people, and straight to a recipe (Erwin, 1 Jan 2027). It replaces the beta message and the equipment questions that came first */
+function showWelcome(force) {
+  if (welcomeOpen()) return;
+  if (!force && !needsSetup()) return;
+  const [o, close] = welBox();
   track('welcome_seen');
-  const close = () => {
-    o.remove();
-    document.body.classList.remove('welon');
+  o.innerHTML = `<div class="mbox setup">
+     <div class="ib">${CUP}<span>Welcome to Cupgrade</span></div>
+     <h2 id="welh">Ready for a <i>Cupgrade</i>?</h2>
+     <p class="tagl">Better cups, one brew at a time</p>
+     <p class="il">Pick a recipe and we guide you step by step. Then tell us how it tasted, and the next cup gets better.</p>
+     <div class="wbt"><button type="button" class="btn" id="wpick">Pick a recipe ›</button><button type="button" class="btn alt" id="wlook">Look around first</button></div>
+     <p class="in">This is an early version. Found a bug or have an idea? Tap the orange button at the top. Erwin</p></div>`;
+  const fin = how => {
+    S.prof.done = 1;
+    saveProf();
+    gearQ('1');
+    close();
+    track('setup_done', { how }); /* = past the welcome, so the funnel in Usage stats goes on counting */
+    if (how === 'pick') location.hash = 'suggestions';
   };
+  o.querySelector('#wpick').onclick = () => fin('pick');
+  o.querySelector('#wlook').onclick = () => fin('look');
+}
+/* After the first brew, back on home: methods + grinder, once. Also for people who came in on a recipe page and never saw the welcome. true = it shows */
+let gearShown = false;
+function askGear() {
+  const force = !gearShown && /[?&]pop=equip\b/.test(location.search);
+  if (!force) {
+    if (navigator.webdriver && !/welcome/.test(location.search)) return false;
+    if (welcomeOpen() || view !== 'home' || document.querySelector('.modal,#menu,.fbo')) return false;
+    if (gearQ() === '0' || (gearQ() !== '1' && S.prof.done)) return false;
+    if (S.prof.grinders.length && !noMethods()) return false;
+    if (!everSaved() && !Object.keys(popState().fin).length) return false;
+  } else if (welcomeOpen()) return true;
+  S.brews.forEach(b => autoMethod(b.method)); /* what they already brewed with is on */
+  gearShown = true;
+  showGear();
+  return true;
+}
+function showGear() {
+  const [o, close] = welBox();
   const draw = () => {
     const mm = myMethods(),
       ex = S.prof.extra || [];
     o.innerHTML = `<div class="mbox setup"><button type="button" class="wx" id="wskip" aria-label="Skip for now">×</button>
-     <div class="ib">${CUP}<span>Welcome to Cupgrade</span></div>
-     <h2 id="welh">Ready for a <i>Cupgrade</i>?</h2>
-     <p class="tagl">Better cups, one brew at a time</p>
-     <p class="il">Tell us how you brew and we’ll help you make every cup better.</p>
+     <h2 id="welh">What do you use?</h2>
+     <p class="il">Tell us once, and the recipes show a grind setting for your grinder.</p>
      <div><h3>What do you brew with?</h3><div class="seg" id="pm">${DEVICES.filter(
        k => !MORE_M.includes(k) || mm.includes(k) || WEL_HIDE.includes(k)
      )
@@ -84,59 +133,24 @@ function showWelcome(force) {
     }
     const fin = how => {
       if (how !== 'skip') grinderCommitTyped();
+      gearQ('0');
+      const p = popState();
+      p.seen.gear = p.last = Date.now(); /* the smaller pop-up asks the same */
+      popSave(p);
       S.prof.done = 1;
       saveProf();
       close();
-      track('setup_done', {
+      track('gear_done', {
         skip: how === 'skip',
-        how,
         m: S.prof.methods.length,
         g: S.prof.grinders.length,
         x: (S.prof.extra || []).length
       });
-      if (how === 'brew') {
-        const st = startHref();
-        location.hash = st ? st.h.slice(1) : 'suggestions';
-      } else {
-        if (view === 'home') route();
-        if (how === 'save' && !(view === 'home' && firstBrew())) toast('Saved in My equipment.');
-      }
+      if (view === 'home') route();
+      if (how === 'save') toast('Saved in My equipment.');
     };
     o.querySelector('#wsave').onclick = () => fin('save');
     o.querySelector('#wskip').onclick = () => fin('skip');
   };
   draw();
-}
-/* Right after the welcome: straight to a first brew (Erwin, 27 Dec). false = no recipe for their methods, so nothing to ask */
-const FIRSTN = { espresso: 'espresso', moccamaster: 'filter coffee', frenchpress: 'French press', phin: 'phin coffee' };
-function firstBrew() {
-  const st = startHref();
-  if (!st) return false;
-  const n = FIRSTN[st.m] || METHODS[st.m].name,
-    m = document.createElement('div');
-  m.className = 'modal';
-  m.id = 'first';
-  m.setAttribute('role', 'dialog');
-  m.setAttribute('aria-modal', 'true');
-  m.setAttribute('aria-labelledby', 'fbh');
-  m.innerHTML = `<div class="mbox"><p id="fbh">Ready for your first ${esc(n)}?</p><small>We guide you step by step${st.m === 'espresso' ? '' : ', with a timer'}.</small><div class="col"><button class="btn" type="button" data-a="1">Make my first ${esc(n)} ›</button><button class="btn alt" type="button" data-a="0">Look around first</button></div></div>`;
-  const done = go => {
-      m.remove();
-      document.removeEventListener('keydown', key);
-      track('first_ask', { go, m: st.m });
-      if (go) location.hash = st.h.slice(1);
-      else toast('Saved in My equipment.');
-    },
-    key = e => {
-      if (e.key === 'Escape') done(false);
-    };
-  m.addEventListener('click', e => {
-    if (e.target === m) return done(false);
-    const b = e.target.closest('button[data-a]');
-    if (b) done(b.dataset.a === '1');
-  });
-  document.addEventListener('keydown', key);
-  document.body.appendChild(m);
-  focusBox(m);
-  return true;
 }

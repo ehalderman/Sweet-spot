@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const num=v=>{const t=String(v??'').trim().replace(',','.');return t===''||isNaN(+t)?null:+t},rnd=x=>Math.round(x*100)/100;
 const dayOf=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},today=()=>dayOf(Date.now());
 const when=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),n=dayOf(t);return(n===today()?'Today':d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+', '+h};
-const TASTE=['Very sour','A bit sour','Balanced','A bit bitter','Very bitter'],tw=t=>TASTE[t+2];
+const TASTE=['Very sour','A bit sour','Just right','A bit bitter','Very bitter'],tw=t=>TASTE[t+2];
 const ROASTS=[['','Not sure'],['light','Light'],['omni','Omni'],['medium','Medium'],['dark','Dark']];
 /* ---------- machines and grinders we know: cafe/machines.js (cafe) and cafe/gear.js (the app at home) ---------- */
 const plain=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9µ]+/g,' ').trim(),same=(a,b)=>plain(a)===plain(b);
@@ -72,14 +72,14 @@ const line=(r,x=r)=>[filt(r)?`${x.dose} g / ${outT(r,x.yield)}`:`${x.dose} g in,
 /* ---------- advice: one change per shot, the same thinking as espAdvise() in the app ---------- */
 /* filter: sour = finer, bitter = coarser. Weak or strong alone = more or less coffee, and so are sour with strong and bitter with weak, because the amount helps both */
 function adviseF(r,s){
-  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs||s.secs,grind:s.grind},st=s.strength||0;if(!s.taste&&!st)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Balanced. Brew the next one the same way.'};
+  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs||s.secs,grind:s.grind},st=s.strength||0;if(!s.taste&&!st)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Just right. Brew the next one the same way.'};
   if(st&&(!s.taste||s.taste*st<0)){const big=r.kind==='batch',d=Math.max(big?1:.5,Math.round(s.dose*.07*(big?1:2))/(big?1:2));n.dose=rnd(Math.max(1,s.dose-st*d));return{next:n,k:'dose',text:st<0?'Use a bit more coffee, with the same water.':'Use a bit less coffee, with the same water.'}}
   const sour=s.taste<0,d=sour?'finer':'coarser',off=r.set_at&&r.secs&&s.secs?s.secs/r.secs:1,why=sour&&off<.88?`it ran fast (${mmss(s.secs)})`:!sour&&off>1.12?`it ran slow (${mmss(s.secs)})`:sour?'sour often means too little was extracted':'bitter often means too much was extracted';
   if(g&&hasScale(g)&&s.grind!=null){n.grind=rnd(s.grind+(sour===g.low_fine?-1:1)*fStep(g)*(Math.abs(s.taste)>1?2:1));return{next:n,k:'grind',text:`Grind ${d}: ${why}.`}}
   if(!g)return{next:n,text:`Grind a little ${d}: ${why}.`};n.grind=null;const w=turn(g,sour);return{next:n,k:'turn',say:`grind a little ${d}`,text:`${w?`Turn it ${w}: `:''}${w?why:why[0].toUpperCase()+why.slice(1)}.`}}
 function advise(r,s){
   if(filt(r))return adviseF(r,s);
-  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs,grind:s.grind};st=s.strength||0;if(!s.taste&&!st)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Balanced. Pull the next one the same way.'};
+  const g=by('grinders',r.grinder_id),n={dose:s.dose,yield:s.yield,secs:r.secs,grind:s.grind};st=s.strength||0;if(!s.taste&&!st)return{keep:1,next:{...n,secs:s.secs||r.secs},text:'Just right. Pull the next one the same way.'};
   /* only weak or strong: less or more water through the same coffee */
   if(!s.taste){n.yield=Math.round(s.yield*(st<0?.9:1.1));return{next:n,k:'yield',text:st<0?'Stop a little sooner, for a stronger shot.':'Let it run a little longer, for a lighter shot.'}}
   const [lo,hi]=r.set_at&&r.secs?[r.secs-2,r.secs+2]:[25,30],sour=s.taste<0,off=!s.secs||(sour?s.secs<lo:s.secs>hi),both=s.taste*st>0;
@@ -224,7 +224,7 @@ const readT=id=>$('#'+id)?num($('#'+id).value)||null:Math.round((num($('#'+id+'m
 /* the four numbers of a shot or a brew */
 const four=(r,n,g)=>{const u=g&&grOf(g.name)?.u,F=filt(r),big=r.kind==='batch',W=words(r);return`<div class="four">${F?tstep('st',W.secs,n.secs,big?10:5):stepper('st','Shot time, s',n.secs,1)}${stepper('sg','Grind'+(u?', '+u:''),n.grind,stepOf(r,g))}${stepper('sd',W.dose+', g',n.dose,F?(big?1:.5):.1)}${stepper('sy',W.yield+(big?', ml':', g'),n.yield,big?100:F?10:1)}</div>`};
 const readFour=()=>({dose:num($('#sd').value),yield:num($('#sy').value),secs:readT('st'),grind:num($('#sg').value)}),fillIn=r=>toast(filt(r)?'Fill in the coffee and the water.':'Fill in the dose and the yield.');
-const STR=[[-1,'Too weak'],[0,'Good'],[1,'Too strong']];
+const STR=[[-1,'Too weak'],[0,'Just right'],[1,'Too strong']];
 const wireStep=()=>{on('[data-tby]',d=>{const v=Math.max(0,(readT(d.for)||0)+ +d.tby);$('#'+d.for+'m').value=Math.floor(v/60);$('#'+d.for+'s').value=mmss(v).split(':')[1]});on('[data-by]',d=>{const i=$('#'+d.for);i.value=Math.max(0,rnd((num(i.value)||0)+ +d.by))})};
 function vLog(m,id){
   const r=by('recipes',id);if(!r||!mayLog(m,r))return go('today');const a=nextOf(r),n=a.next,g=by('grinders',r.grinder_id),B=lastBag(r),F=filt(r);let taste=null,strength=0;

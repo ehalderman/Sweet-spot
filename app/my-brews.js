@@ -137,7 +137,7 @@ const wordsOf = (L, t, ks) => {
     .filter(k => +t[k] && L[k])
     .map(k => L[k].l[+t[k] + 2])
     .slice(0, 2);
-  return w.length ? w.map((x, i) => (i ? low1(x) : x)).join(', ') : 'Balanced';
+  return w.length ? w.map((x, i) => (i ? low1(x) : x)).join(', ') : 'Just right';
 };
 const low1 = x => x[0].toLowerCase() + x.slice(1),
   up1 = x => x[0].toUpperCase() + x.slice(1);

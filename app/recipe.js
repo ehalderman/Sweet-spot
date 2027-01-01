@@ -308,7 +308,7 @@ function renderRecipe(key) {
   ${rc.mix ? `<div id="p-prep" class="panel" hidden><section class="band"><div class="wrap"><h2>Prepare your drink</h2><ol class="mixl" id="mixl"></ol></div></section>${bbar(rc.base ? ['setup', 'Setup'] : ['brew', 'Brew'], '<button type="button" class="btn" id="torate">Rate it ›</button>')}</div>` : ''}
   <div id="p-result" class="panel" hidden><section class="band"><div class="wrap">
    <div class="taste" id="taste"><h2>How was it?</h2><div id="tq"></div><div id="adv"></div></div>
-  </div></section>${bbar(rc.mix || rc.base ? ['prep', 'Prepare'] : ['brew', 'Brew'], '<button type="button" class="btn" id="tolog">Save to My Brews ›</button>')}</div>
+  </div></section>${bbar(rc.mix || rc.base ? ['prep', 'Prepare'] : ['brew', 'Brew'], '<button type="button" class="btn savt" id="tolog">Save to My Brews ›</button>')}</div>
   <nav class="stages${STG.length > 3 ? ' s4' : ''}" aria-label="Brew stages">${STG.map((k, i) => `<button type="button" data-p="${k}" aria-pressed="${i === 0}">${STL[k]}</button>`).join('')}</nav>`;
   const setStage = n => {
     STG.forEach(k => {
@@ -421,7 +421,7 @@ function renderRecipe(key) {
     q('#fa').innerHTML =
       `${(rc.extras || []).map((e, i) => `<span><b>${esc(e.k)}</b> ${esc(e.n ? extraAmt(rc, i, water, ex[i]).split(' ')[0] : extraAmt(rc, i, water, ex[i]))}</span>`).join('')}${rc.add ? `<span><b>${esc(rc.add.k)}</b> ${Math.round((water * rc.add.f) / 5) * 5} ${rc.add.k === 'Ice' ? 'g' : 'ml'}</span>` : ''}<div class="ft"><div><span>Temperature</span><b${TBf.length > 10 && !anyR ? ' class="sm"' : ''}>${TBf}</b><i>${TSf}</i></div><button type="button" class="gt" id="gt" aria-expanded="${!q('#gbox').hidden}"><span>Grind</span><em>${myGrind ? 'Change ›' : 'Set yours ›'}</em><b>${myGrind ? esc(myGrind) : GB}</b><i>${myGrind ? `Your setting. Suggested: ${GB.replace(/^Dots /, '')}` : GS}</i></button></div>`; /* the grind setting opens right below its tile, so the last brew comes after it (Erwin, 27 Dec) */
     q('#fb').innerHTML =
-      `${last && last.grind && !ag ? againCard(last, { dose: +last.dose, water: +last.water, grind: last.grind }, { id: 'uselast', label: 'Your last ' + mName(last), sm: 1, grinder: 1, noTemp: 1, btn: 'Use this', used: +last.dose === +dose && +last.water === +water && String(last.grind) === String(myGrind) && norm(last.grinder || '') === norm(grinder || '') }) : ''}`;
+      `${last && last.grind && !ag ? againCard(last, { dose: +last.dose, water: +last.water, grind: last.grind }, { id: 'uselast', label: lastSaid(last), sm: 1, grinder: 1, noTemp: 1, btn: 'Use this', used: +last.dose === +dose && +last.water === +water && String(last.grind) === String(myGrind) && norm(last.grinder || '') === norm(grinder || '') }) : ''}`;
     q('#prep').innerHTML = rc.prep.map(p => `<li>${fill(esc(p))}</li>`).join('');
     if (rc.base) {
       const B = RECIPES[rc.base],
@@ -1241,6 +1241,7 @@ function renderRecipe(key) {
         }`;
       lastMix = a;
       if (!mT) q('#adv').innerHTML = '';
+      q('#tolog').textContent = saveTxt(mT);
       saveHint(mT && !a.good);
     };
     let mT = !!RS?.tasted;
@@ -1252,23 +1253,24 @@ function renderRecipe(key) {
         keep({ done: 1, tEnd, tasted: 1, taste: { ...taste } });
         madv();
       },
-      mixSL(rc)
+      mixSL(rc),
+      mT
     );
     madv();
     q('#tolog').onclick = () => {
       const a = lastMix,
-        nx = applied && a && !a.good;
+        nx = applied && mT && a && !a.good;
       if (nx) {
         S.rs[key] = { dose: a.next.dose, water: a.next.water, temp, grinder, roast, ex: a.next.ex, rev: rc.rev };
         saveLocal();
       }
       saveGuided(
         {
-          rated: true,
+          rated: mT,
           taste: { strength: 0, flavor: 0, finish: 0 },
-          mtaste: { ...taste },
+          ...(mT ? { mtaste: { ...taste } } : {}),
           ex: ex.slice(),
-          next: a ? { dose: a.next.dose, water: a.next.water, ex: a.next.ex } : null,
+          next: mT && a ? { dose: a.next.dose, water: a.next.water, ex: a.next.ex } : null,
           useNext: nx
         },
         nx ? 'Brew saved. The recipe starts with the new amounts next time.' : ''
@@ -1280,6 +1282,7 @@ function renderRecipe(key) {
   }
   let rT = !!RS?.tasted;
   const radv = () => {
+    q('#tolog').textContent = saveTxt(rT);
     if (!rT) {
       q('#adv').innerHTML = '';
       saveHint(false);
@@ -1292,13 +1295,20 @@ function renderRecipe(key) {
       (tn ? `<div class="adv tips"><div><b>Brew time</b><span>${esc(tn)}</span></div></div>` : '');
     saveHint(!a.good && !a.same);
   };
-  tasteUI(q('#tq'), taste, () => {
-    rT = true;
-    keep({ done: 1, tEnd, tasted: 1, taste: { ...taste } });
-    radv();
-  });
+  tasteUI(
+    q('#tq'),
+    taste,
+    () => {
+      rT = true;
+      keep({ done: 1, tEnd, tasted: 1, taste: { ...taste } });
+      radv();
+    },
+    SL_,
+    rT
+  );
   radv();
   q('#tolog').onclick = () => {
+    if (!rT) return saveGuided({ rated: false, taste: { ...taste }, next: null, useNext: false });
     const a = advise(cur(), taste),
       nx = applied && !a.good && !a.same;
     if (nx) {
