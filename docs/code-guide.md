@@ -6,38 +6,29 @@ The [README](../README.md) has the rules for each feature, the words we use on s
 
 ## In short
 
-- Cupgrade is a website of plain HTML, CSS and JavaScript. There is no framework, no package to install for the app itself, and no build step: the files in this repository are what people download.
+- Cupgrade is a website of plain HTML, CSS and JavaScript. There is no framework, no package that the app needs, and no build step: the files in this repository are what people download.
 - The app is one file, `index.html` (about 5,100 lines, 750 KB, 241 KB compressed). It holds the styles, all coffee data and all code.
 - GitHub Pages serves the `main` branch at cupgrade.app. **Merging into `main` puts it live** a few minutes later. There is no test site.
 - Without an account, brews live only in the visitor's browser. With an account, they are also copied to Supabase, the database service.
 
 ## Start on your own computer
 
-You need Git and Node 22.
+You need Git and Node 22 or newer.
 
 ```
 git clone https://github.com/ehalderman/sweet-spot.git
 cd sweet-spot
-python3 -m http.server 8123
+npm install        # only the browser for the tests
+npm start          # then open http://localhost:8123
 ```
 
-Open `http://localhost:8123`. Any other simple web server works too. Opening `index.html` as a file also works, but without offline mode.
-
-**Your own computer talks to the real database.** Opening the app on localhost counts as a visit in the usage stats, and a test suggestion or feedback message really arrives. Block `*.supabase.co` in the Network tab of your browser's developer tools while you work, unless you are testing accounts. Automated tests are blocked already.
-
-The browser keeps an offline copy (`sw.js`). If you still see old code after a change, tick "Update on reload" for the service worker, or "Bypass for network", in the developer tools.
+With `npm start`, nothing leaves your computer: your visits don't count in the usage stats, and no suggestion or feedback is sent. Logging in doesn't work either. `npm start -- --live` uses the **real database**, with real accounts. `npm start -- --offline` switches on the offline copy (`sw.js`), which is off by default so that a refresh shows your last change.
 
 ### Tests
 
-The tests use Playwright from a fixed folder, `/opt/node22/lib`. On a Mac or Linux, install it there, as `.github/workflows/tests.yml` does:
-
 ```
-sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
-npm install --prefix /opt/node22/lib --no-save playwright@1.63.0
-node /opt/node22/lib/node_modules/playwright/cli.js install chromium
-
-node tests/all.mjs              # everything, takes a few minutes
-node tests/all.mjs smoke r15    # only these two
+npm test                 # everything, takes a few minutes
+npm test smoke r15       # only these two
 ```
 
 Port 8766 must be free for the full run. Some tests measure the layout with the Inter font, so a few can fail on your computer and pass on GitHub. GitHub runs all of them on every pull request, and that result counts.
@@ -51,7 +42,7 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 | `sw.js` | Offline copy of the app | Yes, with care |
 | `cafe.html`, `cafe/` | Cupgrade Cafe, a separate and hidden app for barista teams | Yes, except `cafe/gear.js` |
 | `school/` | Brew school, used by both apps | Yes, except `school/recipes.js` |
-| `recipes/`, `grinders/`, `machines/`, `brew-school/`, `roasters/`, `drawings/`, `sitemap.xml` | Web pages for Google, made from the app. Only `recipes/recipes.css` and `recipes/menu.js` are written by hand | **No** |
+| `recipes/`, `grinders/`, `machines/`, `brew-school/`, `roasters/`, `drawings/`, `sitemap.xml`, `404.html` | Web pages for Google, made from the app. Only `recipes/recipes.css` and `recipes/menu.js` are written by hand | **No** |
 | `champions.html` | Short link to the championship recipes | Yes |
 | `data/stock.json` | Which coffees are in stock. A GitHub job rewrites it every Sunday | **No** |
 | `data/links.json` | Shop links that were looked up by hand | Yes |
@@ -59,17 +50,20 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 | `tools/` | Scripts that make the generated files | Yes |
 | `tests/` | One script per subject or release | Yes |
 | `sql/` | The database, see `sql/README.md` | Add new files |
+| `package.json` | Commands and the test browser, only for working on the code | Yes |
 | `vendor/` | html2canvas, for the screenshot with a feedback message | No |
 
 `CNAME`, `.nojekyll` and the `google….html` file connect the domain, GitHub Pages and Google. Leave them in place.
 
 ### Files that are made by a script
 
-| After you change | Run |
-| --- | --- |
-| A recipe, grinder, machine, drawing, lesson, roaster or coffee | `node tools/recipe-pages.mjs` |
-| A grinder or espresso machine | also `node tools/cafe-gear.mjs` |
-| A recipe or drawing that Brew school shows | also `node tools/school.mjs` |
+After you change a recipe, grinder, machine, drawing, lesson, roaster or coffee, or `recipes/recipes.css`, run:
+
+```
+npm run make
+```
+
+It runs `tools/cafe-gear.mjs`, `tools/school.mjs`, `tools/recipe-pages.mjs` and `tools/share-pictures.mjs`. You can also run one of them by itself.
 
 If you forget one, `tests/pages.mjs` or `tests/cafe2.mjs` fails. These scripts open the app in a test browser and read its data. To do that they look for one exact piece of text in `index.html`: `track('app_open',{...(CO?`. Keep that line.
 
@@ -158,10 +152,10 @@ All tables, rules and functions are in `sql/`; [sql/README.md](../sql/README.md)
 ## Making a change
 
 1. Make a branch from `main`.
-2. Change the code, and run the scripts under "Files that are made by a script" if you touched data.
+2. Change the code, and run `npm run make` if you touched data.
 3. Add or change a test. Run the tests for your part, then all of them.
 4. For a release: raise `APPV` and `APPD`, and add an entry on top of `RELNOTES`.
-5. If you changed a file in `cafe/` or `school/`, `auth.css`, `auth.js`, `recipes/recipes.css` or `recipes/menu.js`, raise its `?v=` number everywhere it is loaded. Search the whole repository for the file name, including `sw.js` and `tools/`, and run the scripts again if a tool changed. Otherwise phones keep the old one.
+5. If you changed a file in `cafe/` or `school/`, `auth.css`, `auth.js` or `recipes/menu.js`, raise its `?v=` number everywhere it is loaded. Search the whole repository for the file name, including `sw.js` and `tools/`, and run `npm run make` if a tool changed. Otherwise phones keep the old one.
 6. Open a pull request. Merge when the tests pass and the owner agrees, because merging puts it live.
 
 Keep pull requests small and merge them quickly. Nearly every change touches `index.html`, so two people working for days on separate branches will get conflicts.

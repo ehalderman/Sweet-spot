@@ -1,7 +1,7 @@
 // Makes drawings/<method>.png (1200 by 630) from each drawing: the picture people see when a page is shared, and the one Google can show with a recipe (it wants a PNG or JPEG of some size).
 // Run after a drawing changed (node tools/recipe-pages.mjs first): node tools/share-pictures.mjs      tests/pages.mjs fails when a picture is out of date.
-import { createRequire } from 'module'; import { createHash } from 'crypto'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const { chromium } = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/')('playwright');
+import { createHash } from 'crypto'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { chromium } from './lib/playwright.mjs';
 const dir = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), 'drawings'), LIST = path.join(dir, 'pictures.json');
 const was = fs.existsSync(LIST) ? JSON.parse(fs.readFileSync(LIST, 'utf8')) : {}, is = {}, all = fs.readdirSync(dir).filter(f => f.endsWith('.svg')).map(f => f.slice(0, -4));
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } }); let n = 0;

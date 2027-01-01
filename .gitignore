@@ -1,3 +1,4 @@
 *.png
 !icons/*.png
 !drawings/*.png
+node_modules/

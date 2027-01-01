@@ -3,10 +3,8 @@
 // Added coffees (add in the file) stay there, also when sold out: Erwin wants a coffee kept for at least 3 months and as long as anyone brews with it, and this tool can't see brews. It prints the ones that are gone longer.
 // It also saves the page of each coffee in the shop (u), for the "Buy at" button. Shops it can't read are looked up by hand, in data/links.json.
 // Run: node tools/stock.mjs          Try it without writing: node tools/stock.mjs --dry          Only one country: --co=BE, --co=DE and so on
-import { createRequire } from 'module';
 import { coffees as sorted, words } from './coffee.mjs'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const require = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
+import { chromium } from './lib/playwright.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), OUT = path.join(root, 'data/stock.json'), dry = process.argv.includes('--dry');
 export const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&amp;|&#0?38;/g, '&').replace(/&#8217;|[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // is this product one of our coffees? The same name, or our name as whole words inside a longer product name ("Bombe" in "Bombe - Ethiopia 250g")

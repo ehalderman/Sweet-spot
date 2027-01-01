@@ -2,7 +2,7 @@
 // Run: node tests/login.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
+const require = createRequire(import.meta.url);
 const fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), b = await launch();
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

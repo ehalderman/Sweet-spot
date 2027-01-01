@@ -3,7 +3,7 @@
 import { execFileSync } from 'child_process';
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
+const require = createRequire(import.meta.url);
 const b = await launch(), F = 'http://sweet.test/', fs = require('fs'), HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), V = /APPV='([\d.]+)'/.exec(HTML)[1], DAY = 864e5;
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${n}.png` }) };

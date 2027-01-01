@@ -16,11 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Install the test browser
-        # the tests load Playwright from this folder, the same place as on Claude's machine
-        run: |
-          sudo mkdir -p /opt/node22/lib/node_modules && sudo chown -R "$USER" /opt/node22
-          npm install --prefix /opt/node22/lib --no-save --no-audit --no-fund playwright@1.63.0
-          node /opt/node22/lib/node_modules/playwright/cli.js install --with-deps chromium
+        run: npm ci && npx playwright install --with-deps chromium
       - name: Install the Inter font
         # some tests measure the layout with the system font, and on Claude's machine that is Inter
         run: |

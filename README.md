@@ -15,7 +15,7 @@ The whole app is one file, `index.html`. Outside Claude, brews are saved in the 
 
 ## Tests
 
-`node tests/all.mjs` runs every script in `tests/` (about two minutes) and lists what failed. `node tests/all.mjs smoke r15` runs only those. Each script opens the app with Playwright, mostly at a 390×844 phone size. Pictures go to `/tmp/t/`, never into the repo. Playwright must be installed; adjust its path in `tests/lib/browser.mjs` to your setup.
+`npm install` once, then `npm test` runs every script in `tests/` (a few minutes) and lists what failed. `npm test smoke r15` runs only those. Each script opens the app with Playwright, mostly at a 390×844 phone size. Pictures go to `/tmp/t/`, never into the repo.
 
 Rules (Erwin, 22 Dec 2026):
 
