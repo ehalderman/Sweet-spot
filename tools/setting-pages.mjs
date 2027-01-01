@@ -4,12 +4,12 @@ import fs from 'fs'; import path from 'path';
 
 // runs inside the app: everything in words, so the pages say what the app says
 export const readSettings = () => {
-  const { METHODS, GRINDERS, GSRC, scaleOf, FMX, FMG, fmRec, RECIPES, MACHDB, MACHX, MACHINES, machTemp, machWin, ESPTEMP, CUPML } = __R;
-  const order = ['espresso', 'moka', 'aeropress', 'v60', 'kalita', 'chemex', 'moccamaster', 'frenchpress'];
-  const range = (g, m) => { const r = g.start?.[m]; if (!r) return null; const sc = scaleOf(g), a = sc.find(r[0]), b = sc.find(r[1]); if (a < 0 || b < 0) throw new Error(g.name + ' ' + m + ': not on its dial');
+  const { METHODS, GRINDERS, GSRC, gRange, scaleOf, FMX, FMG, fmRec, RECIPES, MACHDB, MACHX, MACHINES, machTemp, machWin, ESPTEMP, CUPML } = __R;
+  const order = ['espresso', 'moka', 'aeropress', 'v60', 'kalita', 'chemex', 'moccamaster', 'frenchpress', 'coldbrew'];
+  const range = (g, m) => { const r = gRange(g, m); if (!r) return null; const sc = scaleOf(g), a = sc.find(r[0]), b = sc.find(r[1]); if (a < 0 || b < 0) throw new Error(g.name + ' ' + m + ': not on its dial');
     const l = [...new Set([a, b])].map(i => sc.pos[i].l).join(' to '), z = [...new Set([sc.pos[a].z, sc.pos[b].z].filter(Boolean))].join(' to ');
     return sc.zones ? `dots ${l} (${z})` : l + (sc.unit ? ' ' + sc.unit : '') };
-  const grinders = GRINDERS.filter(g => !g.built && g.start?.v60 && g.id !== 'timemore-sculptor-078' /* its settings and its dial text contradict each other */).map(g => {
+  const grinders = GRINDERS.filter(g => !g.built && g.start?.v60).map(g => {
     const sc = scaleOf(g), i = sc.find(g.start.v60[1]), num = g.scale.t === 'num', to = num ? +sc.pos[i].l - g.step : sc.pos[i - Math.max(1, Math.round(g.step))]?.l;
     return { name: g.name, kind: g.kind, how: g.how, zones: (sc.zones || []).map(z => [z.name, z.from, z.to]), rows: order.map(m => [m, METHODS[m].name, range(g, m)]).filter(r => r[2]), src: (g.src || []).map(k => GSRC[k]).filter(Boolean),
       finer: [sc.pos[i].l, to].join(' to '), unit: sc.zones ? 'dots' : sc.unit, down: g.scale.t === 'marks' && +sc.pos[0].l > +sc.pos[sc.pos.length - 1].l } });
@@ -20,7 +20,7 @@ export const readSettings = () => {
   const espresso = MACHDB.map(([name, built, type, aka]) => {
     const X = MACHX[name] || {}, t = X.t, cup = type === 'super', g = MACHINES.find(m => (m.mach || m.name.replace(' (built-in)', '')) === name), dose = X.dose || esp.dose, out = cup ? CUPML.espresso : Math.round(dose * esp.water / esp.dose), [lo, hi] = machWin(X, esp);
     const set = t && !t.f && !/^Set by/.test(t.f || ''), roasts = [['light', 'Light roast'], ['medium', 'Medium roast'], ['dark', 'Dark roast']];
-    return { name: name === 'Meticulous Meticulous' ? 'Meticulous' : name, key: name, aka: /^EC|^ECAM|^PL/.test(aka) ? '' : aka, model: /^EC|^ECAM|^PL/.test(aka) ? aka : '', cup, lever: type === 'lever', built, dose: cup ? 0 : dose, out, lo, hi, from: X.from || '',
+    return { name: name === 'Meticulous Meticulous' ? 'Meticulous' : name, key: name, aka: /^(EC|PL|EP|EXAM|KES|TQ)/.test(aka) ? '' : aka, model: /^(EC|PL|EP|EXAM|KES|TQ)/.test(aka) ? aka : '', cup, lever: type === 'lever', built, dose: cup ? 0 : dose, out, lo, hi, from: X.from || '',
       grind: [g?.start?.espresso ? `Start between ${range(g, 'espresso').replace(' to ', ' and ')}.` : '', g?.how || '', X.gr ? 'The maker suggests ' + (X.gr[''] && Object.keys(X.gr).length === 1 ? `${X.gr['']} to start.` : roasts.map(([k, n]) => `${X.gr[k] || X.gr['']} for a ${n.toLowerCase()}`).join(', ') + '.') : ''].filter(Boolean),
       temp: set ? roasts.map(([k, n]) => [n, cap(machTemp(X, k, ESPTEMP(k)))]) : [], ownDeg: !!(t && t.w && !t.d), tempFixed: t?.f || '',
       heat: (X.heat || '').replace('{D}', dose + ' g'), weigh: [X.weigh ? X.weigh.replace(/ and set (it|that amount) here as your dose| Set that amount here as your dose\.?/, '').replace(', then set it here as your dose', '') : '', X.tamp || ''].filter(Boolean), pull: X.pull || '', save: X.save ? X.save.replace('{Y}', out).replace('{T} seconds', 'the number of seconds your shot took') : '',
@@ -43,7 +43,7 @@ export function settingPages({ grinders, filter, espresso }, { root, SITE, esc, 
     add('grinders', g.name, `${g.name} grind settings for V60, AeroPress and ${esp ? 'espresso' : 'French press'}`, `Where to start on the ${g.name}: V60 ${at('v60')}, AeroPress ${at('aeropress')}, French press ${at('frenchpress')}${esp ? `, espresso ${esp[2]}` : ''}. And which way to turn when it tastes sour or bitter.`,
       `<h1>${esc(g.name)} grind settings</h1>
 <p class="lead">Where to start for each way of brewing, from fine to coarse. Your beans and your taste decide the rest.</p>
-${table('Brewing with', 'Start at', g.rows.map(([m, n, r]) => [has.has(m) ? `<a href="/recipes/${m}.html">${esc(n)}</a>` : esc(n), esc(r)]))}${esp ? '' : '<p>Espresso is not in the list, because this grinder is made for filter coffee.</p>\n'}${h2('How to read the dial', para([g.how]) + (g.zones.length ? li(g.zones.map(([n, a, b]) => `<b>${esc(n)}</b>: dots ${a} to ${b}`)) : ''))}${h2('Sour or bitter?', `<p>Sour or thin: grind finer, so go to a ${g.down ? 'higher' : 'lower'} number. For example from ${esc(g.finer)}${g.unit ? ' ' + esc(g.unit) : ''}.</p>\n<p>Bitter or dry: go the same step the other way. Change only the grind, then taste again.</p>\n`)}<p>Rate your cup in Cupgrade and it works out the next setting for your ${esc(g.name)}, and remembers it.</p>
+${table('Brewing with', 'Start at', g.rows.map(([m, n, r]) => [has.has(m === 'coldbrew' ? 'fpcold' : m) ? `<a href="/recipes/${m === 'coldbrew' ? 'fpcold' : m}.html">${esc(n)}</a>` : esc(n), esc(r)]))}${esp ? '' : '<p>Espresso is not in the list, because this grinder is made for filter coffee.</p>\n'}${h2('How to read the dial', para([g.how]) + (g.zones.length ? li(g.zones.map(([n, a, b]) => `<b>${esc(n)}</b>: dots ${a} to ${b}`)) : ''))}${h2('Sour or bitter?', `<p>Sour or thin: grind finer, so go to a ${g.down ? 'higher' : 'lower'} number. For example from ${esc(g.finer)}${g.unit ? ' ' + esc(g.unit) : ''}.</p>\n<p>Bitter or dry: go the same step the other way. Change only the grind, then taste again.</p>\n`)}<p>Rate your cup in Cupgrade and it works out the next setting for your ${esc(g.name)}, and remembers it.</p>
 ${btn}${h2('Where these settings come from', `<p>They are starting points taken or worked out from the guides below. We did not measure them on this grinder, and two grinders of the same model can differ a little.</p>\n${src(g.src)}`)}${more.length ? h2(`More ${esc(brand(g.name))} grinders`, li(more.map(x => link(x.name)))) : ''}<p><a href="./">All grinders ›</a></p>
 `);
   }

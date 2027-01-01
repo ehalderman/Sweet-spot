@@ -44,7 +44,7 @@ if (V) G.forEach(g => console.log(g.n, g.t));
 await go('recipe-wac2026');
 ok(/35 clicks/.test(await p.textContent('#gt')) && /own setting/.test(await p.textContent('#gt')), 'same grinder shows the exact setting, not the last everyday grind');
 await p.selectOption('#in-g', 'Wilfa Svart'); ok(/about dot/.test(await p.textContent('#gt')) && /estimate/.test(await p.textContent('#gt')), 'other grinder shows an estimate');
-await p.selectOption('#in-g', 'Eureka Mignon Specialita'); ok(/Coarse/.test(await p.textContent('#gt')), 'grinder without numbers shows words');
+await p.selectOption('#in-g', 'Mazzer Philos'); ok(/Coarse/.test(await p.textContent('#gt')), 'grinder without numbers shows words');
 await p.selectOption('#in-g', 'Comandante C40 MK4'); await p.click('#gt'); await p.waitForTimeout(300);
 ok(await p.textContent('#gv') === '35', 'dial opens on the suggestion');
 await p.selectOption('#in-ro', 'light'); ok(/90 °C/.test(await txt('#facts')), 'roast keeps the winner’s temperature');
