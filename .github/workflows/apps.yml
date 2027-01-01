@@ -31,11 +31,12 @@ jobs:
         run: |
           set -x
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
           bin=$ANDROID_HOME/cmdline-tools/latest/bin; img='system-images;android-36;google_apis;x86_64'
           (yes || true) | $bin/sdkmanager --install "$img" emulator platform-tools >/dev/null
           echo no | $bin/avdmanager create avd -n test -k "$img" -d pixel_7 --force
           $ANDROID_HOME/emulator/emulator -avd test -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot >/tmp/emu.log 2>&1 &
-          adb=$ANDROID_HOME/platform-tools/adb; $adb wait-for-device
+          adb=$ANDROID_HOME/platform-tools/adb; timeout 120 $adb wait-for-device || { cat /tmp/emu.log; exit 1; }
           for i in $(seq 90); do [ "$($adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done
           $adb install android/app/build/outputs/apk/debug/app-debug.apk
           $adb shell am start -W -n app.cupgrade/.MainActivity; sleep 25
@@ -45,6 +46,8 @@ jobs:
           if grep -q 'FATAL EXCEPTION' build/android.log; then exit 1; fi
           (cd .. && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts >/dev/null); node try-android.mjs
           $adb exec-out screencap -p > build/android-2.png
+          sudo apt-get install -y imagemagick >/dev/null 2>&1 || true
+          for f in build/*.png; do echo "PICTURE $f $(convert $f -resize 360x -quality 60 jpg:- | base64 -w0)"; done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -76,6 +79,7 @@ jobs:
             xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
             xcrun simctl shutdown "$id"; }
           try '^iPhone .*Pro Max' iphone; try '^iPad Pro 13' ipad
+          set +x; for f in build/*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 360 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: iphone, path: native/build/*.png }
