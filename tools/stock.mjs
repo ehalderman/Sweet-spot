@@ -37,6 +37,7 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10), r = {}, say = [], gone = []; let read = 0, linked = 0, added = 0;
   const one = async x => {
     const was = old[x.name], known = [...x.coffees, ...(was?.add || []).filter(a => !x.coffees.some(c => norm(c[0]) === norm(a[0])))]; let s = null, at = ''; for (const o of new Set(x.urls.map(u => new URL(u).origin))) if ((s = await shop(o))) { at = o; break }
+    if (dry && s) for (let i = 0; i < s.all.length; i += 40) console.log('RAW ' + JSON.stringify([x.name, x.co, at, s.kind, s.all.slice(i, i + 40).map(p => ({ n: p.n, ok: p.ok, u: p.u, type: p.type, tags: p.tags, sizes: [...new Set(p.sizes)].slice(0, 12), body: String(p.body || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 700) }))]));
     const found = s ? sorted(s.all, x.name) : { yes: [], maybe: [] }, sale = found.yes.filter(y => y.ok);
     // our names don't match any more: with 3 clear coffees for sale it is still their coffee shop, and our list is what got old
     const c = s && (compare(known, s.all) || (sale.length >= 3 ? compare(known, s.all, -1) : null));
