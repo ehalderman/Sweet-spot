@@ -3117,11 +3117,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.39.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='1 Jan 2027';
+const APPV='0.40.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='1 Jan 2027';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.40.0',d:'1 Jan 2027',big:['18 more roasters from Germany, with their coffees']},
  {v:'0.39.0',d:'1 Jan 2027',big:['17 more roasters from Belgium, with their coffees','New coffees from roasters now appear in the app by themselves every week'],list:['Find coffee: every country has its own heading, tap it to see its roasters']},
  {v:'0.38.1',d:'31 Dec 2026',list:['The link back on top of a page goes to the page you came from','Tapping twice by accident no longer takes you two pages back','Brewers with one recipe open it straight away','The Origami drawing looks like the real one']},
  {v:'0.38.0',d:'31 Dec 2026',big:['New: More, with recipes for the Hario Switch, Clever Dripper, siphon and other brewers','Iced tea, cacao, mate and your own syrup are easy to find now'],list:['Search all methods and drinks in one place','Also new: filter cone, Origami, Orea, OXO Rapid Brewer and cezve','Chemex, Kalita Wave and moka pot are back, and Vietnamese phin moved to More. It stays on your first list if it’s in My equipment','Brew school: a lesson about the Hario Switch']},
