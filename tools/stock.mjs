@@ -4,13 +4,15 @@
 // It also saves the page of each coffee in the shop (u), for the "Buy at" button. Shops it can't read are looked up by hand, in data/links.json.
 // Run: node tools/stock.mjs          Try it without writing: node tools/stock.mjs --dry          Only one country: --co=BE
 import { createRequire } from 'module';
-import { coffees as sorted } from './coffee.mjs'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { coffees as sorted, words } from './coffee.mjs'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const require = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/');
 const { chromium } = require('playwright');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), OUT = path.join(root, 'data/stock.json'), dry = process.argv.includes('--dry');
 export const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&amp;|&#0?38;/g, '&').replace(/&#8217;|[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // is this product one of our coffees? The same name, or our name as whole words inside a longer product name ("Bombe" in "Bombe - Ethiopia 250g")
-export function match(coffee, products) { const c = norm(coffee), same = products.filter(p => norm(p.n) === c); return same.length ? same : c.length < 4 ? [] : products.filter(p => (' ' + norm(p.n) + ' ').includes(' ' + c + ' ')) }
+export function match(coffee, products) { const c = norm(coffee), same = products.filter(p => norm(p.n) === c); if (same.length) return same; const inside = c.length < 4 ? [] : products.filter(p => (' ' + norm(p.n) + ' ').includes(' ' + c + ' ')); if (inside.length) return inside;
+  // or all our words in another order or language ("Kimuli Washed Filter" in "FILTER - Uganda Kimuli WASHED")
+  const w = words(coffee); return w.length < 2 ? [] : products.filter(p => { const o = new Set(words(p.n)); return w.every(x => o.has(x)) }) }
 // what the shop says about our coffees. null when too little matches: then the shop shows something else and we keep what we had
 export function compare(coffees, products, minShare = 0.4) {
   const r = { in: [], out: [], gone: [] }; let listed = 0, was = 0;
@@ -24,7 +26,7 @@ export function links(coffees, products, origin) { const host = h => h.replace(/
 async function get(url) { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
   try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; coffee-stock-check)', Accept: 'application/json' } }); if (!r.ok) return null; return JSON.parse(await r.text()) } catch (e) { return null } finally { clearTimeout(t) } }
 async function shop(origin) {
-  const all = []; for (let n = 1; n <= 4; n++) { const j = await get(`${origin}/products.json?limit=250&page=${n}`); if (!Array.isArray(j?.products)) break; all.push(...j.products.map(p => ({ n: p.title, u: p.handle ? origin + '/products/' + p.handle : '', ok: (p.variants || []).some(v => v.available), type: p.product_type, tags: [].concat(p.tags || []).flatMap(t => String(t).split(',')), sizes: (p.variants || []).flatMap(v => [v.title, v.grams ? v.grams + ' g' : '']), body: p.body_html }))); if (j.products.length < 250) break }
+  const all = []; for (let n = 1; n <= 4; n++) { const j = await get(`${origin}/products.json?limit=250&page=${n}`); if (!Array.isArray(j?.products)) break; all.push(...j.products.map(p => ({ n: p.title, u: p.handle ? origin + '/products/' + p.handle : '', ok: (p.variants || []).some(v => v.available), type: p.product_type, tags: [].concat(p.tags || []).flatMap(t => String(t).split(',')), sizes: (p.variants || []).flatMap(v => v.title === 'Default Title' ? [] : [v.title, v.grams ? v.grams + ' g' : '']), body: p.body_html }))); if (j.products.length < 250) break }
   if (all.length) return { kind: 'Shopify', all };
   for (let n = 1; n <= 4; n++) { const j = await get(`${origin}/wp-json/wc/store/v1/products?per_page=100&page=${n}`); if (!Array.isArray(j)) break; all.push(...j.map(p => ({ n: p.name, u: p.permalink || '', ok: p.is_in_stock !== false && p.is_purchasable !== false, type: '', tags: [...(p.categories || []), ...(p.tags || [])].map(c => c.name), sizes: (p.attributes || []).flatMap(a => (a.terms || []).map(t => t.name)), body: (p.short_description || '') + ' ' + (p.description || '') }))); if (j.length < 100) break }
   return all.length ? { kind: 'WooCommerce', all } : null }
@@ -37,12 +39,11 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10), r = {}, say = [], gone = []; let read = 0, linked = 0, added = 0;
   const one = async x => {
     const was = old[x.name], known = [...x.coffees, ...(was?.add || []).filter(a => !x.coffees.some(c => norm(c[0]) === norm(a[0])))]; let s = null, at = ''; for (const o of new Set(x.urls.map(u => new URL(u).origin))) if ((s = await shop(o))) { at = o; break }
-    if (dry && s) for (let i = 0; i < s.all.length; i += 40) console.log('RAW ' + JSON.stringify([x.name, x.co, at, s.kind, s.all.slice(i, i + 40).map(p => ({ n: p.n, ok: p.ok, u: p.u, type: p.type, tags: p.tags, sizes: [...new Set(p.sizes)].slice(0, 12), body: String(p.body || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 700) }))]));
     const found = s ? sorted(s.all, x.name) : { yes: [], maybe: [] }, sale = found.yes.filter(y => y.ok);
     // our names don't match any more: with 3 clear coffees for sale it is still their coffee shop, and our list is what got old
     const c = s && (compare(known, s.all) || (sale.length >= 3 ? compare(known, s.all, -1) : null));
     if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' : 'the shop has no list we can read'}`); return }
-    const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; return a.includes(b) || b.includes(a) }, fresh = sale.filter(y => !known.some(k => same(k[0], y.name)));
+    const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; if (a.includes(b) || b.includes(a)) return true; const x = words(a), y = words(b), in2 = (p, q) => p.length > 1 && p.every(w => q.includes(w)); return in2(x, y) || in2(y, x) }, fresh = sale.filter(y => !known.some(k => same(k[0], y.name)));
     const add = [...(was?.add || []).filter(a => known.includes(a)), ...fresh.map(y => [y.name, y.origin, 1, y.roast])], all = [...known, ...fresh.map(y => [y.name, y.origin, 1, y.roast])]; added += fresh.length;
     const u = links(all, s.all, at); for (const y of fresh) if (!u[y.name] && y.u) Object.assign(u, links([[y.name]], [{ n: y.name, ok: true, u: y.u }], at));
     // when we last saw each sold-out coffee for sale
