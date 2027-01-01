@@ -50,7 +50,7 @@ They are variables in the block “Text sizes” at the end of the styles in `in
 ## Recipe pages and roaster stock
 
 - `recipes/`, `grinders/`, `machines/`, `brew-school/`, `drawings/`, `roasters/` and `sitemap.xml` are made from `index.html` and `school/school.js`, so Google can find them. The pages about one taste (“Why is my coffee sour?”) are written in `tools/school-pages.mjs`. A roaster gets a page from 3 coffees on (`tools/roaster-pages.mjs`). After changing a recipe, grinder, machine, drawing, lesson, roaster or coffee run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
-- `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, never adds or removes one, and prints new names it saw in the run's summary. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
+- `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, and adds new ones by itself when the shop clearly sells them as coffee (`tools/coffee.mjs`: category, bag weight, country of origin, translated to English). Doubtful names, and coffees sold out for more than 3 months, are only printed in the run's summary. It never removes one. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
 - `data/links.json`: the same pages for the shops the tool can't read, looked up by hand. No page known: the button opens the shop.
 - The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `index.html`.
 - `sql/backup-v1.sql`: a weekly private copy of the database, and how to restore from it (not switched on yet, see the top of the file).
@@ -90,7 +90,7 @@ The method key is still `moccamaster`, because saved brews use it; people see �
 
 ## Countries and °F
 
-- A roaster in `ROASTERS` has `co`, its country code; left out means NL. A cafe outside Amsterdam's time zone needs its city in `SHOPTZ`.
+- A roaster in `ROASTERS` has `co`, its country code; left out means NL. New country: add the roasters with `coffees:[]` and their website in `RINFO`, run `node tools/stock.mjs --dry --co=BE` where the shops can be reached (GitHub does it on a pull request that changes the tool), and copy the coffees it prints. From 5 roasters on, people there no longer get the hello from the Netherlands. A cafe outside Amsterdam's time zone needs its city in `SHOPTZ`.
 - Always write and store temperatures in °C, as “94 °C” or “90 to 96 °C”. The app turns that text into °F on screen for people who use it. Put `data-raw` on anything people typed themselves.
 
 ## Cupgrade Cafe
@@ -163,7 +163,7 @@ Use these words in every screen, button and message, so the app says one thing o
 | My equipment | Profile, My profile | Your methods, machines and grinders. |
 | Find coffee | Coffees, Shop | Searching coffees and roasters, with roaster and coffee pages. |
 | Country and units | Settings, Region | The menu page to change the country (guessed once from the phone's time zone) and °C or °F. |
-| Other countries | Abroad, Foreign | The heading in Find coffee for roasters outside your own country. |
+| Name of a country (Germany, 2 roasters) | Abroad, Foreign | The headings in Find coffee for roasters outside your own country. Tap to unfold; searching or filtering shows all. “Other countries” is only for a roaster whose country we don’t know. |
 | ☰ menu | Tabs | Every page is in the menu; the top bar only has the logo, Feedback and ☰. |
 | brew | cup, drink (as the thing you save) | One saved entry in My Brews. |
 | recipe | | The amounts (dose, water, ratio, temperature) and the guided recipes in Recipes. |
