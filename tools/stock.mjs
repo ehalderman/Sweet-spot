@@ -2,7 +2,7 @@
 // It marks the coffees we list as in or out of stock, and adds new ones by itself when the shop clearly sells them as coffee (tools/coffee.mjs). Doubtful ones are only printed.
 // Added coffees (add in the file) stay there, also when sold out: Erwin wants a coffee kept for at least 3 months and as long as anyone brews with it, and this tool can't see brews. It prints the ones that are gone longer.
 // It also saves the page of each coffee in the shop (u), for the "Buy at" button. Shops it can't read are looked up by hand, in data/links.json.
-// Run: node tools/stock.mjs          Try it without writing: node tools/stock.mjs --dry          Only one country: --co=BE
+// Run: node tools/stock.mjs          Try it without writing: node tools/stock.mjs --dry          Only one country: --co=BE, --co=DE and so on
 import { createRequire } from 'module';
 import { coffees as sorted, words } from './coffee.mjs'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const require = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/');
@@ -48,7 +48,7 @@ async function main() {
     const found = s ? sorted(s.all, x.name) : { yes: [], maybe: [] }, sale = found.yes.filter(y => y.ok);
     // our names don't match any more: with 3 clear coffees for sale it is still their coffee shop, and our list is what got old
     const c = s && (compare(known, s.all) || (sale.length >= 3 ? compare(known, s.all, -1) : null));
-    if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' : x.urls.some(u => BUSY.has(new URL(u).host)) ? 'the shop was too busy to answer (429), last week’s stock stays' : 'the shop has no list we can read'}`); return }
+    if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' + (dry ? ': ' + s.all.filter(q => q.ok).slice(0, 40).map(q => [q.n, q.type, q.tags.slice(0, 4).join('+'), q.sizes.slice(0, 2).join('+')].join(' | ')).join(' ;; ') : '') : x.urls.some(u => BUSY.has(new URL(u).host)) ? 'the shop was too busy to answer (429), last week’s stock stays' : 'the shop has no list we can read'}`); return }
     const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; if (a.includes(b) || b.includes(a)) return true; const x = words(a), y = words(b), in2 = (p, q) => p.length > 1 && p.every(w => q.includes(w)); return in2(x, y) || in2(y, x) }, fresh = sale.filter(y => ![...known, ...x.own].some(k => same(k[0], y.name)));
     const add = [...(was?.add || []).filter(a => known.includes(a)), ...fresh.map(y => [y.name, y.origin, 1, y.roast])], all = [...known, ...fresh.map(y => [y.name, y.origin, 1, y.roast])]; added += fresh.length;
     const u = links(all, s.all, at); for (const y of fresh) if (!u[y.name] && y.u) Object.assign(u, links([[y.name]], [{ n: y.name, ok: true, u: y.u }], at));

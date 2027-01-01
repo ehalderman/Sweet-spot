@@ -1,4 +1,4 @@
-// 0.39.2 (Erwin, 1 Jan 2027): recipes and tips checked against their sources. The grind range fits the recipe, and each tip helps the taste without making the other half worse. Run: node tests/r392.mjs
+// 0.40.1 (Erwin, 1 Jan 2027): recipes and tips checked against their sources. The grind range fits the recipe, and each tip helps the taste without making the other half worse. Run: node tests/r401.mjs
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", F = 'http://sweet.test/', b = await launch(), errs = [];
