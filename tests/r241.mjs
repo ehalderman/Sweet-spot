@@ -1,8 +1,9 @@
 // 0.24.1: whole grams in the beginner's guides, a chosen machine is black in My equipment.
 // Run: node tests/r241.mjs   (exit code 1 on any failed check)
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), b = await launch(), F = 'http://sweet.test/';
+const HTML = appHtml(), b = await launch(), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 async function open(hash, easy = {}, prof = {}) {
   const x = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await x.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(e.message));

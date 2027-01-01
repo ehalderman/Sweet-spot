@@ -1,0 +1,528 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* Brew school */
+
+/* Brew school (school/school.js) */
+.sch p {
+  margin: 10px 0 0;
+}
+.sch h2 {
+  font-size: 24px;
+  margin: 30px 0 10px;
+}
+.sch .gh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sch .gh .mi {
+  flex: none;
+  width: 52px;
+  height: 62px;
+}
+.sch .gh .mi svg {
+  width: 100%;
+  height: 100%;
+}
+.sch .hint {
+  color: var(--mut);
+}
+.sch .dots {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.sch .dots li {
+  position: relative;
+  padding: 5px 0 5px 20px;
+}
+.sch .dots li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  background: #c5540f;
+}
+.sch .fix {
+  margin: 0;
+  border-top: 2px solid #111;
+}
+.sch .fix div {
+  padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+}
+.sch .fix dt {
+  font-weight: 800;
+}
+.sch .fix dd {
+  margin: 2px 0 0;
+}
+.sch .facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sch .facts div {
+  border: 2px solid #111;
+  padding: 8px 12px;
+}
+.sch .facts small {
+  display: block;
+  font-weight: 700;
+  color: var(--mut);
+  font-size: 14px;
+}
+.sch .facts b {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.sch .help {
+  margin-top: 16px;
+  border: 2px solid #111;
+  padding: 0 14px;
+}
+.sch .help summary {
+  font-weight: 800;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+.sch .help summary::-webkit-details-marker {
+  display: none;
+}
+.sch .help summary::after {
+  content: '+';
+  font-size: 24px;
+  font-weight: 900;
+  color: #c5540f;
+}
+.sch .help[open] summary::after {
+  content: '−';
+}
+.sch .help ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+.sch .help li {
+  padding: 4px 0;
+}
+.sch .btn {
+  margin-top: 16px;
+}
+.sch .sug {
+  margin-top: 26px;
+  padding: 16px;
+  background: #f3f3f1;
+}
+.sch .sug label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.sch .sug textarea {
+  display: block;
+  width: 100%;
+  border: 2px solid #111;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+}
+.sch .sug p {
+  margin: 0;
+}
+.sch .sug .err {
+  margin-top: 10px;
+  font-weight: 700;
+}
+.sch .new {
+  display: inline-block;
+  background: #1f4d3a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  padding: 2px 7px;
+  vertical-align: middle;
+}
+.sch .ml {
+  color: inherit;
+  font-weight: 800;
+}
+.sch .list[hidden] {
+  display: none;
+}
+.sch #bq {
+  border-radius: 0;
+  border: 2px solid #111;
+  margin-bottom: 14px;
+}
+.sch .two > section:first-child > h2:first-child,
+.sch h2.mthi {
+  margin-top: 0;
+}
+.sch .list.top3 {
+  margin-top: 10px;
+}
+.sch .next {
+  margin-top: 14px;
+}
+.sch .kick {
+  margin: 0 0 4px;
+}
+.sch p > .ml {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.sch .help .dots {
+  margin: 0 0 12px;
+}
+.sch .help .dots li {
+  padding-left: 20px;
+}
+.sch .ord {
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+.sch .ord li {
+  padding: 5px 0;
+}
+.sch .ord li::marker {
+  font-weight: 800;
+  color: #c5540f;
+}
+/* a line under every heading (Erwin, 26 Dec); a list right below it leaves out its own */
+.les h2 {
+  padding-bottom: 9px;
+  border-bottom: 2px solid #111;
+  margin-bottom: 8px;
+}
+.les h2 + .list > .item:first-child,
+.les h2 + .fix {
+  border-top: 0;
+}
+.les h2 + .facts {
+  margin-top: 14px;
+}
+@media (min-width: 1000px) {
+  .sch .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 44px;
+    align-items: start;
+  }
+  .sch .two > section {
+    min-width: 0;
+  }
+  .sch .two > section > h2:first-child {
+    margin-top: 0;
+  }
+}
+/* ☰ menu + Find coffee (21 Dec) */
+header.top .logo,
+body:not(.is-home) header.top .logo {
+  font-size: 28px !important;
+  flex: 0 1 auto;
+  padding-right: 3px;
+}
+#fbk {
+  margin-left: auto !important;
+}
+.mnb {
+  flex: none;
+  margin-left: auto;
+  width: 48px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #fff;
+  padding: 0;
+  cursor: pointer;
+}
+#fbk + .mnb {
+  margin-left: 4px;
+}
+.mnb[aria-expanded='true'] {
+  box-shadow: inset 0 -4px var(--acc);
+}
+.mnu {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 17, 17, 0);
+  transition: background 0.2s;
+}
+.mnu.in {
+  background: rgba(17, 17, 17, 0.5);
+}
+.mnp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 340px);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.22s ease-out;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  overflow: auto;
+}
+.mnu.in .mnp {
+  transform: none;
+}
+.mnh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 6px 0 20px;
+  background: var(--bean);
+  color: #fff;
+}
+.mnh b {
+  font:
+    900 20px 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.mnx {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #fff;
+  padding: 0;
+}
+.mnp ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  flex: 1;
+}
+.mnp li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  color: #111;
+  text-decoration: none;
+  font:
+    800 19px 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid #e3e3e3;
+}
+.mnp li a span {
+  display: grid;
+}
+.mnp li a small {
+  font:
+    600 13px Inter,
+    sans-serif;
+  color: var(--mut);
+  letter-spacing: 0;
+}
+.mnp li a .chev {
+  width: 11px;
+  height: 18px;
+  flex: none;
+}
+.mnp li a[aria-current] {
+  background: var(--bean);
+  color: #fff;
+  border-bottom-color: var(--bean);
+}
+.mnp li a[aria-current] small {
+  color: #cfdcd3;
+}
+.mnp li a[aria-current] .chev path {
+  stroke: #fff;
+}
+.mnp li.mnd {
+  height: 18px;
+  border-bottom: 1px solid #e3e3e3;
+  margin: 0 0 0;
+} /* Erwin 21 Dec: a light gap, not a black bar */
+.mnfb {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  color: var(--acc);
+}
+#setfull {
+  padding-top: 14px !important;
+} /* Erwin 21 Dec: same gap under the recipe name as between the main sections */
+.mnv {
+  margin: 0;
+  padding: 14px 20px 18px;
+  font-size: 12px;
+  color: var(--mut);
+}
+body.mnon {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mnu,
+  .mnp {
+    transition: none;
+  }
+}
+/* search bar with a filter icon */
+.sbar {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.sbar .search {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: 2px solid #111;
+} /* Erwin 21 Dec: the field keeps its right line */
+.fbtn {
+  position: relative;
+  flex: none;
+  width: 52px;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.fbtn.on {
+  background: #111;
+  color: #fff;
+}
+.fbn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--acc);
+  color: #fff;
+  font:
+    800 12px/20px 'Inter Tight',
+    sans-serif;
+  text-align: center;
+  padding: 0 5px;
+}
+.fsh .mbox {
+  max-width: 420px;
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 48px);
+}
+.fsb {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: grid;
+  gap: 12px;
+  padding: 2px 2px 4px;
+  margin: 0 -2px;
+} /* Erwin 21 Dec: the filter list scrolls and its last row keeps its bottom line */
+.fsh-h {
+  justify-content: space-between;
+  align-items: center;
+}
+.fsh h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.fsg .lh {
+  display: block;
+  margin-bottom: 6px;
+}
+.fsh .seg button {
+  min-height: 36px;
+  font-size: 14px;
+  padding: 0 11px;
+}
+.fsh .seg {
+  gap: 5px;
+}
+.fsh .row {
+  flex: none;
+}
+.fsh .row .btn {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .modal.fsh {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .fsh .mbox {
+    max-width: none;
+    max-height: 85dvh;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+.fcn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+.fcn:empty {
+  display: none;
+}
+/* searching with the keyboard open: see kb and kbs in the script */
+body.kb header.top {
+  min-height: 0;
+  padding-block: env(safe-area-inset-top, 0px) 0;
+}
+body.kb header.top .wrap {
+  display: none;
+}
+body.kb #app .cbx {
+  max-height: 480px;
+}
+body.kbs .fctop :is(h1, .by),
+body.kbs #fchi,
+body.kbs .rhead:not(.fctop),
+body.kbs .mtop {
+  display: none;
+}
+body.kbs .band.rhead.fctop {
+  padding-block: 8px;
+}
+body.kbs .fctop .sbar {
+  margin-top: 0;
+}
+body.kbs .fcn {
+  margin-top: 4px;
+}
+body.kbs .fcl a.fgl {
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 6px 0 4px;
+}

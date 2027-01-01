@@ -1,6 +1,7 @@
 // Makes one plain web page per recipe in recipes/, per grinder in grinders/, per machine in machines/, per Brew school lesson in brew-school/ and per roaster in roasters/, plus the drawings in drawings/ and sitemap.xml, so Google can find them. The app is the only source: never edit these pages by hand.
 // Run after changing a recipe, grinder, machine, roaster or coffee: node tools/recipe-pages.mjs      Only check that the pages are up to date: node tools/recipe-pages.mjs --check
 // Left out: hidden methods and the championship recipes.
+import { appHtml } from './lib/app.mjs';
 import { readSettings, settingPages, slug } from './setting-pages.mjs'; import { schoolPages, lesson } from './school-pages.mjs'; import { readRoasters, roasterPages } from './roaster-pages.mjs';
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import { chromium } from './lib/playwright.mjs';
@@ -8,10 +9,9 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITE = 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // open the app and read its recipes
-const HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
+const html = appHtml();
 const b = await chromium.launch(), p = await b.newPage();
-await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__R={RECIPES,METHODS,MATCHA,HIDDEN_M,extraAmt,WU,roastTemp,GRINDERS,GSRC,gRange,scaleOf,FMX,FMG,fmRec,MACHDB,MACHX,MACHINES,machTemp,machWin,ESPTEMP,CUPML,ICON,allRoasters,coffeeRows,hrs,DAYS,coName,ROAST,get RINFO(){return RINFO},get RINFO_D(){return RINFO_D}};' + HOOK) }) : r.abort());
+await p.route('**/*', r => r.request().url().startsWith('http://sweet.test/') ? r.fulfill({ contentType: 'text/html', body: appHtml('window.__R={RECIPES,METHODS,MATCHA,HIDDEN_M,extraAmt,WU,roastTemp,GRINDERS,GSRC,gRange,scaleOf,FMX,FMG,fmRec,MACHDB,MACHX,MACHINES,machTemp,machWin,ESPTEMP,CUPML,ICON,allRoasters,coffeeRows,hrs,DAYS,coName,ROAST,get RINFO(){return RINFO},get RINFO_D(){return RINFO_D}}') }) : r.abort());
 await p.goto('http://sweet.test/#home');
 const list = await p.evaluate(() => {
   const { RECIPES, METHODS, HIDDEN_M, extraAmt, WU } = __R, hidden = new Set(HIDDEN_M), r5 = x => Math.round(x * 2) / 2, mmss = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
@@ -116,7 +116,7 @@ for (const f of Object.keys(files).filter(f => f.endsWith('.html'))) { const [d,
 
 // sitemap.xml says when each page last changed. Only its own text counts (what is in <main>), not the top or bottom that all pages share, so search engines can trust the date.
 const now = f => { try { return fs.readFileSync(path.join(root, f), 'utf8') } catch (e) { return '' } }, text = t => /<main>([\s\S]*?)<\/main>/.exec(t)?.[1].replace(/<p>© .*?<\/p>\n/, '') || '', today = new Date().toISOString().slice(0, 10), was = Object.fromEntries([...now('sitemap.xml').matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)</g)].map(m => [m[1], m[2]]));
-const appDate = new Date(/APPD='(.*?)'/.exec(html)[1] + ' UTC').toISOString().slice(0, 10), loc = f => SITE + f.replace(/index\.html$/, ''), row = (u, d) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`;
+const appDate = new Date(/APPD = '(.*?)'/.exec(html)[1] + ' UTC').toISOString().slice(0, 10), loc = f => SITE + f.replace(/index\.html$/, ''), row = (u, d) => `<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`;
 files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[row(SITE, appDate), ...Object.keys(files).filter(f => f.endsWith('.html')).map(f => row(loc(f), was[loc(f)] && text(now(f)) === text(files[f]) ? was[loc(f)] : today))].join('\n')}\n</urlset>\n`;
 // GitHub Pages shows 404.html for an address that doesn't exist
 files['404.html'] = head('Page not found | Cupgrade', 'This page doesn’t exist.', SITE, null).replace(/<link rel="canonical".*\n<meta name="robots".*\n/, '<meta name="robots" content="noindex">\n').replace(/<meta property="og:.*\n|<meta name="twitter.*\n/g, '') + `<h1>This page doesn’t exist</h1>

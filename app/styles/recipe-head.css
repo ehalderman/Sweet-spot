@@ -1,0 +1,103 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* Top of a recipe and the amounts */
+
+/* review 40-43 */
+@media (max-width: 359px) {
+  header.top nav.tabs a {
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+  header.top .logo i {
+    display: none;
+  } /* "Beta" was cut off here */
+}
+.bys summary {
+  font-weight: 800;
+  font-size: 16px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bys summary {
+  list-style: none;
+  cursor: pointer;
+}
+.bys summary::-webkit-details-marker {
+  display: none;
+}
+.bys summary::before {
+  content: '›';
+  color: var(--acc);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1;
+  width: 12px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+.bys[open] summary::before {
+  transform: rotate(90deg);
+}
+.bys summary .mut {
+  font-weight: 500;
+  font-size: 14px;
+}
+@media (max-height: 700px) {
+  #setfull .rg select,
+  #setfull .rcf input {
+    min-height: 36px;
+  }
+  #setfull .ratio {
+    margin-top: 4px;
+  }
+  #facts .ft i {
+    display: none;
+  }
+  #facts .facts > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+  }
+  .band.rhead.mini {
+    padding-block: 6px 8px;
+  }
+}
+#facts .ft > div,
+#facts .ft .gt {
+  border: 0;
+  border-top: 2px solid #111;
+  padding: 8px 0 4px;
+  background: none;
+}
+#facts .ft .gt[aria-expanded='true'] {
+  border-top-color: #c5540f;
+}
+
+/* header: tabs shrink, icons stay put */
+header.top .wrap {
+  display: flex;
+  align-items: center;
+}
+header.top .logo {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+header.top nav.tabs {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  overflow: hidden;
+}
+#fbk,
+header.top a.prof {
+  flex: none !important;
+  margin-left: 0;
+}
+@media (max-width: 400px) {
+  header.top nav.tabs a {
+    padding-inline: 5px !important;
+  }
+}

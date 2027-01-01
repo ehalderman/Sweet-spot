@@ -1,13 +1,13 @@
 # Guide to the code
 
-For a developer who is new to Cupgrade. It describes version 0.38.1 (1 January 2027). Code is named by function or constant, not by line number, so search for the name.
+For a developer who is new to Cupgrade. It describes version 0.41.0 (1 January 2027). Code is named by function or constant, not by line number, so search for the name.
 
 The [README](../README.md) has the rules for each feature, the words we use on screen and the text sizes. Read those before you change a screen.
 
 ## In short
 
 - Cupgrade is a website of plain HTML, CSS and JavaScript. There is no framework, no package that the app needs, and no build step: the files in this repository are what people download.
-- The app is one file, `index.html` (about 5,100 lines, 750 KB, 241 KB compressed). It holds the styles, all coffee data and all code.
+- The app is `index.html`, a small page that loads the files in `app/`: styles, coffee data, and code per subject.
 - GitHub Pages serves the `main` branch at cupgrade.app. **Merging into `main` puts it live** a few minutes later. There is no test site.
 - Without an account, brews live only in the visitor's browser. With an account, they are also copied to Supabase, the database service.
 
@@ -37,7 +37,8 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 
 | Folder or file | What it is | Edit by hand? |
 | --- | --- | --- |
-| `index.html` | The app for people at home | Yes |
+| `index.html` | The page of the app for people at home: it loads the files in `app/` | Yes, except the version numbers |
+| `app/` | The app itself: data in `app/data/`, styles in `app/styles/`, code per subject | Yes |
 | `login.html`, `signup.html`, `auth.js`, `auth.css` | Logging in and creating an account, as separate pages so password managers recognise them | Yes |
 | `sw.js` | Offline copy of the app | Yes, with care |
 | `cafe.html`, `cafe/` | Cupgrade Cafe, a separate and hidden app for barista teams | Yes, except `cafe/gear.js` |
@@ -57,41 +58,68 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 
 ### Files that are made by a script
 
-After you change a recipe, grinder, machine, drawing, lesson, roaster or coffee, or `recipes/recipes.css`, run:
+After you change anything in `app/`, a lesson in `school/`, or `recipes/recipes.css`, run:
 
 ```
 npm run make
 ```
 
-It runs `tools/cafe-gear.mjs`, `tools/school.mjs`, `tools/recipe-pages.mjs` and `tools/share-pictures.mjs`. You can also run one of them by itself.
+It runs `tools/versions.mjs`, `tools/cafe-gear.mjs`, `tools/school.mjs`, `tools/recipe-pages.mjs` and `tools/share-pictures.mjs`. You can also run one of them by itself.
 
-If you forget one, `tests/pages.mjs` or `tests/cafe2.mjs` fails. These scripts open the app in a test browser and read its data. To do that they look for one exact piece of text in `index.html`: `track('app_open',{...(CO?`. Keep that line.
+If you forget one, `tests/files.mjs`, `tests/pages.mjs` or `tests/cafe2.mjs` fails.
 
-## Inside index.html
+The tools and many tests open the whole app as one page in a test browser. `appHtml()` in `tools/lib/app.mjs` makes that page. To look inside the app, give it code: `appHtml('window.T={S,RECIPES}')`.
 
-From top to bottom: page information and icons, the styles, a little HTML (logo bar, `#app`, message bar), then the script. The parts of the script start with a comment like `/* ---------- router ---------- */`. In order:
+### Version numbers
 
-| Part | Look for |
-| --- | --- |
-| Small helpers | `$`, `esc`, `clamp`, `mmss` |
-| Data: methods, grinders, roasters, recipes, champions | `METHODS`, `GRINDERS`, `ROASTERS`, `EXTRA`, `RECIPES`, `WAC`, `ORDER`, `DEVICES` |
-| Roast levels and temperatures | `ROAST` |
-| Saving, accounts and syncing | `S`, `putBrew`, `delBrew`, `syncNow`, `mergeState` |
-| Usage counts, country, °C and °F | `track`, `CO`, `tempF`, `inF` |
-| Form parts | `combo` (search field), `gauge` (grinder dial), `wheel` (scroll wheel) |
-| Tips after a brew | `advise`, `learnFrom`, `triedBefore` |
-| Drawings and their movement | `SVG`, `ICON`, `model`, `draw` |
-| Choosing the page | `route`, `swapTo`, `backLink` |
-| Steps on top and the bottom bar | `setSteps`, `bbar`, `goBtn` |
-| Machines | `MACHDB`, `MACHX` (espresso), `FMX` (filter) |
-| Equipment, welcome and other pop-ups | `showWelcome`, `POPS`, `askConfirm` |
-| Usage stats, release notes, home, recipe lists | `renderStats`, `RELNOTES`, `renderHome`, `renderMethod` |
-| Beginner's guide, guided brew | `renderEasy`, `renderRecipe` |
-| Espresso and bean-to-cup machines | `renderEspresso`, `renderCup`, `espAdvise`, `cupAdvise` |
-| Iced tea, mate, cacao, matcha | `renderTea`, `renderMate`, `renderCacao`, `renderMatcha` |
-| My Brews and Log a brew | `renderMy`, `renderMine`, `renderLog`, `renderBrew` |
-| Menu and Find coffee | `MENU`, `renderCoffees`, `renderRoaster`, `RINFO` |
-| Starting the app | the last lines of the script |
+`index.html` loads every file with a number behind it, such as `app/home.js?v=1a2b3c4d`. `tools/versions.mjs` makes the number from what is in the file, so never write one yourself. Phones keep each file and only fetch the ones whose number changed. `sw.js` saves a new version for offline use only when all its files are in, so old and new files don't mix.
+
+## Inside app/
+
+These are plain scripts, not modules: they share all names, so a name at the top level can be used only once in the whole app. `index.html` loads them in this order. A function may call one from a later file, but code that runs while the page is loading can only use files above it. What starts the app is in `app/start.js`, the last file.
+
+| File | What is in it | Look for |
+| --- | --- | --- |
+| `app/helpers.js` | Small helpers used everywhere: escaping, rounding, dates | `$`, `esc`, `clamp`, `mmss` |
+| `app/data/grinders.js` | Brew methods, grinders with their scales, and espresso machines with a built-in grinder | `METHODS`, `GRINDERS`, `MACHINES` |
+| `app/data/roasters.js` | Roasters and their coffees | `ROASTERS`, `EXTRA` |
+| `app/data/recipes.js` | All coffee recipes | `RECIPES` |
+| `app/championships.js` | World AeroPress Championship: the winning recipes and their pages | `WAC` |
+| `app/methods.js` | Order of recipes and methods, grind ranges per method, roast levels | `ORDER`, `DEVICES`, `ROAST` |
+| `app/storage.js` | What is kept on the phone, the account and sync, usage counting, country and °C/°F | `S`, `putBrew`, `delBrew`, `syncNow`, `mergeState`, `track`, `CO`, `inF` |
+| `app/fields.js` | Lists and input fields: coffees, grinders, the search field, the grinder dial, the scroll wheel | `combo`, `gauge`, `wheel` |
+| `app/advice.js` | The advice after tasting a filter brew | `advise`, `learnFrom`, `triedBefore` |
+| `app/drawings.js` | Drawings of the methods and brewers | `SVG`, `ICON` |
+| `app/animation.js` | The drawing that fills up during a brew | `model`, `draw` |
+| `app/router.js` | Which page shows (route), the steps and the bottom bar, going back, the toast | `route`, `swapTo`, `backLink`, `setSteps`, `bbar`, `toast` |
+| `app/data/espresso-machines.js` | Espresso machines and what we know of each | `MACHDB`, `MACHX` |
+| `app/data/filter-machines.js` | Filter machines and what we know of each | `FMX` |
+| `app/equipment.js` | My equipment: choosing and adding machines, grinders and methods, and the smart search | `smartAdd`, `gearFind` |
+| `app/welcome.js` | The welcome pop-up and the first brew | `showWelcome` |
+| `app/popups.js` | Pop-ups for returning visitors, sharing, Brew school loading, "Something new to try" | `POPS`, `shareApp`, `loadSchool` |
+| `app/account.js` | My account: sign in, sign out, password | `renderAccount` |
+| `app/stats.js` | Usage stats (only for admins) | `renderStats` |
+| `app/release-notes.js` | The version number and the release notes | `APPV`, `APPD`, `RELNOTES` |
+| `app/feedback.js` | Privacy page, the beta welcome and the Feedback button | `openFeedback`, `renderPrivacy` |
+| `app/home.js` | Home, Recipe suggestions, More and the page of one method | `renderHome`, `renderSuggestions`, `renderMore`, `renderMethod` |
+| `app/guide.js` | The beginner's guide | `renderEasy` |
+| `app/profile.js` | Backup file, the confirm pop-up, My equipment page | `renderProfile`, `askConfirm` |
+| `app/recipe.js` | A recipe: Setup, Brew with the timer, Result | `renderRecipe` |
+| `app/espresso.js` | Espresso: advice, machines that brew by the cup, the three steps, dialling in | `renderEspresso`, `renderCup`, `espAdvise`, `cupAdvise` |
+| `app/taste.js` | The taste questions and how advice is shown | `tasteUI`, `advHTML` |
+| `app/drinks.js` | Iced tea, mate and cacao | `renderTea`, `renderMate`, `renderCacao` |
+| `app/matcha.js` | Matcha: brands, recipes and brewing | `renderMatcha`, `matTip` |
+| `app/my-brews.js` | My Brews | `renderMy`, `renderMine` |
+| `app/log.js` | Log a brew | `renderLog` |
+| `app/brew.js` | The page of one saved brew | `renderBrew`, `ezTip` |
+| `app/menu.js` | Fast taps, links from emails, the menu, the search bar with filters | `MENU`, `openMenu`, `filterSheet` |
+| `app/find-coffee.js` | Find coffee, roaster pages and coffee pages | `renderCoffees`, `renderRoaster`, `renderCoffee` |
+| `app/data/roaster-details.js` | Website, Instagram, shops and opening hours of roasters | `RINFO` |
+| `app/start.js` | Starts the app. Always the last file |  |
+
+The styles are in `app/styles/`, also in a fixed order: a later file wins. `base.css` is the first design and `theme.css` lies over it. `text-sizes.css` comes last and sets the text sizes.
+
+To add a file, start it with the copyright line, load it in `index.html` and run `npm run make`. `npm run format` gives all files in `app/` the same layout.
 
 ### How a page appears
 
@@ -147,24 +175,24 @@ The app calls Supabase directly with `sbFetch()`. The key in the code is the pub
 
 All tables, rules and functions are in `sql/`; [sql/README.md](../sql/README.md) lists the files in order. Nothing runs them for you: they are run by hand in Supabase.
 
-`index.html` also has code from when the app ran inside Claude (`window.claude`, `DB`, `UID`, `brewsCol`). On the website it does nothing.
+`app/storage.js` also has code from when the app ran inside Claude (`window.claude`, `DB`, `UID`, `brewsCol`). On the website it does nothing.
 
 ## Making a change
 
 1. Make a branch from `main`.
-2. Change the code, and run `npm run make` if you touched data.
+2. Change the code, and run `npm run format` and `npm run make`.
 3. Add or change a test. Run the tests for your part, then all of them.
 4. For a release: raise `APPV` and `APPD`, and add an entry on top of `RELNOTES`.
 5. If you changed a file in `cafe/` or `school/`, `auth.css`, `auth.js` or `recipes/menu.js`, raise its `?v=` number everywhere it is loaded. Search the whole repository for the file name, including `sw.js` and `tools/`, and run `npm run make` if a tool changed. Otherwise phones keep the old one.
 6. Open a pull request. Merge when the tests pass and the owner agrees, because merging puts it live.
 
-Keep pull requests small and merge them quickly. Nearly every change touches `index.html`, so two people working for days on separate branches will get conflicts.
+Keep pull requests small and merge them quickly. Two people can work side by side in different files. Every change does touch a few lines with version numbers in `index.html`: if those conflict, keep either side and run `npm run make`.
 
 ### Common changes
 
 | You want to | Where |
 | --- | --- |
-| Change a recipe | `RECIPES`. `at` and `end` are seconds, `to` is the share of all water poured by then. `{W}` becomes the amount of water, `{P60}` 60% of it, `{B}` the bloom |
+| Change a recipe | `RECIPES` in `app/data/recipes.js`. `at` and `end` are seconds, `to` is the share of all water poured by then. `{W}` becomes the amount of water, `{P60}` 60% of it, `{B}` the bloom |
 | Add a grinder | `GRINDERS`, with its real scale and a source. `ESP_START` if it can grind for espresso |
 | Add a method | The list under "More" in the README's table of words |
 | Add a roaster or coffee | `ROASTERS` or `EXTRA`, and `RINFO` for the website and cafes |
@@ -176,5 +204,3 @@ Coffee facts need a source: the maker, or a well-known brewer. Write them in you
 ### Test names
 
 Names such as `r23.mjs` belong to a release: 0.23.0. The first lines of each test say what it checks. Good ones to read first: `smoke.mjs` (the main screens), `flows.mjs` (from start to saved brew) and `r34.mjs` (tips that learn from earlier brews).
-
-Many tests read `index.html` as text and serve only that file to the test browser, so they have to change when code moves out of it.

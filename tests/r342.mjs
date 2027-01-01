@@ -1,13 +1,13 @@
 // 0.34.2: a second look at 0.34.0. No made-up times, a coffee brings its own settings, good cups count, two tabs, nothing you filled in gets lost.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs';
 import fs from 'fs';
-const b = await launch(), U = 'http://sweet.test/', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = 'HID=history.state?.id||0;if(!HID)hNew();';
-if (!HTML.includes(HOOK)) throw new Error('hook not found');
+const b = await launch(), U = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m, x) => { console.log((c ? 'ok   ' : 'FAIL ') + m + (c || x === undefined ? '' : ' -> ' + JSON.stringify(x))); if (!c) fail++ };
 const prof = { methods: ['v60', 'aeropress', 'espresso'], grinders: ['Comandante C40 MK4'], done: 1, ts: 2 }, D = 864e5, N = Date.now();
 const br = (id, days, grind, flavor, o = {}) => ({ id, ts: N - days * D, method: 'v60', rk: 'v60', coffee: 'Kenya Kii', roaster: 'Friedhats', roast: 'light', dose: 15, water: 250, temp: 100, grinder: 'Comandante C40 MK4', grind: String(grind), rated: true, taste: { strength: 0, flavor, finish: 0 }, useNext: false, ...o });
 const es = (id, days, grind, shot, flavor, o = {}) => br(id, days, grind, flavor, { method: 'espresso', rk: 'espresso', dose: 18, water: 36, target: 36, shot, temp: '', ...o });
-const page = async c => { const p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().resourceType() !== 'document' ? r.abort() : r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={S,advise};' + HOOK) })); return p };
+const page = async c => { const p = await c.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().resourceType() !== 'document' ? r.abort() : r.fulfill({ contentType: 'text/html', body: appHtml('window.T={S,advise}') })); return p };
 const open = async (hash, brews) => { const c = await b.newContext({ viewport: { width: 390, height: 844 } }); await c.addInitScript(d => { if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify(d)) }, { brews, gear: [], rs: {}, prof }); const p = await page(c); await p.goto(U + hash); await wait(p, 500); return p };
 const wait = (p, t = 350) => p.waitForTimeout(t), go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await wait(p) };
 const slide = rate;

@@ -3,6 +3,7 @@
 // Added coffees (add in the file) stay there, also when sold out: Erwin wants a coffee kept for at least 3 months and as long as anyone brews with it, and this tool can't see brews. It prints the ones that are gone longer.
 // It also saves the page of each coffee in the shop (u), for the "Buy at" button. Shops it can't read are looked up by hand, in data/links.json.
 // Run: node tools/stock.mjs          Try it without writing: node tools/stock.mjs --dry          Only one country: --co=BE, --co=DE and so on
+import { appHtml } from './lib/app.mjs';
 import { coffees as sorted, words } from './coffee.mjs'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import { chromium } from './lib/playwright.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), OUT = path.join(root, 'data/stock.json'), dry = process.argv.includes('--dry');
@@ -36,8 +37,8 @@ async function shop(origin) {
   return all.length ? { kind: 'WooCommerce', all } : null }
 
 async function main() {
-  const HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
-  const b = await chromium.launch(), p = await b.newPage(); await p.route('**/*', r => r.request().url() === 'http://sweet.test/' ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__R={ROASTERS,RINFO};' + HOOK) }) : r.abort());
+  
+  const b = await chromium.launch(), p = await b.newPage(); await p.route('**/*', r => r.request().url() === 'http://sweet.test/' ? r.fulfill({ contentType: 'text/html', body: appHtml('window.__R={ROASTERS,RINFO}') }) : r.abort());
   await p.goto('http://sweet.test/'); const CC = (process.argv.find(a => a.startsWith('--co=')) || '').slice(5), list = (await p.evaluate(() => __R.ROASTERS.map(r => ({ name: r.name, co: r.co || 'NL', own: r.coffees.filter(c => c[0] === 'Steady Eddy House Blend'), coffees: r.coffees.filter(c => c[0] !== 'Steady Eddy House Blend'), urls: [__R.RINFO[r.name]?.shop, __R.RINFO[r.name]?.web].filter(Boolean) })))).filter(x => !CC || x.co === CC); await b.close();
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')).r || {} } catch (e) { }
   const today = new Date().toISOString().slice(0, 10), r = {}, say = [], gone = []; let read = 0, linked = 0, added = 0;

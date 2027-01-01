@@ -1,0 +1,326 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* Text sizes: the standard for every page. Always the last file */
+
+/* ===== Text sizes (Erwin, 26 Dec): the standard for the whole project. Every text gets one of these sizes, here and nowhere else; !important because this block has the last word.
+   First number iPhone, second iPad. The same list is in cafe/cafe.css, auth.css and recipes/recipes.css. What goes where: README "Text sizes". tests/sizes.mjs fails on any other size.
+   Only amounts, timers, signs (× + −) and the home page blocks have sizes of their own. */
+:root {
+  --t-title: 31px;
+  --t-step: 22px;
+  --t-head: 22px;
+  --t-big: 24px;
+  --t-name: 20px;
+  --t-row: 16px;
+  --t-small: 14px;
+  --t-text: 16px;
+  --t-label: 12px;
+  --t-btn: 16px;
+  --t-btn2: 15px;
+  --t-bar: 17px;
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  :root {
+    --t-title: 46px;
+    --t-step: 28px;
+    --t-head: 28px;
+    --t-big: 28px;
+    --t-name: 22px;
+    --t-row: 20px;
+    --t-small: 17px;
+    --t-text: 18px;
+    --t-label: 15px;
+    --t-btn: 19px;
+    --t-btn2: 17px;
+    --t-bar: 20px;
+  }
+}
+.rhead h1,
+.band.rhead h1 {
+  font-size: var(--t-title) !important;
+}
+.rhead.mini h1,
+.band.rhead.mini h1 {
+  font-size: var(--t-step) !important;
+}
+.taste h2,
+.sec h2,
+.fcl .fcco,
+h2.rsec,
+h2.rsec span,
+.sch h2,
+.milkd h2,
+.wrap h3:not(.ins3),
+h2.ezmore,
+h2.insh,
+.mbox h3,
+.lgstart h2,
+.ingh,
+.mh2,
+.rnp h2,
+.today h2,
+.wach,
+.mbox h2,
+.fbs h2,
+.ez h2.ezh,
+.wrap > h2,
+h2.gh,
+.now,
+.gdgo b,
+.modal .mbox > p:first-child:not(.hint):not(.in),
+.concl h3 {
+  font-size: var(--t-head) !important;
+}
+.item.opt .t,
+.lgnew,
+.shpg .wrap > b {
+  font-size: var(--t-big) !important;
+}
+.champs .item.opt .t {
+  font-size: var(--t-name) !important;
+}
+.champs .cy {
+  margin-right: 4px;
+} /* year and name on one line (Erwin, 27 Dec) */
+.item .t,
+.item.dev .t,
+h3.ins3,
+.again .an,
+.again.sm .an,
+.mcn,
+.fcl a.fgl,
+.nextbox .nh,
+.ezdone,
+.mixl li > div > b,
+.ing li span,
+.ing li.shot span,
+.need .cups > span,
+.tagl,
+.mnp li a,
+.mnh b,
+.ezl2 li,
+.ezl2.big li,
+.agsum dt {
+  font-size: var(--t-name) !important;
+}
+.fci b,
+.fcr b,
+.mrt b,
+.shn,
+.cfg b,
+.item .ratio,
+.gls li.on {
+  font-size: var(--t-row) !important;
+}
+.hint,
+.hint summary,
+.modal .mbox p.hint,
+.rhead .by,
+.rhead.mini .by,
+.rhead.mini .by.ag,
+.item .s,
+.item.opt .s,
+.again .ad,
+.again.sm .ad,
+#facts .again .ad,
+.facts > span,
+.facts > span b,
+.esdial small,
+.ezs,
+.mtcu .ezs,
+.ezc .mut,
+.ezn,
+.ezk,
+.ez .ezk,
+.meter span,
+.nt .sm td,
+.nt .sm b,
+.mfoot,
+.shx,
+.sha,
+.shw summary *,
+#cb-t,
+.rhead a.back,
+.gtop,
+.gtop .gx,
+.gsm,
+.fcn .lg,
+.fci span span,
+.fcr span span,
+.fci em,
+.mkey,
+.mgrid span,
+.esnote,
+.eswarn,
+.eztip,
+.adv,
+.adv b,
+.tips b,
+.mcn small,
+.mrt small,
+.mbox small,
+.modal .mbox small,
+.ncf small,
+.gdgo small,
+.rg,
+#setfull .rg,
+.rg label,
+.rg > span,
+.rcf label,
+label.rg,
+.lh,
+#fm .lh,
+#fm label.fl,
+label.fl,
+.fld label,
+.lgt,
+.lgh,
+.status,
+.note,
+.mut,
+.cbx button span,
+.ing small,
+.fcs span,
+.nwhy,
+.nthen,
+.nextbox .nthen b,
+.btemp span,
+.rnp h2 small,
+.fcmore {
+  font-size: var(--t-small) !important;
+}
+body,
+.today p,
+.today p b,
+ol.steps li,
+ol.insp li,
+.mixl li > div > span,
+.mixl li > div > span b,
+.mixl .mk,
+.shpg p,
+.mbox p.il,
+.il,
+.nt th,
+.nt .was,
+.nt .to,
+.tnums + *,
+.prose p,
+.rnp ul,
+.news ul,
+.stbl,
+.gls li,
+.gp,
+.gnote,
+.cbx button,
+.cbx button b,
+textarea,
+.search,
+label.fl input,
+label.fl select,
+label.fl textarea,
+.gfree,
+.mach input,
+.gpick input,
+.madd input,
+.mtp input,
+.fld input,
+.rg select,
+.rcf input,
+#setfull .rg select,
+#setfull .rcf input,
+.toast,
+.wrap td {
+  font-size: var(--t-text) !important;
+}
+.lb,
+.num .lb,
+.rside .lb,
+.num label,
+.num label span,
+.dl span,
+.tnums small,
+.cfg small,
+.cfg span,
+.cbr small,
+.meter small,
+.gtl span,
+.stages .sn,
+.stages.s4 .sn,
+.mnv,
+.cbx .cgh,
+.ib span,
+.mbox p.in,
+.welp .mbox p.in,
+#tmh span,
+.ft span,
+.ft i,
+.ft .gt em,
+#setfull #facts .ft i,
+.gnum span,
+.again .al,
+.again .al i,
+.fcn b,
+.fcl .fgh:not(.fgl),
+.sch .facts small,
+.new,
+.sch .new,
+.wrap table th,
+.gdone > span {
+  font-size: var(--t-label) !important;
+}
+.tw button {
+  font-size: var(--t-small) !important;
+}
+.btn,
+.stages button,
+.mtq button {
+  font-size: var(--t-btn) !important;
+}
+.btn.sm,
+.seg button,
+.seg#pm button,
+.seg#pg button,
+.welcome .seg button,
+.fsh .seg button,
+.mby button,
+.lnk,
+.chip,
+.stages.s4 button {
+  font-size: var(--t-btn2) !important;
+}
+.bbar .btn,
+.bbar .bbk,
+#p-shot .row .btn,
+.btn.ezgo {
+  font-size: var(--t-bar) !important;
+}
+@media (max-width: 359px) {
+  /* no room on the narrowest phones */
+  .bbar .btn,
+  .bbar .bbk {
+    font-size: 16px !important;
+  }
+  .stages button {
+    font-size: 15px !important;
+  }
+  .stages.s4 button {
+    font-size: 13px !important;
+  }
+  .stages.s4 .sn {
+    font-size: 11px !important;
+  }
+}
+/* amounts grow on an iPad too */
+@media (min-width: 700px) and (min-height: 600px) {
+  .ing li b {
+    font-size: 36px !important;
+  }
+  .need .st b {
+    font-size: 42px !important;
+  }
+  .tnums b {
+    font-size: 30px;
+  }
+  .sch .facts b {
+    font-size: 24px;
+  }
+}
