@@ -1,7 +1,7 @@
 // Backup file (signed out): save it, restore it on another phone, refuse a wrong file. Run: node tests/bk.mjs
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
+const require = createRequire(import.meta.url);
 const fs = require('fs'), os = require('os'), path = require('path');
 const b = await launch(), U = new URL('../index.html', import.meta.url).href + '#', dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bk-'));
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

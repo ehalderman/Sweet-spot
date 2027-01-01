@@ -1,7 +1,7 @@
 // Makes cafe/gear.js: the grinders [name, small step or 0 without plain numbers, 1 = a lower number is finer] and the names of the espresso machines in index.html, for the cafe page. The app is the only source: never edit that file by hand.
 // Run after adding a grinder or machine: node tools/cafe-gear.mjs      Only check: node tools/cafe-gear.mjs --check
-import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const { chromium } = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/')('playwright');
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import { chromium } from './lib/playwright.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
 const b = await chromium.launch(), p = await b.newPage();

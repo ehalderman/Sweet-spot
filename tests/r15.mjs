@@ -2,7 +2,7 @@
 // Run: node tests/r15.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
+const require = createRequire(import.meta.url);
 const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#';
 // the app keeps its functions to itself: serve a copy that also hands them to this test
 const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace('route();fbButton();', () => 'window.T_={get S(){return S},allRoasters,roastInfo,MATTYPES,matName,MATREC,matBuy,matTip};route();fbButton();');

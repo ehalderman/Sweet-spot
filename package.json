@@ -1,0 +1,13 @@
+{
+  "name": "cupgrade",
+  "private": true,
+  "description": "Only for working on Cupgrade: the app itself needs no packages and no build.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "postinstall": "playwright install chromium",
+    "start": "node tools/serve.mjs",
+    "test": "node tests/all.mjs",
+    "make": "node tools/make.mjs"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}

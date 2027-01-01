@@ -1,10 +1,9 @@
 // Makes one plain web page per recipe in recipes/, per grinder in grinders/, per machine in machines/, per Brew school lesson in brew-school/ and per roaster in roasters/, plus the drawings in drawings/ and sitemap.xml, so Google can find them. The app is the only source: never edit these pages by hand.
 // Run after changing a recipe, grinder, machine, roaster or coffee: node tools/recipe-pages.mjs      Only check that the pages are up to date: node tools/recipe-pages.mjs --check
 // Left out: hidden methods and the championship recipes.
-import { createRequire } from 'module'; import { readSettings, settingPages, slug } from './setting-pages.mjs'; import { schoolPages, lesson } from './school-pages.mjs'; import { readRoasters, roasterPages } from './roaster-pages.mjs';
+import { readSettings, settingPages, slug } from './setting-pages.mjs'; import { schoolPages, lesson } from './school-pages.mjs'; import { readRoasters, roasterPages } from './roaster-pages.mjs';
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const require = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/');
-const { chromium } = require('playwright');
+import { chromium } from './lib/playwright.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITE = 'https://cupgrade.app/', check = process.argv.includes('--check');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 

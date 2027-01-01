@@ -1,7 +1,7 @@
 // Offline mode (opens without internet after one visit), the welcome title and the "Dialled in" wording. Run: node tests/off.mjs
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
-const require = createRequire('/opt/node22/lib/node_modules/');
+const require = createRequire(import.meta.url);
 const fs = require('fs'), http = require('http'), path = require('path'), { fileURLToPath } = require('url');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

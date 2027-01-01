@@ -1,5 +1,5 @@
 import { launch } from './lib/browser.mjs';
-import {createRequire} from 'module';const require=createRequire('/opt/node22/lib/node_modules/');
+import {createRequire} from 'module';const require=createRequire(import.meta.url);
 const b=await launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});const p=await c.newPage();
 const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console:'+m.text())});
 const U='http://localhost:8766/index.html#';let sent=null;

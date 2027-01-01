@@ -2,7 +2,8 @@
 // Run after changing one of these recipes: node tools/school.mjs      Only check: node tools/school.mjs --check
 // QR codes: tools/lib/qrcode.cjs (qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence). Phones never download it, only the finished codes.
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
-const { chromium } = createRequire(process.env.PW_MODULES || '/opt/node22/lib/node_modules/')('playwright'), qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs');
+import { chromium } from './lib/playwright.mjs';
+const qrcode = createRequire(import.meta.url)('./lib/qrcode.cjs');
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url))), HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
 const KEYS = { v60: 'v60', aeropress: 'aeropress', chemex: 'chemex', kalita: 'kalita', switch: 'switch', frenchpress: 'frenchpress', moka: 'moka', moccamaster: 'moccamaster', espresso: 'espresso', phin: 'phin', coldbrew: 'fpcold' };
