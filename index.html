@@ -2861,7 +2861,7 @@ function gearFind(text,from){if(!norm(text)||/nespresso|senseo|dolce ?gusto|tass
   (S.prof.extra||[]).forEach(x=>add('extra',x,x,[x]));
   Object.entries(FMX).forEach(([n,x])=>{if(n!==FMG||from==='fm')add('fm',n,n,[n,...x.aka],n==='Moccamaster')});
   machList().forEach(i=>{const al=(i.sub==='Added by you'?'':i.sub).replace(/\(.*?\)/,'').split(' / ');add('machine',i.m,i.m,[i.m,...al,...(/ \/ /.test(i.m)?i.m.split(' / ').slice(0,1):[])],false,{item:i})});
-  allGrinders().filter(g=>!g.built).forEach(g=>add('grinder',g.name,g.name,[g.name]));C.forEach(c=>{if(c.kind==='grinder'&&grinderBy(c.id)?.top)c.s-=0.04});/* "Comandante" is the C40, not the X25 */
+  if(!/\bbrewer/i.test(text))/* a “balance brewer” is not the Wilfa Balance */allGrinders().filter(g=>!g.built).forEach(g=>add('grinder',g.name,g.name,[g.name]));C.forEach(c=>{if(c.kind==='grinder'&&grinderBy(c.id)?.top)c.s-=0.04});/* "Comandante" is the C40, not the X25 */
   return C.sort((a,b)=>a.s-b.s)}
 function gearMatch(text,from){const [a,b]=gearFind(text,from);return a?{...a,sure:a.s<0.03||a.s<0.27&&(!b||b.s-a.s>0.02)}:null}
 /* People who added a Baristina before we knew it, as a machine or as a grinder, get the real one: on their profile and on saved brews, where only the names change (Erwin, 27 Dec). Runs when the app opens and after a sync; does nothing the second time */
