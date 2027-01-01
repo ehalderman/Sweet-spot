@@ -16,6 +16,9 @@ const list = appFiles().map(([f]) => f);
 ok(list.at(-1) === 'app/start.js' && list.filter(f => f.endsWith('.css')).at(-1) === 'app/styles/text-sizes.css', 'start.js and text-sizes.css come last');
 ok(list.every(f => fs.readFileSync(path.join(root, f), 'utf8').slice(0, 120).includes('© 2026 Erwin Halderman')), 'every file starts with the copyright line');
 
+const links = spawnSync('git', ['ls-files', '-s'], { cwd: root, encoding: 'utf8' }).stdout.split('\n').filter(l => l.startsWith('120000')).map(l => l.split('\t')[1]);
+ok(!links.length, 'no links to other folders in the repo: GitHub can’t publish the website with them ' + links.join(', '));
+
 // a small server that can pretend a new version was published: home.js and index.html change together
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
 let next = false, broken = '', wait = 0, got = [];
