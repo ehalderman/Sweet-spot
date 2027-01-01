@@ -50,6 +50,10 @@ They are variables in the block “Text sizes” at the end of the styles in `in
 ## Recipe pages and roaster stock
 
 - `recipes/`, `grinders/`, `machines/`, `brew-school/`, `drawings/`, `roasters/` and `sitemap.xml` are made from `index.html` and `school/school.js`, so Google can find them. The pages about one taste (“Why is my coffee sour?”) are written in `tools/school-pages.mjs`. A roaster gets a page from 3 coffees on (`tools/roaster-pages.mjs`). After changing a recipe, grinder, machine, drawing, lesson, roaster or coffee run `node tools/recipe-pages.mjs`; never edit the pages by hand. `tests/pages.mjs` fails when they are out of date.
+- `sitemap.xml` has the date each page’s own text last changed; the tool keeps the old date when only the shared top or bottom changed. `.github/workflows/indexnow.yml` uses those dates to tell Bing (not Google) what changed, each time the site is published.
+- `drawings/*.png` are the pictures for sharing and for Google, made from the `.svg` ones. After a drawing changed, run `node tools/share-pictures.mjs` too.
+- The look of these pages is in `recipes/recipes.css`, which the tool puts inside every page. That way a visitor from Google sees the page after one download.
+- `404.html` is the page for an address that doesn’t exist, made by the same tool.
 - `data/stock.json` is written every Sunday by `.github/workflows/stock.yml` (`tools/stock.mjs`). It marks the coffees we list as in or out of stock, and adds new ones by itself when the shop clearly sells them as coffee (`tools/coffee.mjs`: category, bag weight, country of origin, translated to English). Doubtful names, and coffees sold out for more than 3 months, are only printed in the run's summary. It never removes one. The app lays it over `ROASTERS`. It also keeps the page of each coffee in the shop, for “Buy at”.
 - `data/links.json`: the same pages for the shops the tool can't read, looked up by hand. No page known: the button opens the shop.
 - The recipe, grinder and machine pages have the app's menu in `recipes/menu.js`; keep it the same as `MENU` in `index.html`.
