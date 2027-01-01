@@ -1,0 +1,66 @@
+# Makes the real store versions. Only by hand: Actions > Apps for the stores > Run workflow. Nothing goes public here: Erwin does the last step in App Store Connect and in Play Console.
+#   iPhone: signs the app and sends it to App Store Connect, where it appears in TestFlight.
+#   Android: signs the app and leaves the .aab file under "Artifacts", to upload in Play Console.
+# NOT TRIED YET: it needs the store accounts. The secrets and how to get them are in native/README.md.
+name: Apps for the stores
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: Which app
+        type: choice
+        options: [both, iphone, android]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    if: inputs.which != 'android'
+    runs-on: xcode-27
+    timeout-minutes: 45
+    environment: stores
+    defaults: { run: { working-directory: native } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run copy && npx cap sync ios
+      - name: Sign and send to App Store Connect
+        env:
+          KEY: ${{ secrets.APPLE_API_KEY }}
+          KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          ISSUER: ${{ secrets.APPLE_API_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          for v in KEY KEY_ID ISSUER TEAM; do [ -n "${!v}" ] || { echo "The secret for $v is missing, see native/README.md"; exit 1; }; done
+          p8="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$KEY" > "$p8"
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$(cat www/native/version.txt)" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" -quiet archive
+          sed "s/TEAMID/$TEAM/" ios/ExportOptions.plist > build/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/out "${auth[@]}"
+          rm -f "$p8"
+  android:
+    if: inputs.which != 'iphone'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: stores
+    defaults: { run: { working-directory: native } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run copy && npx cap sync android
+      - name: Build and sign
+        env:
+          STORE: ${{ secrets.ANDROID_UPLOAD_KEY }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          for v in STORE ANDROID_KEYSTORE_PASSWORD; do [ -n "${!v}" ] || { echo "The secret for $v is missing, see native/README.md"; exit 1; }; done
+          export ANDROID_KEYSTORE="$RUNNER_TEMP/upload.jks"; printf '%s' "$STORE" | base64 -d > "$ANDROID_KEYSTORE"
+          cd android && chmod +x gradlew && ./gradlew --no-daemon bundleRelease; rm -f "$ANDROID_KEYSTORE"
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q 'jar verified'
+      - uses: actions/upload-artifact@v4
+        with: { name: cupgrade-google-play, path: native/android/app/build/outputs/bundle/release/app-release.aab }

@@ -1,0 +1,10 @@
+node_modules/
+www/
+build/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.ipa
+*.aab
+*.apk
