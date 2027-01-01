@@ -56,7 +56,14 @@ jobs:
             native/build/*
             native/android/app/build/outputs/apk/debug/*.apk
   iphone:
-    runs-on: xcode-27
+    name: ${{ matrix.device }}
+    runs-on: xcode-27 # a slow machine: one pretend device each
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { device: iphone, kind: '^iPhone [0-9]+$' }
+          - { device: ipad, kind: '^iPad' }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -66,23 +73,21 @@ jobs:
       - name: Build for a pretend iPhone
         run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Build for a real iPhone (not signed)
+        if: matrix.device == 'iphone'
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive && ls build/App.xcarchive/Products/Applications/App.app | head -40
-      - name: Open it on a pretend iPhone and iPad
-        timeout-minutes: 15
+      - name: Open it on a pretend device
+        timeout-minutes: 20
         run: |
           set -x
           lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
           trap 'lim 60 xcrun simctl shutdown all' EXIT # a pretend phone left running makes the whole machine crawl
-          sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available
-          try() { # kind of device, name of the picture
-            id=$(xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[][] | select(.name | test($k))][0].udid'); date
-            lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; date
-            lim 120 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app
-            lim 120 xcrun simctl launch "$id" app.cupgrade; sleep 25; date; lim 60 xcrun simctl io "$id" screenshot "build/$2.png"
-            lim 60 xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
-            lim 60 xcrun simctl shutdown "$id"; }
-          try '^iPhone [0-9]+$' iphone; try '^iPad' ipad
+          sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available | grep -c iP
+          id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices[][] | select(.name | test($k))][0].udid'); date
+          lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; sleep 30; date
+          lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
+          lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 40; date; lim 120 xcrun simctl io "$id" screenshot "build/${{ matrix.device }}.png"
+          lim 60 xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
           set +x; for f in build/*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 360 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: iphone, path: native/build/*.png }
+        with: { name: '${{ matrix.device }}', path: native/build/*.png }
