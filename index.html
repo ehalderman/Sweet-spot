@@ -1290,7 +1290,30 @@ const ROASTERS=[
  {name:'Chatwick Coffee Roasters',city:'Breda',checked:'26 Dec 2026',coffees:[['Tropical Splash', 'Tolima, Huila & Caldas, Colombia', 1], ['Natural Guamo', 'Caldas, Colombia', 1], ['Betulia', 'Huila, Colombia', 1], ['Pink Bourbon Cake', 'Tolima, Huila & Caldas, Colombia', 1], ['Brazil', 'Brazil', 1], ['Sweet & Fruity Blend', 'Colombia, blend', 1], ['Tea Like & Floral Blend', 'Rwanda', 1, 'omni'], ['Nuts & Chocolate Blend', 'India', 1, 'espresso']]},
  {name:'Sprout Coffee Roasters',city:'Eindhoven',checked:NL3,coffees:[['Co Co Co Cherry','Colombia',1,'light'],['Ice Tea Green','Kenya',1,'light'],['Fall Fella','Kenya',1,'espresso'],['Ferrari Red','Costa Rica',1,'light'],['Strawberry Daiquiri','Colombia',1,'light'],['Lasso Lassi',''],['Banana Pirate Rum','Ethiopia'],['Way Way','Guatemala',1,'espresso'],['Passion Pop','Colombia'],['Sticky Clean','Uganda',0,'light'],['Vanilla Gorilla','Ethiopia',0],['Bananarama','Colombia',0,'light'],['Banko On It','Ethiopia',0],['Deep In It','Colombia',0,'light']]},
  {name:'Moyee Coffee',city:'Amsterdam',checked:NL3,coffees:[['Single',''],['Double','blend'],['Triple','blend'],['Dark',''],['Microlot','']]},
- {name:'Boot Koffie',city:'Baarn',checked:NL3,coffees:[['Ethiopië Organic Filter','Ethiopia'],['Ethiopië Organic Espresso','Ethiopia'],['Panamaria Filter','Panama'],['Panamaria Espresso','Panama'],['Panama Hartmann Birdsong Espresso','Panama'],['Colombia Santander Organic Filter','Colombia'],['Colombia Santander Organic Espresso','Colombia'],['Java Sunda Tilu Espresso','Indonesia'],['Sumatra Ketiara Espresso','Indonesia'],['Brazil Santos Espresso','Brazil'],['Boot Bio Blend Organic Espresso','blend']]}
+ {name:'Boot Koffie',city:'Baarn',checked:NL3,coffees:[['Ethiopië Organic Filter','Ethiopia'],['Ethiopië Organic Espresso','Ethiopia'],['Panamaria Filter','Panama'],['Panamaria Espresso','Panama'],['Panama Hartmann Birdsong Espresso','Panama'],['Colombia Santander Organic Filter','Colombia'],['Colombia Santander Organic Espresso','Colombia'],['Java Sunda Tilu Espresso','Indonesia'],['Sumatra Ketiara Espresso','Indonesia'],['Brazil Santos Espresso','Brazil'],['Boot Bio Blend Organic Espresso','blend']]},
+ /* 1 Jan 2027, Erwin: Belgium. Roasters from the European Coffee Trip list; the coffees were read from their webshops by tools/stock.mjs. */
+ {name:'Naft Coffee Roasters',city:'Leuven',co:'BE',coffees:[]},
+ {name:'Boo Coffee Roasters',city:'Brussels',co:'BE',coffees:[]},
+ {name:'Jolicoeur Coffee Roasters',city:'Mons',co:'BE',coffees:[]},
+ {name:'Drip Coffee',city:'Zottegem',co:'BE',coffees:[]},
+ {name:'Gust Coffee Roasters',city:'Beersel',co:'BE',coffees:[]},
+ {name:'Dees Koffie',city:'Bruges',co:'BE',coffees:[]},
+ {name:'Kolonel Coffee',city:'Antwerp',co:'BE',coffees:[]},
+ {name:'NAGA Coffee',city:'Rixensart',co:'BE',coffees:[]},
+ {name:'MOK Coffee',city:'Leuven',co:'BE',coffees:[]},
+ {name:'Café Velvet',city:'Jodoigne',co:'BE',coffees:[]},
+ {name:'Andy Roasters',city:'Antwerp',co:'BE',coffees:[]},
+ {name:'Parlor Coffee Roasters',city:'Brussels',co:'BE',coffees:[]},
+ {name:'Black Potion Coffee',city:'Brussels',co:'BE',coffees:[]},
+ {name:'Café Labath',city:'Ghent',co:'BE',coffees:[]},
+ {name:'Two Oh Five Coffee',city:'Maasmechelen',co:'BE',coffees:[]},
+ {name:'Madmum Coffee Roasters',city:'Leuven',co:'BE',coffees:[]},
+ {name:'Aksum Coffee House',city:'Brussels',co:'BE',coffees:[]},
+ {name:'Matubu Coffee Roastery',city:'Bruges',co:'BE',coffees:[]},
+ {name:'2:AM Coffee',city:'Namur',co:'BE',coffees:[]},
+ {name:'Cuperus',city:'Antwerp',co:'BE',coffees:[]},
+ {name:'OR Coffee Roasters',city:'Westrem',co:'BE',coffees:[]},
+ {name:'Torrefactory',city:'Mont-Saint-Guibert',co:'BE',coffees:[]},
 ];
 
 /* Recipes. Pour targets are fractions of total water, so they scale. Written in our own words, inspired by James Hoffmann's techniques. */
@@ -4897,7 +4920,8 @@ let STOCKD=NL;
 let LINKS={},LINKH=null;const linkOf=(r,c)=>{const u=LINKS[r]?.[c]||LINKH?.[r]?.[c];return /^https:\/\//.test(u||'')?u:''};
 const handLinks=()=>LINKH?Promise.resolve():fetch('data/links.json').then(r=>r.ok?r.json():null).then(j=>{LINKH=j?.r||{}}).catch(()=>{});
 function applyStock(j){let n=0,last='';ROASTERS.forEach(r=>{const x=j&&j.r&&j.r[r.name];if(!x||!/^\d{4}-\d\d-\d\d$/.test(x.at))return;const i=new Set(x.in),o=new Set(x.out);if(x.u)LINKS[r.name]=x.u;
-    r.coffees.forEach(c=>{if(Array.isArray(c)&&(i.has(c[0])||o.has(c[0])))c[2]=i.has(c[0])?1:0});r.checked=new Date(x.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});n++;if(x.at>last){last=x.at;STOCKD=r.checked}});return n}
+    /* new coffees the weekly check found in the shop itself (1 Jan 2027) */(Array.isArray(x.add)?x.add:[]).forEach(c=>{if(Array.isArray(c)&&typeof c[0]==='string'&&c[0]&&!r.coffees.some(y=>norm(y[0])===norm(c[0])))r.coffees.push([c[0].slice(0,70),String(c[1]||'').slice(0,80),1,ROAST[c[3]]?c[3]:''])});
+    r.coffees.forEach(c=>{if(Array.isArray(c)&&(i.has(c[0])||o.has(c[0])))c[2]=i.has(c[0])?1:0});r.checked=new Date(x.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});n++;if(x.at>last){last=x.at;STOCKD=r.checked}});SIc=null;FCROWS=null;return n}
 if(/^https?:$/.test(location.protocol)&&SB_ON)fetch('data/stock.json').then(r=>r.ok?r.json():null).then(j=>{if(applyStock(j)&&/^(coffees|coffee|roaster)$/.test(view)&&!document.activeElement?.matches?.('input'))route()}).catch(()=>{});
 const shortDate=d=>String(d||'').replace(/ 20\d\d$/,'');
 function fcGroups(rows){
@@ -4917,7 +4941,8 @@ function fcMatch(x,st,q){
   return true}
 let FCback=false,FCROWS=null,SCROLLTO=0;
 let HELLO=0;/* 1 = showing, 2 = closed. The same in ss.hello: 1 = seen, 2 = closed */
-function helloNL(){if(!CO||CO==='NL'||HELLO===2)return false;if(!HELLO){let seen='';try{seen=localStorage.getItem('ss.hello');if(!seen)localStorage.setItem('ss.hello','1')}catch(e){}HELLO=seen==='2'?2:1;if(!seen)track('hello_seen',{co:CO})}return HELLO===1}
+/* not where we list 5 or more roasters: the list isn't mostly Dutch for them (1 Jan 2027) */
+function helloNL(){if(!CO||CO==='NL'||HELLO===2||ROASTERS.filter(r=>r.co===CO).length>=5)return false;if(!HELLO){let seen='';try{seen=localStorage.getItem('ss.hello');if(!seen)localStorage.setItem('ss.hello','1')}catch(e){}HELLO=seen==='2'?2:1;if(!seen)track('hello_seen',{co:CO})}return HELLO===1}
 function renderCoffees(){
   const rows=FCROWS||(FCROWS=coffeeRows()),shopN=rows.filter(x=>x.shop&&!x.out).length,rN=new Set(rows.filter(x=>x.shop).map(x=>x.r)).size;
   /* people outside the Netherlands get one hello (Erwin 23 and 26 Dec): it stays, also on later visits, until they tap a button, and never comes back */
@@ -5039,6 +5064,28 @@ const H=t=>{const D=['Mo','Tu','We','Th','Fr','Sa','Su'],o=Array(7).fill('-'),f=
   String(t||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(seg=>{const[d,r]=seg.split(' '),[a,b]=d.split('-'),i=D.indexOf(a),j=b?D.indexOf(b):i,[s,e]=r.split('-');for(let k=i;k<=j;k++)o[k]=f(s)+'-'+f(e)});return o};
 const S_=(n,a,c,h)=>({n,a,c,h:h?H(h):null});
 const RINFO={
+ 'Naft Coffee Roasters':{web:'https://www.naft.coffee',ig:'naft_coffeeroasters'},
+ 'Boo Coffee Roasters':{web:'https://boocoffeeroasters.com',ig:'boocoffeeroasters'},
+ 'Jolicoeur Coffee Roasters':{web:'https://jolicoeurcoffee.be',ig:'jolicoeurcoffee'},
+ 'Drip Coffee':{web:'https://www.dripcoffee.be',ig:'dripcoffee.be'},
+ 'Gust Coffee Roasters':{web:'https://gust.coffee',ig:'gustcoffeeroasters'},
+ 'Dees Koffie':{web:'https://deeskoffie.be',ig:'dees.koffie'},
+ 'Kolonel Coffee':{web:'https://kolonelcoffee.be',ig:'kolonelcoffee'},
+ 'NAGA Coffee':{web:'https://naga.coffee',ig:'nagaspecialtycoffee'},
+ 'MOK Coffee':{web:'https://mokcoffee.be',ig:'mok_coffee'},
+ 'Café Velvet':{web:'https://www.cafevelvet.co',ig:'cafevelvetcoffee'},
+ 'Andy Roasters':{web:'https://andy-roasters.be',ig:'andyroasters'},
+ 'Parlor Coffee Roasters':{web:'https://www.parlor.coffee',ig:'parlor.coffee'},
+ 'Black Potion Coffee':{web:'https://blackpotioncoffee.com',ig:'blackpotion_coffee'},
+ 'Café Labath':{web:'https://www.cafelabath.com',ig:'cafelabath'},
+ 'Two Oh Five Coffee':{web:'https://205.coffee',ig:'twoohfivecoffee'},
+ 'Madmum Coffee Roasters':{web:'https://www.madmumcoffee.be',ig:'madmumcoffee'},
+ 'Aksum Coffee House':{web:'https://www.aksumcoffee.com',ig:'aksum_coffee_house'},
+ 'Matubu Coffee Roastery':{web:'https://matubucoffee.be',ig:'matubucoffee'},
+ '2:AM Coffee':{web:'https://www.2amcoffee.be',ig:'2.am.coffee'},
+ 'Cuperus':{web:'https://www.cuperuskoffie.be',ig:'cuperuscoffee'},
+ 'OR Coffee Roasters':{web:'https://www.orcoffee.be',shop:'https://www.orcoffee.be/collections/specialty-coffee',ig:'orcoffeeroasters'},
+ 'Torrefactory':{web:'https://torrefactory.coffee',shop:'https://torrefactory.coffee/collections/meilleur-cafe-en-grain',ig:'torrefactory'},
  'Rush Rush':{web:'https://www.rushrush.be',shop:'https://www.rushrush.be/collections/coffee',ig:'rushrushcoffee',shops:[S_('Rush Rush','Lange Altaarstraat 29','Antwerp','Mo-Fr 8-16; Sa-Su 9-16')]},
  'Caffènation':{web:'https://caffenation.be',ig:'caffenation_coffee',shops:[S_('Caffènation Amsterdam','Warmondstraat 120','Amsterdam','Mo-Fr 8-17; Sa-Su 9-17')]},
  'Bonanza Coffee Roasters':{web:'https://www.bonanzacoffee.de',ig:'bonanzacoffee',shops:[S_('Bonanza','Adalbertstraße 70','Berlin','Mo-Fr 9-18; Sa-Su 10-18'),S_('Bonanza','Oderberger Straße 35','Berlin','Mo-Fr 9-18; Sa-Su 10-18'),S_('Bonanza','Alte Schönhauser Straße 15','Berlin','Mo-Fr 9-18; Sa-Su 10-18'),S_('Bonanza','Jägerstraße 58-60','Berlin','Mo-Fr 9-18; Sa-Su 10-18')]},
