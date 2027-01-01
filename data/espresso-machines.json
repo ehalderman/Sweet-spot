@@ -391,6 +391,81 @@
     "https://nunc.coffee/en/blogs/mag/die-10-haufigsten-fragen-zur-nunc"
    ],
    "facts": "Sold with its own grinder, which weighs the dose. Dynamic sets grind, dose, temperature, pressure and flow, and adjusts with every shot. Manual: grind, dose, ratio (to 1:4), temperature. Heats up in under a minute. Not known: how the grind is shown."
+  },
+  "philips-2200-/-3300-lattego": {
+   "source": "https://cdn.shopify.com/s/files/1/0069/8272/9826/files/22003200.pdf",
+   "source2": "https://www.documents.philips.com/assets/20230718/9966b0c57ea44554a8cbb0430102c7b5.pdf",
+   "grind": "12 settings, lower is finer, only while grinding, taste after 2-3 drinks. 5 coffees first",
+   "strength": "3 levels",
+   "temp": "Normal, high, max",
+   "shot": "Hold the drink button 3 s, press start, press start again at the right amount; counts for the largest size",
+   "note": "The button steps come from the 1200/2200/3200 manual; for the 3300 we only read the product sheet (12 grind settings, 3 strengths, 3 temperatures)"
+  },
+  "philips-4400-/-5500-lattego": {
+   "source": "https://m.media-amazon.com/images/I/C1MSZBoRspL.pdf",
+   "grind": "12 settings, lower is finer, one notch at a time while grinding, taste after 2-3 drinks. Maker: leave it for the first 100-150 cups",
+   "strength": "5 levels",
+   "temp": "3 levels",
+   "shot": "Amount in 5 levels, kept in the chosen profile by itself",
+   "note": "One manual covers the 4400 and 5500"
+  },
+  "delonghi-rivelia": {
+   "source": "https://dls.delonghigroup.com/files/docs/5/EN-57132C8961.pdf",
+   "grind": "Starts at 5, higher is coarser, only while grinding, at least 3 coffees before the next change",
+   "strength": "5 levels (https://www.choice.com.au/products/home-and-living/kitchen/coffee-machines/delonghi-rivelia-exam44055, the manual gives no number)",
+   "shot": "Espresso 40 ml, 20-180 ml; press Save after the drink",
+   "note": "Names of the temperature levels not found, so the app says nothing about them"
+  },
+  "delonghi-eletta-explore": {
+   "source": "https://dls.delonghigroup.com/files/docs/5/EN-57132C9442.pdf",
+   "grind": "Only while grinding, at least 3 coffees before the next change",
+   "strength": "1 to 5",
+   "shot": "Espresso 40 ml, 20-180 ml; my, Start, Stop, Save",
+   "note": "Names of the temperature levels not found, so the app says nothing about them"
+  },
+  "melitta-barista-t-/-ts-smart": {
+   "source": "https://www.melitta.de/media/eb/00/36/1701259825/Barista-T_TS-Smart_manual_total_Web.pdf",
+   "source2": "https://www.manualslib.de/manual/507835/Melitta-Caffeo-Barista-Ts.html?page=88",
+   "grind": "Lever without numbers, set in the factory; change it only after about 1,000 drinks",
+   "strength": "5 levels (https://t3.com/home-living/coffee-machines/melitta-barista-ts-smart, the manual gives no number)",
+   "shot": "Menu, Direct keys, drink, amount"
+  },
+  "kitchenaid-kf6-/-kf7-/-kf8": {
+   "source": "https://kitchenaid.com/content/dam/global/documents/202311/use-and-care-w11616369-revC.pdf",
+   "source2": "https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_and_Espresso/Espresso/Fully_Automatic_Espresso/Operation/FAQ's_for_Fully_Automatic",
+   "grind": "7 settings, left is finest, only while grinding",
+   "strength": "Low, medium, high",
+   "temp": "Low, medium, high (about 87-96 °C)",
+   "shot": "Change the drink, press + and confirm to keep it in the profile"
+  },
+  "siemens-eq900": {
+   "source": "https://media3.bsh-group.com/Documents/8001348936_A.pdf",
+   "source2": "https://www.siemens-home.bsh-group.com/de/kundendienst/pflege-reinigung/kaffeemaschinen/eq900/einrichtung/kaffee-einstellungen",
+   "grind": "Set on the screen, in baristaMode; the change shows after the second cup",
+   "shot": "Hold save for 3 s to keep the drink as favourite",
+   "note": "Names of the strength levels not found, the app uses mild, medium, strong"
+  },
+  "delonghi-la-specialista-opera": {
+   "source": "https://dls.delonghigroup.com/files/docs/5/A1-57132C8931.pdf",
+   "grind": "1 (finest) to 15, factory 9; 5-11 for most coffees, 1-4 very fine",
+   "temp": "MIN dark, MED medium-dark, MAX light to medium (92-96 °C)",
+   "dose": "Fill to the mark in the filter; push the tamping lever down fully, two strokes",
+   "shot": "Hold 1x or 2x for 3 s, OK to start, OK to stop and save"
+  },
+  "delonghi-la-specialista-touch": {
+   "source": "https://dls.delonghigroup.com/files/docs/5/EN-57132C9313.pdf",
+   "grind": "Starts at 9, only change while grinding",
+   "dose": "Up to the line in the filter after tamping; the tamper shows OK",
+   "shot": "My, Start, stop, save as a new drink with a name",
+   "note": "Names of the temperature levels not found, so the app says nothing about them"
+  },
+  "fellow-espresso-series-1": {
+   "source": "https://help.fellowproducts.com/hc/en-us/articles/47232986639515-Pulling-Your-First-Great-Shot-on-Series-1",
+   "source2": "https://eightouncecoffee.ca/pages/espresso-series-1",
+   "heat": "2 minutes or less",
+   "dose": "18 g; 45 g out for light, 36 g medium, 27 g dark",
+   "temp": "Set per profile",
+   "shot": "Settings, Customization, Brew Stop: Volume (calibrate) or Off"
   }
  },
  "not_checked": []
