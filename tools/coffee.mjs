@@ -43,7 +43,7 @@ export function judge(p, roaster = '') {
   const beans = /ganze bohne|whole bean/.test(sizes) || /^(filterkaffee|espresso) \S/.test(plain(name)) && GROWN.test(plain(body));
   const is = gear ? 'no' : beans || sure && (filed || weighs) || filed && weighs || BEANS.test(type) && l.length || filed && l.length && (blend || GROWN.test(t + ' ' + plain(body))) ? 'yes' : filed || weighs || sure ? 'maybe' : 'no';
   const two = l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l[0] || '', origin = [two || (blend && !decaf ? 'blend' : ''), two && blend ? 'blend' : '', decaf ? 'decaf' : ''].filter(Boolean).join(', ');
-  const where = /\b(filter|espresso|omni)/.test(t) ? t : t + ' ' + file, f = /\bfilter\b/.test(where), e = /\bespresso\b/.test(where), roast = /\bomni/.test(where) || f && e ? 'omni' : e ? 'espresso' : f ? 'light' : '';
+  const where = /\b(filter|espresso|omni)/.test(t) ? t : t + ' ' + file, f = /\bfilter(kaffees?|rostung)?\b/.test(where), e = /\bespresso\b/.test(where), roast = /\bomni/.test(where) || f && e ? 'omni' : e ? 'espresso' : f ? 'light' : '';
   return { is, name, origin, roast } }
 
 // the coffees in a shop's list, each name once; a name that is for sale wins
