@@ -314,8 +314,7 @@
   .wacl div {
     grid-template-columns: 130px 1fr;
   }
-  .af,
-  #aform {
+  .af {
     max-width: 560px;
   }
   /* Setup of a recipe, espresso and Log a brew */
@@ -482,10 +481,6 @@
   .mtcu .mtn {
     font-size: 42px;
     min-width: 64px !important;
-  }
-  .btn.ezgo {
-    min-height: var(--gb);
-    font-size: 22px;
   }
   .ezk {
     font-size: 18px;

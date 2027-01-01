@@ -182,8 +182,8 @@ const MENU = () => [
   ['school', 'Brew school', h => /^school(-|$)/.test(h)],
   ['coffees', 'Find coffee', (h, s) => s === 'c'],
   ['profile', 'My equipment', h => h === 'profile'],
-  ...(SB_ON ? [['account', SESS ? 'My account' : 'Log in / Sign up', h => h === 'account']] : []),
-  ...(SB_ON ? [['@fb', 'Send feedback', () => false]] : []),
+  ['account', SESS ? 'My account' : 'Log in / Sign up', h => h === 'account'],
+  ['@fb', 'Send feedback', () => false],
   [
     'settings',
     'Settings',

@@ -13,7 +13,7 @@ async function renderStats() {
       })
   );
   const box = app.querySelector('#stb');
-  if (!SB_ON || !SESS) {
+  if (!SESS) {
     box.innerHTML = '<p>Log in with the admin account on the website to see usage.</p>';
     return;
   }

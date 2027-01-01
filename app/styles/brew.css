@@ -274,27 +274,6 @@ ol.insp {
 .gclk .gsm {
   text-align: center;
 }
-.gcur {
-  margin: 16px 0 0;
-  padding-top: 12px;
-  border-top: 2px solid #111;
-}
-.gtg {
-  margin: 10px 0 0;
-  padding-top: 8px;
-  border-top: 2px solid #111;
-  font:
-    700 16px 'Inter Tight',
-    sans-serif;
-}
-.gtg:empty {
-  display: none;
-}
-.gtg b {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--acc);
-}
 ol.gls {
   list-style: none;
   margin: 14px 0 0;

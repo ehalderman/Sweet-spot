@@ -104,7 +104,6 @@ function allRoasters() {
     });
   };
   ROASTERS.forEach(r => add(r.name, r.coffees, { ...r, co: r.co || 'NL' }));
-  S.catalog.forEach(r => add(r.name, r.coffees || [], { city: r.city, checked: r.checked, co: r.co || r.country }));
   S.gear.filter(g => g.kind === 'roaster').forEach(g => add(g.name, [], { own: 1 }));
   S.gear.filter(g => g.kind === 'coffee').forEach(g => add(g.roaster || 'Other', [g.name], { own: 1 }));
   S.brews.forEach(b => b.roaster && add(b.roaster, [b.coffee], { own: 1 }));

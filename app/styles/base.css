@@ -232,72 +232,6 @@ nav.tabs a[aria-current='page'] {
   color: var(--mut);
 }
 /* home */
-.hero {
-  background: var(--bean);
-  color: var(--onbean);
-}
-.hero .wrap {
-  display: block;
-}
-.hero p.lead {
-  font-size: 17px;
-  opacity: 0.85;
-  margin-top: 10px;
-  max-width: 34ch;
-}
-.hero .art {
-  max-width: 300px;
-  justify-self: center;
-  width: 100%;
-}
-.big2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
-  margin-top: 22px;
-}
-.big2 a svg {
-  width: 44px;
-  height: 44px;
-  display: block;
-  margin-bottom: 10px;
-  background: #1f4d3a;
-  border-radius: 12px;
-  padding: 4px;
-}
-.big2 a {
-  display: block;
-  text-decoration: none;
-  color: var(--ink);
-  background: var(--onbean);
-  border-radius: 18px;
-  padding: 18px;
-  min-height: 120px;
-}
-.big2 a h3 {
-  font-size: 22px;
-  color: #14241c;
-}
-.big2 a p {
-  color: #566a5d;
-  font-size: 14px;
-  margin-top: 6px;
-}
-.big2 a .k {
-  font: 700 13px Inter;
-  color: var(--acct);
-  margin-bottom: 8px;
-  display: block;
-}
-@media (max-width: 640px) {
-  .hero .wrap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero .art {
-    max-width: 200px;
-    grid-row: 1;
-  }
-}
 .list {
   display: grid;
   gap: 10px;
@@ -354,11 +288,6 @@ nav.tabs a[aria-current='page'] {
   border: 1px solid var(--line);
   font-size: 13px;
   font-weight: 600;
-}
-.chip.acc {
-  background: var(--acc);
-  color: #fff;
-  border-color: transparent;
 }
 .chip.good {
   background: var(--good);
@@ -700,11 +629,6 @@ form.f {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
 }
-.g3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
 @media (max-width: 520px) {
   .g2 {
     grid-template-columns: minmax(0, 1fr);
@@ -863,15 +787,6 @@ label.fl textarea {
   border: 2px solid var(--bg);
   transform: translateX(-50%);
 }
-.okkey {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: rgba(31, 77, 58, 0.25);
-  vertical-align: -1px;
-  margin-right: 5px;
-}
 .bkey {
   display: inline-block;
   width: 7px;
@@ -899,24 +814,6 @@ label.fl textarea {
 .list:has(.dev) {
   gap: 8px;
 }
-.vcs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-}
-.vc {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 13px;
-  border-radius: 999px;
-  background: var(--bean);
-  color: var(--onbean);
-  font-weight: 600;
-  font-size: 14px;
-  text-decoration: none;
-}
 .stage .row {
   flex-wrap: nowrap;
   gap: 6px;
@@ -939,24 +836,6 @@ label.fl textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0 14px;
-}
-.rseg {
-  flex-wrap: nowrap;
-}
-.rseg button {
-  padding: 0 9px;
-  font-size: 14px;
-  min-height: 38px;
-  flex: 1 1 auto;
-}
-#mseg button {
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 14px;
-}
-.seg button.av {
-  border-color: var(--acc);
-  color: var(--acct);
 }
 .rg {
   display: flex;
@@ -1242,12 +1121,7 @@ label.fl textarea {
 } /* coffee, roast, grinder above the amounts (Erwin 21 Dec) */
 html body * {
   font-variant-numeric: tabular-nums !important;
-} /* every digit the same width, so live numbers (timers, ratios, wheels) never push the text beside them; a font: shorthand on .clock had reset this */
-#rhint .rtn {
-  display: inline-block;
-  min-width: 8.2em;
-  font-variant-numeric: tabular-nums;
-} /* ratio can change without moving the text after it (Erwin 21 Dec) */
+} /* every digit the same width, so live numbers (timers, ratios, wheels) never push the text beside them; a font: shorthand on .clock had reset this */ /* ratio can change without moving the text after it (Erwin 21 Dec) */
 .cbx .cgh {
   margin: 10px 10px 2px;
   font:
@@ -1332,9 +1206,6 @@ html body * {
 }
 .home .wrap {
   width: 100%;
-}
-.big2 a {
-  min-height: 180px;
 }
 .lp {
   display: grid;
