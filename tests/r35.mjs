@@ -1,8 +1,9 @@
 // 0.35.0: first brew after the welcome, advice first on a saved brew, calmer My Brews, list by date, darker orange, bigger chips, coffee search, red Delete.
 // Run: node tests/r35.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const b = await launch(), HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), U = 'http://sweet.test/', errs = [];
+const b = await launch(), HTML = appHtml(), U = 'http://sweet.test/', errs = [];
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const at = d => new Date(2026, d < 3 ? 11 : 10, 20 - d, 9).getTime(), t = (strength, flavor) => ({ strength, flavor, finish: 0 });
 const X = (d, o) => ({ id: 'b' + d, ts: at(d), method: 'v60', rk: 'v60', dose: 15, water: 250, temp: 96, coffee: 'Las Marias', roaster: 'Manhattan', grinder: 'Wilfa Svart', grind: '18', roast: 'light', rated: true, taste: t(0, 0), ...o });
@@ -46,5 +47,5 @@ for (const [w, h] of [[390, 844], [360, 640], [1180, 820]]) { const p = await op
   // 9
   await go(p, 'recipe-espresso'); ok(/Result/.test(await txt(p, '.stages')) && !/Taste/.test(await txt(p, '.stages')), S + 'espresso: step 3 is Result'); ok((await (await p.$('#reset')).boundingBox()).height >= 44, S + 'Reset is 44 high'); await shot(p, 'esp-' + w); await p.close() }
 // 5: white on the orange is readable (4.5 or more)
-{ const L = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0), c = HTML.match(/:root\[data-theme\]\{[^}]*--acc:(#\w{6})/)[1]; ok(1.05 / (L(c) + .05) >= 4.5, 'contrast of the orange ' + (1.05 / (L(c) + .05)).toFixed(2)) }
+{ const L = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0), c = HTML.match(/:root\[data-theme\]\s*\{[^}]*--acc:\s*(#\w{6})/)[1]; ok(1.05 / (L(c) + .05) >= 4.5, 'contrast of the orange ' + (1.05 / (L(c) + .05)).toFixed(2)) }
 ok(!errs.length, 'no errors ' + errs.join('; ')); await b.close(); process.exit(fail ? 1 : 0);

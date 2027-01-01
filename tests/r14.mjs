@@ -1,9 +1,10 @@
 // Release 0.14.0: home, Log a brew start and tips, saved brew icons, smart equipment search, championships, release notes, back swipe.
 // Run: node tests/r14.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
 const b = await launch();
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/^const ORDER=/m, 'window.T={gearMatch:(a,b)=>gearMatch(a,b),simCoffees:y=>simCoffees(wacOf(y)),WAC,RELNOTES:()=>RELNOTES,APPV:()=>APPV};\nconst ORDER=');
+const html = appHtml('window.T={gearMatch:(a,b)=>gearMatch(a,b),simCoffees:y=>simCoffees(wacOf(y)),WAC,RELNOTES:()=>RELNOTES,APPV:()=>APPV}');
 const errs = []; let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const page = async opt => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, ...opt })).newPage(); p.on('pageerror', e => errs.push(e.message)); await p.route('**/*', r => r.request().url().startsWith('http://app.test/') ? r.fulfill({ contentType: 'text/html', body: html }) : r.abort()); return p };
 let p = await page(); const U = 'http://app.test/#';

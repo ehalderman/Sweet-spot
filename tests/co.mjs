@@ -1,10 +1,11 @@
 // 0.19.0: country from the time zone, own roasters first, hello from the Netherlands, °F, countries in stats.
 // Run: node tests/co.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace('route();fbButton();', () => 'window.T_={get S(){return S},allRoasters,coffeeList,tzCountry,COUNTRIES,inF,shopOpen,S_,get CO(){return CO}};route();fbButton();');
+const HTML = appHtml('window.T_={get S(){return S},allRoasters,coffeeList,tzCountry,COUNTRIES,inF,shopOpen,S_,get CO(){return CO}}');
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${n}.png` }) };
 const SEED = { gear: [], rs: {}, prof: { methods: ['v60', 'espresso'], grinders: ['Wilfa Svart'], done: 1, ts: 2 }, brews: [{ id: 'a', ts: 1, method: 'v60', coffee: 'Kii', roaster: 'La Cabra', dose: 15, water: 250, temp: 94, notes: 'I used 90 °C' }] };

@@ -1,9 +1,10 @@
 // Usage stats: methods and recipes opened, started, finished. And Cold brew is no longer listed as a method.
 // Run: node tests/stats.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const fs = require('fs'), b = await launch(), F = 'http://sweet.test/#', HTML = appHtml();
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const STATS = { methods: { aeropress: { total: 10, only: 4 }, matcha: { total: 2, only: 1 }, espresso: { total: 4, only: 0 }, coldbrew: { total: 1, only: 1 } }, recipes: { aeropress: { open: 2, done: 1 }, wac2023: { open: 1, done: 0 }, espresso: { open: 4, done: 1 }, matcha: { open: 1, done: 1 } }, guides: { aeropress: { open: 3, done: 2 } } };
 const PEOPLE = { people: 20, looked: 3, gone: 7, by_day: { '2026-12-20': 4, '2026-12-23': 8 }, steps: { setup: 18, start: 6, finish: 5, save: 5, rate: 4 }, days2: 6, brew2: 2, again: 1, devices: { iphone: 12, computer: 3 }, from: { 'instagram.com': 5 }, countries: { NL: 9 }, errors: [{ m: 'x is undefined <b>', v: '0.22.4', n: 3, people: 1 }], error_phones: 1 };

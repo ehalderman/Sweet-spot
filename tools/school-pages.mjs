@@ -1,5 +1,5 @@
 // The Brew school pages for Google (brew-school/) and the drawings (drawings/*.svg). Used by recipe-pages.mjs, which writes them.
-// The lessons come from school/school.js and the drawings from index.html, so change those. Only the texts around them, and the pages about one taste, are written here.
+// The lessons come from school/school.js and the drawings from the app, so change those. Only the texts around them, and the pages about one taste, are written here.
 // One page per method, and one per question people type into a search engine: "why is my coffee sour".
 
 // key in school.js: [name of the page, how it is called in a sentence, title for Google]
@@ -57,5 +57,5 @@ ${h2('How does your coffee taste?', ul(TASTE.map(t => `<a href="${t[1]}.html">${
 <p><a href="/recipes/">All recipes ›</a></p>
 `);
   return files }
-// recipe method in index.html: the lesson that goes with it
+// recipe method in the app: the lesson that goes with it
 export const lesson = m => M[m] && [M[m][0], M[m][1]];

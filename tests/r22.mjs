@@ -1,12 +1,13 @@
 // 0.22.1, bar since 0.25.0: the bar at the bottom never covers the last line and leaves the guided steps alone, "Brew with guidance" keeps its place, the machine search opens by itself.
 // Run: node tests/r22.mjs   (exit code 1 on any failed check)
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/';
+const b = await launch(), F = 'http://sweet.test/';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 async function open(prof, w = 390, h = 700) {
   const x = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true }), p = await x.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(e.message));
-  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={S,RECIPES};' + HOOK) }); return r.abort() });
+  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: appHtml('window.T={S,RECIPES}') }); return r.abort() });
   await p.addInitScript(prof => { if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, brews: [], prof: { done: 1, ts: 1, grinders: ['Niche Zero'], methods: [], ...prof } })) }, prof);
   await p.goto(F + '#home'); await p.waitForTimeout(300); p.c = await x.newCDPSession(p); return p }
 const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(200) };

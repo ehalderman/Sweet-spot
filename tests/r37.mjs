@@ -1,6 +1,7 @@
 // 0.37.0 (Erwin, 28 Dec 2026): nunc. with its grinder, Dynamic and Manual; the winners' gear and water. Run: node tests/r37.mjs
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs'; import fs from 'fs';
-const b = await launch(), U = 'http://sweet.test/', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), errs = [], T = Date.now(), M = 'nunc.', G = 'nunc. grinder'; let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
+const b = await launch(), U = 'http://sweet.test/', HTML = appHtml(), errs = [], T = Date.now(), M = 'nunc.', G = 'nunc. grinder'; let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 const wait = (p, n = 250) => p.waitForTimeout(n), at = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await wait(p) }, txt = async (p, s = '#app') => (await p.innerText(s)).replace(/\u00a0/g, ' '), data = p => p.evaluate(() => JSON.parse(localStorage.getItem('mygrind.v1')));
 const nunc = { mach: M, machs: [M], grinders: ['Wilfa Svart', G] };
 async function open(h, { w = 390, prof = {}, brews = [] } = {}) { const p = await (await b.newContext({ viewport: { width: w, height: 844 } })).newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(h + ': ' + e.message)); await p.route('**/*', r => r.request().url().split('#')[0] === U ? r.fulfill({ contentType: 'text/html', body: HTML }) : r.abort()); await p.goto(U + '#home');

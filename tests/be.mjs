@@ -1,5 +1,6 @@
 // 0.39.0: new coffees from the shops (tools/coffee.mjs, add in data/stock.json), Belgian roasters, a heading per country in Find coffee.
 // Run: node tests/be.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import fs from 'fs'; import { launch } from './lib/browser.mjs'; import { judge, coffees, clean } from '../tools/coffee.mjs'; import { match, compare, get } from '../tools/stock.mjs';
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 // what counts as coffee
@@ -18,7 +19,7 @@ ok(clean('L&amp;#8216;Or &amp; Co') === 'L‘Or & Co', 'double HTML codes are de
   globalThis.fetch = async () => n++ ? say(200) : say(429, { 'retry-after': '60' }); const a = await get('https://x.test/p', ms => w.push(ms)); ok(a?.a === 1 && w.join() === '60000', 'a busy shop is asked again after the time it names');
   n = 0; globalThis.fetch = async () => { n++; return say(429, { 'retry-after': '9999' }) }; const b = await get('https://x.test/p', ms => w.push(ms)); ok(b === null && n === 3 && w[1] === 70000, 'three tries, never longer than 70 seconds'); globalThis.fetch = real }
 // the app
-const b = await launch(), F = 'http://sweet.test/', HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace('route();fbButton();', () => 'window.T={ROASTERS,RINFO};route();fbButton();');
+const b = await launch(), F = 'http://sweet.test/', HTML = appHtml('window.T={ROASTERS,RINFO}');
 const open = async (timezoneId, stock) => { const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId })).newPage(); p.on('pageerror', e => errs.push(e.message));
   await p.route('**/*', r => { const u = r.request().url(); if (u.endsWith('data/stock.json')) return stock ? r.fulfill({ contentType: 'application/json', body: JSON.stringify(stock) }) : r.fulfill({ status: 404, body: '' }); return u.startsWith(F) ? r.fulfill({ contentType: 'text/html', body: HTML }) : r.abort() });
   await p.goto(F + '#home'); await p.evaluate(() => localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, brews: [], prof: { methods: ['v60'], grinders: ['Wilfa Svart'], done: 1, ts: 2 } }))); await p.goto(F + '#coffees'); await p.reload(); await p.waitForTimeout(300); return p };

@@ -1,4 +1,5 @@
 // Matcha: recipe, whisk timer, taste tips, saved brew, and that it stays out of the coffee flows. Run: node tests/mt.mjs (exit code 1 on fail)
+import { appHtml } from '../tools/lib/app.mjs';
 import { readFileSync } from 'node:fs';
 import { launch } from './lib/browser.mjs';
 const b = await launch();
@@ -51,7 +52,7 @@ await p.goto(U + 'matcha-matcha'); await w(); await p.click('#mt-in'); await p.f
 ok((await p.$$eval('.cbx button', a => a.filter(x => /MICHI (Haru|Hiro|Jaku|Kai|Kaze|Mizu|Tomo|Yasu)/.test(x.textContent)).length)) === 8, 'search finds the eight MICHI matchas'); ok(!(await over()), 'MICHI list fits the width');
 await p.click('.cbx button:has-text("MICHI Haru")'); await w(); ok(/What MICHI suggests/.test(await txt('#mt-br')) && /2 g · 65 ml · 80 °C/.test(await txt('#mt-br')), 'MICHI recipe below ours');
 // the lists are private to the page's script, so read them from the source
-const src = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), list = n => Function('return ' + src.split(`const ${n}=`)[1].split('];')[0] + ']')(), types = list('MATTYPES'), recs = list('MATREC');
+const src = appHtml(), list = n => Function('return ' + src.split(`const ${n} = `)[1].split('\n];')[0] + ']')(), types = list('MATTYPES'), recs = list('MATREC');
 const added = ['Chun', 'Matcha Next Door', 'MICHI', 'MOMO', 'Namacha', 'SHIN', 'Unmatched'].map(b => types.filter(x => x.b === b).length).join();
 ok(added === '2,3,8,1,2,2,1', 'seven brands, 19 matchas: ' + added);
 ok(new Set(types.map(x => (x.b + ' ' + x.n).toLowerCase())).size === types.length && recs.every(r => types.some(x => x.b === r.b && (!r.n || r.n.test(x.n)))), 'no double names, every brand recipe has its matcha');

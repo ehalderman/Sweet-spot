@@ -1,5 +1,6 @@
 // AeroPress championships: list, winner pages, brew pages, grind estimates and history kept apart from everyday brews.
 // Run: node tests/wac.mjs   (exit code 1 on any failed check). Add -v to print every recipe and grind estimate.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch, rate } from './lib/browser.mjs';
 import { readFileSync } from 'fs';
 const V = process.argv.includes('-v');
@@ -7,7 +8,7 @@ const b = await launch();
 const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 // the app's code is private to the page, so serve a copy that also exposes the recipe data
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/^const ORDER=/m, 'window.T={RECIPES,WAC,GRINDERS,scaleOf,wacGrind};\nconst ORDER=');
+const html = appHtml('window.T={RECIPES,WAC,GRINDERS,scaleOf,wacGrind}');
 await p.route('**/*', r => r.request().url().startsWith('http://app.test/') ? r.fulfill({ contentType: 'text/html', body: html }) : r.abort());
 const U = 'http://app.test/#';
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };

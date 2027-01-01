@@ -1,0 +1,148 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* Espresso */
+
+/* ===== Espresso ===== */
+.item .ratio {
+  font:
+    800 15px 'Inter Tight',
+    sans-serif;
+  color: var(--bean);
+  align-self: center;
+  margin-top: 0;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.esnote {
+  margin-top: 20px;
+  background: #f3f6f4;
+  border-left: 5px solid var(--bean);
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.esdial a,
+a.esdial {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #111;
+  padding: 10px 12px;
+  margin: 6px 0 10px;
+  color: inherit;
+  text-decoration: none;
+  background: #fdf0e6;
+}
+.esdial span {
+  flex: 1;
+  min-width: 0;
+}
+.esdial b {
+  display: block;
+  font:
+    800 16px 'Inter Tight',
+    sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.esdial small {
+  font-size: 13px;
+  color: var(--mut);
+}
+.esdial .chev {
+  width: 14px;
+  height: 22px;
+  flex: none;
+}
+.eswarn {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  background: #fdf0e6;
+  border-left: 5px solid var(--acc);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.eswarn a {
+  color: var(--acct);
+  font-weight: 700;
+}
+.tbar {
+  position: relative;
+  height: 26px;
+  background: #eceae5;
+  margin: 18px 0 30px;
+}
+.tbar .win {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #bfdcc8;
+  border-left: 2px solid var(--bean);
+  border-right: 2px solid var(--bean);
+}
+.tbar .fill {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  height: 8px;
+  background: #111;
+  width: 0;
+}
+.tbar.on .fill:after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: -9px;
+  width: 6px;
+  height: 26px;
+  background: var(--acc);
+}
+.tbar .tk {
+  position: absolute;
+  top: 30px;
+  font-size: 12px;
+  transform: translateX(-50%);
+  color: var(--bean);
+  font-weight: 700;
+}
+#p-shot .now {
+  font:
+    800 21px/1.2 'Inter Tight',
+    sans-serif;
+  margin: 0;
+}
+#p-shot .now b {
+  font-weight: 900;
+}
+.okc {
+  color: #1f7a45;
+}
+.bad {
+  color: #c0392b;
+}
+#p-shot .row .btn {
+  flex: 1;
+  min-height: 58px;
+  font-size: 19px;
+}
+.btn.org {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+#p-shot .btemp span {
+  display: block;
+}
+.milk {
+  border: 2px solid #111;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.milk b {
+  display: block;
+  font:
+    900 18px 'Inter Tight',
+    sans-serif;
+}

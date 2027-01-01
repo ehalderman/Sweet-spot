@@ -1,12 +1,13 @@
 // 0.23.0: My Brews by coffee, the page of one coffee, several machines per method.
 // Run: node tests/r23.mjs   (exit code 1 on any failed check). SHOT=folder also saves pictures.
+import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
 import fs from 'fs';
-const HTML = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), HOOK = "track('app_open',{...(CO?", b = await launch(), F = 'http://sweet.test/', SHOT = process.env.SHOT;
+const b = await launch(), F = 'http://sweet.test/', SHOT = process.env.SHOT;
 let fail = 0; const errs = [], ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
 async function open(prof, brews = [], w = 390, h = 844) {
   const x = await b.newContext({ viewport: { width: w, height: h } }), p = await x.newPage(); p.setDefaultTimeout(4000); p.on('pageerror', e => errs.push(e.message + ' ' + (e.stack || '').split('\n').slice(1, 4).join(' ')));
-  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: HTML.replace(HOOK, 'window.T={S,RECIPES,advise,espAdvise};' + HOOK) }); return r.abort() });
+  await p.route('**/*', r => { const u = r.request().url(); if (u.startsWith(F) && !/\.json/.test(u)) return r.fulfill({ contentType: 'text/html', body: appHtml('window.T={S,RECIPES,advise,espAdvise}') }); return r.abort() });
   await p.addInitScript(([prof, brews]) => { if (localStorage.getItem('t')) return; localStorage.setItem('t', 1); localStorage.setItem('ss.beta', '1'); localStorage.setItem('mygrind.v1', JSON.stringify({ gear: [], rs: {}, brews, prof: { done: 1, ts: 1, grinders: ['Niche Zero'], methods: ['v60', 'espresso'], ...prof } })) }, [prof, brews]);
   await p.goto(F + '#home'); await p.waitForTimeout(300); return p }
 const go = async (p, h) => { await p.evaluate(h => { location.hash = h }, h); await p.waitForTimeout(250) }, txt = (p, s) => p.$eval(s, e => e.innerText.replace(/\s+/g, ' ').trim()), prof = p => p.evaluate(() => T.S.prof), brews = p => p.evaluate(() => T.S.brews), hash = p => p.evaluate(() => location.hash);

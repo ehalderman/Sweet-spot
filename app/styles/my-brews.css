@@ -1,0 +1,638 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* My Brews */
+
+/* My Brews by coffee */
+.mtop {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.mby {
+  display: flex;
+  flex: 1;
+}
+.mby button {
+  flex: 1;
+  min-height: 44px;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  font:
+    800 16px 'Inter Tight',
+    sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+.mby button + button {
+  border-left: 0;
+}
+.mby button[aria-pressed='true'] {
+  background: #111;
+  color: #fff;
+}
+#mbar {
+  margin-bottom: 12px;
+}
+#mbar[hidden] {
+  display: none;
+}
+.mcards {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+.mcard {
+  border: 2px solid #111;
+  min-width: 0;
+}
+.mcn {
+  font:
+    800 20px/1.2 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.mcn.none {
+  color: #555;
+}
+.mcn small {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #555;
+  margin-top: 2px;
+}
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #ccc;
+}
+.mrow > a {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.mrow .ic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: #eef3ef;
+  display: grid;
+  place-items: center;
+}
+.mrow .ic svg {
+  width: 33px;
+  height: 33px;
+}
+.mrt {
+  flex: 1;
+  min-width: 0;
+}
+.mrt b {
+  display: block;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.mrt .chev {
+  width: 8px;
+  height: 13px;
+  margin-left: 7px;
+}
+.mrt small {
+  display: block;
+  color: #444;
+  line-height: 1.35;
+}
+.mrt small span {
+  white-space: nowrap;
+}
+.mrow .btn {
+  flex: none;
+  min-height: 48px;
+  padding: 0 13px;
+}
+.chg {
+  color: #b84b0b;
+}
+.jr {
+  color: #1f7a45;
+  font-weight: 700;
+}
+.tst {
+  color: #111;
+  font-weight: 700;
+}
+.tst.jr {
+  color: #1f7a45;
+}
+.list .mon {
+  font-size: var(--t-head);
+  line-height: 1.2;
+  margin: 18px 0 0;
+  padding-bottom: 8px;
+}
+.list .mon:first-child {
+  margin-top: 0;
+}
+.act {
+  flex: none;
+  padding-inline: max(5vw, 16px);
+  background: #fdeee4;
+  border-bottom: 2px solid #111;
+  color: #111;
+}
+.act[hidden] {
+  display: none;
+}
+.act .wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+}
+.act .wrap > span {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  font-size: var(--t-text);
+  line-height: 1.25;
+}
+.act .btn {
+  flex: none;
+  min-height: 44px;
+}
+.actx {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border: 0;
+  background: none;
+  color: #111;
+  font-size: 26px;
+  cursor: pointer;
+}
+.lgc {
+  margin-top: 10px;
+}
+.lgstart .lgc .again {
+  margin-top: 0;
+}
+.lgj {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid #111;
+  border-top: 0;
+  background: #fff;
+  color: #111;
+  font:
+    800 var(--t-btn) 'Inter Tight',
+    sans-serif;
+  cursor: pointer;
+}
+.lgsum {
+  margin: 0 0 14px;
+}
+.mhd {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.mhd .ic {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  background: #eef3ef;
+  display: grid;
+  place-items: center;
+}
+.mhd .ic svg {
+  width: 44px;
+  height: 44px;
+}
+.mhd h1 {
+  overflow-wrap: anywhere;
+}
+.mhd .by {
+  margin: 4px 0 0;
+}
+.today {
+  background: #1f4d3a;
+  color: #fff;
+  padding: 14px 16px 16px;
+  margin: 18px 0;
+  display: grid;
+  gap: 12px;
+}
+.today h2 {
+  font-size: 20px;
+  margin: 0;
+  color: #fff;
+}
+.today p {
+  margin: 0;
+  font-size: 15px;
+}
+.tnums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: space-between;
+}
+.tnums small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dfeae4;
+}
+.tnums b {
+  font:
+    900 25px/1.2 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.tnums .chg {
+  color: #ffb27d;
+}
+.today .row {
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.today .btn {
+  min-height: 48px;
+  padding-inline: 14px;
+  white-space: nowrap;
+}
+.today .btn.org {
+  flex: 1;
+  justify-content: center;
+}
+.today .tlog {
+  background: none;
+  border: 2px solid #fff;
+  color: #fff;
+}
+.mh2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+.mtw {
+  overflow-x: auto;
+}
+.mtab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.mtab th,
+.mtab td {
+  text-align: left;
+  padding: 13px 8px 13px 0;
+  border-bottom: 1px solid #ccc;
+  font-weight: 400;
+  vertical-align: top;
+}
+.mtab th:last-child,
+.mtab td:last-child {
+  padding-right: 0;
+}
+.mtab thead th {
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  padding-block: 0 6px;
+  border-bottom: 2px solid #111;
+}
+.mtab td:not(:last-child) {
+  white-space: nowrap;
+}
+.mtab tbody tr {
+  cursor: pointer;
+}
+.mtab tbody th {
+  white-space: nowrap;
+}
+.mtab tbody th a {
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+.mtab tbody small {
+  display: block;
+  font-size: 12px;
+  color: #555;
+  white-space: normal;
+  max-width: 110px;
+}
+.mtab td.chg {
+  font-weight: 800;
+}
+.mtab tbody td:last-child {
+  padding-right: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 44'%3E%3Cpath d='M4 5l17 17L4 39' fill='none' stroke='%23c5540f' stroke-width='9'/%3E%3C/svg%3E")
+    no-repeat right 15px/10px 16px;
+}
+.mfoot {
+  font-size: 14px;
+  color: #555;
+  margin: 12px 0 0;
+}
+.dchart {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 6px;
+}
+.shots {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-top: 10px;
+}
+.shots th {
+  text-align: left;
+  font:
+    900 12px 'Inter Tight',
+    sans-serif;
+  border-bottom: 2px solid #111;
+  padding: 4px 4px 4px 0;
+}
+.shots td {
+  padding: 8px 4px 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+.shots tr[data-id] {
+  cursor: pointer;
+}
+.shots .best {
+  background: #eef6f0;
+  font-weight: 700;
+}
+.milk.svm {
+  margin: 14px 0 0;
+}
+.found {
+  margin-top: 14px;
+  background: var(--bean);
+  color: #fff;
+  padding: 14px;
+}
+.found b {
+  font:
+    900 19px 'Inter Tight',
+    sans-serif;
+  display: block;
+}
+.found span {
+  font-size: 14.5px;
+  display: block;
+  margin-top: 4px;
+}
+.need {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid #111;
+  padding: 12px;
+  margin: 6px 0 10px;
+  background: #f3f6f4;
+}
+.need > div {
+  flex: 1;
+  min-width: 0;
+}
+.need small,
+.milk small {
+  display: block;
+  font:
+    900 12px 'Inter Tight',
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--acct);
+}
+.need b {
+  display: block;
+  font:
+    900 19px/1.15 'Inter Tight',
+    sans-serif;
+}
+.need span {
+  font-size: 14px;
+  color: var(--mut);
+}
+.need .btn {
+  flex: none;
+}
+.milk span {
+  display: block;
+}
+.btn.back {
+  width: 100%;
+  margin-top: 12px;
+  min-height: 56px;
+  font-size: 18px;
+}
+#setfull.based .ft,
+#setfull.based label.rg {
+  display: none !important;
+}
+#setfull.based .sclr,
+#setfull.based .ratio,
+#setfull.based .rgs,
+#setfull.based .facts {
+  display: none !important;
+}
+.need .cups {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font:
+    800 18px 'Inter Tight',
+    sans-serif;
+}
+.need {
+  flex-wrap: wrap;
+}
+.need .st {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.need .st button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #111;
+  background: #fff;
+  font:
+    900 24px 'Inter Tight',
+    sans-serif;
+}
+.need .st button:disabled {
+  opacity: 0.3;
+}
+.need .st b {
+  font:
+    900 34px 'Inter Tight',
+    sans-serif;
+  min-width: 28px;
+  text-align: center;
+}
+.ing {
+  list-style: none;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  border-top: 2px solid #111;
+}
+.ing li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #111;
+}
+.ing li span {
+  font:
+    800 20px 'Inter Tight',
+    sans-serif;
+}
+.ing li b {
+  font:
+    900 30px/1 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.ing li.shot {
+  border-bottom: 0;
+}
+.ing li.shot span {
+  font-size: 17px;
+}
+.mgrid em {
+  font-style: normal;
+  white-space: nowrap;
+}
+.ing li.shot small {
+  text-transform: none;
+  letter-spacing: 0;
+  display: block;
+  font:
+    600 14px Inter,
+    sans-serif;
+  color: var(--mut);
+}
+.milkd h2 {
+  font:
+    900 24px 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.mgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid #111;
+  margin: 12px 0;
+}
+.mgrid > div {
+  text-align: center;
+  padding: 14px 4px 12px;
+  border-bottom: 1px solid #111;
+}
+.mgrid > div:not(:nth-child(3n)) {
+  border-right: 1px solid #111;
+}
+.mgrid svg {
+  width: 80%;
+  height: auto;
+  max-height: 100px;
+}
+.mgrid b {
+  display: block;
+  font:
+    900 16px 'Inter Tight',
+    sans-serif;
+  margin-top: 6px;
+}
+.mgrid small {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+  line-height: 1.25;
+  min-height: 30px;
+}
+.mgrid span {
+  display: block;
+  font:
+    800 13px 'Inter Tight',
+    sans-serif;
+  color: #1f4d3a;
+}
+.mkey i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px 0 10px;
+  border: 1px solid #999;
+  vertical-align: -2px;
+}
+.mkey i:first-child {
+  margin-left: 0;
+}
+.ke {
+  background: #5a3420;
+}
+.km {
+  background: #efe2cc;
+}
+.kf {
+  background: #f6f1e8;
+}
+.mkey {
+  font-size: 13px;
+  margin: 4px 0 8px;
+}
+.need .ing li span,
+.need .cups span {
+  color: #111;
+}
+.need .cups span {
+  font:
+    900 21px 'Inter Tight',
+    sans-serif;
+}
+#setfull.based .need {
+  display: block;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+#setfull.based .need .cups {
+  border: 2px solid #111;
+  background: #f3f6f4;
+  padding: 12px 14px;
+}
+.ingh {
+  font:
+    900 22px 'Inter Tight',
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 22px 0 4px;
+}

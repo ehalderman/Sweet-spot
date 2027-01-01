@@ -1,0 +1,1251 @@
+/* © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code. */
+/* iPad: from 700 px wide */
+
+/* ===== iPad (Erwin, 22 Dec): bigger text and controls from 700 px wide; two columns in landscape. Phones and split screen keep the phone layout.
+   Rule: a button keeps its place. Every step screen has its main buttons in the bar at the bottom (.bbar). */
+.ask {
+  max-width: 960px;
+  margin-inline: auto;
+}
+@media (min-width: 700px) and (min-height: 600px) {
+  body {
+    --gh: 300px;
+    --gb: 68px;
+    font-size: 18px;
+  }
+  /* shared */
+  .btn {
+    font-size: 19px;
+    min-height: 56px;
+    padding-inline: 24px;
+  }
+  .btn.sm {
+    font-size: 17px;
+    min-height: 50px;
+  }
+  .hint,
+  .note,
+  .status {
+    font-size: 16px;
+  }
+  .mut {
+    font-size: 17px;
+  }
+  .sm {
+    font-size: 16px;
+  }
+  .band.rhead h1 {
+    font-size: 46px;
+  }
+  .band.rhead.mini h1 {
+    font-size: 28px;
+  }
+  .rhead .by,
+  .rhead.mini .by.ag {
+    font-size: 17px;
+  }
+  h3 {
+    font-size: 22px;
+  }
+  .stages {
+    gap: 16px;
+    margin-top: 12px;
+    max-width: 560px;
+  }
+  .stages.s4 {
+    max-width: 700px;
+  } /* not as wide as the page (Erwin 25 Dec) */
+  .stages button,
+  .stages.s4 button {
+    font-size: 19px;
+    min-height: 58px;
+    gap: 10px;
+  }
+  .stages .sn,
+  .stages.s4 .sn {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+  .bbar .btn {
+    min-height: 60px;
+    font-size: 20px;
+    padding-inline: 28px;
+  }
+  #gnx,
+  #ez-nx {
+    min-width: 140px;
+  }
+  .bbar .bbk {
+    min-height: 60px;
+    font-size: 20px;
+  }
+  main#app:has(.bbar) {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  .toast {
+    font-size: 17px;
+    padding-block: 14px;
+  }
+  .search,
+  label.fl input,
+  label.fl select,
+  label.fl textarea,
+  .gfree,
+  .mach input,
+  .gpick input,
+  .madd input,
+  .mtp input {
+    font-size: 18px;
+    min-height: 56px;
+  }
+  label.fl,
+  .fld label {
+    font-size: 17px;
+  }
+  .fld input {
+    font-size: 18px;
+    min-height: 56px;
+  }
+  .fbtn {
+    width: 58px;
+  }
+  .seg button,
+  .seg#pm button,
+  .seg#pg button,
+  .welcome .seg button {
+    font-size: 17px;
+    min-height: 48px;
+    padding-inline: 16px;
+  }
+  .cbx button {
+    font-size: 18px;
+    min-height: 50px;
+    align-items: center;
+  }
+  .cbx button span {
+    font-size: 15px;
+  }
+  .cbx .cgh {
+    font-size: 14px;
+  }
+  .modal .mbox {
+    max-width: 440px;
+    padding: 26px;
+  }
+  .modal .mbox p {
+    font-size: 23px;
+  }
+  .modal .mbox small {
+    font-size: 16px;
+  }
+  .welp .mbox {
+    max-width: 520px;
+  }
+  .welp .mbox p.in {
+    font-size: 14px;
+  }
+  .fsh .mbox,
+  .simp .mbox {
+    max-width: 520px;
+  }
+  .fsh .seg button {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .modal .mbox p.hint {
+    font-size: 15px;
+  }
+  .mnp {
+    width: 380px;
+  }
+  .mnv {
+    font-size: 14px;
+  }
+  .fbs {
+    max-width: 640px;
+    margin-inline: auto;
+    border: 3px solid #111;
+    border-bottom: 0;
+    padding-inline: 24px;
+  }
+  .prose p,
+  .rnp ul,
+  .news ul {
+    font-size: 18px;
+  }
+  .rnp h2 small {
+    font-size: 16px;
+  }
+  /* home */
+  .home.h3 .hb {
+    padding-block: 22px 30px;
+  }
+  .hb .bt {
+    font-size: 68px;
+  }
+  .hb .bt small {
+    font-size: 22px;
+    margin-top: 14px;
+  }
+  .hb .bt svg {
+    width: 40px;
+    height: 62px;
+  }
+  /* lists */
+  .item {
+    padding-block: 18px;
+  }
+  .item .t,
+  .item.dev .t {
+    font-size: 21px;
+  }
+  .item .s {
+    font-size: 17px;
+  }
+  .item .r {
+    font-size: 17px;
+  }
+  .item.opt .t {
+    font-size: 28px;
+  }
+  .item.opt .s {
+    font-size: 18px;
+  }
+  .item .ic,
+  .item.dev .ic {
+    width: 62px;
+    height: 62px;
+  }
+  .item .ic svg,
+  .item.dev .ic svg {
+    width: 46px;
+    height: 46px;
+  }
+  .item .ratio {
+    font-size: 20px;
+  }
+  .item .chev {
+    width: 18px;
+    height: 29px;
+  }
+  .lgnew {
+    font-size: 32px;
+    min-height: 110px;
+    padding-inline: 22px;
+  }
+  .lgstart h2 {
+    font-size: 27px;
+  }
+  .fcn {
+    font-size: 16px;
+  }
+  .fcn b {
+    font-size: 14px;
+  }
+  .fcl a.fgl {
+    font-size: 25px;
+    min-height: 60px;
+  }
+  .fcl a.fgl span {
+    font-size: 17px;
+  }
+  .fcl .fgh {
+    font-size: 14px;
+  }
+  .fci,
+  .fcr {
+    min-height: 62px;
+  }
+  .fci b,
+  .fcr b {
+    font-size: 20px;
+  }
+  .fci span span,
+  .fcr span span {
+    font-size: 16px;
+  }
+  .fci em {
+    font-size: 15px;
+  }
+  .again .al {
+    font-size: 15px;
+  }
+  .again .an,
+  .again.sm .an {
+    font-size: 27px;
+  }
+  .again .am {
+    font-size: 17px;
+  }
+  .again .ad,
+  .again.sm .ad,
+  #facts .again .ad {
+    font-size: 18px;
+  }
+  .again.sm {
+    padding-block: 18px;
+    padding-left: 20px;
+  }
+  .esnote,
+  .eswarn,
+  .eztip {
+    font-size: 18px;
+  }
+  .mgrid b {
+    font-size: 20px;
+  }
+  .mgrid small {
+    font-size: 15px;
+    min-height: 38px;
+  }
+  .mgrid span {
+    font-size: 16px;
+  }
+  .mgrid svg {
+    max-height: 120px;
+  }
+  .mkey {
+    font-size: 16px;
+  }
+  .wacl {
+    font-size: 18px;
+  }
+  .wacl div {
+    grid-template-columns: 130px 1fr;
+  }
+  .af,
+  #aform {
+    max-width: 560px;
+  }
+  /* Setup of a recipe, espresso and Log a brew */
+  .rg,
+  #setfull .rg {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    font-size: 18px;
+  }
+  #setfull .rgs,
+  .rgs {
+    gap: 12px;
+  }
+  .rg label,
+  .rg > span {
+    font-size: 18px;
+  }
+  #setfull .rg select,
+  #setfull .rcf input,
+  .rg select,
+  .rcf input {
+    min-height: 54px;
+    font-size: 19px;
+  }
+  .rgs + .sclr {
+    margin-top: 20px;
+  }
+  .num .lb,
+  .rside .lb,
+  .num label {
+    font-size: 15px;
+  }
+  .rside {
+    width: 120px !important;
+  }
+  .rside b {
+    font-size: 30px !important;
+  }
+  .wheel.sm {
+    height: 132px;
+    margin-top: 6px;
+  }
+  .wheel.sm .wsp,
+  .wheel.sm .wi {
+    height: 44px;
+  }
+  .wheel.sm .wi,
+  .wheel.sm .wi.on {
+    line-height: 44px;
+    font-size: 27px;
+  }
+  .wheel.sm .wsel {
+    top: 44px;
+    height: 44px;
+  }
+  .facts {
+    font-size: 17px;
+  }
+  .ft span,
+  .ft .gt em {
+    font-size: 15px;
+  }
+  #setfull .ft b,
+  #setfull .ft b.sm {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+  .ft i {
+    font-size: 16px;
+  }
+  .lh,
+  #fm .lh,
+  #fm label.fl {
+    font-size: 15px;
+  }
+  .lgt {
+    font-size: 17px;
+    line-height: 26px;
+    min-height: 26px;
+  }
+  #psrc {
+    min-height: 52px;
+  }
+  #rhint {
+    line-height: 22px;
+    min-height: 46px;
+  }
+  #rhint .btn {
+    min-height: 46px;
+    font-size: 17px;
+  }
+  .lgh {
+    font-size: 16px;
+  }
+  #tmh {
+    font-size: 16px;
+  }
+  .gnum span,
+  .gauge {
+    font-size: 16px;
+  }
+  .need span,
+  .milk {
+    font-size: 18px;
+  }
+  .need b,
+  .need .cups span {
+    font-size: 25px !important;
+  }
+  .ing li span {
+    font-size: 24px;
+  }
+  .ing li b {
+    font-size: 36px;
+  }
+  .ing li.shot span {
+    font-size: 21px;
+  }
+  .need .st button {
+    width: 58px;
+    height: 58px;
+  }
+  .ingh {
+    font-size: 27px;
+  }
+  .esdial b {
+    font-size: 20px;
+  }
+  .esdial small {
+    font-size: 16px;
+  }
+  .agsum dt {
+    font-size: 19px;
+  }
+  .agsum dd {
+    font-size: 36px;
+  }
+  .agsum dd small {
+    font-size: 16px;
+  }
+  .ezt {
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .ez .lab {
+    font-size: 15px;
+  }
+  .ezv {
+    font-size: 38px;
+  }
+  .ezs,
+  .ezc .mut,
+  .mtcu .ezs {
+    font-size: 18px;
+  }
+  .ezn {
+    font-size: 18px;
+  }
+  .ezc button {
+    width: 58px;
+    height: 58px;
+    font-size: 30px;
+  }
+  .ezc b,
+  .mtcu .mtn {
+    font-size: 42px;
+    min-width: 64px !important;
+  }
+  .btn.ezgo {
+    min-height: var(--gb);
+    font-size: 22px;
+  }
+  .ezk {
+    font-size: 18px;
+  }
+  .mtv .ezv {
+    min-width: 120px;
+  }
+  #tmh b {
+    font-size: 23px !important;
+  }
+  #tmh .tl {
+    font-size: 15px;
+  }
+  .dchart {
+    max-width: 600px;
+  }
+  .sclr .scaler:not(.two) > .num:nth-child(3) {
+    padding: 8px 12px;
+  }
+  .sclr .scaler:not(.two) > .num:nth-child(3) .st button {
+    width: 48px;
+    min-height: 48px;
+    font-size: 24px;
+  }
+  /* Brew */
+  .gdgo {
+    min-height: 92px;
+    padding-inline: 24px;
+  }
+  .gdgo b {
+    font-size: 29px;
+  }
+  .gdgo small {
+    font-size: 18px;
+  }
+  ol.insp {
+    font-size: 19px;
+    gap: 8px;
+  }
+  ol.steps li {
+    font-size: 19px;
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding-block: 8px;
+  }
+  .mixl li > div > b {
+    font-size: 24px;
+  }
+  .mixl li > div > span {
+    font-size: 19px;
+  }
+  .mixl .mk {
+    width: 42px;
+    height: 42px;
+  }
+  .gtop,
+  .gtop .gx {
+    font-size: 18px;
+  }
+  .gseg i {
+    height: 8px;
+  }
+  .gseg {
+    gap: 4px;
+  }
+  .gls li {
+    font-size: 21px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    padding: 8px 0;
+  }
+  .gls li.on {
+    font-size: 26px;
+  }
+  .gh {
+    font-size: 38px;
+  }
+  .gp {
+    font-size: 21px;
+  }
+  .gnote {
+    font-size: 18px;
+  }
+  .gtl b {
+    font-size: 34px;
+  }
+  .gtl span {
+    font-size: 16px;
+  }
+  .gsm {
+    font-size: 19px;
+  }
+  .gfix {
+    font-size: 18px;
+    min-height: 52px;
+    max-width: none;
+  }
+  .gfw {
+    width: 220px;
+  }
+  .gtb,
+  .gtb.mttb {
+    height: calc(var(--gh) - var(--gb) - 18px);
+    margin-top: 16px;
+  }
+  .gtb .gst,
+  .gtb .gclk,
+  .gtb .gdone {
+    height: 100% !important;
+  }
+  .gtb .gclk {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .gtb .ganim {
+    width: 170px;
+    height: 204px;
+  }
+  .gtb .ganim.mic svg {
+    width: 130px;
+    height: 130px;
+  }
+  .gtb .gclk .clock {
+    font-size: 140px;
+  }
+  .gclk .pbar {
+    height: 10px;
+  }
+  .gtb .gstart {
+    height: 120px;
+    width: min(100%, 420px);
+    font-size: 50px;
+  }
+  .gtb .gdone > b {
+    font-size: 88px;
+  }
+  .gtb .gdone > b.gdt {
+    font-size: 48px;
+  }
+  .gdone > span {
+    font-size: 15px;
+  }
+  .gdone em {
+    font-size: 19px;
+  }
+  #bw-g:has(.gprep) {
+    display: grid;
+    grid-template-rows: auto auto 16px auto auto 1fr;
+  }
+  #bw-g:has(.gprep) > #gbody {
+    display: contents;
+  }
+  #bw-g:has(.gprep) .gtop {
+    grid-row: 1;
+  }
+  #bw-g:has(.gprep) .gseg {
+    grid-row: 2;
+  }
+  #bw-g:has(.gprep) .gh1 {
+    grid-row: 4;
+    margin: 0;
+    height: 58px;
+  }
+  #bw-g:has(.gprep) .gtl {
+    grid-row: 5;
+    margin: 0;
+    height: calc(var(--gh) - var(--gb) - 76px);
+    align-items: center;
+  }
+  #bw-g:has(.gprep) .gtl div {
+    height: 100%;
+    display: grid;
+    align-content: center;
+  }
+  #bw-g:has(.gprep) .gprep {
+    grid-row: 6;
+    margin-top: 24px !important;
+  }
+  /* matcha: the timer above the steps */
+  #p-brew .wrap:has(> .mttb) {
+    display: flex;
+    flex-direction: column;
+  }
+  .mttb ~ .gls {
+    margin-top: 26px;
+  }
+  .ezhd {
+    height: 230px;
+  }
+  .ezclk {
+    text-align: center;
+  }
+  .ezclk {
+    font-size: 170px;
+  }
+  .ezb .gst .gstart {
+    height: 140px;
+    font-size: 54px;
+    width: min(100%, 420px);
+  }
+  .ezb .gst {
+    height: 230px;
+  }
+  .ezl2 li {
+    font-size: 25px;
+    padding-left: 34px;
+  }
+  .ezl2 li:before {
+    top: 22px;
+    width: 12px;
+    height: 12px;
+  }
+  .ezl2.big li {
+    font-size: 30px;
+  }
+  .ezl2.big li:before {
+    top: 24px;
+  }
+  .ezl2 li.op {
+    font-size: 19px;
+  }
+  .ezh {
+    font-size: 40px;
+  }
+  .ezdone {
+    font-size: 23px;
+  }
+  .mtq button {
+    min-height: 66px;
+    font-size: 20px;
+  }
+  .ezsaid,
+  .mtsaid {
+    font-size: 28px;
+  }
+  #p-shot .now {
+    font-size: 28px;
+  }
+  #p-shot .row .btn {
+    min-height: var(--gb);
+    font-size: 22px;
+  }
+  #p-shot .clock {
+    font-size: 140px;
+  }
+  #p-shot .stage {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .btemp {
+    font-size: 18px;
+  }
+  .btemp b {
+    font-size: 23px;
+  }
+  .tbar .tk {
+    font-size: 15px;
+  }
+  /* Result and saved brew */
+  .taste h2 {
+    font-size: 38px;
+  }
+  .taste {
+    padding: 24px;
+  }
+  .sl > b {
+    font-size: 20px;
+  }
+  .tw button {
+    min-height: 68px;
+  }
+  .nextbox {
+    padding: 18px 22px;
+  }
+  .nextbox .nh {
+    font-size: 22px;
+  }
+  .nt th,
+  .nt .was,
+  .nt .to {
+    font-size: 19px;
+    padding-block: 5px;
+  }
+  .nt .now {
+    font-size: 27px;
+  }
+  .nt .sm td,
+  .nt .sm b {
+    font-size: 16px;
+  }
+  .nwhy,
+  .nthen,
+  .nextbox .nthen b {
+    font-size: 17px;
+  }
+  .adv {
+    font-size: 17px;
+  }
+  .adv div {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .adv div b {
+    font-size: 17px;
+  }
+  .meter {
+    grid-template-columns: 150px minmax(0, 1fr);
+    font-size: 18px;
+    margin-top: 12px;
+  }
+  .meter small {
+    font-size: 13px;
+  }
+  .dl {
+    gap: 16px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .dl span {
+    font-size: 14px;
+  }
+  .dl b {
+    font-size: 29px !important;
+  }
+  .shots {
+    font-size: 17px;
+  }
+  .shots th {
+    font-size: 15px;
+  }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
+  body {
+    --gh: clamp(330px, calc(100dvh - 300px), 560px);
+  }
+  .band {
+    padding-block: 20px;
+  }
+  /* home: titles on one line, in line with the logo */
+  .home.h3 .hb {
+    padding-inline: max(5vw, calc((100% - 960px) / 2));
+  }
+  .hb .bt > span br {
+    display: none;
+  }
+  /* recipe and espresso Setup: coffee left, amounts right */
+  #setfull:not(.based) > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px 48px;
+    align-items: start;
+  }
+  #setfull:not(.based) > .wrap > * {
+    grid-column: 1/-1;
+    margin-block: 0;
+  }
+  #setfull:not(.based) > .wrap > .rgs {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #setfull:not(.based) > .wrap > .sclr {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  #setfull:not(.based) > .wrap > .esdial,
+  #setfull:not(.based) > .wrap > .wacn {
+    grid-row: 1;
+  }
+  #setfull:not(.based) > .wrap > .eswarn {
+    grid-column: 1;
+    grid-row: 3/8;
+  }
+  #setfull:not(.based) #facts,
+  #setfull:not(.based) .facts {
+    display: contents;
+  }
+  #setfull:not(.based) .facts > * {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+  }
+  #setfull:not(.based) .facts > span:nth-of-type(2) {
+    grid-row: 6;
+  }
+  #setfull:not(.based) .facts > span:nth-of-type(3) {
+    grid-row: 7;
+  }
+  #setfull:not(.based) .gbox {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    min-width: 0;
+  }
+  #setfull:not(.based) .facts > .ft {
+    grid-row: 3;
+  }
+  #setfull:not(.based) .facts > #uselast {
+    grid-column: 1;
+    grid-row: 3/8;
+  }
+  #setfull .ft {
+    gap: 10px;
+  }
+  #setfull #facts .ft i {
+    display: block;
+    font-size: 15px;
+  }
+  /* Log a brew */
+  #fm .lp[data-p='setup']:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 48px;
+    align-content: start;
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  #fm .lp[data-p='setup'] > * {
+    grid-column: 1;
+  }
+  #fm .lp[data-p='setup'] > .addg {
+    grid-column: 1/-1;
+  }
+  #fm .lp[data-p='setup'] > .lgg {
+    grid-column: 2;
+    grid-row: 1/6;
+    align-self: start;
+  }
+  #fm .lp[data-p='setup']:has(.addg:not([hidden])) > .lgg {
+    display: none;
+  }
+  #fm .lp[data-p='brew']:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 48px;
+  }
+  #fm .lp[data-p='brew'] > * {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #fm .lp[data-p='brew'] > #psrc {
+    grid-column: 1/-1;
+    grid-row: 1;
+    min-height: 26px;
+  }
+  #fm .lp[data-p='brew'] > #rhint {
+    grid-row: 3;
+  }
+  #fm .lp[data-p='brew'] > #rhint + .sclr {
+    grid-column: 2;
+  }
+  /* Result: answers left with Save right under them (so it never moves), the advice right */
+  #taste {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto auto 1fr;
+  }
+  #taste > * {
+    grid-column: 1;
+  }
+  #taste > h2 {
+    grid-row: 1;
+  }
+  #taste > #tq {
+    grid-row: 2;
+  }
+  #taste > .row {
+    grid-row: 3;
+    margin-top: 24px !important;
+  }
+  #taste > .hint {
+    grid-row: 4;
+  }
+  #taste > #adv {
+    grid-column: 2;
+    grid-row: 1/5;
+  }
+  #taste > #adv:empty::before,
+  #tbox > #adv:empty::before {
+    content: 'Tap how it tasted and your tips for next time appear here.';
+    display: grid;
+    place-items: center;
+    text-align: center;
+    height: 100%;
+    min-height: 180px;
+    box-sizing: border-box;
+    padding: 24px;
+    background: #f3f6f4;
+    color: var(--mut);
+    font-size: 18px;
+  }
+  #p-result .wheel.sm {
+    height: 96px;
+  }
+  #p-result .wheel.sm .wsp,
+  #p-result .wheel.sm .wi {
+    height: 32px;
+  }
+  #p-result .wheel.sm .wi,
+  #p-result .wheel.sm .wi.on {
+    line-height: 32px;
+    font-size: 22px;
+  }
+  #p-result .wheel.sm .wsel {
+    top: 32px;
+    height: 32px;
+  }
+  #p-result .scaler ~ #taste {
+    padding: 16px 24px;
+  }
+  #p-result .scaler ~ #taste > h2 {
+    font-size: 30px;
+  }
+  #p-result .scaler ~ #taste > .row {
+    margin-top: 14px !important;
+  }
+  #tbox {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+  #adv > :first-child {
+    margin-top: 0;
+  }
+  /* saved brew: advice left, amounts right */
+  .band:has(> .wrap > .dl) > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .wrap > .dl {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 10px 16px;
+  }
+  .band:has(> .wrap > .dl) > .wrap > * {
+    grid-column: 2;
+  }
+  .band:has(> .wrap > .dl) > .wrap > .sec.taste {
+    grid-column: 1;
+    grid-row: 1/6;
+    margin: 0;
+    align-self: start;
+  }
+  .wrap > .sec.taste + .wyb {
+    margin-top: 0;
+  }
+  .band.rhead:has(.svt) {
+    padding-block: 4px 0;
+  }
+  .svt {
+    position: relative;
+  }
+  .svt + .row {
+    padding-right: 0;
+  }
+  .dl b {
+    font-size: 27px !important;
+  }
+  /* instructions: preparation left, brewing right */
+  #bw-ov:not([hidden]):not(:has(> div[hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto auto 1fr;
+  }
+  #bw-ov > * {
+    grid-column: 1/-1;
+  }
+  #bw-ov:not(:has(> div[hidden])) > div {
+    grid-column: 1;
+    grid-row: 3/5;
+  }
+  #bw-ov:not(:has(> div[hidden])) > .ins3 {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  #bw-ov:not(:has(> div[hidden])) > .steps {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  /* guided brew: timer and buttons left, all steps right */
+  #gbody:has(> .gtb) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-template-rows: repeat(5, auto) 1fr;
+  }
+  #gbody > .gtb {
+    grid-column: 1;
+    grid-row: 1/7;
+    align-self: start;
+    margin-bottom: 0 !important;
+    padding-bottom: 0;
+    top: 120px;
+  }
+  #gbody:has(> .gtb) > :not(.gtb) {
+    grid-column: 2;
+  }
+  #gbody > .gls {
+    margin-top: 12px;
+  }
+  #gbody > .gfix {
+    margin-top: 16px;
+  }
+  .gtb .gclk {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .gtb .ganim {
+    flex: 1 1 0;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    padding: 4px 0;
+  }
+  .gtb .gclk .clock {
+    font-size: min(140px, 18dvh);
+    line-height: 0.95;
+  }
+  .gls li {
+    font-size: 19px;
+    padding-block: 8px;
+  }
+  .gls li.on {
+    font-size: 24px;
+  }
+  #bw-g:has(.gprep) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto 16px auto auto 1fr;
+  }
+  #bw-g:has(.gprep) .gtop,
+  #bw-g:has(.gprep) .gseg {
+    grid-column: 1/-1;
+  }
+  #bw-g:has(.gprep) .gprep {
+    grid-column: 2;
+    grid-row: 4/7;
+    margin-top: -4px !important;
+  }
+  /* beginner's guide and matcha: the same split */
+  .ezb.gd {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto calc(var(--gh) - var(--gb) - 18px) 1fr;
+    min-height: 0;
+  }
+  .ezb.gd > * {
+    grid-column: 1;
+  }
+  .ezb.gd > .gtop,
+  .ezb.gd > .gseg {
+    grid-column: 1/-1;
+  }
+  .ezb.gd > .gh1,
+  .ezb.gd > .ezhd,
+  .ezb.gd > .gst {
+    grid-row: 3;
+    margin: 16px 0 0;
+    height: auto;
+  }
+  .ezb.gd > ol,
+  .ezb.gd > ul {
+    grid-column: 2;
+    grid-row: 3/5;
+    margin: 12px 0 0 !important;
+  }
+  .ezb.gd > ul.big {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .ezclk {
+    font-size: min(190px, 24dvh);
+  }
+  .ezl2:not(.big) li {
+    font-size: 23px;
+  }
+  #p-brew .wrap:has(> .mttb) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 48px;
+    grid-template-rows: auto auto 1fr;
+  }
+  #p-brew .wrap > .mttb {
+    padding-bottom: 0;
+  }
+  .mttb ~ .gls {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  /* amounts side by side in the beginner's guide and matcha */
+  .ez .wrap:has(> .ezt) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .ez .wrap:has(> .ezt) > * {
+    flex: 1 1 100%;
+    margin: 0 !important;
+  }
+  .ez .wrap > .ezt {
+    flex: 1 1 280px;
+  }
+  .ez .wrap > .ezt:has(.ezc) {
+    flex-basis: 100%;
+  }
+  .ezt .ezv {
+    font-size: 33px;
+  }
+  #p-shot .wrap {
+    columns: 2;
+    column-gap: 48px;
+  }
+  #p-shot .insh {
+    break-before: column;
+    margin-top: 0;
+  }
+  #p-shot .stage {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  #p-shot .clock {
+    font-size: min(120px, 17dvh);
+  }
+}
+@media (min-width: 1000px) and (min-height: 600px) and (max-height: 700px) and (orientation: landscape) {
+  #gbody > .gls {
+    margin-top: 4px;
+  }
+  .gls li {
+    font-size: 18px;
+    line-height: 1.25;
+    padding-block: 6px;
+  }
+  .gls li.on {
+    font-size: 21px;
+  }
+}
+/* landscape: the page is as wide as in Cupgrade Cafe (Erwin, 26 Dec): 1180 with 32 px at the sides. Long texts keep a shorter line */
+@media (min-width: 1000px) and (min-height: 600px) and (orientation: landscape) {
+  .wrap,
+  .ask,
+  .bbar > div {
+    max-width: 1116px;
+  }
+  .band,
+  header.top,
+  .bbar {
+    padding-inline: 32px;
+  }
+  .home.h3 .hb {
+    padding-inline: max(32px, calc((100% - 1116px) / 2));
+  }
+  .wrap.prose > *,
+  .wrap.rnp > * {
+    max-width: 720px;
+  }
+}
+.item .ratio {
+  margin-left: auto;
+}
+.item .ratio + .r {
+  margin-left: 0;
+}
