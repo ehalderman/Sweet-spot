@@ -12,7 +12,6 @@ route();
 fbButton();
 ACTGO = false;
 actBar();
-betaWelcome();
 /* stats: who unfolds "Before you start", per recipe */
 document.addEventListener(
   'toggle',

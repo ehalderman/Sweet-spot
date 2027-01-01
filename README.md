@@ -7,7 +7,7 @@ A mobile web app that helps coffee lovers dial in and get guided through great r
 - **Log a brew**: set up a new one in three steps (Setup, Brew, Result), or brew one of your last three again, and get advice for next time.
 - **My Brews**: every brew you saved, by coffee (with what to brew today) or by date.
 - **Recipes**: guided brews with a timer, animation and scaling, for V60, AeroPress, filter machines, French press, Vietnamese phin, Hario Switch, Clever Dripper, filter cone, Chemex, Kalita Wave, moka pot, cezve, Origami, Orea, siphon and OXO Rapid Brewer. The less common ones are behind More.
-- **My equipment**: your methods and grinders, so choices are pre-selected. First visit asks for them in one welcome pop-up (Save to My equipment), then offers a first brew.
+- **My equipment**: your methods and grinders, so choices are pre-selected. New people get one short welcome that leads to the recipes; the app asks for the equipment after their first brew (`?welcome` and `?pop=equip` show the two).
 
 New to the code? Start with the [guide to the code](docs/code-guide.md).
 

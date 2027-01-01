@@ -37,7 +37,7 @@ await q.goto(U + '#log'); await q.waitForTimeout(300); await q.click('[data-log=
 ok(await q.isVisible('#sl-flavor') && /Kenya Kii · V60[\s\S]*15 g \/ 250 g · 100 °C · grind 23/.test(await q.textContent('#lgsum')), 'Just log it opens the taste, with the amounts above it');
 await q.click('#lgch'); await q.waitForTimeout(200); ok(await q.isVisible('#w-dose'), 'Change goes to the amounts'); await q.click('.stages [data-p=result]');
 await q.click('#sv'); await q.waitForTimeout(400); const sv = await q.evaluate(() => T.S.brews[0]);
-ok(sv.grind === '23' && sv.coffee === 'Kenya Kii' && sv.dose === 15 && sv.rk === 'v60' && sv.rated, 'saved with those amounts');
+ok(sv.grind === '23' && sv.coffee === 'Kenya Kii' && sv.dose === 15 && sv.rk === 'v60' && !sv.rated, 'saved with those amounts, not rated without a tap');
 
 // 4. A running brew survives a reload, and leaving the page
 const ctx = q.context(); await q.goto(U + '#recipe-v60'); await q.waitForTimeout(400); ok(await q.isHidden('#act'), 'no line while nothing is going on');

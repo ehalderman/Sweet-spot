@@ -1,4 +1,4 @@
-// 0.35.0: first brew after the welcome, advice first on a saved brew, calmer My Brews, list by date, darker orange, bigger chips, coffee search, red Delete.
+// 0.35.0: advice first on a saved brew, calmer My Brews, list by date, darker orange, bigger chips, coffee search, red Delete.
 // Run: node tests/r35.mjs   (exit code 1 on any failed check). SHOTS=dir saves pictures.
 import { appHtml } from '../tools/lib/app.mjs';
 import { launch } from './lib/browser.mjs';
@@ -17,15 +17,7 @@ const go = async (p, h) => { await p.evaluate(() => { location.hash = 'privacy' 
 const shot = async (p, n) => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/r35-${n}.png` }) }, txt = (p, s) => p.innerText(s), hash = p => p.evaluate(() => location.hash);
 const wide = p => p.evaluate(() => Math.max(...['#app', '#pg', 'html'].map(s => document.querySelector(s)).filter(Boolean).map(e => e.scrollWidth - e.clientWidth)));
 
-// 1: the first brew
-for (const [m, n, h] of [['v60', 'V60', /^#easy-v60/], ['espresso', 'espresso', /^#(easy|method|recipe)-espresso/], ['frenchpress', 'French press', /frenchpress/]]) {
-  const p = await open(null, 390, 844, '?welcome'); if (!await p.isVisible(`#pm [data-m=${m}]`)) await p.click('#pmadd'); await p.click(`#pm [data-m=${m}]`); await p.waitForTimeout(150); await p.keyboard.press('Escape'); if (m === 'v60') { ok(/any time in My equipment/.test(await txt(p, '#welp')), 'welcome: says My equipment'); await shot(p, 'welcome') }
-  await p.click('#wsave'); await p.waitForTimeout(200); if (await p.$('#welp')) await p.click('#wsave'); await p.waitForTimeout(200);
-  ok(!!await p.$('#first') && (await txt(p, '#first')).includes(`Ready for your first ${n}?`), `${m}: asks for the first brew`); if (m !== 'frenchpress') await shot(p, 'first-' + m);
-  await p.click('#first [data-a="1"]'); await p.waitForTimeout(250); ok(h.test(await hash(p)) && !await p.$('.modal'), `${m}: opens it (${await hash(p)})`); await p.close() }
-{ const p = await open(null, 390, 844, '?welcome'); await p.click('#pm [data-m=v60]'); await p.click('#wsave'); await p.waitForTimeout(200); await p.click('#first [data-a="0"]'); await p.waitForTimeout(200);
-  ok(!await p.$('.modal') && await p.isVisible('#hb-log') && /Saved in My equipment/.test(await txt(p, '#toast')), 'Look around first: stays on Home'); await p.close();
-  const q = await open(null, 390, 844, '?welcome'); await q.click('#wskip'); await q.waitForTimeout(200); ok(!await q.$('#first'), '× in the welcome: no question'); await q.close() }
+// 1: the first brew after the welcome: see r420.mjs
 
 for (const [w, h] of [[390, 844], [360, 640], [1180, 820]]) { const p = await open(SEED, w, h), S = w + ': ';
   // 2: advice first
