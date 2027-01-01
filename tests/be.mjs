@@ -29,8 +29,8 @@ const all = async p => { for (let i = 0; i < 40 && await p.$('#fcmore'); i++) { 
   const t = await p.textContent('#fcl'); ok(!/Friedhats/.test(t) && /Brand New Lot/.test(t), 'other countries are folded; the new coffee from the weekly check is in the list');
   ok(await p.evaluate(() => T.ROASTERS.find(r => r.name === 'Dees Koffie').coffees.filter(c => /^(Brand New|Fazenda Matao)/.test(c[0])).length) === 2, 'a coffee we list is not added twice');
   if (process.env.SHOTS) { await p.locator('.fcf').last().scrollIntoViewIfNeeded(); await p.screenshot({ path: process.env.SHOTS + '/be.png' }) }
-  await p.click('.fcf button[data-co="Germany"]'); await p.waitForTimeout(100); ok(/The Barn/.test(await p.textContent('#fcl')) && !/Friedhats/.test(await p.textContent('#fcl')) && await p.getAttribute('.fcf button[data-co="Germany"]', 'aria-expanded') === 'true', 'tap Germany: its roasters show');
-  await p.click('.fcf button[data-co="Germany"]'); ok(!/The Barn/.test(await p.textContent('#fcl')), 'tap again: folded');
+  await p.click('.fcf button[data-co="Germany"]'); await p.waitForTimeout(100); ok(/19grams/.test(await p.textContent('#fcl')) && !/Friedhats/.test(await p.textContent('#fcl')) && await p.getAttribute('.fcf button[data-co="Germany"]', 'aria-expanded') === 'true', 'tap Germany: its roasters show');
+  await p.click('.fcf button[data-co="Germany"]'); ok(!/19grams/.test(await p.textContent('#fcl')), 'tap again: folded');
   await p.fill('#fq', 'friedhats'); await p.waitForTimeout(300); ok(/Friedhats Blend/.test(await p.textContent('#fcl')) && !(await p.$('.fcf')), 'searching shows coffees from every country');
   const w = await p.evaluate(() => document.documentElement.scrollWidth); ok(w <= 390, 'nothing sticks out'); await p.context().close() }
 { const p = await open('Europe/Amsterdam'); await all(p); const h = await heads(p); ok(h[0] === 'Netherlands' && h.some(x => /^Belgium19 roasters$/.test(x)), 'NL: Netherlands on top, Belgium below: ' + h.slice(0, 3)); await p.context().close() }
