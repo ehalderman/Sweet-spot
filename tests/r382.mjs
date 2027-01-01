@@ -11,7 +11,7 @@ await p.goto(F + '#home'); await p.waitForTimeout(400); const go = async h => { 
 
 // the grind range belongs to the recipe
 const g = await p.evaluate(() => { const c = T.GRINDERS[0], s = k => T.startText(c, T.gKey(T.RECIPES[k])); return { fp: s('frenchpress'), fm: s('moccamaster'), cold: s('fpcold'), clever: s('clever'), ae: s('aeropress'), conc: s('apconc'), press: s('apcold'), moka: s('moka'), none: T.GRINDERS.filter(x => !x.built && x.start?.v60).filter(x => !['frenchpress', 'fpcold', 'apconc'].every(k => T.startText(x, T.gKey(T.RECIPES[k])))).map(x => x.name) } });
-ok(g.fp === g.fm && g.cold !== g.fp && g.cold === g.clever, `French press is medium (${g.fp}), cold brew coarse (${g.cold})`); ok(g.conc === g.moka && g.press === g.moka && g.ae !== g.moka, `fine AeroPress recipes get a fine setting (${g.conc})`); ok(!g.none.length, 'every grinder has a range for them ' + g.none);
+ok(g.fp === g.fm && g.cold !== g.fp && g.cold === g.clever, `French press is medium (${g.fp}), cold brew coarse (${g.cold})`); ok(/12 to 17/.test(g.conc) && g.press === g.conc && /14 to 20/.test(g.ae) && /14 to 18/.test(g.moka), `fine AeroPress recipes get a finer setting (${g.conc}) than the standard one (${g.ae})`); ok(!g.none.length, 'every grinder has a range for them ' + g.none);
 await go('recipe-frenchpress'); const fp = await p.textContent('#gt'); ok(!/34/.test(fp), 'a cold brew’s coarse grind is not carried over to the hot French press: ' + fp.trim()); await p.click('#gt'); ok(/French press start: Clicks 22 to 28/.test(await p.textContent('#gbox')), 'and the dial shows the medium range'); await go('recipe-fpcold'); const cb = await p.textContent('#gt'); ok(/34/.test(cb), 'the cold brew itself keeps it: ' + cb.trim());
 
 // the tips
