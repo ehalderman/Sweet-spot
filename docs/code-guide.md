@@ -58,7 +58,7 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 | `data/espresso-machines.json`, `data/filter-machines.json` | The sources behind the machine facts. The web pages for Google use them, the app doesn't load them | Yes |
 | `tools/` | Scripts that make the generated files | Yes |
 | `tests/` | One script per subject or release | Yes |
-| `sql/` | Database changes, in the order they were made | Add new files |
+| `sql/` | The database, see `sql/README.md` | Add new files |
 | `vendor/` | html2canvas, for the screenshot with a feedback message | No |
 
 `CNAME`, `.nojekyll` and the `google….html` file connect the domain, GitHub Pages and Google. Leave them in place.
@@ -151,7 +151,7 @@ The app calls Supabase directly with `sbFetch()`. The key in the code is the pub
 - `suggestions`, `feedback` and `events` only take new rows from visitors. Reading them is for the owner.
 - Tables that start with `cafe_` belong to Cupgrade Cafe (`sql/cafe-v1.sql`, `sql/cafe-v2.sql`).
 
-The SQL that first made `user_data`, `suggestions`, `feedback`, `events` and `admins` is not in this repository. The live database is the only place to see it. Nothing runs the files in `sql/` for you: they are run by hand in Supabase, and some say at the top that they haven't been run yet.
+All tables, rules and functions are in `sql/`; [sql/README.md](../sql/README.md) lists the files in order. Nothing runs them for you: they are run by hand in Supabase.
 
 `index.html` also has code from when the app ran inside Claude (`window.claude`, `DB`, `UID`, `brewsCol`). On the website it does nothing.
 
