@@ -234,7 +234,7 @@
 @font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/Arrows.woff2) format('woff2');unicode-range:U+2039-203A,U+2191}
 
 /* review 40-43 */
-@media (max-width:359px){header.top nav.tabs a{padding-inline:6px;font-size:15px}}
+@media (max-width:359px){header.top nav.tabs a{padding-inline:6px;font-size:15px}header.top .logo i{display:none}/* "Beta" was cut off here */}
 .bys summary{font-weight:800;font-size:16px;min-height:36px;display:flex;align-items:center;gap:6px}.bys summary{list-style:none;cursor:pointer}.bys summary::-webkit-details-marker{display:none}.bys summary::before{content:'›';color:var(--acc);font-weight:900;font-size:22px;line-height:1;width:12px;display:inline-block;transition:transform .15s}.bys[open] summary::before{transform:rotate(90deg)}.bys summary .mut{font-weight:500;font-size:14px}
 @media (max-height:700px){#setfull .rg select,#setfull .rcf input{min-height:36px}#setfull .ratio{margin-top:4px}#facts .ft i{display:none}#facts .facts>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}.band.rhead.mini{padding-block:6px 8px}}
 #facts .ft>div,#facts .ft .gt{border:0;border-top:2px solid #111;padding:8px 0 4px;background:none}#facts .ft .gt[aria-expanded=true]{border-top-color:#c5540f}
@@ -1100,6 +1100,8 @@ body,.today p,.today p b,ol.steps li,ol.insp li,.mixl li>div>span,.mixl li>div>s
 </style>
 <body>
 <div id="splash" aria-hidden="true"><svg><g class="sp-cup"><path d="M36 52h104v56a44 44 0 0 1-44 44h-16a44 44 0 0 1-44-44z" fill="#fff"/><path d="M138 70h8a20 20 0 0 1 0 42h-10" fill="none" stroke="#fff" stroke-width="14"/></g><path class="sp-ar" d="M-30 30L0 0L30 30" fill="none" stroke="#cf5a12" stroke-width="16"/></svg></div>
+<script>/* a browser that blocks storage throws on every use, and the app stayed on "Loading": then keep things in memory, for this visit only */
+['localStorage','sessionStorage'].forEach(function(n){try{window[n].getItem('x')}catch(e){var m={};try{Object.defineProperty(window,n,{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}});window.NOSTORE=true}catch(x){}}});</script>
 <script>(function(){var sp=document.getElementById('splash');var seen=false;try{seen=sessionStorage.getItem('ss.splash')==='1';sessionStorage.setItem('ss.splash','1')}catch(e){}
  if(seen||(navigator.webdriver&&!/splash/.test(location.search))){sp.remove();return}
  /* iOS 26 Safari paints the strip under its toolbar with the page background, not fixed layers: match it while the splash shows */
@@ -1823,7 +1825,11 @@ function roastTemp(method,roast){const m=METHODS[method]||METHODS.other;if(m.tem
 const LS='mygrind.v1';
 let S={brews:[],gear:[],catalog:[],rs:{},prof:{methods:[],grinders:[]}};
 try{const j=JSON.parse(localStorage.getItem(LS)||'{}');S.brews=j.brews||[];S.gear=j.gear||[];S.rs=j.rs||{};S.del=j.del||{};if(j.prof)S.prof={...j.prof,methods:j.prof.methods||[],grinders:j.prof.grinders||[],roast:j.prof.roast||'',roasts:j.prof.roasts||(j.prof.roast?[j.prof.roast]:[]),rvar:j.prof.rvar||0,done:j.prof.done||0,extra:j.prof.extra||[],logo:j.prof.logo||"",ts:j.prof.ts||0}}catch(e){}
-const saveLocalOnly=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}}))}catch(e){}};
+let NOROOM=false;/* the browser's storage is full: the last save didn't work */
+const saveLocalOnly=()=>{try{localStorage.setItem(LS,JSON.stringify({brews:S.brews,gear:S.gear,rs:S.rs,prof:S.prof,del:S.del||{}}));NOROOM=false}catch(e){NOROOM=true}};
+/* nothing is kept on this device, and there is no account that keeps it: never say "saved" then */
+const lost=()=>!DB&&!SESS&&(NOROOM||!!window.NOSTORE);
+const lostTxt=()=>window.NOSTORE?'Your browser blocks storage, so this brew is gone when you close Cupgrade.':'Your browser has no room left, so this brew is gone when you close Cupgrade.';
 const saveLocal=()=>{saveLocalOnly();sbQueue()};
 /* ---------- Cupgrade backend (website only): accounts, sync, suggestions, anonymous usage ---------- */
 const SB={url:'https://gjpvibbsuyjriwpzpejz.supabase.co',key:'sb_publishable_xoek-GZvshDhY0LWvHAmbg_xA9l4nCH'};
@@ -1890,7 +1896,7 @@ function renderCountry(){
   const L=COUNTRIES.map(c=>[c,coName(c)]).sort((a,b)=>a[1].localeCompare(b[1])),f=tempF();
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>Country and units</h1></div></section>
    <section class="band"><div class="wrap rpg"><div class="rgs"><label class="rg" for="co-s">Country <select id="co-s">${CO?'':'<option value="">Pick your country</option>'}${L.map(([c,n])=>`<option value="${c}"${c===CO?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
-    <p class="shx" style="margin:0">Roasters from your country come first. We guessed it from your phone’s time zone, not from your location.</p>
+    <p class="shx" style="margin:0">Roasters from your country come first.${CO?' We guess it from your phone’s time zone, not from your location.':''}</p>
     <div><span class="lh">Temperature</span><div class="seg" id="co-t"><button type="button" data-t="C">°C</button><button type="button" data-t="F">°F</button></div></div></div></section>`;
   const paint=()=>app.querySelectorAll('#co-t button').forEach(b=>{const on=(b.dataset.t==='F')===tempF();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});paint();
   const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -1987,7 +1993,7 @@ function defGrinder(fallback,method){
   /* a machine's built-in grinder is for espresso only, and it is the one to use there */
   if(method){const all=myGrinders(),own=norm(machGrinder(myMach())),b=all.filter(x=>isBuilt(x)&&norm(x)===own);/* with several machines: the one you use now */if(method==='espresso'){if(b.length&&norm(fallback)!==own)return b[0];if(!b.length&&isBuilt(fallback))fallback=''}else{if(fallback&&isBuilt(fallback))fallback='';const o=all.filter(x=>!isBuilt(x));if(o.length===1)return o[0];if(!o.length)return fallback||''}}
   const g=myGrinders().filter(x=>!method||!isBuilt(x)||method==='espresso'&&norm(x)===norm(machGrinder(myMach())));if(g.length===1)return g[0];
-  if(g.length>1){const n=x=>S.brews.filter(b=>norm(b.grinder)===norm(x)).length;return g.slice().sort((a,b)=>n(b)-n(a)||(norm(b)===norm(fallback))-(norm(a)===norm(fallback)))[0]}
+  if(g.length>1){const n=(x,m)=>S.brews.filter(b=>(!m||b.method===m)&&norm(b.grinder)===norm(x)).length;/* the one you use for this method, else the one you use most */return g.slice().sort((a,b)=>(method?n(b,method)-n(a,method):0)||n(b)-n(a)||(norm(b)===norm(fallback))-(norm(a)===norm(fallback)))[0]}
   return fallback||''}
 function usualRoast(method){const c={};const add=b=>{if(b.roast&&ROAST[b.roast])c[b.roast]=(c[b.roast]||0)+1};S.brews.filter(b=>b.method===method).forEach(add);if(!Object.keys(c).length)S.brews.forEach(add);return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||(ROAST[S.prof.roast]?S.prof.roast:({phin:'medium',moka:'medium'}[method]||'light'))}
 /* ---------- lists ---------- */
@@ -2047,6 +2053,7 @@ function combo(input,items,onPick,addWord,fresh,sel){/* sel: tapping a filled fi
   input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('autocomplete','off');input.setAttribute('autocorrect','off');input.setAttribute('spellcheck','false');/* names of coffees and machines aren't real words (Erwin, 25 Dec) */
   let act=-1,list=[];
   function open(){const q=sel&&input.value===was?'':norm(input.value.trim()),all=items(q);list=(q?all.filter(i=>i.hit||norm(i.v+' '+(i.sub||'')+' '+(i.g||'')).includes(q)):all).slice(0,150);
+    if(q.length>2&&!list.length){const T=all.map(i=>norm(i.v+' '+(i.sub||'')+' '+(i.g||''))),W=findWords(q,T);list=all.filter((i,k)=>findIn(T[k],W)).slice(0,150)}
     const exact=all.some(i=>norm(i.v)===q);
     box.innerHTML=list.map((i,k)=>(i.g&&i.g!==(list[k-1]||{}).g?`<p class="cgh">${esc(i.g)}</p>`:'')+`<button type="button" role="option" data-k="${k}" class="${k===act?'act':''}${i.g?' cgi':''}"><b>${esc(i.v)}</b>${i.sub?`<span>${esc(i.sub)}</span>`:''}</button>`).join('')+(q&&!exact?`<button type="button" data-add="1" class="add">+ Add “${esc(input.value.trim())}” as a new ${esc(addWord)}</button>`:'')+(q?'':`<p class="none">${!list.length?'Nothing listed yet. Type a name to add it.':all.length>list.length?'Type to see more, or to add your own.':'Not in the list? Type its name to add it.'}</p>`);
     box.hidden=false;fit();box.querySelector('.act')?.scrollIntoView({block:'nearest'})}
@@ -2467,6 +2474,9 @@ const steps=(M,type)=>M.steps.find(s=>s.type===type);
 
 /* ---------- router ---------- */
 let view='home',timer=null,beepCtx=null;
+/* one sound for every timer. iPhones can't vibrate, and only allow sound that started with a tap: call soundOn() from a tap */
+function soundOn(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)();if(beepCtx.state!=='running')beepCtx.resume()?.catch?.(()=>{})}catch(e){}}
+function beep(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}try{if(!beepCtx)return;const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+0.15)}catch(e){}}
 const app=$('#app');
 /* searching with the keyboard open (Erwin, 26 Dec): on an iPad in landscape hardly any list was left. The logo bar goes away (kb), and on Find coffee and My Brews the title too (kbs), so the field sits on top.
    Scrolling the results closes the keyboard. Everything comes back once the page stands still, with the results in the same place. In pop-ups there is no logo bar to hide. */
@@ -2529,9 +2539,9 @@ function route(){
   if(h==='suggestions'){view='suggestions';return renderSuggestions()}
   if(h==='more'){view='more';return renderMore()}
   if(h==='coffees'){if(view!=='coffees')track('find_open',{});FCback=WASBACK||view==='coffee'||view==='roaster';if(!FCback)FCROWS=null;view='coffees';return renderCoffees()}
-  if(h.startsWith('roaster-')){view='roaster';return renderRoaster(decodeURIComponent(h.slice(8)))}
+  if(h.startsWith('roaster-')){view='roaster';let n=h.slice(8);try{n=decodeURIComponent(n)}catch(e){}return renderRoaster(n)}
   if(h.startsWith('coffee-')){view='coffee';return renderCoffee(h.slice(7))}
-  if(h.startsWith('method-')&&METHODS[h.slice(7)]){const d=h.slice(7),one=devItem(d).h;view='method';track('method_open',{m:d});if(one!==h)return swapTo(one);/* one recipe: no page to choose on */return renderMethod(d)}
+  if(h.startsWith('method-')&&ORDER.some(k=>RECIPES[k].method===h.slice(7))){const d=h.slice(7),one=devItem(d).h;view='method';track('method_open',{m:d});if(one!==h)return swapTo(one);/* one recipe: no page to choose on */renderMethod(d);if(MILKGO){MILKGO=false;const k=app.querySelector('.milkd');if(k)SCROLLTO=k.getBoundingClientRect().top-app.getBoundingClientRect().top}return}
   if(h.startsWith('easy-')&&RECIPES[h.slice(5)]){const k=h.slice(5);if(easyKey(RECIPES[k].method)!==k)return swapTo('recipe-'+k);view='easy';return renderEasy(k)}
   if(h==='profile'){view='profile';return renderProfile()}
   if(h==='my-brews'){view='my-brews';return renderMy()}
@@ -2568,7 +2578,8 @@ function brewAgain(b){if(b.method==='matcha'){track('brew_again',{rk:b.rk,m:'mat
   pendingDraft={method:b.method,roaster:b.roaster,coffee:b.coffee,grinder:b.grinder,grind:v.grind,dose:v.dose,water:v.water,temp:v.temp??'',roast:b.roast||'',btime:b.btime||'',shot:b.shot||'',mx:b.mx||'',fmach:b.fmach||'',taste:{strength:0,flavor:0,finish:0},rated:false};location.hash='log'}
 
 /* ---------- toast ---------- */
-let tt;function toast(msg,act,fn){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button type="button" id="tb">${esc(act)}</button>`:''}`;t.hidden=false;if(act)$('#tb').onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?6000:3000)}
+/* stay: the message waits until they tap it (or another message comes) */
+let tt;function toast(msg,act,fn,stay){if(lost()&&/^(Brew s|S)aved\b/.test(msg)){msg=lostTxt();act='My account';fn=()=>location.hash='account'}const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button type="button" id="tb">${esc(act)}</button>`:''}`;t.hidden=false;if(act)$('#tb').onclick=()=>{t.hidden=true;fn()};clearTimeout(tt);if(!stay)tt=setTimeout(()=>t.hidden=true,act?6000:3000)}
 
 /* ---------- views ---------- */
 /* By date: only the coffee, the method and how it tasted; the amounts are on the brew's own page (Erwin, 27 Dec) */
@@ -2780,6 +2791,16 @@ function gscore(q,c,within){const qt=gtok(q),ct=gtok(c),qs=qt.join(''),cs=ct.joi
   if(within&&inn(ck,qk))s=Math.min(s,0.1+0.03*(qk.length-ck.length));
   if(qs.length>3&&cs.startsWith(qs))s=Math.min(s,0.35);return s}
 /* what a typed name most likely is: {kind, k or name, label, sure} or null. from = the field it was typed in, which wins a tie */
+/* ---------- one way to search coffees, brews and recipes ----------
+   Every word has to be somewhere in the text. Names people use instead (Dutch, or another spelling) count too; if nothing fits, a word with a typing mistake finds the closest one. */
+const SAME=['geisha gesha','kenya kenia','ethiopia ethiopie','brazil brazilie brasil','indonesia indonesie','colombia columbia','mexico mexiko','peruvian peru','natural natuurlijk','washed gewassen','decaf cafeinevrij decaffeinated','chocolate chocolade','lemon citroen','strawberry aardbei','hazelnut hazelnoot','iced ice ijs ijskoffie','sumatra soematra'].map(x=>x.split(' '));
+function findWords(q,texts){q=norm(q).replace(/\bsixty[ -]?one\b/,'61').trim();const has=(t,a)=>a.some(w=>t.includes(w));
+  const W=q.split(/\s+/).filter(Boolean).map(w=>[w,...(w.length>3?SAME.filter(g=>g.some(x=>x.startsWith(w))).flat():[])]);
+  if(!W.length||texts.some(t=>W.every(a=>has(t,a))))return W;
+  const V=[...new Set(texts.join(' ').split(/[^a-z0-9]+/))].filter(v=>v.length>3);
+  return W.map(a=>{const w=a[0];if(w.length<4||/\d/.test(w)||texts.some(t=>has(t,a)))return a;let best=w.length<8?1:2,n=[];
+    for(const v of V){if(v[0]!==w[0]||v.length<w.length-2)continue;const d=Math.min(lev(w,v),lev(w,v.slice(0,w.length)));if(d<best){best=d;n=[v]}else if(d===best)n.push(v)}return n.length?n:a})}
+const findIn=(t,W)=>W.every(a=>a.some(w=>t.includes(w)));
 function gearFind(text,from){if(!norm(text)||/nespresso|senseo|dolce ?gusto|tassimo|^\s*brew\s*$/i.test(text))return [];
   const C=[],add=(kind,id,label,names,within,x)=>{const s=Math.min(...names.filter(Boolean).map(n=>gscore(text,n,within)))+(kind===from||kind==='extra'&&from==='method'?0:0.01);if(s<9)C.push({kind,id,label,s,...x})};
   Object.entries(MALIAS).forEach(([k,a])=>from!=='method'&&(k==='oxo'&&!/rapid/i.test(text)||k==='cone'&&!/cone/i.test(text))?0/* OXO and Melitta make grinders and machines too */:add('method',k,METHODS[k].name,[METHODS[k].name,...a],k!=='cone'));
@@ -3083,7 +3104,7 @@ async function renderStats(){
    <h3>Coming back</h3>${bars({'Came back on another day':H?.days2||0,'Saved brews on 2 or more days':H?.brew2||0,'Used Brew again':H?.again||0},1,Math.max(1,N))}
    <h3>How the coffee tasted</h3>${tasteHTML(d.taste)}
    <h3>Methods and recipes</h3>${hint('Counted in phones. Finished means the timer ran to the end, the shot was timed or the matcha was made.')}${pathHTML(Q)}
-   <h3>More</h3>${hint('Times people opened the More list, and what they tapped there. Every tap counts, also twice on one phone.')}${bars({'Opened More':n('more_open'),...Object.fromEntries(Object.keys(E).filter(k=>k.startsWith('more_pick_')).sort((a,b)=>E[b]-E[a]).map(k=>{const x=k.slice(10);return [METHODS[x]?.name||DRINKS.find(y=>y.k===x)?.n||x,+E[k]]})),'Searches without a result':n('more_miss')},1)}
+   <h3>More</h3>${hint('Times people opened the More list, and what they tapped there. Every tap counts, also twice on one phone.')}${bars({'Opened More':n('more_open'),...Object.fromEntries(Object.keys(E).filter(k=>k.startsWith('more_pick_')).sort((a,b)=>E[b]-E[a]).map(k=>{const x=k.slice(10);return [METHODS[x]?.name||DRINKS.find(y=>y.k===x)?.n||(x.startsWith('r_')&&RECIPES[x.slice(2)]?.title)||up1(x.replace(/^m_/,'')),+E[k]]})),'Searches without a result':n('more_miss')},1)}
    <h3>Devices and where people come from</h3><h4>Devices</h4>${bars(named(H?.devices,k=>DN[k]||k))}${N>devN?`<p class="hint">${ppl(N-devN)} came before we recorded this.</p>`:''}<h4>Came from</h4>${hint('Many apps and typed addresses don’t tell us, so this is only a part.')}${bars(named(H?.from,k=>k.replace('café','cafe')))}
    ${Z?`<h3>Sharing</h3>${hint('Times people shared the app. “Handed over” means the phone passed the link to an app such as WhatsApp; we can’t see which app, or whether the message was sent.')}${bars({'Opened Share Cupgrade':Z.page||0,'Tapped Share':Z.tap||0,'Handed over':Z.sent||0,'Copied the link':Z.copy||0},1)}<h4>Phones that came in</h4>${bars({'Through a shared link':Z.link||0,'QR code on Share Cupgrade':Z.qr||0,'QR code in a cafe':Z.cafe||0},1)}`:''}
    <h3>More details</h3>
@@ -3103,11 +3124,12 @@ async function renderStats(){
   box.querySelectorAll('[data-done]').forEach(b=>b.onclick=async()=>{const it=b.closest('.fbi'),st=it.classList.contains('done')?'seen':'done';try{await sbFetch('/rest/v1/rpc/admin_feedback_status',{method:'POST',body:JSON.stringify({fid:+it.dataset.id,st})});it.className='fbi '+st;b.textContent=st==='done'?'Reopen':'Mark done'}catch(e){toast('Could not update.')}});
 }
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */const WU=m=>m==='moccamaster'||m==='moka'?'ml':'g';
-const APPV='0.39.0';/* bump on every release; shown in Profile and sent with feedback */const APPD='1 Jan 2027';
+const APPV='0.39.1';/* bump on every release; shown in Profile and sent with feedback */const APPD='1 Jan 2027';
 try{localStorage.removeItem('ss.logo');localStorage.removeItem('ss.logovote')}catch(e){}
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES=[
+ {v:'0.39.1',d:'1 Jan 2027',list:['Search finds more: small typing mistakes, Dutch names like “Kenia”, recipes like iced coffee, milk drinks like cappuccino, and how a brew tasted','A tip from a brew you logged by hand now also shows when you open the recipe','Each method starts with the grinder you use for it','The beginner’s guides and matcha make a sound at the next step, also on iPhone','Reading the instructions while the timer runs? Brew with guidance takes you back to the step you’re at, and Back asks before it stops your brew','Cupgrade opens when your browser blocks storage, and tells you when a brew can’t be kept']},
  {v:'0.39.0',d:'1 Jan 2027',big:['17 more roasters from Belgium, with their coffees','New coffees from roasters now appear in the app by themselves every week'],list:['Find coffee: every country has its own heading, tap it to see its roasters']},
  {v:'0.38.1',d:'31 Dec 2026',list:['The link back on top of a page goes to the page you came from','Tapping twice by accident no longer takes you two pages back','Brewers with one recipe open it straight away','The Origami drawing looks like the real one']},
  {v:'0.38.0',d:'31 Dec 2026',big:['New: More, with recipes for the Hario Switch, Clever Dripper, siphon and other brewers','Iced tea, cacao, mate and your own syrup are easy to find now'],list:['Search all methods and drinks in one place','Also new: filter cone, Origami, Orea, OXO Rapid Brewer and cezve','Chemex, Kalita Wave and moka pot are back, and Vietnamese phin moved to More. It stays on your first list if it’s in My equipment','Brew school: a lesson about the Hario Switch']},
@@ -3268,11 +3290,18 @@ const DRINKS=[{k:'matcha',h:'matcha',n:'Matcha',a:'green tea latte',get s(){retu
  {k:'syrup',h:'school-syrup',n:'Make your own syrup',a:'vanilla caramel sugar cheong siroop',s:'For iced drinks and milk drinks',get ic(){return SYRUPICON}}];
 const SYRUPICON=ICS(`<rect x="84" y="12" width="32" height="26" rx="6" fill="${DO}"/><path d="M82 36h36v34q0 10 12 18q18 12 18 34v94q0 14 -14 14h-68q-14 0 -14 -14v-94q0 -22 18 -34q12 -8 12 -18z" fill="${DGL}"/><path d="M52 128h96v88q0 14 -14 14h-68q-14 0 -14 -14z" fill="#c9772b"/><rect x="52" y="146" width="96" height="50" fill="${DG}"/><path d="M100 152q18 22 18 28a18 12 0 0 1 -36 0q0 -6 18 -28z" fill="${DK_}"/>`);
 const devItem=d=>{const ks=ORDER.filter(k=>RECIPES[k].method===d);return {k:d,h:ks.length>1||easyKey(d)?'method-'+d:'recipe-'+ks[0],n:METHODS[d].name,a:(MALIAS[d]||[]).join(' '),s:(MDESC[d]||RECIPES[ks[0]].desc)+(ks.length>1?' · '+ks.length+' ways':''),ic:icon(d)}};
-const devRow=x=>`<a class="item dev" href="#${x.h}" data-k="${x.k}"><span class="ic">${x.ic}</span><span><span class="t">${esc(x.n)}</span><br><span class="s">${esc(x.s)}</span></span><span class="r">${CHEV}</span></a>`;
+const devRow=x=>`<a class="item dev" href="#${x.h}" data-k="${x.k}"${x.milk?' data-milk="1"':''}><span class="ic">${x.ic}</span><span><span class="t">${esc(x.n)}</span><br><span class="s">${esc(x.s)}</span></span><span class="r">${CHEV}</span></a>`;
 /* what the search finds: words anywhere in the name, the other names or the line below; else a method with a small spelling mistake */
 function moreFind(q){const w=gtok(q),all=[...DEVICES.map(devItem),...DRINKS];if(!w.length)return [];const hit=all.filter(x=>{const t=gtok([x.n,x.a,x.s].join(' ')),j=t.join('');return w.every(y=>t.some(u=>u.startsWith(y)))||w.join('').length>3&&j.includes(w.join(''))});
-  if(hit.length)return hit;const near=gearFind(q,'method').filter(c=>c.kind==='method'&&c.id!=='coldbrew').slice(0,2).map(c=>c.id);return all.filter(x=>near.includes(x.k))}
-let MOREQ='';const moreMiss=new Set();
+  const rs=moreWays(q,hit);if(hit.length||rs.length)return [...hit,...rs];const near=gearFind(q,'method').filter(c=>c.kind==='method'&&c.id!=='coldbrew').slice(0,2).map(c=>c.id);return near.length?all.filter(x=>near.includes(x.k)):moreWays(q,[],true)}
+/* recipes and milk drinks, only in the search: "iced coffee", "cappuccino". A word that already found the method doesn't add all its recipes */
+const WAYA={Iced:'iced coffee ice ijskoffie koud cold',Cold:'cold brew koud iced',Milk:'iced vietnamese condensed milk ca phe sua da'};
+function moreWays(q,hit,typo){const L=[...ORDER.filter(k=>ORDER.some(o=>o!==k&&RECIPES[o].method===RECIPES[k].method)).map(k=>{const x=RECIPES[k],m=METHODS[x.method];return {k:'r_'+k,m:x.method,h:'recipe-'+k,n:x.title,s:x.desc||'',ic:icon(x.method),t:norm([x.title,m.name,x.short,x.by,(MALIAS[x.method]||[]).join(' '),WAYA[x.short.split(' ')[0]]||'',x.cold||/onto ice/.test(x.desc)?'iced cold koud':''].join(' '))}}),
+   ...MILKD.slice(1).map(([n,d])=>({k:'m_'+n.toLowerCase().replace(/\W+/g,''),h:'method-espresso',milk:1,n,s:d+', with espresso',ic:icon('espresso'),t:norm([n,d,'coffee koffie milk drink',/Flat|Latte|Capp/.test(n)?'melk':'',n==='Latte'?'caffe latte macchiato':''].join(' '))}))];
+  if(!typo){const w=gtok(q).filter(y=>!/^(coffee|koffie|recipe|recept)$/.test(y));if(!w.length)return [];const own=new Set(hit.map(x=>x.k)),me=k=>norm([METHODS[k].name,...(MALIAS[k]||[])].join(' '));
+    return L.filter(x=>w.every(y=>gtok(x.t).some(u=>u.startsWith(y)))&&!(x.m&&own.has(x.m)&&w.every(y=>gtok(me(x.m)).some(u=>u.startsWith(y))))).slice(0,12)}
+  const T=L.map(x=>norm(x.n)),W=findWords(q,T);return L.filter((x,i)=>findIn(T[i],W)).slice(0,12)}
+let MOREQ='',MILKGO=false;/* a milk drink was tapped: scroll to Milk drinks at a glance */const moreMiss=new Set();
 function renderMore(){track('more_open');const on=new Set(shownDevices()),M=DEVICES.filter(d=>!on.has(d)).map(devItem),D=DRINKS.filter(x=>x.k!=='matcha'&&!S.prof[x.f]);let tm=0;
   app.innerHTML=`<section class="band rhead"><div class="wrap"><h1>More</h1></div></section>
   <section class="band"><div class="wrap"><input class="search" id="mq" type="search" placeholder="Search a method or drink" aria-label="Search a method or drink" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"><div id="ml"></div><p class="hint" id="mn" role="status"></p></div>${ASK}</section>`;
@@ -3282,7 +3311,7 @@ function renderMore(){track('more_open');const on=new Set(shownDevices()),M=DEVI
     /* searched and not found: counted once, after they stopped typing */
     if(none&&q.length>2&&!moreMiss.has(norm(q)))tm=setTimeout(()=>{if(!i.isConnected)return;moreMiss.add(norm(q));track('more_miss',{q:q.slice(0,40)})},2000)};
   i.value=MOREQ;i.oninput=draw;draw();askWire();
-  app.querySelector('#ml').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a)track('more_pick_'+a.dataset.k,{q:MOREQ.trim()?1:0})})}
+  app.querySelector('#ml').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(a){if(a.dataset.milk)MILKGO=true;track('more_pick_'+a.dataset.k,{q:MOREQ.trim()?1:0})}})}
 const ASK=`<div class="ask" id="ask"><button type="button" class="btn ghost" id="askb">Missing a recipe? Tell us</button></div>`;
 function askWire(){const b=app.querySelector('#askb');if(!b)return;b.onclick=()=>{const w=app.querySelector('#ask');w.innerHTML='<label class="fl">What are you looking for?<textarea id="askt" rows="3" placeholder="A recipe, a method, a drink…"></textarea></label><div class="row" style="gap:8px;margin-top:8px"><button type="button" class="btn sm" id="asks">Send</button><button type="button" class="btn ghost sm" id="askc">Cancel</button></div>';
   const t=w.querySelector('#askt');if(view==='more'&&MOREQ.trim()&&!moreFind(MOREQ).length)t.value=MOREQ.trim();t.focus();w.querySelector('#askc').onclick=()=>{w.outerHTML=ASK;askWire()};
@@ -3354,7 +3383,7 @@ function renderEasy(key){
     if(FM)q('#ez-fm').onchange=e=>{fm=e.target.value;setFM(fm);setup()};
     const og=q('#ez-orig');if(og)og.onclick=()=>{easySet(key,null);track('easy_original',{rk:key});renderEasy(key)};
     q('#ez-go').onclick=()=>{stage='brew';enter(0);track('easy_start',{rk:key})}}
-  function beep(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+  box.addEventListener('click',soundOn);
   // Open screen n: a timed screen starts its timer straight away (no Pause); Back reopens the screen before.
   function enter(n){cancelAnimationFrame(raf);const L=list();i=n;const sc=L[i];const ft=L.findIndex(x=>!x.prep&&x.timed);if(n<ft||(n===ft&&!started))started=n>ft;running=!sc.prep&&sc.timed&&(started||n!==ft);left=running?sc.sec:0;endAt=Date.now()+left*1000;
     if(started)keep();
@@ -3376,7 +3405,7 @@ function renderEasy(key){
      </div>${bbar(['','Back','ez-bk'],`<button type="button" class="btn" id="ez-nx" ${pre?'hidden':''}>${s.prep||i<L.length-1?'Next ›':'Done ›'}</button>`)}`;
     box.querySelectorAll('.gck button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;ticks.has(k)?ticks.delete(k):ticks.add(k);brew()});
     {const st=q('#ez-st');if(st)st.onclick=()=>{started=true;actFile();enter(i)}}
-    const go=()=>{cancelAnimationFrame(raf);if(i<L.length-1){if(timed)beep();enter(i+1)}else finish()};
+    const go=()=>{cancelAnimationFrame(raf);if(i<L.length-1){if(timed&&left<=0)beep();enter(i+1)}else finish()};
     q('#ez-nx').onclick=go;
     q('#ez-bk').onclick=()=>{cancelAnimationFrame(raf);if(i>0)enter(i-1);else{running=false;stage='setup';if(ACT?.key===key)actClear();setup()}};
     if(timed&&!pre){const clk=q('#ez-clk'),pb=q('#ez-pb'),lis=[...app.querySelectorAll('#ez-ln li')];let lc=cur;
@@ -3494,10 +3523,12 @@ function renderRecipe(key){
   let cfName=lastC?.coffee||'',cfRoaster=lastC?.roaster||'',lastMix=null;
   const grindFor=g=>{if(ag&&ag.grind&&norm(ag.grinder||'')===norm(g||''))return ag.grind;const pb=S.brews.find(b=>mine(b)&&b.grind&&norm(b.grinder||'')===norm(g||''));return pb?(pb.useNext&&pb.next?.grind?String(pb.next.grind):pb.grind):''};
   let myGrind=grindFor(grinder);if(bb){if(bb.grind)myGrind=bb.grind;if(bb.coffee){cfName=bb.coffee;cfRoaster=bb.roaster||''}}
-  if(cfPick&&!ag&&!bb){cfName=cfPick.coffee;cfRoaster=cfPick.roaster;if(cfPick.roast&&ROAST[cfPick.roast]){roast=cfPick.roast;if(m.temp!=null&&!rc.cold)temp=tFor(roast)}const o=ownBrew();if(o)takeOwn(o)}cfPick=null;
+  const PICKED=!!cfPick;if(cfPick&&!ag&&!bb){cfName=cfPick.coffee;cfRoaster=cfPick.roaster;if(cfPick.roast&&ROAST[cfPick.roast]){roast=cfPick.roast;if(m.temp!=null&&!rc.cold)temp=tFor(roast)}const o=ownBrew();if(o)takeOwn(o)}cfPick=null;
   /* a coffee you brewed this way before brings its own amounts, temperature, roast and grind, with our suggested change */
-  function ownBrew(){return rc.mix||!cfName?null:S.brews.find(b=>mine(b)&&!b.easy&&(!b.rk||b.rk===key)&&norm(b.coffee||'')===norm(cfName)&&(!cfRoaster||!b.roaster||norm(b.roaster)===norm(cfRoaster)))}
+  function ownBrew(){return rc.mix||!cfName?null:S.brews.find(b=>mine(b)&&!b.easy&&rkOf(b)===key&&norm(b.coffee||'')===norm(cfName)&&(!cfRoaster||!b.roaster||norm(b.roaster)===norm(cfRoaster)))}
   function takeOwn(o){const v=againOf(o);last=o;dose=v.dose||dose;water=v.water||water;doseTouched=true;if(ROAST[o.roast])roast=o.roast;if(v.temp!=null&&v.temp!==''&&m.temp!=null&&!rc.cold)temp=+v.temp;if(o.grinder&&!isBuilt(o.grinder)&&(!app.contains(document.querySelector('#in-g'))||[...document.querySelector('#in-g').options].some(x=>x.value===o.grinder)))grinder=o.grinder;myGrind=o.grinder&&norm(o.grinder)===norm(grinder||'')?String(v.grind||''):grindFor(grinder)}
+  /* a brew saved after you last had this recipe open (logged by hand, or with a tip) is newer than the amounts we kept for the recipe */
+  if(!ag&&!bb&&!br&&!RS&&!PICKED&&!rc.mix){const o=cfName?ownBrew():S.brews.find(b=>mine(b)&&!b.easy&&!b.coffee&&rkOf(b)===key);if(o&&(o.mt||o.ts)>(sv.at||0))takeOwn(o)}
   /* coffee is prefilled from the last brew, so its roast comes with it (Erwin, 21 Dec) */
   if(RS){cfName=RS.coffee;cfRoaster=RS.roaster;myGrind=RS.grind;temp=RS.temp}
   if(!RS&&!roast&&cfName){const rd=roastInfo(cfRoaster,cfName).def;if(rd&&ROAST[rd]){roast=rd;if(saved.temp==null&&m.temp!=null&&!rc.cold)temp=tFor(roast)}}
@@ -3573,7 +3604,7 @@ function renderRecipe(key){
     if(rc.mix){const ml=q('#mixl'),on=[...ml.querySelectorAll('li.ok')].map(li=>+li.dataset.i);ml.innerHTML=rc.mix.map((x,i)=>`<li data-i="${i}" class="${on.includes(i)?'ok':''}"><button type="button" class="mk" aria-label="Done">${on.includes(i)?'✓':i+1}</button><div><b>${esc(x.t)}</b><span>${fill(esc(x.x))}</span></div></li>`).join('')}
     {const mn=Math.max(1,Math.round(M.T/60));q('#gdsub').textContent=`Step by step with a timer · about ${mn} minute${mn>1?'s':''}`}
     q('#reset').hidden=r1(dose)===r1(rc.dose)&&Math.round(water)===Math.round(rc.water);/* Erwin 21 Dec: Reset only once something changed */
-    S.rs[key]={dose,water,temp,grinder,roast,ex,rev:rc.rev,cups};saveLocal();if(gi===0)gRender();
+    S.rs[key]={dose,water,temp,grinder,roast,ex,rev:rc.rev,cups,at:Date.now()};saveLocal();if(gi===0)gRender();
   }
   /* the full ratio lives in RR; water shown on the wheel is snapped to the wheel's step, so the brew steps say the same number (Erwin, 21 Dec) */
   let RR=null;const rat=()=>RR??(water/dose),WS=m.ratio>=150?1:5,snap=x=>Math.max(WS,Math.round(x/WS)*WS);
@@ -3606,9 +3637,8 @@ function renderRecipe(key){
    ci.addEventListener('change',()=>{const v=ci.value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}})}
   if(FM)q('#in-fm').onchange=e=>{fm=e.target.value;setFM(fm);rcNow();q('#rtitle h1').textContent=rc.title;const y=q('#rtitle .by');if(!ag)y.textContent=rc.by;q('#bw-by').textContent=rc.by;sync()};
   q('#in-ro').onchange=e=>{roast=e.target.value;if(m.temp!=null&&!rc.cold)temp=tFor(roast);sync()};
-  if(ag){q('#agstart').onclick=()=>{setStage('brew');gOpen(0)};q('#agedit').onclick=()=>{q('#agsum').hidden=true;q('#setfull').hidden=false}}
+  if(ag){q('#agstart').onclick=()=>{setStage('brew');gGo()};q('#agedit').onclick=()=>{q('#agsum').hidden=true;q('#setfull').hidden=false}}
   q('#reset').onclick=()=>{RR=null;dose=rc.dose;water=rc.water;doseTouched=false;ex.fill(1);temp=m.temp!=null&&!rc.cold?tFor(roast):null;sync()};
-  function beep(){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}try{if(!beepCtx)return;const o=beepCtx.createOscillator(),g=beepCtx.createGain();o.frequency.value=880;g.gain.value=0.08;o.connect(g).connect(beepCtx.destination);o.start();o.stop(beepCtx.currentTime+0.15)}catch(e){}}
   /* Brew tab (Erwin, 21 Dec): "Brew with guidance" on top, instructions below. Guided = one screen per step inside the Brew tab:
      Get ready (ticks), then the steps; the first step has a big Start in place of the clock, then one clock runs through the whole brew.
      The last step waits for Done; the done screen shows the total time, which can be corrected, and it is saved with the brew. */
@@ -3620,6 +3650,8 @@ function renderRecipe(key){
   const gStep=()=>{if(!running&&t===0)return 0;const st=M.stepAt(t);return st?M.steps.indexOf(st):NS()-1};
   const tAmt=st=>st&&st.toF!=null&&st.type==='pour'?Math.round(M.pour(st.end)*water):0;
   function gOpen(n){q('#gdgo').hidden=q('#bw-ov').hidden=true;q('#bw-g').hidden=false;gi=n;app.scrollTop=0;gRender();if(n===0)track('guide_open',{rk:key})}
+  /* the clock runs on while you read the instructions: back to the step you're at, not to the preparation */
+  const gGo=()=>{if(running)return gOpen(gStep()+1);t=0;base=0;cs=0;gOpen(0)};
   function gClose(){q('#gdgo').hidden=q('#bw-ov').hidden=false;q('#bw-g').hidden=true;gi=-1;app.scrollTop=0;gStick()}
   /* title and button keep their place while the instructions scroll away under them (Erwin, 24 Dec) */
   function gStick(){const g=q('#gdgo');if(!g||!g.offsetHeight||!app.contains(g))return;g.style.position='static';g.style.top=g.getBoundingClientRect().top-app.getBoundingClientRect().top+app.scrollTop+'px';g.style.position=''}
@@ -3662,7 +3694,7 @@ function renderRecipe(key){
   function resume(){if(!RS)return;const N=NS(),el=(Date.now()-RS.at)/1000;
     if(actRuns(RS)){setStage('brew');base=0;start=RS.at;running=true;t=el;cs=gStep();gOpen(clamp(Math.max(RS.gi,cs+1),1,N));navigator.wakeLock?.request('screen').then(x=>{wl=x}).catch(()=>{});cancelAnimationFrame(timer);timer=requestAnimationFrame(()=>tick());return}
     tEnd=RS.tEnd||0;if(!RS.done)keep({done:1,tEnd:0});if(rc.mix&&!RS.tasted)setStage('prep');else setStage('result')}
-  async function gStart(){try{beepCtx=beepCtx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  async function gStart(){soundOn();
     track('recipe_start',{rk:key});running=true;start=Date.now();base=0;t=0;lastStep=0;cs=0;ACT&&ACT.k==='r'&&ACT.key===key&&!ACT.done?actClear():actFile();keep({at:start});
     try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
     document.onvisibilitychange=async()=>{if(running&&document.visibilityState==='visible'&&app.contains(q('#gbody'))){try{wl=await navigator.wakeLock?.request('screen')}catch(e){}}};
@@ -3683,7 +3715,7 @@ function renderRecipe(key){
     if(running)timer=requestAnimationFrame(()=>tick());
   }
   let wl=null;
-  q('#gdgo').onclick=()=>gOpen(0);
+  q('#gdgo').onclick=gGo;
   q('#gx').onclick=()=>{gClose()};
   q('#gnx').onclick=()=>{const N=NS();
     if(gi===0){gi=1;gRender();return}
@@ -3691,10 +3723,10 @@ function renderRecipe(key){
     if(!running&&t===0){gStart();return}
     if(gi===N){gFinish();return}
     gi=gi+1;gRender()};
-  q('#gbk').onclick=()=>{const N=NS();
+  q('#gbk').onclick=async()=>{const N=NS();
     if(gi===0){gClose();return}
     if(gi>N){gi=N;base=tEnd;t=tEnd;start=Date.now();running=true;keep({done:0,at:start-base*1000});gRender();timer=requestAnimationFrame(()=>tick());return}
-    if(gi===1){if(running||t>0){if(ACT?.key===key)actClear();running=false;cancelAnimationFrame(timer);t=0;base=0;lastStep=0;cs=0;try{wl?.release()}catch(e){}gRender();return}gi=0;gRender();return}
+    if(gi===1){if(running||t>0){if(running&&t>10&&(!await askConfirm('Stop this brew?','The timer goes back to 0:00.','Stop','Keep brewing',true)||!app.contains(q('#gbody'))))return;gi=1;if(ACT?.key===key)actClear();running=false;cancelAnimationFrame(timer);t=0;base=0;lastStep=0;cs=0;try{wl?.release()}catch(e){}gRender();return}gi=0;gRender();return}
     gi=gi-1;gRender()};
   stopTimer.fn=()=>{running=false;cancelAnimationFrame(timer);try{wl?.release()}catch(e){}};
   const coffeeNow=()=>{const v=q('#in-cf').value.trim();if(norm(v)!==norm(cfName)){cfName=v;cfRoaster=''}return{coffee:cfName,roaster:cfRoaster}};
@@ -3722,7 +3754,7 @@ function renderRecipe(key){
   let rT=!!RS?.tasted;const radv=()=>{if(!rT){q('#adv').innerHTML='';saveHint(false);return}const a=advise(cur(),taste),tn=a.good?'':timeNote(taste,tEnd,M.T);q('#adv').innerHTML=advHTML(a,rc.method,1,'',cur())+(tn?`<div class="adv tips"><div><b>Brew time</b><span>${esc(tn)}</span></div></div>`:'');saveHint(!a.good&&!a.same)};
   tasteUI(q('#tq'),taste,()=>{rT=true;keep({done:1,tEnd,tasted:1,taste:{...taste}});radv()});radv();
   q('#tolog').onclick=()=>{const a=advise(cur(),taste),nx=applied&&!a.good&&!a.same;
-    if(nx){S.rs[key]={dose:a.next.dose,water,temp:a.next.temp!=null?a.next.temp:temp,grinder,roast,rev:rc.rev};saveLocal()}
+    if(nx){S.rs[key]={dose:a.next.dose,water:+a.next.water||water,temp:a.next.temp!=null?a.next.temp:temp,grinder,roast,rev:rc.rev,at:Date.now()};saveLocal()}
     saveGuided({rated:true,taste:{...taste},next:a.next,advice:a.out,useNext:nx},nx?'Brew saved. Its suggestions will be used next time.':'')};
   sync();resume();
 }
@@ -4078,7 +4110,7 @@ function renderDial(b){
   ${found?saveTip(found):''}
   <div class="row" style="margin-top:16px"><button class="btn" type="button" id="dnext">${found?'Pull it again ›':'Pull the next shot ›'}</button></div></div></section>`;
   app.querySelectorAll('.shots tr[data-id]').forEach(r=>r.onclick=()=>location.hash='brew-'+r.dataset.id);
-  q2('#dnext').onclick=()=>{const rk=RECIPES[best.rk]?.method==='espresso'?best.rk:'espresso';location.hash='recipe-'+rk};
+  q2('#dnext').onclick=()=>{const rk=RECIPES[best.rk]?.method==='espresso'?best.rk:'espresso';if(b.coffee)cfPick={coffee:b.coffee,roaster:b.roaster||'',roast:b.roast||''};location.hash='recipe-'+rk};
 }
 const q2=s=>app.querySelector(s);
 
@@ -4373,7 +4405,7 @@ function renderMatchaRecipe(rk){
    ${STG.map(k=>`<div id="p-${k}" class="panel"${k==='setup'?'':' hidden'}><section class="band ez" style="padding-top:12px"><div class="wrap"></div></section></div>`).join('')}
    <nav class="stages" aria-label="Matcha steps">${STG.map(k=>`<button type="button" data-p="${k}" aria-pressed="${k==='setup'}">${STL[k]}</button>`).join('')}</nav>`;
   const box=k=>q('#p-'+k+' .wrap'),stop=()=>{cancelAnimationFrame(raf);try{wl?.release()}catch(e){}wl=null};stopTimer.fn=stop;
-  const beep=()=>{try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}};
+  app.querySelectorAll('.panel').forEach(p=>p.addEventListener('click',soundOn));
   const setStage=n=>{stop();if(n==='brew'){brew();if(!started){started=true;track('matcha_start',{rk})}}if(n==='result'){result();if(!ended){ended=true;track('matcha_done',{rk})}}
     STG.forEach(k=>q('#p-'+k).hidden=k!==n);app.querySelectorAll('.stages button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===n));app.scrollTop=0;setSteps(STG,STL,n,setStage)};
   app.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>setStage(b.dataset.p));setSteps(STG,STL,'setup',setStage);
@@ -4506,7 +4538,8 @@ const tasteOf=b=>isEsp(b)?(!b.rated?'none':b.sweet?'good':'off'):tTag(b);
 function mbMatch(b,st,q){const has=(k,v)=>!st[k]||!st[k].size||st[k].has(v);
   if(!has('m',b.method)||!has('t',tasteOf(b))||!has('r',b.roaster||''))return false;
   if(st.d&&st.d.size){const age=(Date.now()-(b.ts||0))/864e5;if(!(st.d.has('7')&&age<=7||st.d.has('30')&&age<=30||st.d.has('90')&&age<=90))return false}
-  return !q||norm([b.mat,b.coffee,b.roaster,b.grinder,b.notes,mName(b),(METHODS[b.method]||METHODS.other).name].join(' ')).includes(q)}
+  return !q||findIn(mbText(b),q)}
+const mbText=b=>norm([b.mat,b.coffee,b.roaster,b.grinder,b.notes,mName(b),(METHODS[b.method]||METHODS.other).name,tasteWords(b)].join(' ')),mbWords=()=>MB.q.trim()?findWords(MB.q,S.brews.map(mbText)):null;
 function renderMy(){
   app.innerHTML=`<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Log a brew ›</a></div></div></section>
    <section class="band"><div class="wrap">${S.brews.length?`<div class="mtop"><div class="mby" role="group" aria-label="Show your brews">${[['coffee','By coffee'],['date','By date']].map(([k,l])=>`<button type="button" data-by="${k}">${l}</button>`).join('')}</div><button type="button" class="fbtn" id="mfind" aria-label="Search and filter" aria-controls="mbar">${FIND_SVG}</button></div><div id="mbar">${searchBar('sq','Search coffee, roaster, grinder','Search brews')}</div><p class="fcn" id="mbn" role="status"></p><div id="bl"></div>`
@@ -4517,7 +4550,7 @@ function renderMy(){
    {k:'t',t:'How it tasted',opts:[['good','Just right'],['off','Needs a tweak'],['none','Not rated']].filter(([v])=>S.brews.some(b=>tasteOf(b)===v))},
    {k:'r',t:'Roaster',opts:cnt(b=>b.roaster).slice(0,10).map(([v])=>[v,v])},
    {k:'d',t:'When',one:true,opts:[['7','Last 7 days'],['30','Last 30 days'],['90','Last 3 months']]}].filter(g=>g.opts.length>1||g.k==='d');
-  const draw2=()=>{const q=norm(MB.q.trim()),rows=S.brews.filter(b=>mbMatch(b,MB.st,q)),on=Object.values(MB.st).some(s=>s.size)||q,C=MB.by!=='date',bl=$('#bl');
+  const draw2=()=>{const q=mbWords(),rows=S.brews.filter(b=>mbMatch(b,MB.st,q)),on=Object.values(MB.st).some(s=>s.size)||q,C=MB.by!=='date',bl=$('#bl');
     /* a search finds rows; a row still starts from its last brew */
     const has=C&&new Set(rows.map(mineKey)),gs=C?mineGroups(S.brews).filter(g=>has.has(mineKey(g[0]))):[],cs=cofGroups(gs),nm=cs.map(c=>norm(cofName(c[0][0])));
     bl.className=C?'mcards':'list';bl.innerHTML=!rows.length?'<p class="mut">No brews match.</p>':C?cs.map((c,i)=>mineCard(c,nm.filter(x=>x===nm[i]).length>1)).join(''):byMonth(rows);
@@ -4529,7 +4562,7 @@ function renderMy(){
   /* closing the search also clears it, so nothing stays hidden */
   $('#mfind').onclick=()=>{const op=$('#mbar').hidden;MB.open=op;if(!op){MB.q='';MB.st={};$('#sq').value=''}draw2();if(op)$('#sq').focus()};
   $('#sq').value=MB.q;$('#sq').oninput=e=>{MB.q=e.target.value;draw2()};
-  $('#sq-f').onclick=()=>filterSheet('Filter brews',groups,MB.st,cur=>S.brews.filter(b=>mbMatch(b,cur,norm(MB.q.trim()))).length,cur=>{MB.st=cur;draw2()});
+  $('#sq-f').onclick=()=>filterSheet('Filter brews',groups,MB.st,cur=>{const q=mbWords();return S.brews.filter(b=>mbMatch(b,cur,q)).length},cur=>{MB.st=cur;draw2()});
   draw2();
 }
 
@@ -4552,7 +4585,7 @@ function renderLog(edit){
     app.querySelector('#lg-new').onclick=()=>{logNew=true;renderLog(null);logNew=false;actBar();track('log_new',{})};return}
   if(DRAFT)pendingDraft={...DRAFT.b,...DRAFT.f,rated:!!DRAFT.tasted,taste:{...DRAFT.taste}};
   const mm=myMethods(),dm=mm.length===1?mm[0]:mm.length?(mm.includes(last.method)?last.method:mm[0]):(last.method||'v60');
-  const d=edit?JSON.parse(JSON.stringify(edit)):pendingDraft||{method:dm,dose:'',water:'',temp:'',grinder:defGrinder(S.brews.find(b=>b.method===dm)?.grinder||last.grinder),grind:'',roaster:last.roaster||'',coffee:last.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false};
+  const d=edit?JSON.parse(JSON.stringify(edit)):pendingDraft||{method:dm,dose:'',water:'',temp:'',grinder:defGrinder(S.brews.find(b=>b.method===dm)?.grinder||last.grinder,dm),grind:'',roaster:last.roaster||'',coffee:last.coffee||'',taste:{strength:0,flavor:0,finish:0},rated:false};
   pendingDraft=null;d.taste=d.taste||{strength:0,flavor:0,finish:0};
   if(!edit){useMach(d.mach);modeOf(d)}let lm=d.mach||'',lfm=d.method==='moccamaster'?edit?fmOf(edit):d.fmach||myFM():myFM();/* the machine of this brew: of an espresso you edit, and of a filter brew */
   const mk=d.method;const cupM=()=>method==='espresso'&&(edit?(d.cup&&lm):isCup(myMach())&&myMach())||'';/* bean-to-cup: strength and ml */const autoM=()=>!!(cupM()&&cupS(cupM()).auto);/* nunc. in Dynamic: only the drink */
@@ -4579,7 +4612,7 @@ function renderLog(edit){
      <label class="fl" id="ag-marksl" hidden>Marks from finest to coarsest, separated by spaces. Use a full stop for a dot.<input id="ag-marks" placeholder="e.g. . . E S P R E S S O . F I L T E R . ."></label>
      <div class="row"><button type="button" class="btn sm" id="ag-save">Add grinder</button><button type="button" class="btn ghost sm" id="ag-cancel">Cancel</button></div></div>
     <div class="fl lgg"><span class="lh">Grind setting</span><div id="gauge" class="gauge"></div><span class="hint" id="ghint"></span></div>
-    ${bbar(null,goBtn('brew','Start brew'))}
+    ${bbar(null,goBtn('brew',edit?'Next':'Start brew'))}
    </div>
    <div class="lp f" data-p="brew" hidden>
     <p class="hint lgt" id="psrc"></p>
@@ -4645,7 +4678,8 @@ function renderLog(edit){
   const machUI=()=>{const w=q('#lgma'),E=method==='espresso',cur=E?(edit?lm:myMach()):lfm,l=E?myMachs().filter(n=>!edit||isCup(n)===!!d.cup):method==='moccamaster'?myFMs():[],o=cur&&inL(l,cur)<0?[cur,...l]:l;
     const pk=o.length>1||E&&edit&&!cur&&o.length,mo=E&&!edit&&machX(cur)?.modes;w.hidden=!pk&&!mo;w.innerHTML=(mo?modePick('f-mode'):'')+(!pk?'':`<label class="rg lgm" for="f-mach">Machine <select id="f-mach">${E&&!cur?'<option value="">Not filled in</option>':''}${mOpt(o,cur)}</select></label>`);if(mo)q('#f-mode').onchange=e=>{setMode(e.target.value);touched=false;pickM('espresso');q('#f-mode')?.focus()};
     if(pk)q('#f-mach').onchange=e=>{const v=e.target.value;if(!E){lfm=v;if(!edit)setFM(v);hints();adv();return}if(edit){lm=v;if(d.cup)wheels();hints();adv();return}useMach(v);if(isCup(v)!==isCup(cur))touched=false;pickM('espresso');q('#f-mach')?.focus()}};
-  const pickM=k=>{method=k;machUI();if(!edit)grindVal='';{const fg=q('#f-grinder');if(fg){const old=fg.value;let v=fg.value;if(method!=='espresso'&&isBuilt(v))v=defGrinder('',method);else if(method==='espresso'&&(!isBuilt(v)||myMachs().length>1))v=defGrinder(v,'espresso');fg.innerHTML=grinderOptions(v,true,method);if(fg.value!==old)fg.dispatchEvent(new Event('change'))}}d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()};
+  let ownG=!!(edit||DRAFT||d.rk||d.jump),setG=false;q('#f-grinder').addEventListener('change',()=>{if(!setG)ownG=true});/* ownG: they chose the grinder themselves */
+  const pickM=k=>{method=k;machUI();if(!edit)grindVal='';{const fg=q('#f-grinder');if(fg){const old=fg.value;let v=fg.value;if(method!=='espresso'&&isBuilt(v))v=defGrinder('',method);else if(method==='espresso'&&(!ownG||myGrinders().some(isBuilt))&&(!isBuilt(v)||myMachs().length>1))v=defGrinder(v,'espresso');if(!ownG&&!isBuilt(v))v=defGrinder(v,method);fg.innerHTML=grinderOptions(v,true,method);if(fg.value!==old){setG=true;fg.dispatchEvent(new Event('change'));setG=false}}}d.taste={strength:0,flavor:0,finish:0};tUI();dial();touched?wheels():preset();roastUI();hints();adv()};
   const findR=n=>allRoasters().find(r=>norm(r.name)===norm(n));
   const rnote=()=>{const rv=q('#f-roaster').value.trim(),r=findR(rv);const h=q('#rhint2');if(h)h.textContent=rv?[r?r.name:rv,r?.city].filter(Boolean).join(' · '):''};
   combo(q('#f-coffee'),coffeeList,(v,isNew,item)=>{
@@ -4768,7 +4802,7 @@ function ezTip(dose,k){if(k==='good')return 'Great. We’ll start from the same 
 /* Erwin 22 Dec: Edit, Delete and Done are icons on the top line of a saved brew; e = edit link, or '' for a button that opens the panel */
 const SVI={edit:'<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M13.5 7l3.5 3.5"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',done:'<path d="M5 5l14 14M19 5L5 19"/>'};
 const svIcon=k=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${SVI[k]}</svg>`;
-const svTop=(b,e)=>{const just=JUST===b.id;return `<div class="svt">${just?'<p class="savedok">✓ Saved in My Brews</p>':'<a class="back" href="#my-brews" id="bdone">‹ My Brews</a>'}<span class="svi">${e?`<a href="${e}" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</a>`:`<button type="button" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</button>`}<button type="button" id="del" aria-label="Delete this brew">${svIcon('del')}</button>${just?`<a href="#home" id="bdone" aria-label="Done">${svIcon('done')}</a>`:''}</span></div>`};
+const svTop=(b,e)=>{const just=JUST===b.id;return `<div class="svt">${just?lost()?'<p class="savedok">Not kept on this device</p>':'<p class="savedok">✓ Saved in My Brews</p>':'<a class="back" href="#my-brews" id="bdone">‹ My Brews</a>'}<span class="svi">${e?`<a href="${e}" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</a>`:`<button type="button" id="bedit" aria-label="Edit this brew">${svIcon('edit')}</button>`}<button type="button" id="del" aria-label="Delete this brew">${svIcon('del')}</button>${just?`<a href="#home" id="bdone" aria-label="Done">${svIcon('done')}</a>`:''}</span></div>`};
 /* did this brew use the change from the one before? (a change we have no number for, like "a bit coarser", counts as used) Then one question, right after saving (Erwin, 23 Dec) */
 const tgtOf=b=>isEsp(b)?espTarget(b):+b.water;
 function usedTip(b){const p=S.brews.filter(x=>x.id!==b.id&&x.ts<b.ts&&x.method===b.method&&((x.rk||'')===(b.rk||'')||isAuto(x)&&isAuto(b))).sort((a,c)=>c.ts-a.ts)[0],n=p&&p.rated&&p.useNext&&p.next;if(!n)return false;
@@ -4777,7 +4811,7 @@ function usedTip(b){const p=S.brews.filter(x=>x.id!==b.id&&x.ts<b.ts&&x.method==
   return F.every(([,x,y])=>String(x)===String(y))}
 const BTR={yes:['Yes','Good, that change helped.'],same:['Same','Good to know: that change made no difference.'],no:['No','Good to know: that change didn’t help.']};
 const HERE=/iPad/.test(navigator.userAgent)||(IOS&&!/iP(hone|od)/.test(navigator.userAgent))?'tablet':/iP(hone|od)|Android.*Mobile/.test(navigator.userAgent)?'phone':/Android/.test(navigator.userAgent)?'tablet':'computer';
-const justLines=b=>JUST!==b.id?'':`${b.better?`<p class="btr" role="status">${BTR[b.better][1]}</p>`:usedTip(b)?`<div class="btr" role="group" aria-labelledby="btrq"><span id="btrq">Better than last time?</span>${Object.keys(BTR).map(k=>`<button type="button" data-better="${k}">${BTR[k][0]}</button>`).join('')}</div>`:''}${SB_ON&&!DB&&!SESS?`<p class="keep">Saved only on this ${HERE}. <a href="signup.html" data-keep>Keep it safe ›</a></p>`:''}`;
+const justLines=b=>JUST!==b.id?'':`${b.better?`<p class="btr" role="status">${BTR[b.better][1]}</p>`:usedTip(b)?`<div class="btr" role="group" aria-labelledby="btrq"><span id="btrq">Better than last time?</span>${Object.keys(BTR).map(k=>`<button type="button" data-better="${k}">${BTR[k][0]}</button>`).join('')}</div>`:''}${SB_ON&&!DB&&!SESS?`<p class="keep">${lost()?lostTxt():`Saved only on this ${HERE}.`} <a href="signup.html" data-keep>Keep it safe ›</a></p>`:''}`;
 app.addEventListener('click',async e=>{const k=e.target.closest('[data-better]')?.dataset.better;if(e.target.closest('[data-keep]'))return track('keep_tap',{});if(!k)return;
   const b=S.brews.find(x=>x.id===JUST);if(!b||b.better)return;track('tip_better',{a:k,m:b.method,rk:b.rk||''});await putBrew({...b,better:k});const w=app.querySelector('.btr');if(w)w.outerHTML=`<p class="btr" role="status">${BTR[k][1]}</p>`});
 let JUST='';/* id of the brew just saved: its page has no Brew again, and × goes home (Erwin, 20 Dec) */
@@ -4958,8 +4992,8 @@ function fcMatch(x,st,q){
   if(!has('roast',x.roast)||!has('country',x.country)||!has('city',x.city)||!has('rco',x.co))return false;
   const mo=st.more||new Set();
   if(mo.has('instock')&&(!x.shop||x.out))return false;if(mo.has('decaf')&&!x.decaf)return false;if(mo.has('blend')&&!x.blend)return false;if(mo.has('single')&&x.blend)return false;if(mo.has('shop')&&!(RINFO[x.r]?.shops||[]).length)return false;
-  if(q){const t=x.t||(x.t=norm([x.name,x.origin,x.r,x.city,coName(x.co),roastShort(x.roast)].join(' ')));return q.split(/\s+/).every(w=>t.includes(w))}
-  return true}
+  return !q||findIn(fcText(x),q)}/* q: from findWords */
+const fcText=x=>x.t||(x.t=norm([x.name,x.origin,x.r,x.city,coName(x.co),roastShort(x.roast)].join(' ')));
 let FCback=false,FCROWS=null,SCROLLTO=0;
 let HELLO=0;/* 1 = showing, 2 = closed. The same in ss.hello: 1 = seen, 2 = closed */
 /* not where we list 5 or more roasters: the list isn't mostly Dutch for them (1 Jan 2027) */
@@ -4977,9 +5011,10 @@ function renderCoffees(){
   /* Erwin 22 Dec: the list felt stuck on phones (626 rows at once, rebuilt on each letter). Draw 40 rows, add more as you scroll,
      and coming back from a coffee or roaster page returns to the same search and scroll spot */
   const back=FCback;FCback=false;let more=null,io=null;
-  const draw=(keepN)=>{const q=norm(FC.q.trim()),hit=rows.filter(x=>fcMatch(x,FC.st,q));if(!keepN)FC.n=40;
+  const rt=r=>norm(r.name+' '+(r.city||'')+' '+coName(r.co)),words=()=>FC.q.trim()?findWords(FC.q,[...rows.map(fcText),...allRoasters().map(rt)]):null;
+  const draw=(keepN)=>{const q=words(),hit=rows.filter(x=>fcMatch(x,FC.st,q));if(!keepN)FC.n=40;
     /* roasters whose name or city matches come first, like the picker in brew setup */
-    const rm=q?allRoasters().filter(r=>norm(r.name+' '+(r.city||'')+' '+coName(r.co)).includes(q)).slice(0,6):[];
+    const rm=q?allRoasters().filter(r=>findIn(rt(r),q)).slice(0,6):[];
     let html='',last='',part=null;const parts=[],split=CO&&hit.some(x=>x.co===CO)&&hit.some(x=>!x.home);/* own country on top, then a heading per country that unfolds (Erwin, 1 Jan 2027). Searching or filtering shows everything */
     const all=!!q||Object.values(FC.st).some(x=>x&&x.size),cn=x=>coName(x.co)||'Other countries',rN={};let list=hit;
     if(split){const ab=new Map();hit.filter(x=>!x.home).forEach(x=>{const k=cn(x);if(!ab.has(k))ab.set(k,[]);ab.get(k).push(x)});ab.forEach((v,k)=>rN[k]=new Set(v.map(x=>x.r)).size);
@@ -4996,7 +5031,7 @@ function renderCoffees(){
     $('#fcn').innerHTML=`<b>${hit.length===1?'1 coffee':hit.length+' coffees'}</b><span class="lg"><i class="dot in"></i>In stock <i class="dot out"></i>Out of stock <i class="dot usr"></i>Stock unknown</span>`;
     filterBadge('fq',FC.st)};
   let t=null,ts=null;qi.oninput=()=>{FC.q=qi.value;clearTimeout(t);t=setTimeout(()=>$('#fcl')&&draw(),150)/* not when people already left the page */;clearTimeout(ts);ts=setTimeout(()=>{const v=FC.q.trim();if(v.length>=3)track('fc_search',{q:v.slice(0,40).toLowerCase()})},2000)};
-  $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>rows.filter(x=>fcMatch(x,cur,norm(FC.q.trim()))).length,cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
+  $('#fq-f').onclick=()=>filterSheet('Filter coffees',fcGroups(rows),FC.st,cur=>{const q=words();return rows.filter(x=>fcMatch(x,cur,q)).length},cur=>{FC.st=cur;track('coffee_filter',{n:Object.values(cur).reduce((a,s)=>a+s.size,0)});draw()});
   if(hello){const bye=a=>{HELLO=2;try{localStorage.setItem('ss.hello','2')}catch(e){}$('#fchi')?.remove();track('hello_tap',{a})};$('#hi-x').onclick=()=>bye('ok');$('#hi-s').onclick=()=>{bye('suggest');suggestRoaster()}}
   $('#sg-r').onclick=()=>suggestRoaster();$('#sg-c').onclick=()=>newCoffee('').then(nc=>{if(nc){FCROWS=null;renderCoffees()}});
   if(!back){FC.y=0}draw(back);if(back)SCROLLTO=FC.y||0;
@@ -5191,6 +5226,6 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
 </script>
 <script>if('serviceWorker' in navigator&&/(^|\.)(cupgrade\.app|github\.io|localhost)$/.test(location.hostname)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
  /* the offline copy was shown and a newer version has just been saved: offer it (Erwin 22 Dec) */
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='fresh'){toast('A new version of Cupgrade is ready.','Refresh',()=>location.reload());clearTimeout(tt)}})}</script>
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='fresh'){toast('A new version of Cupgrade is ready.','Refresh',()=>location.reload(),true)}})}</script>
 </body>
 </html>
