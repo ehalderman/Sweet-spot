@@ -461,5 +461,3 @@ function renderMy() {
     );
   draw2();
 }
-
-function refreshLists() {}

@@ -2,7 +2,7 @@
 // Roasters and their coffees
 
 /* Roasters. Dutch coffees were read straight from each roaster's own webshop on 19 Dec 2026 (in-stock coffees only).
-   co is the roaster's country; left out = NL. Coffees are [name, origin]. Line-ups change often: people can add their own, and the shared `catalog` in the database adds more. */
+   co is the roaster's country; left out = NL. Coffees are [name, origin]. Line-ups change often: people can add their own. */
 const NL = '19 Dec 2026',
   NL3 = '22 Dec 2026';
 const EXTRA = {

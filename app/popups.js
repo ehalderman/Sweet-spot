@@ -116,7 +116,7 @@ async function popNext() {
     if (f && (await f.show(true)) && f.yes) f.yes();
     return;
   }
-  if (!SB_ON || navigator.webdriver) return;
+  if (navigator.webdriver) return;
   if (welcomeOpen() || document.querySelector('.beta')) return popUsed();
   if (needsSetup() || document.querySelector('.modal,#menu,.fbo')) return;
   try {

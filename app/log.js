@@ -169,7 +169,6 @@ function renderLog(edit) {
     grindVal = d.grind || '',
     roast = d.roast || '',
     roastSet = !!d.roast;
-  refreshLists();
   const val = () => ({
     method,
     roaster: q('#f-roaster').value.trim(),
@@ -972,7 +971,7 @@ function renderLog(edit) {
     });
     JUST = b.id;
     location.hash = 'brew-' + b.id;
-    if (!DB && !SESS && bkSince() >= 10 && Date.now() - bkAt() > 30 * 864e5)
+    if (!SESS && bkSince() >= 10 && Date.now() - bkAt() > 30 * 864e5)
       toast('Brew saved. Time to back up your brews?', 'My account', () => (location.hash = 'account'));
     else toast(b.useNext ? 'Brew saved. Its suggestions will be used next time.' : 'Brew saved.');
   }

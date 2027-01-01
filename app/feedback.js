@@ -70,7 +70,7 @@ async function snap() {
 const FB_SVG =
   '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 function fbButton() {
-  if (!SB_ON || document.getElementById('fbk')) return;
+  if (document.getElementById('fbk')) return;
   const b = document.createElement('button');
   b.type = 'button';
   b.id = 'fbk';
@@ -82,7 +82,7 @@ function fbButton() {
 }
 function betaWelcome() {
   const force = /[?&]beta\b/.test(location.search);
-  if (!force && (!SB_ON || navigator.webdriver || QRCAFE)) return;
+  if (!force && (navigator.webdriver || QRCAFE)) return;
   try {
     if (!force && localStorage.getItem('ss.beta')) return;
   } catch (e) {}

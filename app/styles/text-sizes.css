@@ -289,8 +289,7 @@ label.fl textarea,
 }
 .bbar .btn,
 .bbar .bbk,
-#p-shot .row .btn,
-.btn.ezgo {
+#p-shot .row .btn {
   font-size: var(--t-bar) !important;
 }
 @media (max-width: 359px) {

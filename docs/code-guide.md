@@ -175,8 +175,6 @@ The app calls Supabase directly with `sbFetch()`. The key in the code is the pub
 
 All tables, rules and functions are in `sql/`; [sql/README.md](../sql/README.md) lists the files in order. Nothing runs them for you: they are run by hand in Supabase.
 
-`app/storage.js` also has code from when the app ran inside Claude (`window.claude`, `DB`, `UID`, `brewsCol`). On the website it does nothing.
-
 ## Making a change
 
 1. Make a branch from `main`.

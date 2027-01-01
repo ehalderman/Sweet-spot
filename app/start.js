@@ -26,7 +26,7 @@ document.addEventListener(
   true
 );
 /* Send feedback in the menu of the recipe and grinder pages (recipes/menu.js) */
-if (/[?&]feedback\b/.test(location.search) && SB_ON) {
+if (/[?&]feedback\b/.test(location.search)) {
   history.replaceState(history.state, '', location.pathname + location.hash);
   setTimeout(openFeedback, 600);
 }

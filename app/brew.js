@@ -84,7 +84,7 @@ const justLines = b =>
                 .map(k => `<button type="button" data-better="${k}">${BTR[k][0]}</button>`)
                 .join('')}</div>`
             : ''
-      }${SB_ON && !DB && !SESS ? `<p class="keep">${lost() ? lostTxt() : `Saved only on this ${HERE}.`} <a href="signup.html" data-keep>Keep it safe ›</a></p>` : ''}`;
+      }${!SESS ? `<p class="keep">${lost() ? lostTxt() : `Saved only on this ${HERE}.`} <a href="signup.html" data-keep>Keep it safe ›</a></p>` : ''}`;
 app.addEventListener('click', async e => {
   const k = e.target.closest('[data-better]')?.dataset.better;
   if (e.target.closest('[data-keep]')) return track('keep_tap', {});
