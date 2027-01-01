@@ -45,8 +45,10 @@ const calls = (p, n) => p.evaluate(n => CALLS.filter(x => x[0] === n).map(x => x
   const n = (await calls(p, 'LocalNotifications.schedule'))[0]?.notifications || []; console.log(n.map(x => '       ' + Math.round((new Date(x.schedule.at) - Date.now()) / 1000) + ' s: ' + x.title + ' | ' + x.body).join('\n'));
   ok(n.length > 1 && /ready/.test(n.at(-1).body) && !n.some(x => /[{}<>]/.test(x.body)) && n.every(x => x.title === 'Standard V60'), 'leaving during a brew plans a message per step and one at the end');
   const before = (await calls(p, 'LocalNotifications.cancel')).length; await p.evaluate(() => ON.resume()); ok((await calls(p, 'LocalNotifications.cancel')).length === before + 1, 'coming back cancels them');
-  await p.evaluate(() => { GRANT = 'prompt'; ON.pause() }); await p.waitForTimeout(100); await p.evaluate(() => ON.resume()); await p.waitForTimeout(100); ok(!(await calls(p, 'LocalNotifications.requestPermissions')).length, 'never asks for permission in the middle of a brew');
-  await p.evaluate(() => { localStorage.removeItem('ss.act'); ON.resume() }); await p.waitForTimeout(100); ok((await calls(p, 'LocalNotifications.requestPermissions')).length === 1, 'asks once the brew is over');
+  // the question, before the first brew
+  await p.evaluate(() => localStorage.removeItem('ss.act')); await p.goto(U + '?q#recipe-v60'); await p.waitForTimeout(400); await p.evaluate(() => { GRANT = 'prompt'; track('guide_open', { rk: 'v60' }) }); await p.waitForSelector('.modal', { timeout: 4000 }).catch(() => {});
+  ok(/message when the next step starts/.test(await p.innerText('body')) && !(await calls(p, 'LocalNotifications.requestPermissions')).length, 'asks in our own words first'); await p.click('.modal button:text-is("Yes")'); await p.waitForTimeout(200);
+  ok((await calls(p, 'LocalNotifications.requestPermissions')).length === 1, 'then the phone asks'); await p.evaluate(() => track('guide_open', { rk: 'v60' })); await p.waitForTimeout(700); ok(!await p.$('.modal'), 'and never again');
   // the phone cleared the storage of the web page
   await p.evaluate(() => localStorage.removeItem('mygrind.v1')); await p.goto(U + '?again'); await p.waitForFunction(() => /"a1"/.test(localStorage.getItem('mygrind.v1') || ''), null, { timeout: 5000 }).catch(() => {});
   ok(await p.evaluate(() => /"a1"/.test(localStorage.getItem('mygrind.v1') || '')), 'brews come back when the phone cleared them'); await c.close() }

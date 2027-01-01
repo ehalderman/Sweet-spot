@@ -27,7 +27,9 @@ jobs:
       - name: Build, for a phone and for Google Play (not signed)
         run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
       - name: Open it on a pretend phone
+        timeout-minutes: 20
         run: |
+          set -x
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           bin=$ANDROID_HOME/cmdline-tools/latest/bin; img='system-images;android-36;google_apis;x86_64'
           (yes || true) | $bin/sdkmanager --install "$img" emulator platform-tools >/dev/null
@@ -41,6 +43,8 @@ jobs:
           $adb logcat -d | grep -iE 'Capacitor|AndroidRuntime|chromium' | tail -60 > build/android.log; cat build/android.log
           $adb shell pidof app.cupgrade || { echo 'The app stopped'; exit 1; }
           if grep -q 'FATAL EXCEPTION' build/android.log; then exit 1; fi
+          (cd .. && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --ignore-scripts >/dev/null); node try-android.mjs
+          $adb exec-out screencap -p > build/android-2.png
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -58,18 +62,20 @@ jobs:
       - run: npm ci && npm run copy && npx cap sync ios
       - name: Build for a pretend iPhone
         run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
-      - name: Open it
-        run: |
-          try() { # kind of device, name of the picture
-            id=$(xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[][] | select(.name | test($k))][0].udid'); echo "$1: $id"
-            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
-            xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app
-            xcrun simctl launch "$id" app.cupgrade; sleep 25; xcrun simctl io "$id" screenshot "build/$2.png"
-            xcrun simctl spawn "$id" launchctl list | grep -q app.cupgrade || { echo 'The app stopped'; exit 1; }
-            xcrun simctl shutdown "$id"; }
-          try '^iPhone .*Pro Max' iphone; try '^iPad Pro 13' ipad
       - name: Build for a real iPhone (not signed)
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive && ls build/App.xcarchive/Products/Applications/App.app | head -40
+      - name: Open it on a pretend iPhone and iPad
+        timeout-minutes: 15
+        run: |
+          set -x
+          try() { # kind of device, name of the picture
+            id=$(xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[][] | select(.name | test($k))][0].udid'); date
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id"; date
+            xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app
+            xcrun simctl launch "$id" app.cupgrade; sleep 25; xcrun simctl io "$id" screenshot "build/$2.png"
+            xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
+            xcrun simctl shutdown "$id"; }
+          try '^iPhone .*Pro Max' iphone; try '^iPad Pro 13' ipad
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: iphone, path: native/build/*.png }

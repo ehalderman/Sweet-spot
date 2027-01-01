@@ -40,7 +40,7 @@
     // links in emails open the website: an address inside the app means nothing to a mail program
     if (/\/auth\/v1\/.*[?&]redirect_to=/.test(u)) u = u.replace(/([?&]redirect_to=)[^&]*/, '$1' + encodeURIComponent(SITE));
     // in the usage stats the apps are counted apart from the website
-    if (/\/rest\/v1\/events$/.test(u) && o && o.body) try { const b = JSON.parse(o.body); if (b.site) o = { ...o, body: JSON.stringify({ ...b, site: window.CUPAPP }) } } catch (e) {}
+    if (/\/rest\/v1\/events$/.test(u) && o && o.body) try { const b = JSON.parse(o.body); if (/^(guide_open|easy_start)$/.test(b.name)) setTimeout(() => quiet(askNotes()), 400); if (b.site) o = { ...o, body: JSON.stringify({ ...b, site: window.CUPAPP }) } } catch (e) {}
     return realFetch(u, o);
   };
   // pages that are only on the website (the recipe and grinder pages) open in the browser
@@ -81,17 +81,20 @@
   const clear = () => quiet(Notes.cancel({ notifications: IDS }));
   async function away() {
     keepCopy(); const L = plan(Date.now()).concat(timers()).slice(0, 20); if (!L.length) return;
-    const p = await Notes.checkPermissions(); if (p.display !== 'granted') { if (p.display !== 'denied') try { sessionStorage.setItem('cup.ask', '1') } catch (e) {} return }
+    if ((await Notes.checkPermissions()).display !== 'granted') return;
     // Android only keeps an exact time for apps that may set alarms. We never send people to the settings for it.
     let exact = true; if (!IOS) try { exact = (await Notes.checkExactNotificationSetting()).exact_alarm === 'granted' } catch (e) { exact = false }
     await Notes.schedule({ notifications: L.map((x, i) => ({ id: 100 + i, title: x.title, body: x.body, schedule: { at: new Date(x.at), allowWhileIdle: true }, ...(IOS ? { interruptionLevel: 'active' } : { isExactNotification: exact }) })) });
   }
-  // Ask once it is useful: you left during a brew and that brew is over. Never in the middle of pouring.
-  async function askLater() { let want = false; try { want = !!sessionStorage.getItem('cup.ask') } catch (e) {} if (!want || plan(Date.now()).length || document.querySelector('.modal,#menu')) return;
-    try { sessionStorage.removeItem('cup.ask') } catch (e) {} await Notes.requestPermissions() }
+  // Asked once, on the page with the preparation of a first brew: then it makes sense, and nobody is pouring yet
+  const ASKED = 'cup.asked';
+  async function askNotes() {
+    if (get(ASKED) || (await Notes.checkPermissions()).display !== 'prompt' || document.querySelector('.modal,#menu')) return;
+    try { localStorage.setItem(ASKED, '1') } catch (e) {}
+    if (await askConfirm('Want a message when the next step starts?', 'Handy if you open another app during a brew.', 'Yes', 'No thanks')) await Notes.requestPermissions();
+  }
   App.addListener('pause', () => quiet(away()));
-  App.addListener('resume', () => { clear(); quiet(askLater()) });
-  addEventListener('hashchange', () => setTimeout(() => quiet(askLater()), 1500));
+  App.addListener('resume', () => clear());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepCopy() });
   clear();
 
@@ -101,5 +104,5 @@
     const h = location.hash.slice(1); if (/\/(login|signup)\.html$/.test(location.pathname) || (h && h !== 'home' && history.length > 1)) return history.back();
     quiet(App.minimizeApp());
   });
-  window.CUPTEST = { plan, away, askLater }; // for test.mjs
+  window.CUPTEST = { plan, away }; // for test.mjs
 })();
