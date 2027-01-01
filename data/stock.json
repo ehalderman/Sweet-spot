@@ -1,26 +1,369 @@
 {
  "r": {
+  "30ml Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Brazil Santos",
+    "Colombia Tulipa Antioquia",
+    "Ethiopia Sidamo",
+    "Ethiopia Sidamo Filter",
+    "Ethiopia Sidamo Decaf",
+    "Colombia Tulpia Antioquia Filter"
+   ],
+   "out": [
+    "Colombia Tulipa Antioquia Filter"
+   ],
+   "last": {
+    "Colombia Tulipa Antioquia Filter": "2027-01-01"
+   },
+   "add": [
+    [
+     "Colombia Tulpia Antioquia Filter",
+     "Colombia",
+     1,
+     "light"
+    ]
+   ],
+   "u": {
+    "Brazil Santos": "https://shop.30ml.nl/product/brazil-santos/",
+    "Colombia Tulipa Antioquia": "https://shop.30ml.nl/product/colombia-tulpia-antioquia/",
+    "Ethiopia Sidamo": "https://shop.30ml.nl/product/ethiopie-sidamo/",
+    "Ethiopia Sidamo Filter": "https://shop.30ml.nl/product/ethiopie-sidamo-filter/",
+    "Ethiopia Sidamo Decaf": "https://shop.30ml.nl/product/ethiopie-sidamo-decaf/",
+    "Colombia Tulpia Antioquia Filter": "https://shop.30ml.nl/product/colombia-tulipa-antioquia-filter/"
+   }
+  },
+  "A Matter of Concrete": {
+   "at": "2027-01-01",
+   "in": [
+    "/000 Houseblend",
+    "/001 São Domingos",
+    "/004 El Girasol",
+    "/025 Ashenafi Getaneh",
+    "/042 Julián Calderón",
+    "/052 Julián Calderón",
+    "/054.1 Yellow Catuaí, Fazenda Guariroba",
+    "/054.2 Pink Bourbon, Fazenda Guariroba",
+    "/056 Rung’eto Kiangoi",
+    "/057 Arsenio Sandoval",
+    "/058 Don Héctor Díaz",
+    "/060 Yoiner Mosquera",
+    "Gesha Las Virginias COE #4",
+    "La Quebraditas",
+    "Maragesha",
+    "Caturra Decaf Nogales",
+    "Typica Decaf Nogales",
+    "Decaf El Trebol",
+    "Gesha Las Marias",
+    "Inter Scaldes Blend",
+    "Windkracht 4",
+    "Windstil",
+    "Ethiopia – Ashenafi Getaneh",
+    "Brazil Pink Bourbon – Fazenda Guariroba",
+    "Brazil Yellow Catuaí – Fazenda Guariroba",
+    "Sidra Ecuador – La Reserva",
+    "Colombia – Yoiner Mosquera",
+    "Colombia – Don Héctor Díaz",
+    "Colombia – Arsenio Sandoval – Chiroso",
+    "Kenya – Rung’eto Kiangoi",
+    "Colombia – Julián Calderón",
+    "Barnum Blend – 60 Brazil / 40 Guatemala",
+    "A.M.O.C. worldwide project – rosado × rosado",
+    "Archive – blend",
+    "Brazil – São Domingos",
+    "Laurina3 Indonesia – Supriyanto",
+    "Guatemala – Las Brisas – La Cumbre",
+    "Colombia – El Girasol"
+   ],
+   "out": [
+    "Rosado x Rosado",
+    "Sidra Wush Wush La Reserva",
+    "Laurina Supriyanto",
+    "Finca El Jaragual"
+   ],
+   "last": {
+    "Rosado x Rosado": "2027-01-01",
+    "Sidra Wush Wush La Reserva": "2027-01-01",
+    "Laurina Supriyanto": "2027-01-01",
+    "Finca El Jaragual": "2027-01-01"
+   },
+   "add": [
+    [
+     "Ethiopia – Ashenafi Getaneh",
+     "Ethiopia",
+     1,
+     ""
+    ],
+    [
+     "Brazil Pink Bourbon – Fazenda Guariroba",
+     "Brazil",
+     1,
+     ""
+    ],
+    [
+     "Brazil Yellow Catuaí – Fazenda Guariroba",
+     "Brazil",
+     1,
+     ""
+    ],
+    [
+     "Sidra Ecuador – La Reserva",
+     "Ecuador",
+     1,
+     ""
+    ],
+    [
+     "Colombia – Yoiner Mosquera",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Colombia – Don Héctor Díaz",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Colombia – Arsenio Sandoval – Chiroso",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Kenya – Rung’eto Kiangoi",
+     "Kenya",
+     1,
+     ""
+    ],
+    [
+     "Colombia – Julián Calderón",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Barnum Blend – 60 Brazil / 40 Guatemala",
+     "Brazil & Guatemala, blend",
+     1,
+     ""
+    ],
+    [
+     "A.M.O.C. worldwide project – rosado × rosado",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Archive – blend",
+     "blend",
+     1,
+     ""
+    ],
+    [
+     "Brazil – São Domingos",
+     "Brazil",
+     1,
+     ""
+    ],
+    [
+     "Laurina3 Indonesia – Supriyanto",
+     "Indonesia",
+     1,
+     ""
+    ],
+    [
+     "Guatemala – Las Brisas – La Cumbre",
+     "Guatemala",
+     1,
+     ""
+    ],
+    [
+     "Colombia – El Girasol",
+     "Colombia",
+     1,
+     ""
+    ]
+   ],
+   "u": {
+    "/000 Houseblend": "https://amatterofconcrete.com/product/000/",
+    "/001 São Domingos": "https://amatterofconcrete.com/product/001%c2%b3/",
+    "/004 El Girasol": "https://amatterofconcrete.com/product/004/",
+    "/025 Ashenafi Getaneh": "https://amatterofconcrete.com/product/025/",
+    "/042 Julián Calderón": "https://amatterofconcrete.com/product/042/",
+    "/052 Julián Calderón": "https://amatterofconcrete.com/product/052/",
+    "/054.1 Yellow Catuaí, Fazenda Guariroba": "https://amatterofconcrete.com/product/054-1/",
+    "/054.2 Pink Bourbon, Fazenda Guariroba": "https://amatterofconcrete.com/product/054-2/",
+    "/056 Rung’eto Kiangoi": "https://amatterofconcrete.com/product/056/",
+    "/057 Arsenio Sandoval": "https://amatterofconcrete.com/product/057/",
+    "/058 Don Héctor Díaz": "https://amatterofconcrete.com/product/058/",
+    "/060 Yoiner Mosquera": "https://amatterofconcrete.com/product/060/",
+    "Gesha Las Virginias COE #4": "https://amatterofconcrete.com/product/gesha-honduras-las-virginias-coe-4/",
+    "La Quebraditas": "https://amatterofconcrete.com/product/typicamejorado/",
+    "Maragesha": "https://amatterofconcrete.com/product/drip-bags-maragesha-2/",
+    "Caturra Decaf Nogales": "https://amatterofconcrete.com/product/caturra-decaf-colombia-nogales/",
+    "Typica Decaf Nogales": "https://amatterofconcrete.com/product/typica-decaf-colombia-nogales/",
+    "Decaf El Trebol": "https://amatterofconcrete.com/product/decaf-el-trebol-colombia/",
+    "Gesha Las Marias": "https://amatterofconcrete.com/product/las-marias/",
+    "Finca El Jaragual": "https://amatterofconcrete.com/product/rosado/",
+    "Inter Scaldes Blend": "https://amatterofconcrete.com/product/inter-scaldes-blend/",
+    "Windkracht 4": "https://amatterofconcrete.com/product/windkracht-4-350/",
+    "Windstil": "https://amatterofconcrete.com/product/windstil/",
+    "Ethiopia – Ashenafi Getaneh": "https://amatterofconcrete.com/product/025/",
+    "Brazil Pink Bourbon – Fazenda Guariroba": "https://amatterofconcrete.com/product/054-2/",
+    "Brazil Yellow Catuaí – Fazenda Guariroba": "https://amatterofconcrete.com/product/054-1/",
+    "Sidra Ecuador – La Reserva": "https://amatterofconcrete.com/product/sidra/",
+    "Colombia – Yoiner Mosquera": "https://amatterofconcrete.com/product/060/",
+    "Colombia – Don Héctor Díaz": "https://amatterofconcrete.com/product/058/",
+    "Colombia – Arsenio Sandoval – Chiroso": "https://amatterofconcrete.com/product/057/",
+    "Kenya – Rung’eto Kiangoi": "https://amatterofconcrete.com/product/056/",
+    "Colombia – Julián Calderón": "https://amatterofconcrete.com/product/042/",
+    "Barnum Blend – 60 Brazil / 40 Guatemala": "https://amatterofconcrete.com/product/barnum/",
+    "A.M.O.C. worldwide project – rosado × rosado": "https://amatterofconcrete.com/product/worldwideproject/",
+    "Archive – blend": "https://amatterofconcrete.com/product/archive/",
+    "Brazil – São Domingos": "https://amatterofconcrete.com/product/001%c2%b3/",
+    "Laurina3 Indonesia – Supriyanto": "https://amatterofconcrete.com/product/laurina/",
+    "Guatemala – Las Brisas – La Cumbre": "https://amatterofconcrete.com/product/022/",
+    "Colombia – El Girasol": "https://amatterofconcrete.com/product/004/"
+   }
+  },
+  "Andy Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Kenya Gathiru-ini AB, Filter",
+    "Kenya Gathiru-ini AB, Espresso",
+    "Ethiopia Esayas Beriso, Filter",
+    "Ethiopia Esayas Beriso, Espresso",
+    "Holiday Season Blend, Espresso",
+    "Colombia Los Patios Cherry, Filter",
+    "Colombia Brayan Alvear, Filter",
+    "Ethiopia chelbesa, Filter",
+    "Brazil Fazenda Pinheiro, Filter",
+    "Brazil Fazenda Pinheiro, Espresso",
+    "Decaf",
+    "Blend",
+    "Colombia, Tumbaga, Deca Espresso",
+    "Blend Espresso"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Kenya Gathiru-ini AB, Filter": "https://andy-roasters.be/products/kenya-gathiruini-filter-copy",
+    "Kenya Gathiru-ini AB, Espresso": "https://andy-roasters.be/products/kenya-ghathiruini-espresso",
+    "Ethiopia Esayas Beriso, Filter": "https://andy-roasters.be/products/ethiopia-esayas-beriso-filter",
+    "Ethiopia Esayas Beriso, Espresso": "https://andy-roasters.be/products/ethiopia-esayas-beriso-espresso",
+    "Holiday Season Blend, Espresso": "https://andy-roasters.be/products/holiday-season-blend-espresso",
+    "Colombia Los Patios Cherry, Filter": "https://andy-roasters.be/products/colombia-los-patios-cherry-filter",
+    "Colombia Brayan Alvear, Filter": "https://andy-roasters.be/products/colombia-solsticio-filter-copy",
+    "Ethiopia chelbesa, Filter": "https://andy-roasters.be/products/ethiopia-chelbesa-filter",
+    "Brazil Fazenda Pinheiro, Filter": "https://andy-roasters.be/products/brazil-fazenda-pinheiro-filter",
+    "Brazil Fazenda Pinheiro, Espresso": "https://andy-roasters.be/products/brazil-fazenda-pinheiro-espresso",
+    "Decaf": "https://andy-roasters.be/products/decaf",
+    "Blend": "https://andy-roasters.be/products/blend",
+    "Colombia, Tumbaga, Deca Espresso": "https://andy-roasters.be/products/colombia-tumbaga-decaf-espresso",
+    "Blend Espresso": "https://andy-roasters.be/products/blend-espresso"
+   }
+  },
   "BRYG Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Flow Blend",
     "Lagom Blend",
+    "Ethiopia Washed Decaf",
     "Ethiopia Tigist Abyot Natural",
     "Nicaragua Finca Santa Isabel Washed"
    ],
    "out": [
-    "Ethiopia Washed Decaf",
     "Ethiopia Limu Kottaa Co-op Washed"
    ],
+   "last": {
+    "Ethiopia Limu Kottaa Co-op Washed": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Flow Blend": "https://brygcoffee.com/product/african-flow-blend-espresso-1000gr/",
     "Lagom Blend": "https://brygcoffee.com/product/lagom-blend-espresso-1000gr/",
+    "Ethiopia Washed Decaf": "https://brygcoffee.com/product/decaf-ethiopie-gewassen-250-gram/",
     "Ethiopia Tigist Abyot Natural": "https://brygcoffee.com/product/ethiopia-tigist-abyot-natural-250-gram/",
     "Nicaragua Finca Santa Isabel Washed": "https://brygcoffee.com/product/nicaragua-jinotega-finca-santa-isabel-washed/"
    }
   },
+  "Back To Black": {
+   "at": "2027-01-01",
+   "in": [
+    "Burundi Heza Hills Washed",
+    "Indonesia Reza Nurullah Double Mosto",
+    "Indonesia Reza Nurullah Lactic Natural",
+    "El Salvador Rodolfo Ruffatti 72h Maceration",
+    "Uganda Rwenzori Natural",
+    "Brazil Diamond Natural",
+    "Peace Blend Decaf",
+    "Colombia Excelso EP Washed",
+    "India-Kerehaklu Estate – Anoxically Fermented"
+   ],
+   "out": [
+    "India Kerehaklu Estate Anoxic Fermented"
+   ],
+   "last": {
+    "India Kerehaklu Estate Anoxic Fermented": "2027-01-01"
+   },
+   "add": [
+    [
+     "India-Kerehaklu Estate – Anoxically Fermented",
+     "India",
+     1,
+     ""
+    ]
+   ],
+   "u": {
+    "Burundi Heza Hills Washed": "https://backtoblackcoffee.nl/shop/burundi-hezahills-washed/",
+    "Indonesia Reza Nurullah Double Mosto": "https://backtoblackcoffee.nl/shop/indonesia-reza-nurullah-double-mosto/",
+    "Indonesia Reza Nurullah Lactic Natural": "https://backtoblackcoffee.nl/shop/reza-lactic-natural/",
+    "El Salvador Rodolfo Ruffatti 72h Maceration": "https://backtoblackcoffee.nl/shop/el-salvador-rodolfo-ruffatti-72hmaceration/",
+    "Uganda Rwenzori Natural": "https://backtoblackcoffee.nl/shop/uganda-rwenzori-natural/",
+    "Brazil Diamond Natural": "https://backtoblackcoffee.nl/shop/brazil-diamond-natural/",
+    "Peace Blend Decaf": "https://backtoblackcoffee.nl/shop/ethiopiacolombia-decaf/",
+    "Colombia Excelso EP Washed": "https://backtoblackcoffee.nl/shop/colombia-excelso-ep-washed/",
+    "India-Kerehaklu Estate – Anoxically Fermented": "https://backtoblackcoffee.nl/shop/india-kerehaklu-estate-anoxically-fermented/"
+   }
+  },
+  "Badeta Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Samba Reserve",
+    "La Victoria",
+    "Peach Geisha",
+    "Koffieparadijs",
+    "Decaf Peru"
+   ],
+   "out": [
+    "Frinsa Estate",
+    "Chelbesa",
+    "Corazon de Jesus",
+    "Bantu Blossom"
+   ],
+   "last": {
+    "Frinsa Estate": "2027-01-01",
+    "Chelbesa": "2027-01-01",
+    "Corazon de Jesus": "2027-01-01",
+    "Bantu Blossom": "2027-01-01"
+   },
+   "add": [],
+   "u": {
+    "Samba Reserve": "https://badeta.nl/product/brazilie-samba-reserve/",
+    "La Victoria": "https://badeta.nl/product/colombia-la-victoria/",
+    "Peach Geisha": "https://badeta.nl/product/colombia-peach-geisha/",
+    "Koffieparadijs": "https://badeta.nl/product/badeta-koffieparadijs/",
+    "Frinsa Estate": "https://badeta.nl/product/indonesie-frinsa-estate/",
+    "Chelbesa": "https://badeta.nl/product/ethiopie-chelbesa/",
+    "Corazon de Jesus": "https://badeta.nl/product/costa-rica-corazon-de-jesus/",
+    "Bantu Blossom": "https://badeta.nl/product/uganda-bantu-blossom/",
+    "Decaf Peru": "https://badeta.nl/product/decafperu/"
+   }
+  },
   "Baobab Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Colombia Huila",
     "Guatemala Huehuetenango",
@@ -31,6 +374,8 @@
     "Colombia Decaf"
    ],
    "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Colombia Huila": "https://baobabcoffee.nl/products/colombia-huila",
     "Guatemala Huehuetenango": "https://baobabcoffee.nl/products/kenya-kirinyaga-copy",
@@ -42,45 +387,118 @@
    }
   },
   "Beans&Dreams": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Colombia Light Roast",
     "Colombia Medium Dark",
+    "Brazil Medium Dark",
     "Cameroon Medium Dark",
     "LOFT Blend",
     "Colombia Decaf"
    ],
-   "out": [
-    "Brazil Medium Dark"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Colombia Light Roast": "https://beans-dreams.com/product/colombia-lightroast/",
     "Colombia Medium Dark": "https://beans-dreams.com/product/colombiamediumdark/",
+    "Brazil Medium Dark": "https://beans-dreams.com/product/brazilie/",
     "Cameroon Medium Dark": "https://beans-dreams.com/product/cameroonmediumdark/",
     "LOFT Blend": "https://beans-dreams.com/product/loftblend/",
     "Colombia Decaf": "https://beans-dreams.com/product/colombia-decaf/"
    }
   },
   "Black & Bloom": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Ethiopia Telila Genji Challa Washed",
     "Colombia Yulieth Mora Yeast Inoculated Ombligon",
     "Brazil Caixa de Fruta Natural",
-    "Ethiopia Limu-2 Wolemso Washed"
+    "Ethiopia Limu-2 Wolemso Washed",
+    "Competition Series: Panama WushWush Natural lots",
+    "Nightcap: Colombia Divino Niño washed Decaf EA Process"
    ],
    "out": [
     "Colombia Jose Gregorio Washed Geisha"
+   ],
+   "last": {
+    "Colombia Jose Gregorio Washed Geisha": "2027-01-01"
+   },
+   "add": [
+    [
+     "Competition Series: Panama WushWush Natural lots",
+     "Panama",
+     1,
+     ""
+    ],
+    [
+     "Nightcap: Colombia Divino Niño washed Decaf EA Process",
+     "Colombia, decaf",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Ethiopia Telila Genji Challa Washed": "https://blackandbloom.nl/products/espresso-ethiopia-telila-genji-challa-washed",
     "Colombia Yulieth Mora Yeast Inoculated Ombligon": "https://blackandbloom.nl/products/special-series-filter-colombia-yulith-mora-yeast-inoculated-ombligon",
     "Brazil Caixa de Fruta Natural": "https://blackandbloom.nl/products/espresso-brazil-caixa-de-fruta-natural",
-    "Ethiopia Limu-2 Wolemso Washed": "https://blackandbloom.nl/products/filter-ethiopia-limu-2-wolemso-washed"
+    "Ethiopia Limu-2 Wolemso Washed": "https://blackandbloom.nl/products/filter-ethiopia-limu-2-wolemso-washed",
+    "Competition Series: Panama WushWush Natural lots": "https://blackandbloom.nl/products/competition-series-panama-wushwush-natural-lots-125gr",
+    "Nightcap: Colombia Divino Niño washed Decaf EA Process": "https://blackandbloom.nl/products/decaf-colombia-divino-nino-washed-ea-process"
+   }
+  },
+  "Black Potion Coffee": {
+   "at": "2027-01-01",
+   "in": [
+    "Farm Tuang",
+    "Mushonyi",
+    "Finca los Angeles",
+    "Rocket flower",
+    "Shady Bayter",
+    "Finca la bolsa",
+    "Minimalism • Decaf",
+    "Finca el Paraiso",
+    "Finca agua tibia",
+    "Zarza bella vista",
+    "Nestor Lasso",
+    "Don Alexis",
+    "Finca El Diviso",
+    "Lalesa Ephtah",
+    "Kibingo",
+    "Futurism • Costa Rica",
+    "Modernism • Colombia",
+    "Expressionism • Brazil",
+    "Carlos Pola",
+    "Ngonyi AA"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Farm Tuang": "https://blackpotioncoffee.com/products/tuang",
+    "Mushonyi": "https://blackpotioncoffee.com/products/mushonyi",
+    "Finca los Angeles": "https://blackpotioncoffee.com/products/finca-los-angeles",
+    "Rocket flower": "https://blackpotioncoffee.com/products/rocket-flower",
+    "Shady Bayter": "https://blackpotioncoffee.com/products/shady-bayter",
+    "Finca la bolsa": "https://blackpotioncoffee.com/products/finca-la-bolsa",
+    "Minimalism • Decaf": "https://blackpotioncoffee.com/products/minimalism",
+    "Finca el Paraiso": "https://blackpotioncoffee.com/products/finca-el-paraiso",
+    "Finca agua tibia": "https://blackpotioncoffee.com/products/finca-agua-tibia",
+    "Zarza bella vista": "https://blackpotioncoffee.com/products/zarza",
+    "Nestor Lasso": "https://blackpotioncoffee.com/products/nestor-lasso",
+    "Don Alexis": "https://blackpotioncoffee.com/products/don-alexis",
+    "Finca El Diviso": "https://blackpotioncoffee.com/products/finca-el-diviso",
+    "Lalesa Ephtah": "https://blackpotioncoffee.com/products/lalesa-ephtah",
+    "Kibingo": "https://blackpotioncoffee.com/products/burundi-kibingo",
+    "Futurism • Costa Rica": "https://blackpotioncoffee.com/products/futurism",
+    "Modernism • Colombia": "https://blackpotioncoffee.com/products/modernism",
+    "Expressionism • Brazil": "https://blackpotioncoffee.com/products/expressionism",
+    "Carlos Pola": "https://blackpotioncoffee.com/products/carlos-pola",
+    "Ngonyi AA": "https://blackpotioncoffee.com/products/ngonyi"
    }
   },
   "Bocca": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Soulmate",
     "Bombita",
@@ -95,12 +513,13 @@
     "Daily Business Blend Dark Roast",
     "House Blend",
     "Espresso Blend",
-    "Baristina Blend"
-   ],
-   "out": [
+    "Baristina Blend",
     "Decaf Brazil",
     "Decaf Ethiopia"
    ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Soulmate": "https://bocca.nl/products/soulmate",
     "Bombita": "https://bocca.nl/products/bombita",
@@ -115,11 +534,13 @@
     "Daily Business Blend Dark Roast": "https://bocca.nl/products/daily-business-blend-dark-roast",
     "House Blend": "https://bocca.nl/products/brander1-house-blend",
     "Espresso Blend": "https://bocca.nl/products/brander1-espresso-blend",
-    "Baristina Blend": "https://bocca.nl/products/baristina-blend-whole-beans"
+    "Baristina Blend": "https://bocca.nl/products/baristina-blend-whole-beans",
+    "Decaf Brazil": "https://bocca.nl/products/decaf-brazil",
+    "Decaf Ethiopia": "https://bocca.nl/products/decaf"
    }
   },
   "Bonanza Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "La Nueva Montaña",
     "Don Eli Reposado",
@@ -137,6 +558,11 @@
     "Velvet Dusk",
     "Winter Orchard"
    ],
+   "last": {
+    "Velvet Dusk": "2027-01-01",
+    "Winter Orchard": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "La Nueva Montaña": "https://www.bonanzacoffee.de/products/la-nueva-montana",
     "Don Eli Reposado": "https://www.bonanzacoffee.de/products/don-eli-reposado",
@@ -151,8 +577,58 @@
     "Dark Roast": "https://www.bonanzacoffee.de/products/dark-roast"
    }
   },
+  "Boo Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Nicaragua – La Estrella – Seasonal Espresso",
+    "El Salvador – El Gobiado",
+    "Naughty & Nice – Christmas Edition",
+    "India – Ratnagiri Estate",
+    "Ethiopia – Boku",
+    "Uganda – Sipi",
+    "Starlight Decaf – Colombia",
+    "Moonlight Blend",
+    "Sugar Rush – Carlos Pola",
+    "Cloud Nine – Jorge Rojas",
+    "Sunlight Blend"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Nicaragua – La Estrella – Seasonal Espresso": "https://boocoffeeroasters.com/products/nicaragua-la-estrella-seasonal-espresso",
+    "El Salvador – El Gobiado": "https://boocoffeeroasters.com/products/el-salvador-el-gobiado",
+    "Naughty & Nice – Christmas Edition": "https://boocoffeeroasters.com/products/naughty-nice-christmas-edition",
+    "India – Ratnagiri Estate": "https://boocoffeeroasters.com/products/india-ratnagiri-estate-2",
+    "Ethiopia – Boku": "https://boocoffeeroasters.com/products/ethiopia-boku",
+    "Uganda – Sipi": "https://boocoffeeroasters.com/products/uganda-sipi",
+    "Starlight Decaf – Colombia": "https://boocoffeeroasters.com/products/starlight-decaf-1",
+    "Moonlight Blend": "https://boocoffeeroasters.com/products/moonlight-test",
+    "Sugar Rush – Carlos Pola": "https://boocoffeeroasters.com/products/sugar-rush-carlos-pola",
+    "Cloud Nine – Jorge Rojas": "https://boocoffeeroasters.com/products/cloud-nine-jorge-rojas",
+    "Sunlight Blend": "https://boocoffeeroasters.com/products/sunlight-blend"
+   }
+  },
+  "Branderij Luijendijk": {
+   "at": "2027-01-01",
+   "in": [
+    "Peru Chuquibamba",
+    "Brazil Fazenda Pedra Preta",
+    "Colombia Los Osos",
+    "Cameroon Oku"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Peru Chuquibamba": "https://www.branderij-luijendijk.nl/product/peru-chuquibamba/",
+    "Brazil Fazenda Pedra Preta": "https://www.branderij-luijendijk.nl/product/brazil-fazenda-pedra-preta/",
+    "Colombia Los Osos": "https://www.branderij-luijendijk.nl/product/koffie-colombia-los-osos/",
+    "Cameroon Oku": "https://www.branderij-luijendijk.nl/product/more-than-fair-kameroen-koffie/"
+   }
+  },
   "Brandmeester’s": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Aficionado",
     "Magusto",
@@ -161,12 +637,16 @@
     "Segundo",
     "Campionissimo",
     "Cafeïnevrij",
+    "Guatemala Antigua",
     "Floresta"
    ],
    "out": [
-    "Seizoensmelange",
-    "Guatemala Antigua"
+    "Seizoensmelange"
    ],
+   "last": {
+    "Seizoensmelange": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Aficionado": "https://www.brandmeesters.nl/product/aficionado/",
     "Magusto": "https://www.brandmeesters.nl/product/magusto/",
@@ -175,41 +655,115 @@
     "Segundo": "https://www.brandmeesters.nl/product/segundo/",
     "Campionissimo": "https://www.brandmeesters.nl/product/campionissimo/",
     "Cafeïnevrij": "https://www.brandmeesters.nl/product/cafeinevrij/",
+    "Guatemala Antigua": "https://www.brandmeesters.nl/product/guatemala-antigua/",
     "Floresta": "https://www.brandmeesters.nl/product/floresta/"
    }
   },
   "Caffènation": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Chelbesa Washed",
-    "Kiwabo Natural",
-    "Decaf Pink Bourbon",
-    "Brazil Ian Cascavel Vermelha",
-    "Kiangoi AA",
-    "Kiangothe AA",
-    "Roast ED",
-    "Milk Man Flat White"
-   ],
-   "out": [
     "Kimuli Washed Filter",
     "Kimuli Washed Espresso",
+    "Kiwabo Natural",
     "Gundikhan Estate Espresso",
+    "Decaf Pink Bourbon",
     "Linarco Rodriguez Pink Bourbon",
-    "Rafael Aya Pink Bourbon"
+    "Rafael Aya Pink Bourbon",
+    "Brazil Ian Cascavel Vermelha",
+    "Kiangothe AA",
+    "Roast ED",
+    "Milk Man Flat White",
+    "Filter – Kenya Kirinyaga KII AB",
+    "Filter/Espresso – Ethiopia Guji Buku Natural",
+    "Rare Coffee Series: India Gundikhan Estate Yeast Process- Filter",
+    "Sugar Cane Decaf Tumbaga '27"
+   ],
+   "out": [
+    "Kiangoi AA"
+   ],
+   "last": {
+    "Kiangoi AA": "2026-12-27"
+   },
+   "add": [
+    [
+     "Filter – Kenya Kirinyaga KII AB",
+     "Kenya",
+     1,
+     "light"
+    ],
+    [
+     "Filter/Espresso – Ethiopia Guji Buku Natural",
+     "Ethiopia",
+     1,
+     "omni"
+    ],
+    [
+     "Rare Coffee Series: India Gundikhan Estate Yeast Process- Filter",
+     "India",
+     1,
+     "light"
+    ],
+    [
+     "Sugar Cane Decaf Tumbaga '27",
+     "Colombia, decaf",
+     1,
+     "omni"
+    ]
    ],
    "u": {
     "Chelbesa Washed": "https://caffenation.be/products/filter-ethiopia-yirgacheffe-chelbesa",
+    "Kimuli Washed Filter": "https://caffenation.be/products/filter-uganda-bulambuli-kimuli-washed",
+    "Kimuli Washed Espresso": "https://caffenation.be/products/espresso-uganda-bulambuli-kimuli-washed",
     "Kiwabo Natural": "https://caffenation.be/products/filter-espresso-uganda-bulambuli-kiwabo-natural",
+    "Gundikhan Estate Espresso": "https://caffenation.be/products/rare-coffee-series-india-gundikhan-estate-yeast-process-espresso-roast",
     "Decaf Pink Bourbon": "https://caffenation.be/products/specialty-washed-decaf-azahar",
+    "Linarco Rodriguez Pink Bourbon": "https://caffenation.be/products/x-mas-filter-espresso-washed-pink-bourbon-by-linarco-rodriguez",
+    "Rafael Aya Pink Bourbon": "https://caffenation.be/products/x-mas-filter-espresso-natural-pink-bourbon-by-rafael-aya",
     "Brazil Ian Cascavel Vermelha": "https://caffenation.be/products/brazil-ian-cascavel-vermelha-natural",
-    "Kiangoi AA": "https://caffenation.be/products/filter-new-crop-kenya-kirinyaga-kiangoi-aa",
     "Kiangothe AA": "https://caffenation.be/products/filter-new-crop-kenya-kirinyaga-kiangothe-aa",
     "Roast ED": "https://caffenation.be/products/roast-ed-free-grinding",
-    "Milk Man Flat White": "https://caffenation.be/products/milk-man-espresso-blend"
+    "Milk Man Flat White": "https://caffenation.be/products/milk-man-espresso-blend",
+    "Filter – Kenya Kirinyaga KII AB": "https://caffenation.be/products/espresso-kenya-kirinyaga-kii-ab",
+    "Filter/Espresso – Ethiopia Guji Buku Natural": "https://caffenation.be/products/miss-xx-filter-espresso-ethiopia-chelbesa-natural",
+    "Rare Coffee Series: India Gundikhan Estate Yeast Process- Filter": "https://caffenation.be/products/rare-coffee-series-india-gundikhan-estate-yeast-process-filter-roast",
+    "Sugar Cane Decaf Tumbaga '27": "https://caffenation.be/products/decaf-dan-colombia-cauca-caldono-sugar-cane-free-grinding-possible"
+   }
+  },
+  "Café Velvet": {
+   "at": "2027-01-01",
+   "in": [
+    "Colombia – Q52 Sudan Rume Natural By Edison Argote",
+    "Colombia P-00 by Wilton Benitez",
+    "Midnight Blues by Diego and Jhoan Vergara",
+    "Black Velvet by Velvet Coffee",
+    "La Planta by Adrian, Nestor Lasso & family",
+    "La Montaña by Hernando, Stefany, Alexis and Karen",
+    "Red Bourbon P-00 by Wilton Benitez",
+    "Ombligon by Nestor Lasso",
+    "Chiroso P-16 by Wilton Benitez",
+    "Fundacion by Arley Delgado and Yudy Guaca",
+    "Clásico by Velvet Coffee"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Colombia – Q52 Sudan Rume Natural By Edison Argote": "https://www.cafevelvet.co/products/colombia-q52-sudan-rume-by-edison-argote-from-quebraditas",
+    "Colombia P-00 by Wilton Benitez": "https://www.cafevelvet.co/products/colombia-wilton-benitez",
+    "Midnight Blues by Diego and Jhoan Vergara": "https://www.cafevelvet.co/products/colombia-chiroso-microlot-by-diego-jhoan-vergara-copy",
+    "Black Velvet by Velvet Coffee": "https://www.cafevelvet.co/products/clasico-by-velvet-coffee-copy",
+    "La Planta by Adrian, Nestor Lasso & family": "https://www.cafevelvet.co/products/la-planta-by-adrian-and-nestor-lasso",
+    "La Montaña by Hernando, Stefany, Alexis and Karen": "https://www.cafevelvet.co/products/la-montana-by-velvet-coffee",
+    "Red Bourbon P-00 by Wilton Benitez": "https://www.cafevelvet.co/products/red-bourbon-by-wilton-benitez",
+    "Ombligon by Nestor Lasso": "https://www.cafevelvet.co/products/el-dorado-ombligon",
+    "Chiroso P-16 by Wilton Benitez": "https://www.cafevelvet.co/products/chiroso-wilton-benitez",
+    "Fundacion by Arley Delgado and Yudy Guaca": "https://www.cafevelvet.co/products/fundacion",
+    "Clásico by Velvet Coffee": "https://www.cafevelvet.co/products/clasico"
    }
   },
   "Coffee Collective": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Takesi Gesha",
     "Kalibus Gesha",
@@ -224,7 +778,13 @@
     "Mulugeta Espresso",
     "Gichathaini",
     "Kieni",
-    "Kieni Espresso"
+    "Kieni Espresso",
+    "Palma Pampa Gesha",
+    "Bella Elizabeth Espresso",
+    "Barro",
+    "Barro Espresso",
+    "El Mesón",
+    "Morgenrist"
    ],
    "out": [
     "Kii",
@@ -233,6 +793,52 @@
     "Julekaffe Espresso",
     "Takesi Catuaí",
     "Legesse Natural"
+   ],
+   "last": {
+    "Kii": "2027-01-01",
+    "Bekele Anaerobic Espresso": "2027-01-01",
+    "Reshad Espresso": "2027-01-01",
+    "Julekaffe Espresso": "2027-01-01",
+    "Takesi Catuaí": "2027-01-01",
+    "Legesse Natural": "2027-01-01"
+   },
+   "add": [
+    [
+     "Palma Pampa Gesha",
+     "Peru",
+     1,
+     "light"
+    ],
+    [
+     "Bella Elizabeth Espresso",
+     "Guatemala",
+     1,
+     "espresso"
+    ],
+    [
+     "Barro",
+     "Peru",
+     1,
+     "light"
+    ],
+    [
+     "Barro Espresso",
+     "Peru",
+     1,
+     "espresso"
+    ],
+    [
+     "El Mesón",
+     "Colombia",
+     1,
+     "light"
+    ],
+    [
+     "Morgenrist",
+     "",
+     1,
+     "light"
+    ]
    ],
    "u": {
     "Takesi Gesha": "https://coffeecollective.dk/products/takesi-gesha-100g",
@@ -244,27 +850,33 @@
     "Familia Lizaraso Espresso": "https://coffeecollective.dk/products/familia-lizaraso-espresso-3kg",
     "Bekele Honey": "https://coffeecollective.dk/products/bekele-honey-3kg",
     "Bekele Honey Espresso": "https://coffeecollective.dk/products/bekele-honey-espresso-1kg",
-    "Bekele Anaerobic Espresso": "https://coffeecollective.dk/products/bekele-anaerobic-espresso-250g",
     "Mulugeta": "https://coffeecollective.dk/products/mulugeta-3kg",
     "Mulugeta Espresso": "https://coffeecollective.dk/products/mulugeta-espresso-3kg",
     "Gichathaini": "https://coffeecollective.dk/products/gichathaini-3kg",
     "Kieni": "https://coffeecollective.dk/products/kieni-3kg",
     "Kieni Espresso": "https://coffeecollective.dk/products/kieni-espresso-3kg",
-    "Julekaffe Espresso": "https://coffeecollective.dk/products/julekaffe-espresso-2026-250g",
-    "Takesi Catuaí": "https://coffeecollective.dk/products/takesi-catuai-200g",
-    "Legesse Natural": "https://coffeecollective.dk/products/legesse-natural-250-g"
+    "Palma Pampa Gesha": "https://coffeecollective.dk/products/palma-pampa-gesha-1kg",
+    "Bella Elizabeth Espresso": "https://coffeecollective.dk/products/bella-elizabeth-espresso-1kg",
+    "Barro": "https://coffeecollective.dk/products/barro-1kg",
+    "Barro Espresso": "https://coffeecollective.dk/products/barro-espresso-1kg",
+    "El Mesón": "https://coffeecollective.dk/products/el-meson-1kg",
+    "Morgenrist": "https://coffeecollective.dk/products/morgenrist-1kg"
    }
   },
   "Coffee Goddess": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Guatemala",
     "Panama",
     "Costa Rica",
+    "Brazil Tropical Bahia",
+    "Ethiopia Yirgacheffe",
     "Vietnam Dalat Lam Dong",
     "Peru Selva Central",
     "Honduras Marcala",
     "Colombia Supremo",
+    "Brazil Yellow Bourbon",
+    "Indonesia Kalossi",
     "Silver Moon",
     "Green Earth",
     "Black Universe",
@@ -272,20 +884,21 @@
     "Blue Heaven",
     "Red Horizon"
    ],
-   "out": [
-    "Brazil Tropical Bahia",
-    "Ethiopia Yirgacheffe",
-    "Brazil Yellow Bourbon",
-    "Indonesia Kalossi"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Guatemala": "https://coffeegoddess.nl/shop/pure-origins/guatemala/",
     "Panama": "https://coffeegoddess.nl/shop/pure-origins/panama/",
     "Costa Rica": "https://coffeegoddess.nl/shop/pure-origins/costa-rica/",
+    "Brazil Tropical Bahia": "https://coffeegoddess.nl/shop/pure-origins/brasil-tropical-bahia/",
+    "Ethiopia Yirgacheffe": "https://coffeegoddess.nl/shop/pure-origins/ethiopie-yirgacheffe/",
     "Vietnam Dalat Lam Dong": "https://coffeegoddess.nl/shop/pure-origins/vietnam-dalat-lam-dong/",
     "Peru Selva Central": "https://coffeegoddess.nl/shop/pure-origins/peru-selva-central/",
     "Honduras Marcala": "https://coffeegoddess.nl/shop/pure-origins/honduras-marcala/",
     "Colombia Supremo": "https://coffeegoddess.nl/shop/pure-origins/colombia-supremo/",
+    "Brazil Yellow Bourbon": "https://coffeegoddess.nl/shop/pure-origins/brasil-yellow-bourbon/",
+    "Indonesia Kalossi": "https://coffeegoddess.nl/shop/pure-origins/pure-origins-indonesie-kalossi/",
     "Silver Moon": "https://coffeegoddess.nl/shop/the-goddess-collection/silver-moon/",
     "Green Earth": "https://coffeegoddess.nl/shop/the-goddess-collection/green-earth/",
     "Black Universe": "https://coffeegoddess.nl/shop/the-goddess-collection/black-universe/",
@@ -295,7 +908,7 @@
    }
   },
   "DAK Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Biscotti",
     "Blackberry Dust 2.0",
@@ -310,10 +923,36 @@
     "Darling",
     "Silky Way",
     "Poppy Soda",
-    "Jazz Fruits"
+    "Jazz Fruits",
+    "Rip Currant",
+    "Cherry Drops",
+    "Pom Pom"
    ],
    "out": [
     "Lady in Red"
+   ],
+   "last": {
+    "Lady in Red": "2027-01-01"
+   },
+   "add": [
+    [
+     "Rip Currant",
+     "Kenya",
+     1,
+     "light"
+    ],
+    [
+     "Cherry Drops",
+     "Indonesia",
+     1,
+     "omni"
+    ],
+    [
+     "Pom Pom",
+     "Peru",
+     1,
+     "omni"
+    ]
    ],
    "u": {
     "Biscotti": "https://www.dakcoffeeroasters.com/product/biscotti/",
@@ -330,11 +969,70 @@
     "Darling": "https://www.dakcoffeeroasters.com/product/darling/",
     "Silky Way": "https://www.dakcoffeeroasters.com/product/silky-way/",
     "Poppy Soda": "https://www.dakcoffeeroasters.com/product/poppy-soda/",
-    "Jazz Fruits": "https://www.dakcoffeeroasters.com/product/jazz-fruits/"
+    "Jazz Fruits": "https://www.dakcoffeeroasters.com/product/jazz-fruits/",
+    "Rip Currant": "https://www.dakcoffeeroasters.com/product/rip-currant/",
+    "Cherry Drops": "https://www.dakcoffeeroasters.com/product/cherry-drops/",
+    "Pom Pom": "https://www.dakcoffeeroasters.com/product/pom-pom/"
+   }
+  },
+  "Dees Koffie": {
+   "at": "2027-01-01",
+   "in": [
+    "De Fuego – Costa Rica",
+    "Las Palmas – Colombia",
+    "El Guayacan – Colombia",
+    "Kiawamururu – Kenya",
+    "Muduku – Uganda",
+    "Dulces Suenos – CO2 Decaf",
+    "Lalesa – Ethiopia",
+    "Yana Misi – Colombia",
+    "Fazenda Matao – Brazil"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "De Fuego – Costa Rica": "https://deeskoffie.be/products/de-fuego-costa-rica-holiday-special",
+    "Las Palmas – Colombia": "https://deeskoffie.be/products/las-palmas-colombia",
+    "El Guayacan – Colombia": "https://deeskoffie.be/products/el-guayacan-colombia-kopie",
+    "Kiawamururu – Kenya": "https://deeskoffie.be/products/kiawamururu-kenya",
+    "Muduku – Uganda": "https://deeskoffie.be/products/kitagwenda-uganda",
+    "Dulces Suenos – CO2 Decaf": "https://deeskoffie.be/products/dulces-suenos-co2-decaf",
+    "Lalesa – Ethiopia": "https://deeskoffie.be/products/gedeb",
+    "Yana Misi – Colombia": "https://deeskoffie.be/products/yana-misi",
+    "Fazenda Matao – Brazil": "https://deeskoffie.be/products/minas-gerais"
+   }
+  },
+  "Drip Coffee": {
+   "at": "2027-01-01",
+   "in": [
+    "Costa Rica Aquiares – espresso",
+    "Colombia Diviso Chiroso – espresso",
+    "Ethiopia Danse Mormora – espresso",
+    "Kenya Kiawamururu AA – filter",
+    "Brazil Yellow Catuaí – espresso",
+    "Colombia San Antonio – filter",
+    "Colombia Deca EA",
+    "Espresso Blend \"Pull\"",
+    "Filter Blend \"Pour\""
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Costa Rica Aquiares – espresso": "https://www.dripcoffee.be/products/costa-rica-aquiares-espresso",
+    "Colombia Diviso Chiroso – espresso": "https://www.dripcoffee.be/products/colombia-diviso-chiroso-espresso",
+    "Ethiopia Danse Mormora – espresso": "https://www.dripcoffee.be/products/ethiopia-danse-mormora-espresso",
+    "Kenya Kiawamururu AA – filter": "https://www.dripcoffee.be/products/kenya-kiawamururu-filter",
+    "Brazil Yellow Catuaí – espresso": "https://www.dripcoffee.be/products/brazil-yellow-catuai-espresso",
+    "Colombia San Antonio – filter": "https://www.dripcoffee.be/products/colombia-san-antonio-filter",
+    "Colombia Deca EA": "https://www.dripcoffee.be/products/colombia-deca-ea",
+    "Espresso Blend \"Pull\"": "https://www.dripcoffee.be/products/espresso-blend-pull",
+    "Filter Blend \"Pour\"": "https://www.dripcoffee.be/products/filter-blend-pour"
    }
   },
   "Drop Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Finca Sunderland",
     "Las Delicias",
@@ -343,9 +1041,26 @@
     "Karagoto AB",
     "La Fany",
     "Las Brumas",
-    "Los Andes"
+    "Los Andes",
+    "Hunkute, Washed Heirloom Cultivars, Ethiopia",
+    "Limoncillo, Washed Caturra, Nicaragua"
    ],
    "out": [],
+   "last": {},
+   "add": [
+    [
+     "Hunkute, Washed Heirloom Cultivars, Ethiopia",
+     "Ethiopia",
+     1,
+     ""
+    ],
+    [
+     "Limoncillo, Washed Caturra, Nicaragua",
+     "Nicaragua",
+     1,
+     ""
+    ]
+   ],
    "u": {
     "Finca Sunderland": "https://dropcoffee.com/products/finca-sunderland-washedh1",
     "Las Delicias": "https://dropcoffee.com/products/las-delicias-natural-java-nicaragua",
@@ -354,11 +1069,13 @@
     "Karagoto AB": "https://dropcoffee.com/products/karagoto-ab-washed-sl28-sl34-batian-ruiru-11",
     "La Fany": "https://dropcoffee.com/products/la-fany-washed-pacamara-el-salvador",
     "Las Brumas": "https://dropcoffee.com/products/las-brumas-honey-sl28",
-    "Los Andes": "https://dropcoffee.com/products/los-andes-natural-bourbon-el-salvador"
+    "Los Andes": "https://dropcoffee.com/products/los-andes-natural-bourbon-el-salvador",
+    "Hunkute, Washed Heirloom Cultivars, Ethiopia": "https://dropcoffee.com/products/hunkute-sidamo-ethiopia",
+    "Limoncillo, Washed Caturra, Nicaragua": "https://dropcoffee.com/products/limoncillo-washed-carturra-nicaragua"
    }
   },
   "Espressofabriek": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Espresso Roast Brazil Fazenda Salto",
     "Espresso Roast Guatemala Las Flores",
@@ -369,6 +1086,10 @@
    "out": [
     "Espresso Roast Colombia El Bombo Mujeres"
    ],
+   "last": {
+    "Espresso Roast Colombia El Bombo Mujeres": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Espresso Roast Brazil Fazenda Salto": "https://espressofabriek.nl/products/brazil-mantiqueira-mountains",
     "Espresso Roast Guatemala Las Flores": "https://espressofabriek.nl/products/espresso-roast-guatemala-huehuetenango-1",
@@ -379,7 +1100,7 @@
    }
   },
   "Fancy Beans Roastery": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Bourbon Sidra",
     "Cinnamon Hug",
@@ -390,6 +1111,8 @@
     "Dark Desire"
    ],
    "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Bourbon Sidra": "https://fancybeans.nl/products/exclusive-selection-bourbon-sidra",
     "Cinnamon Hug": "https://fancybeans.nl/products/cinnamon-hug",
@@ -401,11 +1124,12 @@
    }
   },
   "Five Ways Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Five Points",
     "Moves Like Jagger",
     "Dear on the Gear",
+    "Sugarcane Decaf",
     "San Sebastian",
     "Los Nogales",
     "Da Bomb",
@@ -418,15 +1142,21 @@
     "Las Flores"
    ],
    "out": [
-    "Sugarcane Decaf",
     "Maghrib Ans XI",
     "Jardines del Encanto",
     "Red Currant"
    ],
+   "last": {
+    "Maghrib Ans XI": "2027-01-01",
+    "Jardines del Encanto": "2027-01-01",
+    "Red Currant": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Five Points": "https://fivewayscoffee.com/products/five-points-blend",
     "Moves Like Jagger": "https://fivewayscoffee.com/products/moves-like-jagger",
     "Dear on the Gear": "https://fivewayscoffee.com/products/christmas-blend-dear-on-the-gear-holiday-special",
+    "Sugarcane Decaf": "https://fivewayscoffee.com/products/colombian-sugarcane-decaf",
     "San Sebastian": "https://fivewayscoffee.com/products/colombia-san-sebastian",
     "Los Nogales": "https://fivewayscoffee.com/products/el-salvador-los-nogales-natural",
     "Da Bomb": "https://fivewayscoffee.com/products/ethiopia-da-bomb-natural",
@@ -442,7 +1172,7 @@
    }
   },
   "Giraffe Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Adado",
     "Decaf Condor",
@@ -457,10 +1187,22 @@
     "Pacific Blend",
     "Organic Blend",
     "Latin America Blend",
-    "Original Blend"
+    "Original Blend",
+    "Inno Drip Coffee"
    ],
    "out": [
     "El Jaguar Oropendola"
+   ],
+   "last": {
+    "El Jaguar Oropendola": "2027-01-01"
+   },
+   "add": [
+    [
+     "Inno Drip Coffee",
+     "Ethiopia, decaf",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Adado": "https://giraffecoffee.com/products/adado",
@@ -477,39 +1219,44 @@
     "Pacific Blend": "https://giraffecoffee.com/products/pacific-blend",
     "Organic Blend": "https://giraffecoffee.com/products/organic-blend",
     "Latin America Blend": "https://giraffecoffee.com/products/latin-america-blend",
-    "Original Blend": "https://giraffecoffee.com/products/original-blend"
+    "Original Blend": "https://giraffecoffee.com/products/original-blend",
+    "Inno Drip Coffee": "https://giraffecoffee.com/products/inno-drip-coffee"
    }
   },
   "Gosling Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Rwanda Nyakizu",
     "Rwanda Kayonza",
     "Peru Anaerobic",
     "Peru Querocoto",
     "Colombia Cauca",
+    "Uganda Rubirizi",
+    "Uganda Kyarumba Peaberry Special",
+    "Uganda Kyarumba",
     "Muhindu Koffie",
     "Tembo Espresso Blend",
     "Decaf"
    ],
-   "out": [
-    "Uganda Rubirizi",
-    "Uganda Kyarumba Peaberry Special",
-    "Uganda Kyarumba"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Rwanda Nyakizu": "https://webshop.goslingcoffee.com/product/rwanda-nyakizu/",
     "Rwanda Kayonza": "https://webshop.goslingcoffee.com/product/rwanda-kayonza/",
     "Peru Anaerobic": "https://webshop.goslingcoffee.com/product/peru-anaerobic/",
     "Peru Querocoto": "https://webshop.goslingcoffee.com/product/peru-querocoto/",
     "Colombia Cauca": "https://webshop.goslingcoffee.com/product/colombia-cauca/",
+    "Uganda Rubirizi": "https://webshop.goslingcoffee.com/product/oeganda-rubirizi/",
+    "Uganda Kyarumba Peaberry Special": "https://webshop.goslingcoffee.com/product/oeganda-kyarumba-peaberry-special/",
+    "Uganda Kyarumba": "https://webshop.goslingcoffee.com/product/oeganda-kyarumba/",
     "Muhindu Koffie": "https://webshop.goslingcoffee.com/product/muhindu-koffie/",
     "Tembo Espresso Blend": "https://webshop.goslingcoffee.com/product/tembo-espresso-blend/",
     "Decaf": "https://webshop.goslingcoffee.com/product/decaf/"
    }
   },
   "Grounded Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Guji Lion",
     "Cherry Papa",
@@ -526,6 +1273,10 @@
    "out": [
     "Kiambu Classic"
    ],
+   "last": {
+    "Kiambu Classic": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Guji Lion": "https://www.groundedcoffee.nl/products/guji-lion",
     "Cherry Papa": "https://www.groundedcoffee.nl/products/cherry-papa",
@@ -541,31 +1292,102 @@
     "Grape Crush": "https://www.groundedcoffee.nl/products/grape-crush"
    }
   },
+  "Gust Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Ethiopia – Halo Beriti – filter",
+    "Nightcap Decaf – omni",
+    "OMG Masterpieces – Costa Rica – Las Lajas – filter",
+    "Rwanda – Ngororero – filter",
+    "Cinnamood Blend – espresso",
+    "Mexico – Ciprés – espresso",
+    "Honduras – Opalaca – espresso",
+    "Ethiopia – Uraga – espresso",
+    "Ethiopia – Uraga – filter",
+    "Kenya – Kiamabara – filter",
+    "OMG Masterpieces – Colombia – Wilton Benitez Geisha – filter",
+    "Peru – La Prosperidad – espresso",
+    "Soul Blend – espresso",
+    "Brazil – Fazenda Freitas – espresso"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Ethiopia – Halo Beriti – filter": "https://gust.coffee/products/new-ethiopia-halo-beriti-filter",
+    "Nightcap Decaf – omni": "https://gust.coffee/products/colombia-decaf-omni",
+    "OMG Masterpieces – Costa Rica – Las Lajas – filter": "https://gust.coffee/products/omg-masterpiece-costa-rica-las-lajas-alma-negra-omni",
+    "Rwanda – Ngororero – filter": "https://gust.coffee/products/new-rwanda-ngororero-filter",
+    "Cinnamood Blend – espresso": "https://gust.coffee/products/limited-edition-cinnamood-winter-blend-espresso",
+    "Mexico – Ciprés – espresso": "https://gust.coffee/products/mexico-el-cipres-espresso",
+    "Honduras – Opalaca – espresso": "https://gust.coffee/products/honduras-opalaca-espresso",
+    "Ethiopia – Uraga – espresso": "https://gust.coffee/products/new-ethiopia-uraga-espresso",
+    "Ethiopia – Uraga – filter": "https://gust.coffee/products/ethiopia-uraga-filter",
+    "Kenya – Kiamabara – filter": "https://gust.coffee/products/new-kenya-kiamabara-filter",
+    "OMG Masterpieces – Colombia – Wilton Benitez Geisha – filter": "https://gust.coffee/products/omg-masterpieces-colombia-wilton-benitez-geisha-omni",
+    "Peru – La Prosperidad – espresso": "https://gust.coffee/products/peru-la-prosperidad-espresso",
+    "Soul Blend – espresso": "https://gust.coffee/products/soul-espresso-blend",
+    "Brazil – Fazenda Freitas – espresso": "https://gust.coffee/products/brazil-fazenda-freitas-espresso"
+   }
+  },
+  "Jolicoeur Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Côte-des-Neiges",
+    "Joliette",
+    "Mont Royal",
+    "Outremont",
+    "Rosemont",
+    "Hochelaga",
+    "Acadie",
+    "Sherbrooke",
+    "Villa Maria",
+    "Little Italy"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Côte-des-Neiges": "https://jolicoeurcoffee.be/products/cote-des-neiges",
+    "Joliette": "https://jolicoeurcoffee.be/products/joliette",
+    "Mont Royal": "https://jolicoeurcoffee.be/products/mont-royal",
+    "Outremont": "https://jolicoeurcoffee.be/products/outremont",
+    "Rosemont": "https://jolicoeurcoffee.be/products/rosemont",
+    "Hochelaga": "https://jolicoeurcoffee.be/products/hochelaga",
+    "Acadie": "https://jolicoeurcoffee.be/products/acadie",
+    "Sherbrooke": "https://jolicoeurcoffee.be/products/sherbrooke",
+    "Villa Maria": "https://jolicoeurcoffee.be/products/villa-maria",
+    "Little Italy": "https://jolicoeurcoffee.be/products/little-italy"
+   }
+  },
   "Kaf Amsterdam": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Kaf Kerst Blend",
     "Indonesia Aulia Kahpi Sesongot",
     "Geisha Los Santos",
+    "Ethiopia Shoondhisa Natural",
     "Costa Rica Hermosa Honey",
+    "Brazil Daterra Grutta",
     "DeKaf Mensur Abahika EA Washed",
     "Kaf Blend Natural Brazil"
    ],
-   "out": [
-    "Ethiopia Shoondhisa Natural",
-    "Brazil Daterra Grutta"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Kaf Kerst Blend": "https://kafamsterdam.nl/products/kaf-kerst-blend",
     "Indonesia Aulia Kahpi Sesongot": "https://kafamsterdam.nl/products/indonesia-aulia-kahpi-sesongot",
     "Geisha Los Santos": "https://kafamsterdam.nl/products/geisha-los-santos-peru",
+    "Ethiopia Shoondhisa Natural": "https://kafamsterdam.nl/products/ethiopie-shoondhisa-natural",
     "Costa Rica Hermosa Honey": "https://kafamsterdam.nl/products/costa-rica-hermosa-honey",
+    "Brazil Daterra Grutta": "https://kafamsterdam.nl/products/brazilie-daterra-grutta",
     "DeKaf Mensur Abahika EA Washed": "https://kafamsterdam.nl/products/mensur-abahika-dekaf-ea-washed-ethiopia",
     "Kaf Blend Natural Brazil": "https://kafamsterdam.nl/products/kaf-blend-natural-brazil"
    }
   },
   "Keen Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Bella Vista",
     "Mahembe",
@@ -586,9 +1408,19 @@
     "Blend du Mondial",
     "Nueva Florida",
     "Jukia Park",
-    "Popayán Decaf"
+    "Popayán Decaf",
+    "Direct Trade Blend – Brazil/Peru"
    ],
    "out": [],
+   "last": {},
+   "add": [
+    [
+     "Direct Trade Blend – Brazil/Peru",
+     "Brazil & Peru, blend",
+     1,
+     ""
+    ]
+   ],
    "u": {
     "Bella Vista": "https://keencoffee.com/product/bella-vista-colombia/",
     "Mahembe": "https://keencoffee.com/product/mahembe-rwanda/",
@@ -609,36 +1441,40 @@
     "Blend du Mondial": "https://keencoffee.com/product/blend-du-mondial/",
     "Nueva Florida": "https://keencoffee.com/product/nueva-florida-peru/",
     "Jukia Park": "https://keencoffee.com/product/jukiapark-uganda/",
-    "Popayán Decaf": "https://keencoffee.com/product/popayan-colombia/"
+    "Popayán Decaf": "https://keencoffee.com/product/popayan-colombia/",
+    "Direct Trade Blend – Brazil/Peru": "https://keencoffee.com/product/direct-trade-blend/"
    }
   },
   "Koffiestation": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Fazenda Matão",
     "El Caney",
+    "El Caney Decaf",
     "Porfidio Rojas",
     "Rafael Rojas",
     "Bookkisa",
+    "Finca Palestina Gesha",
     "Kenya Kiamutuira",
     "Puente Solaya"
    ],
-   "out": [
-    "El Caney Decaf",
-    "Finca Palestina Gesha"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Fazenda Matão": "https://koffiestation.nl/koffie/brazil-fazenda-matao-mococa/",
     "El Caney": "https://koffiestation.nl/koffie/colombia-el-caney-decaf/",
+    "El Caney Decaf": "https://koffiestation.nl/koffie/colombia-el-caney-decaf/",
     "Porfidio Rojas": "https://koffiestation.nl/koffie/colombia-porfido-rojas/",
     "Rafael Rojas": "https://koffiestation.nl/koffie/colombia-palo-grande-rafael-rojas/",
     "Bookkisa": "https://koffiestation.nl/koffie/ethiopia-bookkisa/",
+    "Finca Palestina Gesha": "https://koffiestation.nl/koffie/guatemala-gesha-finca-palestina-acatenango/",
     "Kenya Kiamutuira": "https://koffiestation.nl/koffie/kenya-kiamutuira/",
     "Puente Solaya": "https://koffiestation.nl/koffie/peru-puente-solaya/"
    }
   },
   "Kolibri Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "El Diviso",
     "Crème Brûlée",
@@ -648,13 +1484,32 @@
     "Wild Castillo",
     "Geisha Gardens",
     "Mbilima",
-    "Blueberry Pie",
     "Caldas Decaf",
-    "El Conjuro"
+    "Botón de Oro Natural",
+    "Botón de Oro Honey",
+    "El Conjuro",
+    "Boton de Oro – Washed",
+    "Mantiqueira"
    ],
    "out": [
-    "Botón de Oro Natural",
-    "Botón de Oro Honey"
+    "Blueberry Pie"
+   ],
+   "last": {
+    "Blueberry Pie": "2026-12-27"
+   },
+   "add": [
+    [
+     "Boton de Oro – Washed",
+     "Costa Rica",
+     1,
+     "espresso"
+    ],
+    [
+     "Mantiqueira",
+     "Brazil",
+     1,
+     "espresso"
+    ]
    ],
    "u": {
     "El Diviso": "https://kolibricoffee.com/product/el-diviso/",
@@ -665,25 +1520,53 @@
     "Wild Castillo": "https://kolibricoffee.com/product/wild-castillo/",
     "Geisha Gardens": "https://kolibricoffee.com/product/geisha-gardens/",
     "Mbilima": "https://kolibricoffee.com/product/mbilima/",
-    "Blueberry Pie": "https://kolibricoffee.com/product/blueberry-pie/",
     "Caldas Decaf": "https://kolibricoffee.com/product/caldas-decaf/",
-    "El Conjuro": "https://kolibricoffee.com/product/el-conjuro/"
+    "Botón de Oro Natural": "https://kolibricoffee.com/product/boton-de-oro-natural/",
+    "Botón de Oro Honey": "https://kolibricoffee.com/product/boton-de-oro/",
+    "El Conjuro": "https://kolibricoffee.com/product/el-conjuro/",
+    "Boton de Oro – Washed": "https://kolibricoffee.com/product/boton-de-oro-washed/",
+    "Mantiqueira": "https://kolibricoffee.com/product/mantiqueira/"
+   }
+  },
+  "Kolonel Coffee": {
+   "at": "2027-01-01",
+   "in": [
+    "Ethiopia – Refisa",
+    "Paramount Blend",
+    "Costa Rica Filter",
+    "Costa Rica espresso",
+    "Kolonel Blend"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Ethiopia – Refisa": "https://kolonelcoffee.be/products/ethiopia-refisa-1",
+    "Paramount Blend": "https://kolonelcoffee.be/products/paramount-blend",
+    "Costa Rica Filter": "https://kolonelcoffee.be/products/1-kg-costa-rica-filter-kasette",
+    "Costa Rica espresso": "https://kolonelcoffee.be/products/costa-rica-espresso",
+    "Kolonel Blend": "https://kolonelcoffee.be/products/kolonel-blend-filter"
    }
   },
   "Koppi": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "La Lia Piesan Natural",
     "Koppi Decaf",
     "Finca El Porvenir Pink Bourbon",
     "Finca La Fuente Geisha",
-    "Monte Copey El Halcon",
     "Halo Beriti",
     "La Lia Red Honey SL28",
     "La Lia White Honey Catuai",
     "Footprints"
    ],
-   "out": [],
+   "out": [
+    "Monte Copey El Halcon"
+   ],
+   "last": {
+    "Monte Copey El Halcon": "2026-12-27"
+   },
+   "add": [],
    "u": {
     "La Lia Piesan Natural": "https://koppi.se/products/costa-rica-la-lia-piesan-natural-250g",
     "Koppi Decaf": "https://koppi.se/products/koppi-decaf-sugarcane-process-250g",
@@ -697,46 +1580,80 @@
    }
   },
   "La Cabra": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "La Papaya Natural Geisha",
     "Hermanos Aguilera",
     "La Divina Natural",
-    "Luis Aguirre",
     "Nazareth",
     "Haji Bule",
     "Kii",
     "Megadu",
     "Terra",
-    "Luna"
+    "Luna",
+    "Profiles",
+    "Rituals"
    ],
-   "out": [],
+   "out": [
+    "Luis Aguirre"
+   ],
+   "last": {
+    "Luis Aguirre": "2026-12-27"
+   },
+   "add": [
+    [
+     "Profiles",
+     "",
+     1,
+     ""
+    ],
+    [
+     "Rituals",
+     "Honduras",
+     1,
+     ""
+    ]
+   ],
    "u": {
     "La Papaya Natural Geisha": "https://www.lacabra.com/products/hacienda-la-papaya-natural-geisha",
     "Hermanos Aguilera": "https://www.lacabra.com/products/hermanos-aguilera",
     "La Divina Natural": "https://www.lacabra.com/products/la-divina-natural",
-    "Luis Aguirre": "https://www.lacabra.com/products/luis-aguirre",
     "Nazareth": "https://www.lacabra.com/products/nazareth",
     "Haji Bule": "https://www.lacabra.com/products/haji-bule",
     "Kii": "https://www.lacabra.com/products/kii",
     "Megadu": "https://www.lacabra.com/products/megadu",
     "Terra": "https://www.lacabra.com/products/terra-single-serve",
-    "Luna": "https://www.lacabra.com/products/luna-single-serve"
+    "Luna": "https://www.lacabra.com/products/luna-single-serve",
+    "Profiles": "https://www.lacabra.com/products/profiles-subscription",
+    "Rituals": "https://www.lacabra.com/products/rituals-subscription"
    }
   },
   "Locals Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Golden Roots",
     "Locals Kerstblend",
     "India Karadykan Estate",
     "Calma Roja",
     "Locals Coffee Blend",
-    "Guatemala Huehuetenango"
+    "Guatemala Huehuetenango",
+    "Brazilië Cartola"
    ],
    "out": [
     "Honduras Velvet Roast",
     "Brazil Casa Blend"
+   ],
+   "last": {
+    "Honduras Velvet Roast": "2027-01-01",
+    "Brazil Casa Blend": "2027-01-01"
+   },
+   "add": [
+    [
+     "Brazilië Cartola",
+     "Brazil",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Golden Roots": "https://www.locals-coffee.com/product/golden-roots-ethiopie/",
@@ -745,17 +1662,52 @@
     "India Karadykan Estate": "https://www.locals-coffee.com/product/india-karadykan-estate/",
     "Calma Roja": "https://www.locals-coffee.com/product/decaf-koffiebonen-colombia/",
     "Locals Coffee Blend": "https://www.locals-coffee.com/product/locals-coffee-blend/",
-    "Guatemala Huehuetenango": "https://www.locals-coffee.com/product/guatemala-huehuetenango/"
+    "Guatemala Huehuetenango": "https://www.locals-coffee.com/product/guatemala-huehuetenango/",
+    "Brazilië Cartola": "https://www.locals-coffee.com/product/brazilie-cartola/"
+   }
+  },
+  "MOK Coffee": {
+   "at": "2027-01-01",
+   "in": [
+    "Colombia, Finca Betania, Papayo, Washed",
+    "Winter 26-27 – Costa Rica, Finca El Salitre, Moka, Natural",
+    "Ethiopia, Tibebu Roba, Natural",
+    "Kenya, Kianjogu AA, Washed",
+    "Colombia, Finca Betania, Pink Bourbon, Washed (Competition Lot)",
+    "Espresso C, Colombia",
+    "Espresso A, Ethiopia",
+    "Filter B, Brazil",
+    "Espresso B, Brazil",
+    "Guatemala, Decaf, Dreams"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Colombia, Finca Betania, Papayo, Washed": "https://mokcoffee.be/products/colombia-fincabetaniapapayo",
+    "Winter 26-27 – Costa Rica, Finca El Salitre, Moka, Natural": "https://mokcoffee.be/products/winter-26-27-costa-rica-finca-el-salitre-moka-natural",
+    "Ethiopia, Tibebu Roba, Natural": "https://mokcoffee.be/products/ethiopia-tibebu-roba",
+    "Kenya, Kianjogu AA, Washed": "https://mokcoffee.be/products/kenya-kianjogu-aa-washed",
+    "Colombia, Finca Betania, Pink Bourbon, Washed (Competition Lot)": "https://mokcoffee.be/products/colombia-finca-betania-pink-bourbon-washed-competition-lot",
+    "Espresso C, Colombia": "https://mokcoffee.be/products/espresso-c",
+    "Espresso A, Ethiopia": "https://mokcoffee.be/products/espresso-a-sukequto",
+    "Filter B, Brazil": "https://mokcoffee.be/products/filter-b",
+    "Espresso B, Brazil": "https://mokcoffee.be/products/espresso-b-brazil",
+    "Guatemala, Decaf, Dreams": "https://mokcoffee.be/products/guatemala-decaf"
    }
   },
   "MOTO Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Colombia Gesha Washed",
     "Colombia Gesha Natural",
+    "Ethiopia Gerba Dogo",
+    "Ethiopia Tesfaye",
+    "Ethiopia Suke Q",
     "Colombia Jaguarundi",
     "Honduras Hidardo",
     "Mexico Santa Rosa",
+    "Brazil Dutra",
     "Colombia El Bombo",
     "Peru Rio Negro",
     "Pa Loa Blend",
@@ -763,18 +1715,19 @@
     "Nalu Blend",
     "Decaf Mexico Chiapas"
    ],
-   "out": [
-    "Ethiopia Gerba Dogo",
-    "Ethiopia Tesfaye",
-    "Ethiopia Suke Q",
-    "Brazil Dutra"
-   ],
+   "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Colombia Gesha Washed": "https://motocoffee.nl/products/colombia-gesha-washed",
     "Colombia Gesha Natural": "https://motocoffee.nl/products/colombia-gesha-natural",
+    "Ethiopia Gerba Dogo": "https://motocoffee.nl/products/ethiopie-gerba-dogo",
+    "Ethiopia Tesfaye": "https://motocoffee.nl/products/ethiopie-tesfaye",
+    "Ethiopia Suke Q": "https://motocoffee.nl/products/ethiopie-suke-q",
     "Colombia Jaguarundi": "https://motocoffee.nl/products/colombia-jaguarundi",
     "Honduras Hidardo": "https://motocoffee.nl/products/honduras-hidardo",
     "Mexico Santa Rosa": "https://motocoffee.nl/products/mexico-santa-rosa",
+    "Brazil Dutra": "https://motocoffee.nl/products/brazilie-dutra",
     "Colombia El Bombo": "https://motocoffee.nl/products/colombia-el-bombo",
     "Peru Rio Negro": "https://motocoffee.nl/products/peru-rio-negro",
     "Pa Loa Blend": "https://motocoffee.nl/products/pa-loa-blend",
@@ -783,8 +1736,34 @@
     "Decaf Mexico Chiapas": "https://motocoffee.nl/products/decaf"
    }
   },
+  "Madmum Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Nicaragua Las Tres Hermanas",
+    "Guatemala Rio Tinto",
+    "Burundi Muyinga",
+    "Mexico Decaf Motozintla",
+    "Winter Blend",
+    "Colombia Piendamo",
+    "Colombia La Planta",
+    "Brazil Minas Gerais"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Nicaragua Las Tres Hermanas": "https://www.madmumcoffee.be/products/nicaragua-las-tres-hermanas",
+    "Guatemala Rio Tinto": "https://www.madmumcoffee.be/products/guatemala-rio-tinto",
+    "Burundi Muyinga": "https://www.madmumcoffee.be/products/burundi-muyinga-250g",
+    "Mexico Decaf Motozintla": "https://www.madmumcoffee.be/products/decaf-mexico",
+    "Winter Blend": "https://www.madmumcoffee.be/products/winter-blend",
+    "Colombia Piendamo": "https://www.madmumcoffee.be/products/colombia-piendamo-1",
+    "Colombia La Planta": "https://www.madmumcoffee.be/products/colombia-la-planta",
+    "Brazil Minas Gerais": "https://www.madmumcoffee.be/products/brazil-minas-gerais-koffieboon"
+   }
+  },
   "Man Met Bril Koffie": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Chiapas Mexico",
     "Haji Bule",
@@ -792,9 +1771,19 @@
     "Hambella",
     "Peru BIO",
     "House Blend",
-    "Hotel Blend"
+    "Hotel Blend",
+    "De Grenzeloze Vos Blend"
    ],
    "out": [],
+   "last": {},
+   "add": [
+    [
+     "De Grenzeloze Vos Blend",
+     "Ethiopia, blend",
+     1,
+     ""
+    ]
+   ],
    "u": {
     "Chiapas Mexico": "https://shop.manmetbrilkoffie.com/products/chiapas-mexico",
     "Haji Bule": "https://shop.manmetbrilkoffie.com/products/haji-bule",
@@ -802,11 +1791,12 @@
     "Hambella": "https://shop.manmetbrilkoffie.com/products/hambella",
     "Peru BIO": "https://shop.manmetbrilkoffie.com/products/bio-peru",
     "House Blend": "https://shop.manmetbrilkoffie.com/products/house-blend",
-    "Hotel Blend": "https://shop.manmetbrilkoffie.com/products/hotel-blend"
+    "Hotel Blend": "https://shop.manmetbrilkoffie.com/products/hotel-blend",
+    "De Grenzeloze Vos Blend": "https://shop.manmetbrilkoffie.com/products/de-grenzeloze-vos-blend"
    }
   },
   "Manhattan Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "El Paraiso",
     "Letty Bermudez",
@@ -828,10 +1818,22 @@
     "Inacio Soares F2",
     "Viani",
     "Shoondhisa",
-    "Brooklyn"
+    "Brooklyn",
+    "Kebena Decaf"
    ],
    "out": [
     "Las Marias"
+   ],
+   "last": {
+    "Las Marias": "2027-01-01"
+   },
+   "add": [
+    [
+     "Kebena Decaf",
+     "decaf",
+     1,
+     ""
+    ]
    ],
    "u": {
     "El Paraiso": "https://manhattancoffeeroasters.com/product/coffees/3exceptional/el-paraiso/",
@@ -854,12 +1856,52 @@
     "Inacio Soares F2": "https://manhattancoffeeroasters.com/product/coffees/1specialty/inacio-soares/",
     "Viani": "https://manhattancoffeeroasters.com/product/coffees/1specialty/viani/",
     "Shoondhisa": "https://manhattancoffeeroasters.com/product/coffees/2rare/shoondhisa/",
-    "Brooklyn": "https://manhattancoffeeroasters.com/product/coffees/1specialty/brooklyn/"
+    "Brooklyn": "https://manhattancoffeeroasters.com/product/coffees/1specialty/brooklyn/",
+    "Kebena Decaf": "https://manhattancoffeeroasters.com/product/coffees/2rare/kebena-decaf/"
+   }
+  },
+  "Matubu Coffee Roastery": {
+   "at": "2027-01-01",
+   "in": [
+    "Matubu Houseblend",
+    "Limited Edition Costa Rica Finca Los Tonos Double Anaerobic",
+    "Italian Espresso Blend",
+    "Colombia Caldas Decaf",
+    "Colombia Huila Las Palmas Anaerobic",
+    "Ethiopia Yirgacheffe Chelchele",
+    "Decaf Delight",
+    "Colombia Popayan",
+    "El Salvador Santa Ana",
+    "India Kerala",
+    "Honduras Las Mercedes",
+    "Barbu Dessert",
+    "Castar Espresso",
+    "Black Albert Blend"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Matubu Houseblend": "https://matubucoffee.be/products/matubu-houseblend",
+    "Limited Edition Costa Rica Finca Los Tonos Double Anaerobic": "https://matubucoffee.be/products/costa-rica-finca-los-tonos-koffie",
+    "Italian Espresso Blend": "https://matubucoffee.be/products/italian-espresso-blend",
+    "Colombia Caldas Decaf": "https://matubucoffee.be/products/colombia-caldas-decaf-koffie",
+    "Colombia Huila Las Palmas Anaerobic": "https://matubucoffee.be/products/colombia-huila-las-palmas-koffie",
+    "Ethiopia Yirgacheffe Chelchele": "https://matubucoffee.be/products/ethiopia-yirgacheffe-koffie",
+    "Decaf Delight": "https://matubucoffee.be/products/gedecafeineerde-koffie-blend",
+    "Colombia Popayan": "https://matubucoffee.be/products/colombia-popayan-koffie",
+    "El Salvador Santa Ana": "https://matubucoffee.be/products/santa-ana-koffieboon-el-salvador",
+    "India Kerala": "https://matubucoffee.be/products/india-kerala-koffie",
+    "Honduras Las Mercedes": "https://matubucoffee.be/products/honduras-las-mercedes-koffie",
+    "Barbu Dessert": "https://matubucoffee.be/products/barbu-dessert-koffie",
+    "Castar Espresso": "https://matubucoffee.be/products/krachtige-espressoblend",
+    "Black Albert Blend": "https://matubucoffee.be/products/black-albert-koffie-blend"
    }
   },
   "Mellow Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
+    "Gem Forest Double Ferment",
     "Las Delicias",
     "Finca La Milán",
     "TianYu Estate Anaerobic Natural",
@@ -873,17 +1915,22 @@
     "Mellow Signature Blend",
     "La Dinastía",
     "Buku Abel China Beauty Natural",
-    "El Diamante Washed Pink Bourbon"
-   ],
-   "out": [
-    "Gem Forest Double Ferment",
-    "El Jardín Geisha",
+    "El Diamante Washed Pink Bourbon",
     "Lomaverde Sugarcane Decaf",
     "El Jardín Chiroso",
-    "La Dinastía Anaerobic Marageisha",
+    "La Dinastía Anaerobic Marageisha"
+   ],
+   "out": [
+    "El Jardín Geisha",
     "Tierra Blanca Geisha"
    ],
+   "last": {
+    "El Jardín Geisha": "2027-01-01",
+    "Tierra Blanca Geisha": "2027-01-01"
+   },
+   "add": [],
    "u": {
+    "Gem Forest Double Ferment": "https://mellowcoffeeroasters.com/products/gem-forest-coffee-double-ferment-washed-syrina",
     "Las Delicias": "https://mellowcoffeeroasters.com/products/las-delicias-washed-geisha",
     "Finca La Milán": "https://mellowcoffeeroasters.com/products/finca-la-milan-extended-fermentation-caturra",
     "TianYu Estate Anaerobic Natural": "https://mellowcoffeeroasters.com/products/tianyu-anaerobic-natural-catimor",
@@ -891,17 +1938,22 @@
     "Chelbesa": "https://mellowcoffeeroasters.com/products/chelbesa-washed-heirloom",
     "ALO Sky Project Shaded Dry": "https://mellowcoffeeroasters.com/products/alo-sky-project-natural-jarc-74158",
     "El Jardín": "https://mellowcoffeeroasters.com/products/el-jardin-washed-chiroso",
+    "El Jardín Geisha": "https://mellowcoffeeroasters.com/products/el-jardin-washed-geisha",
     "El Diviso Advanced Natural": "https://mellowcoffeeroasters.com/products/el-diviso-advanced-natural-aji-bourbon",
     "Ruera Estate Natural": "https://mellowcoffeeroasters.com/products/ruera-estate-natural-sl28-batian-ruirui-11",
     "Royal Bean Geisha Estate": "https://mellowcoffeeroasters.com/products/royal-bean-geisha-estate-washed-geisha",
     "Mellow Signature Blend": "https://mellowcoffeeroasters.com/products/mellow-signature-blend",
     "La Dinastía": "https://mellowcoffeeroasters.com/products/la-dinastia-natural-chiroso",
     "Buku Abel China Beauty Natural": "https://mellowcoffeeroasters.com/products/buku-abel-china-beauty-natural-heirloom",
-    "El Diamante Washed Pink Bourbon": "https://mellowcoffeeroasters.com/products/el-diamante-washed-pink-bourbon"
+    "El Diamante Washed Pink Bourbon": "https://mellowcoffeeroasters.com/products/el-diamante-washed-pink-bourbon",
+    "Lomaverde Sugarcane Decaf": "https://mellowcoffeeroasters.com/products/el-diamante-washed-pink-bourbon-copy",
+    "El Jardín Chiroso": "https://mellowcoffeeroasters.com/products/el-jardin-washed-chiroso",
+    "La Dinastía Anaerobic Marageisha": "https://mellowcoffeeroasters.com/products/marageisha",
+    "Tierra Blanca Geisha": "https://mellowcoffeeroasters.com/products/tierra-blanca-coffee-washed-geisha"
    }
   },
   "Monks Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Christmas Blend",
     "The Black Sheep",
@@ -917,6 +1969,8 @@
     "Cafe Blend"
    ],
    "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Christmas Blend": "https://monkscoffee.nl/products/christmas-blend",
     "The Black Sheep": "https://monkscoffee.nl/products/the-black-sheep-peru",
@@ -956,42 +2010,181 @@
     "First Light Blend": "https://www.morningglorycoffee.nl/products/first-light-blend"
    }
   },
+  "NAGA Coffee": {
+   "at": "2027-01-01",
+   "in": [
+    "Sesongot – Winey anaerobic – Light roast",
+    "Ratnagiri – Hydro Honey – Light roast",
+    "Pegasing – Anaerobic natural – Light roast",
+    "Manggarai – Washed – Espresso roast",
+    "EaTan / Canephora – Anaerobic Honey – Medium roast"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Sesongot – Winey anaerobic – Light roast": "https://naga.coffee/produit/sesongot-winey-extended-anaerobic-light-roast/",
+    "Ratnagiri – Hydro Honey – Light roast": "https://naga.coffee/produit/ratnagiri-hydro-honey-light-roast/",
+    "Pegasing – Anaerobic natural – Light roast": "https://naga.coffee/produit/pegasing-anaerobic-natural-light-roast-2/",
+    "Manggarai – Washed – Espresso roast": "https://naga.coffee/produit/manggarai-washed-espresso-roast/",
+    "EaTan / Canephora – Anaerobic Honey – Medium roast": "https://naga.coffee/produit/ea-tan-anaerobic-red-honey-medium-roast/"
+   }
+  },
+  "Naft Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "Anaya – Yellow Pacamara Advanced Washed – Colombia",
+    "Uraga – Anaerobic Natural – Ethiopia",
+    "Chapoleros – Pink Bourbon Washed – Colombia",
+    "Shakisso Hadesso Washed G1 – Ethiopia",
+    "AA Inoi Kerugoya #026 Washed – Kenya",
+    "La Union Natural – Venezuela",
+    "Thiririka AB Washed – Kenya",
+    "Ngopi – Brazil/Peru",
+    "Tumbaga Sugarcane Decaf – Colombia",
+    "Timbó – Brazil"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Anaya – Yellow Pacamara Advanced Washed – Colombia": "https://www.naft.coffee/products/anaya-yellow-pacamara-advanced-washed-colombia",
+    "Uraga – Anaerobic Natural – Ethiopia": "https://www.naft.coffee/products/uraga-anaerobic-natural-ethiopia",
+    "Chapoleros – Pink Bourbon Washed – Colombia": "https://www.naft.coffee/products/chapoleros-pink-bourbon-washed-colombia",
+    "Shakisso Hadesso Washed G1 – Ethiopia": "https://www.naft.coffee/products/shakisso-hadesso-washed-g1-ethiopia",
+    "AA Inoi Kerugoya #026 Washed – Kenya": "https://www.naft.coffee/products/aa-inoi-kerugoya-026-kenya-washed",
+    "La Union Natural – Venezuela": "https://www.naft.coffee/products/la-union-natural-venezuela",
+    "Thiririka AB Washed – Kenya": "https://www.naft.coffee/products/thiririka-ab-washed-kenya",
+    "Ngopi – Brazil/Peru": "https://www.naft.coffee/products/ngopi-brazil-peru",
+    "Tumbaga Sugarcane Decaf – Colombia": "https://www.naft.coffee/products/tumbaga-sugarcane-decaf-colombia",
+    "Timbó – Brazil": "https://www.naft.coffee/products/timbo-brazil"
+   }
+  },
+  "OR Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "XPL/06 Colombia Buenos Aires Gesha Washed",
+    "XPL/07 Costa Rica Vista Paraiso Java Natural",
+    "Christmas Blend 2026 – Seasonal Blend",
+    "Costa Rica Corazón de Jesús – Honey",
+    "Kenya Gicherori AA – Washed",
+    "Ethiopia Goro Muda – Natural",
+    "Ethiopia Walichu Wachu – Washed",
+    "Colombia Finca Medina Espejo Honey",
+    "XPL/04 Rwanda Simbi Anaerobic",
+    "Rwanda Abdul Rudahunga – washed"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "XPL/06 Colombia Buenos Aires Gesha Washed": "https://www.orcoffee.be/products/xpl-06-colombia-buenos-aires-gesha-washed",
+    "XPL/07 Costa Rica Vista Paraiso Java Natural": "https://www.orcoffee.be/products/xpl-07-costa-rica-vista-paraiso-java-natural",
+    "Christmas Blend 2026 – Seasonal Blend": "https://www.orcoffee.be/products/christmas-blend-2026",
+    "Costa Rica Corazón de Jesús – Honey": "https://www.orcoffee.be/products/costa-rica-corazon-de-jesus-honey",
+    "Kenya Gicherori AA – Washed": "https://www.orcoffee.be/products/kenya-gicherori-aa-washed",
+    "Ethiopia Goro Muda – Natural": "https://www.orcoffee.be/products/ethiopia-goro-muda-natural",
+    "Ethiopia Walichu Wachu – Washed": "https://www.orcoffee.be/products/ethiopia-walichu-wachu-fully-washed",
+    "Colombia Finca Medina Espejo Honey": "https://www.orcoffee.be/products/colombia-finca-medina-espejo-honey-plus",
+    "XPL/04 Rwanda Simbi Anaerobic": "https://www.orcoffee.be/products/xpl-04",
+    "Rwanda Abdul Rudahunga – washed": "https://www.orcoffee.be/products/rwanda-abdul-rudahunga-washed"
+   }
+  },
+  "Parlor Coffee Roasters": {
+   "at": "2027-01-01",
+   "in": [
+    "AA Murue, Kenya",
+    "Jose Posada, Colombia",
+    "Las Palmas, Colombia",
+    "Titus, Rwanda",
+    "Giku, Burundi",
+    "Shantawene, Ethiopia",
+    "Danche, Ethiopia",
+    "Maliba, Uganda",
+    "La Chirimoya, Peru",
+    "Frinsa Manis, Indonesia",
+    "Frinsa Sarapan, Indonesia",
+    "Huver Castillo, Colombia",
+    "Santa Luzia, Brazil",
+    "Buku Abel, Ethiopia",
+    "Bensa Bombe, Ethiopia",
+    "El Encanto Extended Fermentation, Colombia",
+    "Chapadao, Brazil",
+    "Sueno Decaf, Mexico"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "AA Murue, Kenya": "https://www.parlor.coffee/products/aa-murue-kenya",
+    "Jose Posada, Colombia": "https://www.parlor.coffee/products/new-jose-posada-colombia",
+    "Las Palmas, Colombia": "https://www.parlor.coffee/products/new-las-palmas-colombia",
+    "Titus, Rwanda": "https://www.parlor.coffee/products/new-titus-rwanda",
+    "Giku, Burundi": "https://www.parlor.coffee/products/new-giku-burundi",
+    "Shantawene, Ethiopia": "https://www.parlor.coffee/products/shantawene-ethiopia",
+    "Danche, Ethiopia": "https://www.parlor.coffee/products/danche-ethiopia",
+    "Maliba, Uganda": "https://www.parlor.coffee/products/maliba-uganda",
+    "La Chirimoya, Peru": "https://www.parlor.coffee/products/new-la-chirimoya-peru",
+    "Frinsa Manis, Indonesia": "https://www.parlor.coffee/products/new-frinsa-manis-indonesia",
+    "Frinsa Sarapan, Indonesia": "https://www.parlor.coffee/products/new-frinsa-sarapan-indonesia",
+    "Huver Castillo, Colombia": "https://www.parlor.coffee/products/huver-castillo-colombia",
+    "Santa Luzia, Brazil": "https://www.parlor.coffee/products/santa-luzia-brazil",
+    "Buku Abel, Ethiopia": "https://www.parlor.coffee/products/new-buku-abel-ethiopia",
+    "Bensa Bombe, Ethiopia": "https://www.parlor.coffee/products/new-bensa-bombe-ethiopia",
+    "El Encanto Extended Fermentation, Colombia": "https://www.parlor.coffee/products/new-el-encanto-colombia",
+    "Chapadao, Brazil": "https://www.parlor.coffee/products/chapadao-brazil",
+    "Sueno Decaf, Mexico": "https://www.parlor.coffee/products/new-sueno-decaf-mexico"
+   }
+  },
   "Ripsnorter": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Laayyoo",
     "Cafe Granja la Esperanza",
-    "El Dragon Decaf",
-    "Alexander Vargas",
-    "RARO",
-    "Nogales",
-    "Delirious"
-   ],
-   "out": [
     "Marlon Bolaños SL-28",
     "Los Lajones Geisha",
+    "RARO",
+    "Nogales",
+    "Delirious",
+    "Brazil – Fazenda Do Salto"
+   ],
+   "out": [
+    "El Dragon Decaf",
+    "Alexander Vargas",
     "BOKU"
+   ],
+   "last": {
+    "El Dragon Decaf": "2026-12-27",
+    "Alexander Vargas": "2026-12-27",
+    "BOKU": "2027-01-01"
+   },
+   "add": [
+    [
+     "Brazil – Fazenda Do Salto",
+     "Brazil",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Laayyoo": "https://ripsnorter.nl/products/laayyoo-ethiopia-natural",
     "Cafe Granja la Esperanza": "https://ripsnorter.nl/products/cafe-granja-la-esperanza-colombia-red-bourbon-honey",
-    "El Dragon Decaf": "https://ripsnorter.nl/products/el-dragon-decaf-colombia-sugar-cane-decaf-washed",
-    "Alexander Vargas": "https://ripsnorter.nl/products/alexander-vargas-colombia-natural-striped-red-bourbon",
+    "Marlon Bolaños SL-28": "https://ripsnorter.nl/products/marlon-bolanos-washed-sl-28",
+    "Los Lajones Geisha": "https://ripsnorter.nl/products/los-lajones-natural-geisha",
     "RARO": "https://ripsnorter.nl/products/raro-ethiopia-washed",
     "Nogales": "https://ripsnorter.nl/products/nogales-colombia-natural-geisha",
-    "Delirious": "https://ripsnorter.nl/products/delirious-espresso-new"
+    "Delirious": "https://ripsnorter.nl/products/delirious-espresso-new",
+    "Brazil – Fazenda Do Salto": "https://ripsnorter.nl/products/brazil-fazenda-do-salto"
    }
   },
   "Rum Baba": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Winter Coffee Costa Rica",
     "Costa Rica Aquiares",
     "Costa Rica Aquiares Medium",
-    "Kaleidoscope 7.2 Pomelo Mambo",
     "Kaleidoscope 5.0 Gesha Lotus Cloud",
     "Kaleidoscope 3.1 Strawberry Vanilla Sky",
-    "Kaleidoscope 4.2 Acapulco Dreams",
     "Kenya Kirinyaga",
     "Kenya Ndunduri",
     "Colombia Night Owl Decaf",
@@ -1003,9 +2196,25 @@
     "Guatemala Medium Roast",
     "Yellow Blend",
     "Decaf Light Roast",
-    "Decaf Medium Roast"
+    "Decaf Medium Roast",
+    "Ethiopia Deri Fahmi"
    ],
-   "out": [],
+   "out": [
+    "Kaleidoscope 7.2 Pomelo Mambo",
+    "Kaleidoscope 4.2 Acapulco Dreams"
+   ],
+   "last": {
+    "Kaleidoscope 7.2 Pomelo Mambo": "2026-12-27",
+    "Kaleidoscope 4.2 Acapulco Dreams": "2026-12-27"
+   },
+   "add": [
+    [
+     "Ethiopia Deri Fahmi",
+     "Ethiopia",
+     1,
+     "light"
+    ]
+   ],
    "u": {
     "Winter Coffee Costa Rica": "https://www.rumbaba.nl/products/winter-coffee-light-roast-costa-rica",
     "Costa Rica Aquiares": "https://www.rumbaba.nl/products/aquiares-costa-rica",
@@ -1025,42 +2234,86 @@
     "Guatemala Medium Roast": "https://www.rumbaba.nl/products/guatemala",
     "Yellow Blend": "https://www.rumbaba.nl/products/yellow-blend",
     "Decaf Light Roast": "https://www.rumbaba.nl/products/decaf-light",
-    "Decaf Medium Roast": "https://www.rumbaba.nl/products/decaf-medium"
+    "Decaf Medium Roast": "https://www.rumbaba.nl/products/decaf-medium",
+    "Ethiopia Deri Fahmi": "https://www.rumbaba.nl/products/ethiopia-deri-fahmi"
    }
   },
   "Rush Rush": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "El Diviso Filter",
     "El Diviso Espresso",
     "Cordillera De Fuego Filter",
     "Motta Filter",
-    "El Encanto Filter",
+    "Bona Zuria Filter",
+    "Bona Zuria Espresso",
     "El Gobiado Filter",
     "El Gobiado Espresso",
-    "La Cristalina Filter",
-    "La Cristalina Espresso",
     "Rush Rush Brazil Espresso"
    ],
    "out": [
-    "Bona Zuria Filter",
-    "Bona Zuria Espresso"
+    "El Encanto Filter",
+    "La Cristalina Filter",
+    "La Cristalina Espresso"
    ],
+   "last": {
+    "El Encanto Filter": "2026-12-27",
+    "La Cristalina Filter": "2026-12-27",
+    "La Cristalina Espresso": "2026-12-27"
+   },
+   "add": [],
    "u": {
     "El Diviso Filter": "https://www.rushrush.be/products/colombia-el-diviso-filter-1",
     "El Diviso Espresso": "https://www.rushrush.be/products/colombia-el-diviso-espresso-2",
     "Cordillera De Fuego Filter": "https://www.rushrush.be/products/costa-rica-cordillera-de-fuego-filter",
     "Motta Filter": "https://www.rushrush.be/products/colombia-motta-filter-1",
-    "El Encanto Filter": "https://www.rushrush.be/products/colombia-el-encanto-christmas-coffee-filter",
+    "Bona Zuria Filter": "https://www.rushrush.be/products/ethiopia-bona-zuria-anaerobic-filter",
+    "Bona Zuria Espresso": "https://www.rushrush.be/products/ethiopia-bona-zuria-anaerobic-espresso",
     "El Gobiado Filter": "https://www.rushrush.be/products/el-salvador-el-gobiado-filter-1",
     "El Gobiado Espresso": "https://www.rushrush.be/products/el-salvador-el-gobiado-espresso-1",
-    "La Cristalina Filter": "https://www.rushrush.be/products/colombia-la-cristalina-filter-1",
-    "La Cristalina Espresso": "https://www.rushrush.be/products/colombia-la-cristalina-espresso",
     "Rush Rush Brazil Espresso": "https://www.rushrush.be/products/rush-rush-brazil-espresso"
    }
   },
+  "SIJL": {
+   "at": "2027-01-01",
+   "in": [
+    "Honduras COMSA",
+    "Ethiopia Banko Gotiti",
+    "Kenya Kamwangi AB",
+    "Peru Kovachii",
+    "Rwanda Ruli",
+    "Kenya Kiamutuira",
+    "Ethiopië Nekempte"
+   ],
+   "out": [
+    "Ethiopia Nekemte",
+    "Indonesia Rende Nao"
+   ],
+   "last": {
+    "Ethiopia Nekemte": "2027-01-01",
+    "Indonesia Rende Nao": "2027-01-01"
+   },
+   "add": [
+    [
+     "Ethiopië Nekempte",
+     "Ethiopia",
+     1,
+     "omni"
+    ]
+   ],
+   "u": {
+    "Honduras COMSA": "https://sijl.nl/products/honduras-comsa",
+    "Ethiopia Banko Gotiti": "https://sijl.nl/products/ethiopie-banko-gotiti",
+    "Kenya Kamwangi AB": "https://sijl.nl/products/kenia-kamwangi-ab",
+    "Peru Kovachii": "https://sijl.nl/products/peru-kovachii",
+    "Rwanda Ruli": "https://sijl.nl/products/rwanda-ruli",
+    "Kenya Kiamutuira": "https://sijl.nl/products/kenya-kiamutuira",
+    "Indonesia Rende Nao": "https://sijl.nl/products/indonesia-rende-nao",
+    "Ethiopië Nekempte": "https://sijl.nl/products/ethiopie-nekempte"
+   }
+  },
   "Schot Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Christmas Special Liberica",
     "Peru San Ignacio Decaf",
@@ -1069,16 +2322,37 @@
     "Ethiopia Dimtu Natural",
     "Ethiopia Sasaba Washed",
     "Tanzania Acacia Hills Kent",
-    "Ecuador El Dorado Wush Wush Natural",
     "Colombia La Macarena Decaf",
     "Peru Blanca Padilla Geisha",
     "Colombia Jesús Cerón",
     "Colombia Marcel Ordoñez Pink Bourbon",
-    "Brazil Dulce"
+    "Brazil Dulce",
+    "Boliva Lucía Núñez Geisha",
+    "Peru Hugo Pareja SL9"
    ],
    "out": [
     "Bolivia Lucía Núñez Geisha",
+    "Ecuador El Dorado Wush Wush Natural",
     "Peru Hugo Pareja SL09"
+   ],
+   "last": {
+    "Bolivia Lucía Núñez Geisha": "2027-01-01",
+    "Ecuador El Dorado Wush Wush Natural": "2026-12-27",
+    "Peru Hugo Pareja SL09": "2027-01-01"
+   },
+   "add": [
+    [
+     "Boliva Lucía Núñez Geisha",
+     "Peru",
+     1,
+     ""
+    ],
+    [
+     "Peru Hugo Pareja SL9",
+     "Peru",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Christmas Special Liberica": "https://schotcoffeeroasters.nl/webwinkel/coffee/indonesie/christmas-special-liberica/",
@@ -1088,16 +2362,17 @@
     "Ethiopia Dimtu Natural": "https://schotcoffeeroasters.nl/webwinkel/coffee/ethiopie/ethiopia-dimtu-natural/",
     "Ethiopia Sasaba Washed": "https://schotcoffeeroasters.nl/webwinkel/coffee/ethiopie/ethiopia-sasaba-washed/",
     "Tanzania Acacia Hills Kent": "https://schotcoffeeroasters.nl/webwinkel/coffee/tanzania-acacia-hills-kent/",
-    "Ecuador El Dorado Wush Wush Natural": "https://schotcoffeeroasters.nl/webwinkel/coffee/ecuador/ecuador-el-dorado-wush-wush-natural/",
     "Colombia La Macarena Decaf": "https://schotcoffeeroasters.nl/webwinkel/coffee/colombia/colombia-wilton-bentez-decaf/",
     "Peru Blanca Padilla Geisha": "https://schotcoffeeroasters.nl/webwinkel/coffee/peru/peru-blanca-campos/",
     "Colombia Jesús Cerón": "https://schotcoffeeroasters.nl/webwinkel/coffee/colombia/colombia-jesus-ceron/",
     "Colombia Marcel Ordoñez Pink Bourbon": "https://schotcoffeeroasters.nl/webwinkel/coffee/colombia/colombia-marcel-ordonez/",
-    "Brazil Dulce": "https://schotcoffeeroasters.nl/webwinkel/coffee/brazilie/brazilie-dulce/"
+    "Brazil Dulce": "https://schotcoffeeroasters.nl/webwinkel/coffee/brazilie/brazilie-dulce/",
+    "Boliva Lucía Núñez Geisha": "https://schotcoffeeroasters.nl/webwinkel/coffee/peru/boliva-luca-nez-geisha/",
+    "Peru Hugo Pareja SL9": "https://schotcoffeeroasters.nl/webwinkel/coffee/thailand/peru-hugo-pareja/"
    }
   },
   "Screaming Beans": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Haru Wachu",
     "Hidardo",
@@ -1110,6 +2385,10 @@
    "out": [
     "El Mandarino"
    ],
+   "last": {
+    "El Mandarino": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Haru Wachu": "https://www.screamingbeans.nl/products/haru-wachu-ethiopia-espresso-filter",
     "Hidardo": "https://www.screamingbeans.nl/products/hidardo",
@@ -1122,7 +2401,7 @@
    }
   },
   "Shokunin Coffee Collective": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Suke Quto Special",
     "Suke Quto Natural",
@@ -1157,6 +2436,8 @@
     "Churupampa"
    ],
    "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Suke Quto Special": "https://shokunin.coffee/product/suke-quto-special/",
     "Suke Quto Natural": "https://shokunin.coffee/product/suke-quto-natural/",
@@ -1192,7 +2473,7 @@
    }
   },
   "Single Estate Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Campo Alegre",
     "Reserva Cafe Femenino",
@@ -1200,6 +2481,7 @@
     "Himalaya Maragogype",
     "Himalaya Pineapple",
     "Los Pirineos",
+    "Ethiopia Sasaba",
     "Buena Vista",
     "Puerta Verde",
     "Ricardo Zelaya",
@@ -1208,9 +2490,12 @@
     "Canaris"
    ],
    "out": [
-    "Gakenke",
-    "Ethiopia Sasaba"
+    "Gakenke"
    ],
+   "last": {
+    "Gakenke": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Campo Alegre": "https://www.singleestatecoffee.nl/product/brazil-campo-alegre-espresso/",
     "Reserva Cafe Femenino": "https://www.singleestatecoffee.nl/product/colombia-reserva-cafe-femenino/",
@@ -1218,6 +2503,7 @@
     "Himalaya Maragogype": "https://www.singleestatecoffee.nl/product/el-salvador-himalaya-maragogype/",
     "Himalaya Pineapple": "https://www.singleestatecoffee.nl/product/el-salvador-himalaya-pineapple/",
     "Los Pirineos": "https://www.singleestatecoffee.nl/product/el-salvador-los-pirineos/",
+    "Ethiopia Sasaba": "https://www.singleestatecoffee.nl/product/ethiopia-sasaba/",
     "Buena Vista": "https://www.singleestatecoffee.nl/product/guatemala-buena-vista/",
     "Puerta Verde": "https://www.singleestatecoffee.nl/product/guatemala-puerta-verde/",
     "Ricardo Zelaya": "https://www.singleestatecoffee.nl/product/guatemala-ricardo-zelaya/",
@@ -1227,7 +2513,7 @@
    }
   },
   "Sprout Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Co Co Co Cherry",
     "Ice Tea Green",
@@ -1236,7 +2522,16 @@
     "Strawberry Daiquiri",
     "Lasso Lassi",
     "Banana Pirate Rum",
-    "Way Way"
+    "Way Way",
+    "The Forager",
+    "First Chance Second Chance",
+    "Watermelon Rocket",
+    "Small Batch Bangers",
+    "Sleep Well Decaf",
+    "Andes",
+    "Ruanda",
+    "Mellow Fellow",
+    "Cool Cat"
    ],
    "out": [
     "Passion Pop",
@@ -1245,6 +2540,70 @@
     "Bananarama",
     "Banko On It",
     "Deep In It"
+   ],
+   "last": {
+    "Passion Pop": "2027-01-01",
+    "Sticky Clean": "2027-01-01",
+    "Vanilla Gorilla": "2027-01-01",
+    "Bananarama": "2027-01-01",
+    "Banko On It": "2027-01-01",
+    "Deep In It": "2027-01-01"
+   },
+   "add": [
+    [
+     "The Forager",
+     "Ethiopia",
+     1,
+     ""
+    ],
+    [
+     "First Chance Second Chance",
+     "",
+     1,
+     ""
+    ],
+    [
+     "Watermelon Rocket",
+     "Colombia",
+     1,
+     ""
+    ],
+    [
+     "Small Batch Bangers",
+     "",
+     1,
+     ""
+    ],
+    [
+     "Sleep Well Decaf",
+     "Brazil, decaf",
+     1,
+     ""
+    ],
+    [
+     "Andes",
+     "Peru",
+     1,
+     ""
+    ],
+    [
+     "Ruanda",
+     "Rwanda",
+     1,
+     ""
+    ],
+    [
+     "Mellow Fellow",
+     "",
+     1,
+     ""
+    ],
+    [
+     "Cool Cat",
+     "Brazil",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Co Co Co Cherry": "https://sproutcoffeeroasters.art/products/co-co-co-cherry-xmas",
@@ -1260,16 +2619,24 @@
     "Vanilla Gorilla": "https://sproutcoffeeroasters.art/products/vanilla-gorilla",
     "Bananarama": "https://sproutcoffeeroasters.art/products/bananarama",
     "Banko On It": "https://sproutcoffeeroasters.art/products/banko-on-it",
-    "Deep In It": "https://sproutcoffeeroasters.art/products/deep-in-it"
+    "Deep In It": "https://sproutcoffeeroasters.art/products/deep-in-it",
+    "The Forager": "https://sproutcoffeeroasters.art/products/the-forager",
+    "First Chance Second Chance": "https://sproutcoffeeroasters.art/products/first-chance-second-chance",
+    "Watermelon Rocket": "https://sproutcoffeeroasters.art/products/watermelon-rocket",
+    "Small Batch Bangers": "https://sproutcoffeeroasters.art/products/surprise-batch",
+    "Sleep Well Decaf": "https://sproutcoffeeroasters.art/products/sleep-well",
+    "Andes": "https://sproutcoffeeroasters.art/products/andes",
+    "Ruanda": "https://sproutcoffeeroasters.art/products/ruanda-500g",
+    "Mellow Fellow": "https://sproutcoffeeroasters.art/products/mellow-fellow",
+    "Cool Cat": "https://sproutcoffeeroasters.art/products/cool-cat"
    }
   },
   "Stooker Specialty Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Peru Los Tulipanes",
     "Lamplighter",
     "Kenya Giakanja AA",
-    "Honey Mountain",
     "Idido",
     "Gerse",
     "Santa Lucía & Anonos Gesha Cascara",
@@ -1280,13 +2647,18 @@
     "Motto Blend"
    ],
    "out": [
+    "Honey Mountain",
     "Daterra Sunset"
    ],
+   "last": {
+    "Honey Mountain": "2026-12-27",
+    "Daterra Sunset": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Peru Los Tulipanes": "https://stookerspecialtycoffee.com/products/peru-los-tulipanes",
     "Lamplighter": "https://stookerspecialtycoffee.com/products/lamplighter",
     "Kenya Giakanja AA": "https://stookerspecialtycoffee.com/products/kenya-giakanja-aa",
-    "Honey Mountain": "https://stookerspecialtycoffee.com/products/colombia-honey-mountain-1",
     "Idido": "https://stookerspecialtycoffee.com/products/ethiopia-idido-natural",
     "Gerse": "https://stookerspecialtycoffee.com/products/ethiopia-gerse",
     "Santa Lucía & Anonos Gesha Cascara": "https://stookerspecialtycoffee.com/products/costa-rica-gesha-cascara",
@@ -1298,7 +2670,7 @@
    }
   },
   "TAS Specialty Coffee": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Argote",
     "Capricornio",
@@ -1313,6 +2685,8 @@
     "Wanza"
    ],
    "out": [],
+   "last": {},
+   "add": [],
    "u": {
     "Argote": "https://tascoffee.nl/products/cascara-argote-colombia",
     "Capricornio": "https://tascoffee.nl/products/capricornio-brasil",
@@ -1328,7 +2702,7 @@
    }
   },
   "TUKA Coffee Roasters": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Casa Padilla",
     "Come Back To Earth",
@@ -1341,10 +2715,22 @@
     "Pura Vida",
     "Self Care",
     "Torra",
-    "Office Blend"
+    "Office Blend",
+    "El Dragón – Medium Roast Cafeïnevrije Colombia"
    ],
    "out": [
     "El Dragón Decaf"
+   ],
+   "last": {
+    "El Dragón Decaf": "2027-01-01"
+   },
+   "add": [
+    [
+     "El Dragón – Medium Roast Cafeïnevrije Colombia",
+     "Colombia, decaf",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Casa Padilla": "https://tukacoffee.nl/products/casa-padilla-light-roast-koffiebonen-costa-rica-in-moree-bag-b2b-zakelijk",
@@ -1358,11 +2744,12 @@
     "Pura Vida": "https://tukacoffee.nl/products/pura-vida-costa-rica-medium-roast-koffiebonen",
     "Self Care": "https://tukacoffee.nl/products/self-care-medium-roast-koffiebonen-blend",
     "Torra": "https://tukacoffee.nl/products/torra-colombia-light-roast-koffiebonen",
-    "Office Blend": "https://tukacoffee.nl/products/office-blend-dark-roast-koffiebonen-blend-in-moree-zak-b2b-zakelijk"
+    "Office Blend": "https://tukacoffee.nl/products/office-blend-dark-roast-koffiebonen-blend-in-moree-zak-b2b-zakelijk",
+    "El Dragón – Medium Roast Cafeïnevrije Colombia": "https://tukacoffee.nl/products/el-dragon-medium-roast-decaf-koffiebonen-colombia"
    }
   },
   "The Barn": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Jairo Arcila",
     "Sundrop",
@@ -1373,12 +2760,159 @@
     "Los Pirineos Anaerobic",
     "Los Caserios",
     "Himalaya Maragogype",
-    "Bekele Kechara"
+    "Bekele Kechara",
+    "Winter Coffee",
+    "Elida Gesha Natural",
+    "Atlas Coffee",
+    "Volcan Azul Caturra",
+    "Decaf Funky",
+    "Winter Gesha",
+    "Genesis Coffee",
+    "Bishan Wate",
+    "Himalaya Pineapple",
+    "Los Naranjales",
+    "Kiunyu PB",
+    "Guava Banana",
+    "Los Pirineos Bourbon",
+    "Himalaya Marsellesa",
+    "Kayon Mountain",
+    "A Drop OF Science",
+    "Daterra Reserve LOW CAF",
+    "Karana",
+    "Andres Ramirez",
+    "Elemental Coffee"
    ],
    "out": [
     "La Colina Washed",
     "La Colina Natural",
     "Los Pirineos Pacamara"
+   ],
+   "last": {
+    "La Colina Washed": "2027-01-01",
+    "La Colina Natural": "2027-01-01",
+    "Los Pirineos Pacamara": "2027-01-01"
+   },
+   "add": [
+    [
+     "Winter Coffee",
+     "Guatemala",
+     1,
+     "omni"
+    ],
+    [
+     "Elida Gesha Natural",
+     "Panama",
+     1,
+     "omni"
+    ],
+    [
+     "Atlas Coffee",
+     "",
+     1,
+     "omni"
+    ],
+    [
+     "Volcan Azul Caturra",
+     "Costa Rica",
+     1,
+     "omni"
+    ],
+    [
+     "Decaf Funky",
+     "Colombia, decaf",
+     1,
+     "omni"
+    ],
+    [
+     "Winter Gesha",
+     "Costa Rica",
+     1,
+     "omni"
+    ],
+    [
+     "Genesis Coffee",
+     "Ethiopia",
+     1,
+     "omni"
+    ],
+    [
+     "Bishan Wate",
+     "Ethiopia",
+     1,
+     "omni"
+    ],
+    [
+     "Himalaya Pineapple",
+     "El Salvador",
+     1,
+     "omni"
+    ],
+    [
+     "Los Naranjales",
+     "Guatemala",
+     1,
+     "omni"
+    ],
+    [
+     "Kiunyu PB",
+     "",
+     1,
+     "light"
+    ],
+    [
+     "Guava Banana",
+     "",
+     1,
+     "light"
+    ],
+    [
+     "Los Pirineos Bourbon",
+     "El Salvador",
+     1,
+     "espresso"
+    ],
+    [
+     "Himalaya Marsellesa",
+     "El Salvador",
+     1,
+     "light"
+    ],
+    [
+     "Kayon Mountain",
+     "Ethiopia",
+     1,
+     "omni"
+    ],
+    [
+     "A Drop OF Science",
+     "",
+     1,
+     "omni"
+    ],
+    [
+     "Daterra Reserve LOW CAF",
+     "",
+     1,
+     "omni"
+    ],
+    [
+     "Karana",
+     "Indonesia",
+     1,
+     "light"
+    ],
+    [
+     "Andres Ramirez",
+     "Guatemala",
+     1,
+     "light"
+    ],
+    [
+     "Elemental Coffee",
+     "",
+     1,
+     "omni"
+    ]
    ],
    "u": {
     "Jairo Arcila": "https://thebarn.de/products/jairo-arcila",
@@ -1392,15 +2926,36 @@
     "Himalaya Maragogype": "https://thebarn.de/products/himalaya-maragogype",
     "Bekele Kechara": "https://thebarn.de/products/murago",
     "La Colina Natural": "https://thebarn.de/products/la-colina-natural",
-    "Los Pirineos Pacamara": "https://thebarn.de/products/los-pirineos-pacamara"
+    "Los Pirineos Pacamara": "https://thebarn.de/products/los-pirineos-pacamara",
+    "Winter Coffee": "https://thebarn.de/products/la-colina",
+    "Elida Gesha Natural": "https://thebarn.de/products/elida-gesha-natural",
+    "Atlas Coffee": "https://thebarn.de/products/atlas-coffee",
+    "Volcan Azul Caturra": "https://thebarn.de/products/volcan-azul",
+    "Decaf Funky": "https://thebarn.de/products/funky-decaf",
+    "Winter Gesha": "https://thebarn.de/products/volcan-azul-gesha",
+    "Genesis Coffee": "https://thebarn.de/products/genesis-coffee",
+    "Bishan Wate": "https://thebarn.de/products/bishan-wate",
+    "Himalaya Pineapple": "https://thebarn.de/products/autumn-coffee",
+    "Los Naranjales": "https://thebarn.de/products/los-naranjales-washed",
+    "Kiunyu PB": "https://thebarn.de/products/kiunyu-pb",
+    "Guava Banana": "https://thebarn.de/products/guava-banana",
+    "Los Pirineos Bourbon": "https://thebarn.de/products/los-pirineos-bourbon-elite",
+    "Himalaya Marsellesa": "https://thebarn.de/products/himalaya-marsellesa",
+    "Kayon Mountain": "https://thebarn.de/products/summer-coffee",
+    "A Drop OF Science": "https://thebarn.de/products/a-drop-of-science",
+    "Daterra Reserve LOW CAF": "https://thebarn.de/products/daterra-reserve",
+    "Karana": "https://thebarn.de/products/karana",
+    "Andres Ramirez": "https://thebarn.de/products/andres-ramirez",
+    "Elemental Coffee": "https://thebarn.de/products/elemental-coffee"
    }
   },
   "Tim Wendelboe": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Karinga",
     "Los Pirineos Bourbon",
     "Los Pirineos Pacamara",
+    "Los Pirineos Pacamara Espresso",
     "Nacimiento Pacas",
     "Tatmara",
     "Finca El Puente Catuaí",
@@ -1408,15 +2963,18 @@
     "Echemo Espresso"
    ],
    "out": [
-    "Ngerwe",
-    "Los Pirineos Pacamara Espresso"
+    "Ngerwe"
    ],
+   "last": {
+    "Ngerwe": "2027-01-01"
+   },
+   "add": [],
    "u": {
     "Karinga": "https://timwendelboe.no/products/karinga",
     "Ngerwe": "https://timwendelboe.no/products/ngerwe",
     "Los Pirineos Bourbon": "https://timwendelboe.no/products/los-pirineos-bourbon",
-    "Los Pirineos Pacamara": "https://timwendelboe.no/products/los-pirineos-pacamara-filter-honey-process-christmas-edition",
-    "Los Pirineos Pacamara Espresso": "https://timwendelboe.no/products/los-pirineos-pacamara-espresso-honey-process-christmas-edition",
+    "Los Pirineos Pacamara": "https://timwendelboe.no/products/los-pirineos-pacamara",
+    "Los Pirineos Pacamara Espresso": "https://timwendelboe.no/products/los-pirineos-pacamara-espresso-honey-process",
     "Nacimiento Pacas": "https://timwendelboe.no/products/nacimiento-pacas",
     "Tatmara": "https://timwendelboe.no/products/tatmara",
     "Finca El Puente Catuaí": "https://timwendelboe.no/products/finca-el-puente-catuai",
@@ -1424,8 +2982,52 @@
     "Echemo Espresso": "https://timwendelboe.no/products/echemo-espresso"
    }
   },
+  "Torrefactory": {
+   "at": "2027-01-01",
+   "in": [
+    "Café Jingle Blend",
+    "Café Badaye – Jimma, Éthiopie",
+    "Café Daru Dayang – Sumatra, Indonésie",
+    "Café Solana – Ocotepeque, Honduras",
+    "Café Simbi – Huye, Rwanda",
+    "Café Colombia Bio – El Bombo, Colombie",
+    "Café Ethiopia Bio",
+    "Decafactory – Cauca, Colombie",
+    "Café Milamores",
+    "Café Banko Gotiti – Yirgacheffe, Éthiopie",
+    "Café Santa Fé Decaf – Chiapas, Mexique",
+    "Café Espresso Bio",
+    "Café Pérou Bio",
+    "Café Moka",
+    "Café Mélange Italien",
+    "Café Costa Rica",
+    "Café Brésil"
+   ],
+   "out": [],
+   "last": {},
+   "add": [],
+   "u": {
+    "Café Jingle Blend": "https://torrefactory.coffee/products/cafe-winter-blend",
+    "Café Badaye – Jimma, Éthiopie": "https://torrefactory.coffee/products/cafe-badaye-jimma-ethiopia",
+    "Café Daru Dayang – Sumatra, Indonésie": "https://torrefactory.coffee/products/cafe-daru-dayang-sumatra",
+    "Café Solana – Ocotepeque, Honduras": "https://torrefactory.coffee/products/cafe-solana",
+    "Café Simbi – Huye, Rwanda": "https://torrefactory.coffee/products/cafe-simbi-rwanda",
+    "Café Colombia Bio – El Bombo, Colombie": "https://torrefactory.coffee/products/cafe-colombie-bio",
+    "Café Ethiopia Bio": "https://torrefactory.coffee/products/cafe-ethiopia-bio",
+    "Decafactory – Cauca, Colombie": "https://torrefactory.coffee/products/cafe-decafactory",
+    "Café Milamores": "https://torrefactory.coffee/products/cafe-milamores",
+    "Café Banko Gotiti – Yirgacheffe, Éthiopie": "https://torrefactory.coffee/products/cafe-banko-gotiti-yirgacheffe-ethiopie",
+    "Café Santa Fé Decaf – Chiapas, Mexique": "https://torrefactory.coffee/products/cafe-santa-fe-decaf-chiapas-mexique",
+    "Café Espresso Bio": "https://torrefactory.coffee/products/cafe-l-espresso-bio",
+    "Café Pérou Bio": "https://torrefactory.coffee/products/cafe-perou-bio",
+    "Café Moka": "https://torrefactory.coffee/products/cafe-moka",
+    "Café Mélange Italien": "https://torrefactory.coffee/products/cafe-melange-italien",
+    "Café Costa Rica": "https://torrefactory.coffee/products/cafe-costa-rica",
+    "Café Brésil": "https://torrefactory.coffee/products/cafe-bresil"
+   }
+  },
   "Uncommon": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Wilton Benitez",
     "Negele Gorbitu",
@@ -1437,10 +3039,22 @@
     "Bill Klinton",
     "Sugarcane Decaf",
     "Flores de Minas",
-    "San Ignacio"
+    "San Ignacio",
+    "Kiangoi"
    ],
    "out": [
     "Kiangai"
+   ],
+   "last": {
+    "Kiangai": "2027-01-01"
+   },
+   "add": [
+    [
+     "Kiangoi",
+     "Kenya",
+     1,
+     ""
+    ]
    ],
    "u": {
     "Wilton Benitez": "https://uncommonams.com/products/wilton-benitez-colombia-advanced-washed-yellow-bourbon",
@@ -1453,11 +3067,12 @@
     "Bill Klinton": "https://uncommonams.com/products/bill-klinton-peru-washed-geisha",
     "Sugarcane Decaf": "https://uncommonams.com/products/fazenda-bioma-brazil-natural-decaf",
     "Flores de Minas": "https://uncommonams.com/products/flores-de-minas-brazil-natural-espresso-copy",
-    "San Ignacio": "https://uncommonams.com/products/san-ignacio-peru-washed"
+    "San Ignacio": "https://uncommonams.com/products/san-ignacio-peru-washed",
+    "Kiangoi": "https://uncommonams.com/products/kiangoi-kenya-sl28-sl34-batian-washed"
    }
   },
   "Wakuli": {
-   "at": "2026-12-27",
+   "at": "2027-01-01",
    "in": [
     "Original House Blend",
     "Power House Blend",
@@ -1466,9 +3081,40 @@
     "Discover Monthly Light Roast",
     "Discover Monthly Medium Roast",
     "Decaf by Wakuli",
-    "Spicy Robusta"
+    "Spicy Robusta",
+    "Red Holiday Blend",
+    "Orange Holiday Blend",
+    "Green Holiday Blend",
+    "Seasonal Microlot [Light Roast]"
    ],
    "out": [],
+   "last": {},
+   "add": [
+    [
+     "Red Holiday Blend",
+     "blend",
+     1,
+     ""
+    ],
+    [
+     "Orange Holiday Blend",
+     "blend",
+     1,
+     ""
+    ],
+    [
+     "Green Holiday Blend",
+     "blend",
+     1,
+     ""
+    ],
+    [
+     "Seasonal Microlot [Light Roast]",
+     "",
+     1,
+     ""
+    ]
+   ],
    "u": {
     "Original House Blend": "https://www.wakuli.com/products/original-house-blend",
     "Power House Blend": "https://www.wakuli.com/products/power-house-blend",
@@ -1477,7 +3123,11 @@
     "Discover Monthly Light Roast": "https://www.wakuli.com/products/discover-monthly-light-roast",
     "Discover Monthly Medium Roast": "https://www.wakuli.com/products/discover-monthly-medium-roast",
     "Decaf by Wakuli": "https://www.wakuli.com/products/single-origin-decaf",
-    "Spicy Robusta": "https://www.wakuli.com/products/spicy-robusta"
+    "Spicy Robusta": "https://www.wakuli.com/products/spicy-robusta",
+    "Red Holiday Blend": "https://www.wakuli.com/products/red-holiday-blend",
+    "Orange Holiday Blend": "https://www.wakuli.com/products/orange-holiday-blend",
+    "Green Holiday Blend": "https://www.wakuli.com/products/green-holiday-blend",
+    "Seasonal Microlot [Light Roast]": "https://www.wakuli.com/products/seasonal-microlot-light-roast"
    }
   }
  }
