@@ -29,7 +29,7 @@ export async function get(url, wait = rest) { const host = new URL(url).host;
   for (let n = 0; n < 3; n++) { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
     try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; coffee-stock-check)', Accept: 'application/json' } });
       if (r.status === 429 || r.status === 503) { BUSY.add(host); clearTimeout(t); if (n < 2) await wait(Math.min(70, +r.headers.get('retry-after') || 30) * 1000); continue }
-      BUSY.delete(host); return r.ok ? JSON.parse(await r.text()) : null } catch (e) { return null } finally { clearTimeout(t) } }
+      if (r.ok) BUSY.delete(host); return r.ok ? JSON.parse(await r.text()) : null } catch (e) { return null } finally { clearTimeout(t) } }
   return null }
 async function shop(origin) {
   const all = []; for (let n = 1; n <= 4; n++) { const j = await get(`${origin}/products.json?limit=250&page=${n}`); if (!Array.isArray(j?.products)) break; all.push(...j.products.map(p => ({ n: p.title, u: p.handle ? origin + '/products/' + p.handle : '', ok: (p.variants || []).some(v => v.available), type: p.product_type, tags: [].concat(p.tags || []).flatMap(t => String(t).split(',')), sizes: (p.variants || []).flatMap(v => v.title === 'Default Title' ? [] : [v.title, v.grams ? v.grams + ' g' : '']), body: p.body_html }))); if (j.products.length < 250) break }
