@@ -66,7 +66,7 @@ One change per brew, so people learn what helped. `advise()` returns that change
 
 Tips look at your earlier brews too (`triedBefore()`, `learnFrom()` in `index.html`): same coffee, grinder and method, about the same amounts, last 60 days. Sour at one setting and bitter at another: try in between. A setting that was just right wins. Nothing left in between: keep the grind and change something else. Then `advice[0].lr` is 1 and `why` says which brews it comes from.
 
-Which change comes first: sour and weak, or bitter and strong, is the grind, because that helps both. Sour and strong, or bitter and weak, is the amount of coffee, because the grind would make one of the two worse. Sour and dry, or bitter and thin, is an uneven brew: `EVEN` has the tip per brewer. A moka pot keeps its dose, because the basket must be full. An espresso that runs fast but tastes bitter, or slow but sour, has a channel. Test: `tests/r391.mjs`.
+Which change comes first: sour and weak, or bitter and strong, is the grind, because that helps both. Sour and strong, or bitter and weak, is the amount of coffee, because the grind would make one of the two worse. Sour and dry, or bitter and thin, is an uneven brew: `EVEN` has the tip per brewer. A moka pot keeps its dose, because the basket must be full. An espresso that runs fast but tastes bitter, or slow but sour, has a channel. Test: `tests/r392.mjs`.
 
 The amount of coffee and the temperature learn the same way. Exactly this recipe was just right at least twice, also the last time, and now one cup is off: brew it once more first (`proven()`, `same:true`). Never save a time nobody measured: a shot time or brew time is only saved when someone set it, because the tips trust it.
 
