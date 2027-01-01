@@ -12,17 +12,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install the test browser
-        run: npm ci && npx playwright install --with-deps chromium
-      - name: Install the Inter font
-        # some tests measure the layout with the system font, and on Claude's machine that is Inter
-        run: |
-          sudo apt-get install -y fonts-inter
-          mkdir -p ~/.config/fontconfig
-          echo '<?xml version="1.0"?><fontconfig><alias binding="strong"><family>sans-serif</family><prefer><family>Inter</family></prefer></alias><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf
-          fc-cache -f && fc-match sans-serif
+      - uses: ./.github/actions/test-browser
       - name: Run all tests
         run: node tests/all.mjs

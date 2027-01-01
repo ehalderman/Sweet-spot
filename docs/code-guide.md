@@ -44,7 +44,7 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 | `school/` | Brew school, used by both apps | Yes, except `school/recipes.js` |
 | `recipes/`, `grinders/`, `machines/`, `brew-school/`, `roasters/`, `drawings/`, `sitemap.xml`, `404.html` | Web pages for Google, made from the app. Only `recipes/recipes.css` and `recipes/menu.js` are written by hand | **No** |
 | `champions.html` | Short link to the championship recipes | Yes |
-| `data/stock.json` | Which coffees are in stock. A GitHub job rewrites it every Sunday | **No** |
+| `data/stock.json` | Which coffees are in stock. A GitHub job rewrites it every Sunday, and publishes it if all tests pass | **No** |
 | `data/links.json` | Shop links that were looked up by hand | Yes |
 | `data/espresso-machines.json`, `data/filter-machines.json` | The sources behind the machine facts. The web pages for Google use them, the app doesn't load them | Yes |
 | `tools/` | Scripts that make the generated files | Yes |
