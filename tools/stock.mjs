@@ -34,7 +34,7 @@ async function shop(origin) {
 async function main() {
   const HOOK = "track('app_open',{...(CO?", html = fs.readFileSync(path.join(root, 'index.html'), 'utf8'); if (html.split(HOOK).length !== 2) throw new Error('The line this tool hooks into (track app_open) changed in index.html');
   const b = await chromium.launch(), p = await b.newPage(); await p.route('**/*', r => r.request().url() === 'http://sweet.test/' ? r.fulfill({ contentType: 'text/html', body: html.replace(HOOK, 'window.__R={ROASTERS,RINFO};' + HOOK) }) : r.abort());
-  await p.goto('http://sweet.test/'); const CC = (process.argv.find(a => a.startsWith('--co=')) || '').slice(5), list = (await p.evaluate(() => __R.ROASTERS.map(r => ({ name: r.name, co: r.co || 'NL', coffees: r.coffees.filter(c => c[0] !== 'Steady Eddy House Blend'), urls: [__R.RINFO[r.name]?.shop, __R.RINFO[r.name]?.web].filter(Boolean) })))).filter(x => !CC || x.co === CC); await b.close();
+  await p.goto('http://sweet.test/'); const CC = (process.argv.find(a => a.startsWith('--co=')) || '').slice(5), list = (await p.evaluate(() => __R.ROASTERS.map(r => ({ name: r.name, co: r.co || 'NL', own: r.coffees.filter(c => c[0] === 'Steady Eddy House Blend'), coffees: r.coffees.filter(c => c[0] !== 'Steady Eddy House Blend'), urls: [__R.RINFO[r.name]?.shop, __R.RINFO[r.name]?.web].filter(Boolean) })))).filter(x => !CC || x.co === CC); await b.close();
   let old = {}; try { old = JSON.parse(fs.readFileSync(OUT, 'utf8')).r || {} } catch (e) { }
   const today = new Date().toISOString().slice(0, 10), r = {}, say = [], gone = []; let read = 0, linked = 0, added = 0;
   const one = async x => {
@@ -43,7 +43,7 @@ async function main() {
     // our names don't match any more: with 3 clear coffees for sale it is still their coffee shop, and our list is what got old
     const c = s && (compare(known, s.all) || (sale.length >= 3 ? compare(known, s.all, -1) : null));
     if (!c) { if (was) r[x.name] = was; say.push(`- ${x.name}: ${!x.urls.length ? 'no website known' : s ? 'read, but we can’t tell which products are coffee (' + s.all.length + ' products)' : 'the shop has no list we can read'}`); return }
-    const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; if (a.includes(b) || b.includes(a)) return true; const x = words(a), y = words(b), in2 = (p, q) => p.length > 1 && p.every(w => q.includes(w)); return in2(x, y) || in2(y, x) }, fresh = sale.filter(y => !known.some(k => same(k[0], y.name)));
+    const same = (a, b) => { a = ' ' + norm(a) + ' '; b = ' ' + norm(b) + ' '; if (a.includes(b) || b.includes(a)) return true; const x = words(a), y = words(b), in2 = (p, q) => p.length > 1 && p.every(w => q.includes(w)); return in2(x, y) || in2(y, x) }, fresh = sale.filter(y => ![...known, ...x.own].some(k => same(k[0], y.name)));
     const add = [...(was?.add || []).filter(a => known.includes(a)), ...fresh.map(y => [y.name, y.origin, 1, y.roast])], all = [...known, ...fresh.map(y => [y.name, y.origin, 1, y.roast])]; added += fresh.length;
     const u = links(all, s.all, at); for (const y of fresh) if (!u[y.name] && y.u) Object.assign(u, links([[y.name]], [{ n: y.name, ok: true, u: y.u }], at));
     // when we last saw each sold-out coffee for sale
