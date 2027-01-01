@@ -642,7 +642,7 @@ function renderMatchaRecipe(rk) {
     };
     const run = () => {
       tb.innerHTML = `<div class="gclk"><div class="ganim mic">${icon('matcha')}</div><div><div class="clock" id="mt-clk">${mmss(sec)}</div><div class="pbar"><i id="mt-pb"></i></div></div></div>`;
-      const end = performance.now() + sec * 1000,
+      const end = Date.now() + sec * 1000,
         clk = q('#mt-clk'),
         pb = q('#mt-pb');
       let h2 = false;
@@ -657,7 +657,7 @@ function renderMatchaRecipe(rk) {
       } catch (e) {}
       const tk = () => {
         if (!app.contains(clk)) return stop();
-        const left = Math.max(0, (end - performance.now()) / 1000);
+        const left = Math.max(0, (end - Date.now()) / 1000);
         clk.textContent = mmss(Math.ceil(left));
         pb.style.width = 100 - (left / sec) * 100 + '%';
         if (!h2 && left <= sec / 2) {

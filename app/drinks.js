@@ -165,7 +165,7 @@ function renderTeaRecipe(k) {
       stop();
       tb.innerHTML = `<div class="gclk"><div class="ganim mic">${TEAICON}</div><div><div class="clock" id="te-clk">${mmss(sec)}</div><div class="pbar"><i id="te-pb"></i></div></div></div>`;
       mark(2);
-      const end = performance.now() + sec * 1000,
+      const end = Date.now() + sec * 1000,
         clk = q('#te-clk'),
         pb = q('#te-pb');
       try {
@@ -178,7 +178,7 @@ function renderTeaRecipe(k) {
       } catch (e) {}
       const tk = () => {
         if (!app.contains(clk)) return stop();
-        const left = Math.max(0, (end - performance.now()) / 1000);
+        const left = Math.max(0, (end - Date.now()) / 1000);
         clk.textContent = mmss(Math.ceil(left));
         pb.style.width = 100 - (left / sec) * 100 + '%';
         if (left <= 0) {

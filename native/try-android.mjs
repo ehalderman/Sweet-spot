@@ -19,8 +19,9 @@ const KEY = 'mygrind.v1', brew = JSON.stringify({ gear: [], rs: {}, prof: { meth
 // a brew whose next step starts in about 12 seconds, and the person goes to the home screen
 await p.evaluate(([k, v]) => { localStorage.setItem(k, v); const s = 45; localStorage.setItem('ss.act', JSON.stringify({ k: 'r', key: 'v60', at: Date.now() - (s - 12) * 1000, T: s + 200, done: 0, dose: 15, water: 250, ts: Date.now() })) }, [KEY, brew]);
 adb('shell', 'input', 'keyevent', 'KEYCODE_HOME'); await wait(4000);
-const alarms = adb('shell', 'dumpsys', 'alarm').split('\n').filter(l => l.includes(ID)).length; ok(alarms > 1, 'leaving the app during a brew plans messages (' + alarms + ' lines about it in the phone’s alarm list)');
-let n = []; for (let i = 0; i < 20 && !n.length; i++) { await wait(2000); n = notes() } console.log('       on the phone after the step started:', n.length ? n.join(' | ') : 'nothing within 40 seconds (Android may be late)');
+const alarms = adb('shell', 'dumpsys', 'alarm').split(/\n(?=\s+(?:RTC|ELAPSED)\S* #)/).filter(x => /^\s+\S+ #\d+: Alarm\{.* app\.cupgrade\}/.test(x)); ok(alarms.length > 1, 'leaving the app during a brew plans ' + alarms.length + ' messages'); console.log(alarms.slice(0, 2).join('\n').split('\n').slice(0, 14).join('\n'));
+let n = [], t0 = Date.now(); while (Date.now() - t0 < 240000 && !n.length) { await wait(2000); n = notes() } const late = Math.round((Date.now() - t0) / 1000 - 8);
+ok(n.length, 'the first message arrives'); console.log('       ' + (n.length ? `about ${late} seconds after the step started: ${n.join(' | ')}` : 'not within 4 minutes'));
 adb('shell', 'am', 'start', '-n', ID + '/.MainActivity'); await wait(3000); ok(!notes().length, 'no old messages left after coming back');
 // the phone clears what the page stored
 await p.evaluate(k => { localStorage.removeItem(k); localStorage.removeItem('ss.act') }, KEY); await p.reload(); await wait(4000); ok(await p.evaluate(k => /"a1"/.test(localStorage.getItem(k) || ''), KEY), 'the second copy of the brews comes back');
