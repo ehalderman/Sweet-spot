@@ -33,6 +33,7 @@ await Promise.all(Object.entries(W).map(async([k,[w,h]])=>{
  await at('brew-a');await T('delete',async()=>{await p.evaluate(()=>document.querySelector('#del').click());await p.waitForTimeout(200)});
  await at('recipe-v60');await T('add coffee list',async()=>{const i=await p.$('#app input[role=combobox]');await i.focus();await p.waitForTimeout(300)});
  await p.evaluate(()=>{showWelcome&&showWelcome(true)}).catch(()=>{});await at('welcome');await rd('welcome');
+ for(const q of['grinder','machine']){await p.evaluate(()=>{document.querySelector('#welp')?.remove()});await p.evaluate(q=>showGear(q==='grinder'?'gear':'mach',q==='grinder'?'v60':'espresso',true),q).catch(()=>{});await rd('ask '+q)}
  await p.evaluate(()=>{document.querySelector('#welp')?.remove();document.body.classList.remove('welon')});await at('home');await p.reload();await p.waitForTimeout(400);await at('my-brews');await T('my-brews date',async()=>{await p.click('[data-by=date]');await p.waitForTimeout(200)});await T('my-brews search',async()=>{await p.click('#mfind');await p.waitForTimeout(200)});
  for(const f of['recipes/','recipes/v60.html','recipes/frenchpress.html','brew-school/','brew-school/v60.html','brew-school/why-is-my-coffee-sour.html','recipes/matcha.html','grinders/','grinders/wilfa-svart.html','machines/sage-barista-express.html','login.html','signup.html']){await p.goto(U+f+(f.endsWith('/')?'index.html':''));await p.waitForTimeout(200);await rd(f)}
  // cafe

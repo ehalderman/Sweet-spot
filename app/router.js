@@ -355,7 +355,8 @@ function route() {
   setTimeout(() => {
     showWelcome(h === 'welcome');
     if (actShow(actLive())) return;
-    /* a brew is waiting: no pop-ups now */ if (askGear()) return popUsed();
+    /* a brew is waiting: no pop-ups now */ if (askGear())
+      return popUsed(); /* one question about the brew they just made */
     whatsNew() ? popUsed() : popNext();
   }, 0);
 }
@@ -401,6 +402,28 @@ app.addEventListener('click', e => {
     history.go(i - TR.length);
   }
 });
+/* A newer version is saved on this phone (sw.js says so). It loads when someone opens another page, so nobody notices (Erwin, 1 Jan 2027).
+   Only on the way to a plain page: not with a brew going, something just brewed or filled in, or when this browser keeps nothing. Otherwise it waits for the next page */
+let FRESH = false;
+function freshGo() {
+  if (!/^(home|suggestions|more|my-brews|coffees|profile|log|school|method-.+)$/.test(ATH)) return false;
+  if (WASBACK || window.NOSTORE || lost() || brewed || pendingDraft || logNew || actShow(actLive())) return false;
+  if (document.querySelector('.modal,.fbo')) return false;
+  FRESH = false;
+  try {
+    sessionStorage.setItem('ss.upd', '1');
+  } catch (e) {}
+  /* sw.js answers when it is ready to open the saved copy; no answer: load anyway */
+  const ch = new MessageChannel(),
+    go = () => {
+      clearTimeout(t);
+      location.reload();
+    },
+    t = setTimeout(go, 300);
+  ch.port1.onmessage = go;
+  navigator.serviceWorker?.controller?.postMessage({ type: 'now' }, [ch.port2]);
+  return true;
+}
 addEventListener('hashchange', () => {
   if (HID) SPOT[HID] = { y: app.scrollTop, s: flow?.cur };
   const id = history.state?.id;
@@ -416,6 +439,7 @@ addEventListener('hashchange', () => {
   SWAP = false;
   ATH = (location.hash || '#home').slice(1);
   SCROLLTO = 0;
+  if (FRESH && freshGo()) return;
   route();
   actBar();
   const o = WASBACK && SPOT[HID];
@@ -501,9 +525,8 @@ function brewAgain(b) {
 }
 
 /* ---------- toast ---------- */
-/* stay: the message waits until they tap it (or another message comes) */
 let tt;
-function toast(msg, act, fn, stay) {
+function toast(msg, act, fn) {
   if (lost() && /^(Brew s|S)aved\b/.test(msg)) {
     msg = lostTxt();
     act = 'My account';
@@ -518,7 +541,7 @@ function toast(msg, act, fn, stay) {
       fn();
     };
   clearTimeout(tt);
-  if (!stay) tt = setTimeout(() => (t.hidden = true), act ? 6000 : 3000);
+  tt = setTimeout(() => (t.hidden = true), act ? 6000 : 3000);
 }
 
 /* ---------- views ---------- */

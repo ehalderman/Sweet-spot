@@ -95,7 +95,7 @@ These are plain scripts, not modules: they share all names, so a name at the top
 | `app/data/espresso-machines.js` | Espresso machines and what we know of each | `MACHDB`, `MACHX` |
 | `app/data/filter-machines.js` | Filter machines and what we know of each | `FMX` |
 | `app/equipment.js` | My equipment: choosing and adding machines, grinders and methods, and the smart search | `smartAdd`, `gearFind` |
-| `app/welcome.js` | The welcome pop-up, and the equipment questions after the first brew | `showWelcome` |
+| `app/welcome.js` | The welcome pop-up, and the question about a missing grinder or machine after a brew | `showWelcome` |
 | `app/popups.js` | Pop-ups for returning visitors, sharing, Brew school loading, "Something new to try" | `POPS`, `shareApp`, `loadSchool` |
 | `app/account.js` | My account: sign in, sign out, password | `renderAccount` |
 | `app/stats.js` | Usage stats (only for admins) | `renderStats` |

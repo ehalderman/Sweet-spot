@@ -33,8 +33,8 @@ const see = async (o, want, m) => { const p = await visitor(o), t = await title(
 // who sees which one
 const SEE = [
   [{ v: 1, grinders: [] }, '', 'first visit'],
-  [{ v: 2, grinders: [] }, 'Which grinder', 'visit 2 without a grinder'],
-  [{ v: 2, methods: [] }, 'What do you brew with', 'visit 2 without a method'],
+  [{ v: 2, grinders: [] }, '', 'visit 2 without a grinder: asked after a brew, see r421'],
+  [{ v: 2, methods: [] }, '', 'visit 2 without a method'],
   [{ v: 2 }, '', 'visit 2 on a computer with equipment'],
   [{ v: 2, ua: 'iphone' }, 'one tap away', 'visit 2 on an iPhone'],
   [{ v: 2, ua: 'iphone', brews: 1 }, '', 'iPhone with saved brews and no account: no home screen tip, brews would stay behind'],
@@ -55,8 +55,6 @@ await Promise.all([0, 1, 2, 3].map(async () => { while (SEE.length) await see(..
 { const p = await visitor({ v: 6, at: 'recipe-v60' }); ok(!(await title(p)), 'not on a recipe'); await p.context().close() }
 
 // what happens and what is counted
-{ const p = await visitor({ v: 2, grinders: [] }); await shot(p, 'gear'); await p.click('.modal [data-a="1"]'); await p.waitForTimeout(200); ok(await p.evaluate(() => location.hash === '#profile'), 'Add it opens My equipment');
-  await p.fill('#pgs', 'niche zero'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); ok(names(p, 'pop_seen')[0]?.props.p === 'gear' && names(p, 'pop_tap').length === 1 && names(p, 'gear_added').length === 1, 'seen, tapped and really added are counted'); await p.context().close() }
 { const p = await visitor({ v: 3, brews: 1 }); await p.click('.modal [data-a="1"]'); await p.waitForTimeout(200); ok(/\/signup\.html$/.test(p.url()), 'Create account opens its page'); await p.context().close() }
 { const p = await visitor({ v: 3, brews: 1 }); await p.click('.modal [data-a="0"]'); await p.waitForTimeout(100); ok(!names(p, 'pop_tap').length && !(await title(p)), 'Not now is not a yes'); await p.context().close() }
 { const p = await visitor({ v: 2, ua: 'iphone', w: 375, h: 667 }); await shot(p, 'home'); await p.click('#popy'); await p.context().close() }
