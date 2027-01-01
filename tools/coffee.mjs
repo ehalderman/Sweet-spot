@@ -25,7 +25,7 @@ export function clean(name, roaster = '') {
   n = n.replace(/^[*\s]+/, '').replace(/^!+[^!]*!+\s*/, '').replace(/\(private label[^)]*\)/i, '').replace(/\s+,/g, ',').replace(/^(new crop|new|limited|nieuw|nouveau)\s*[*:!]+\s*/i, '').replace(/^\/[\d.³²¹]+\s*/, '').replace(/\s*\/\/\s*/g, ' – ').replace(/\s*—\s*/g, ' – ');
   for (const r of [roaster, first].filter(x => x.length > 2)) n = n.replace(new RegExp(`^${esc(r)}\\s*[-–|:·]\\s*|\\s*[-–|:·]\\s*${esc(r)}$`, 'i'), '');
   n = n.replace(/\(DE-ÖKO-\d+\)|^\[(online special|bio)\]/gi, ' ').replace(/\b(entkoffeinierte[rs]?\s+)?(kaffeebohnen|ganze bohnen?)\b/gi, ' ').replace(/&\s+[-–]\s+/g, '& ');
-  n = n.replace(/\(\s*\)|\[\s*\]/g, ' ').replace(/\s*[|]\s*/g, ' – ').replace(/\s+[-–]\s+/g, ' – ').replace(/(\s–)+(?=\s–)/g, '').replace(/\s+/g, ' ').replace(/^[\s\-–:,·*&/]+|[\s\-–:,·*&/]+$/g, '').trim();
+  n = n.replace(/\(\s*\)|\[\s*\]/g, ' ').replace(/\s*[|]\s*/g, ' – ').replace(/\s+[-–]\s+/g, ' – ').replace(/(\s–)+(?=\s–)/g, '').replace(/& – /g, '& ').replace(/\s+/g, ' ').replace(/^[\s\-–:,·*&/]+|[\s\-–:,·*&/]+$/g, '').trim();
   n = n.replace(/\p{Lu}[\p{Lu}’']{3,}/gu, w => w[0] + w.slice(1).toLowerCase())
     .replace(/(?<![\p{L}\d-])(LA|LAS|LOS|EL|BY|DE|DEL|DI|DA|DO|THE|RED|NEW|NOT|SO|AND|LOT|MAN|AYA|VAN)(?![\p{L}\d-])/gu, w => w[0] + w.slice(1).toLowerCase()); // no shouting, but AA, SL28 and COE stay
   return (n.charAt(0).toUpperCase() + n.slice(1)).slice(0, 70).trim() }
