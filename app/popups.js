@@ -341,7 +341,7 @@ const loadSchool = () =>
       }));
 /* fetched quietly once the app is up, so Brew school opens at once like the other pages (Erwin, 27 Dec). All four at the same time, and only used when they really are our files: hotel wifi can answer with a page of its own. Not when someone saves data */
 const warmSchool = () => {
-  if (!/^http/.test(location.protocol) || navigator.connection?.saveData) return;
+  if (!/^(http|capacitor)/.test(location.protocol) || navigator.connection?.saveData) return;
   setTimeout(
     () =>
       Promise.all(

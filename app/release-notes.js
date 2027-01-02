@@ -21,6 +21,11 @@ const RELNOTES = [
     ]
   },
   {
+    v: '0.43.0',
+    d: '2 Jan 2027',
+    list: ['Log in or create an account with Apple or Google, next to email and password']
+  },
+  {
     v: '0.42.1',
     d: '1 Jan 2027',
     list: [
