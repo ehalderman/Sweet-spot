@@ -181,6 +181,7 @@ function route() {
   stopTimer(true);
   flow = null;
   trailPush();
+  askPhoto();
   document.body.classList.remove('wel');
   const h = (location.hash || '#home').slice(1);
   const sec =

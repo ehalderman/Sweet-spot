@@ -78,6 +78,7 @@ function sessFrom(j) {
     email: j.user?.email || SESS?.email || '',
     uid: j.user?.id || SESS?.uid || ''
   });
+  askPhoto();
 }
 async function sbRefresh() {
   if (!SESS || SESS.expires_at * 1000 - Date.now() > 60000) return;
