@@ -125,29 +125,91 @@ const PAINT = ['#d9482b', '#1f4d3a', '#e9b44c', '#2f5d8a', '#8a4f7d', '#3f7f86',
 const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
 /* how light a colour is, 0 to 255 */
 const lum = c => [1, 3, 5].reduce((s, i, j) => s + parseInt(c.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][j], 0);
-/* a flat bag in the style of our other drawings, in the colours of the real one: the bag, its label and a stripe (Erwin, 2 Jan 2027).
-   Without a photo: one of our own colours with a cream label */
+/* the same colour as it looks in good light: photos make everything a bit dull (Erwin, 2 Jan 2027: the colours should pop). Black, white and brown paper stay what they are */
+function pop(c) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255),
+    M = Math.max(r, g, b),
+    m = Math.min(r, g, b),
+    d = M - m,
+    l = (M + m) / 2;
+  if (d < 0.08) return l < 0.35 ? '#161616' : l > 0.8 ? '#ffffff' : c;
+  const s = d / (1 - Math.abs(2 * l - 1)),
+    h = (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+  if (h > 20 && h < 45 && s < 0.6) return c;
+  const S2 = Math.max(s, l > 0.72 ? 0.85 : 0.72),
+    L2 = l > 0.72 ? 0.78 : l < 0.3 ? 0.3 : l < 0.5 ? Math.max(l, 0.4) : Math.min(l, 0.6),
+    at = n => {
+      const k = (n + h / 30) % 12,
+        v = L2 - S2 * Math.min(L2, 1 - L2) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+      return Math.round(v * 255)
+        .toString(16)
+        .padStart(2, '0');
+    };
+  return '#' + at(0) + at(8) + at(4);
+}
+const plain = c => {
+  const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  return Math.max(...v) - Math.min(...v) < 22;
+};
+const near = (a, b) =>
+  [1, 3, 5].reduce((s, i) => s + Math.abs(parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)), 0) < 90;
+/* the colour of the bag and of the card on it. The card takes the colour that stands out, from the stripe or the label */
+function bagCols(b) {
+  if (!isHex(b.colour))
+    return [
+      PAINT[[...norm(b.coffee + b.roaster)].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 9973, 7) % PAINT.length],
+      '#f4efe4'
+    ];
+  const bag = pop(b.colour),
+    c = [b.stripe, b.label]
+      .filter(x => isHex(x) && !plain(x))
+      .map(pop)
+      .find(x => !near(x, bag));
+  return [bag, c || (lum(bag) > 140 ? '#161616' : '#ffffff')];
+}
+const inkOn = c => (lum(c) > 140 ? '#111' : '#fff');
+/* the biggest letters with which a name fits: whole words if possible, and never cut off */
+let MEAS = null;
+const textW = (t, s, w = 800) => {
+  MEAS ||= document.createElement('canvas').getContext('2d');
+  MEAS.font = `${w} 100px "Inter Tight", sans-serif`;
+  return (MEAS.measureText(t).width * s) / 100;
+};
+function fitText(t, w, sizes, rows, weight) {
+  for (const s of sizes) {
+    const L = [];
+    for (const x of String(t).trim().split(/\s+/)) {
+      const n = L.length ? L[L.length - 1] + ' ' + x : x;
+      if (L.length && textW(n, s, weight) <= w) L[L.length - 1] = n;
+      else L.push(x);
+    }
+    if (L.every(l => textW(l, s, weight) <= w) && L.length * s * 1.06 <= rows) return { s, L };
+  }
+  const s = sizes[sizes.length - 1],
+    L = [];
+  for (const x of String(t).trim().split('')) {
+    const l = L[L.length - 1];
+    if (l != null && textW(l + x, s, weight) <= w) L[L.length - 1] += x;
+    else L.push(x);
+  }
+  return { s, L: L.map(x => x.trim()) };
+}
+const shortRoaster = r => String(r || '').replace(/\s+(specialty\s+)?coffee(\s+roasters|\s+roastery)?$/i, '');
+/* a flat bag in the style of our other drawings: the roaster on the bag itself, the coffee and its country on a card (Erwin, 2 Jan 2027) */
 function bagSvg(b) {
-  const real = isHex(b.colour),
-    c = real
-      ? b.colour
-      : PAINT[[...norm(b.coffee + b.roaster)].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 9973, 7) % PAINT.length],
-    lab = real && isHex(b.label) ? b.label : '#f4efe4',
-    ink = lum(lab) > 125 ? '#111' : '#fff',
-    str = real && isHex(b.stripe) && b.stripe !== lab ? b.stripe : '',
-    L = [''];
-  String(b.coffee)
-    .split(/\s+/)
-    .forEach(w => {
-      const t = (L[L.length - 1] + ' ' + w).trim();
-      t.length <= 10 || !L[L.length - 1] ? (L[L.length - 1] = t) : L.push(w);
-    });
-  const l = L.slice(0, 2).map((x, i) => (x.length > 11 || (i && L.length > 2) ? x.slice(0, 10).trim() + '…' : x)),
-    s = Math.max(...l.map(x => x.length)) > 7 ? 12.5 : 15,
+  const [c, card] = bagCols(b),
+    i1 = inkOn(c),
+    i2 = inkOn(card),
     land = landOf(b.origin),
-    sub = land.length > 14 || norm(b.coffee).includes(norm(land)) ? '' : land,
-    y = 74 - (l.length - 1) * 8 - (sub ? 6 : 0) + (str ? 4 : 0);
-  return `<svg class="bag" viewBox="0 0 100 136" aria-hidden="true"><path d="M8 0h84l6 30v100q0 6-6 6H8q-6 0-6-6V30z" fill="${c}"/><path d="M8 0h84l3 14H5z" fill="#111" opacity=".18"/><path d="M8.5 .5h83l6 30v99q0 6-6 6H8.5q-6 0-6-6V30.5z" fill="none" stroke="#111" stroke-opacity=".16"/><rect x="12" y="42" width="76" height="60" fill="${lab}"/>${str ? `<rect x="12" y="42" width="76" height="9" fill="${str}"/>` : ''}<g text-anchor="middle" fill="${ink}">${l.map((x, i) => `<text x="50" y="${y + i * 16}" font-weight="800" font-size="${s}">${esc(x)}</text>`).join('')}${sub ? `<text x="50" y="${y + l.length * 16}" font-weight="600" font-size="9.5">${esc(sub)}</text>` : ''}</g></svg>`;
+    sub = land && land.length < 22 && !norm(b.coffee).includes(norm(land)) ? land : '',
+    r = fitText(shortRoaster(b.roaster), 98, [25, 23, 21, 19, 17, 15, 13, 11.5, 10], 34, 800),
+    n = fitText(b.coffee, 84, [20, 18.5, 17, 15.5, 14, 13, 12, 11, 10, 9, 8], sub ? 58 : 70, 800),
+    lines = (f, y, x, ink) =>
+      f.L.map(
+        (l, i) =>
+          `<text x="${x}" y="${(y + f.s * 0.76 + i * f.s * 1.04).toFixed(1)}" font-size="${f.s}" fill="${ink}">${esc(l)}</text>`
+      ).join('');
+  return `<svg class="bag" viewBox="0 0 120 168" aria-hidden="true"><path d="M8 0h104l7 32v130q0 6-6 6H7q-6 0-6-6V32z" fill="${c}"/><path d="M8 0h104l2.6 12H5.4z" fill="${i1}" opacity=".2"/><path d="M8.5 .5h103l7 31.5v130q0 5.5-5.5 5.5H7q-5.5 0-5.5-5.5V32z" fill="none" stroke="#111" stroke-opacity=".16"/><g font-weight="800" letter-spacing="-.3">${lines(r, 25, 11, i1)}<rect x="10" y="70" width="100" height="84" fill="${card}"/>${lines(n, 78, 18, i2)}</g>${sub ? `<text x="18" y="147" font-weight="600" font-size="9" fill="${i2}">${esc(sub)}</text>` : ''}</svg>`;
 }
 const bagLines = b => {
   const n = b.brews.length,
@@ -169,6 +231,7 @@ function brewBag(b) {
   location.hash = 'recipe-' + mainRecipe(bagMethod(b));
 }
 
+let FONTED = false;
 let NEWBAG = ''; /* just put on the shelf: it drops in */
 function renderBags() {
   if (!photoWas()) {
@@ -190,9 +253,17 @@ function renderBags() {
      all.length
        ? `<p class="mut">${N(all.length, 'bag', 'bags')}${lands ? ', ' + N(lands, 'country', 'countries') : ''}</p>`
        : '<h2>Your shelf is empty</h2><p>Take a photo of a bag of coffee. We read what it is and put it here.</p>'
-   }<div id="bg-add">${photoHTML('Photo of a new bag', all.length ? 'btn alt' : 'btn')}</div>
+   }${all.length ? '' : `<div id="bg-add">${photoHTML('Photo of a bag', 'btn')}</div>`}
    ${open.length ? `<div class="bgg">${open.map(one).join('')}</div>` : ''}${done.length ? `<h2>Finished</h2><div class="bgg">${done.map(one).join('')}</div>` : ''}</div></section>
-   ${open.length ? bbar(null, `<button type="button" class="btn" id="bg-br">Brew ${esc(open[0].coffee.length > 18 ? 'this coffee' : open[0].coffee)} ›</button>`) : ''}`;
+   ${all.length ? `<div class="bbar"><div><span id="bg-add">${photoHTML('Photo', 'btn ghost')}</span>${open.length ? `<button type="button" class="btn" id="bg-br">Brew ${esc(open[0].coffee.length > 16 ? 'this coffee' : open[0].coffee)} ›</button>` : ''}</div></div>` : ''}`;
+  /* the names are measured to fit, so the font has to be there */
+  if (document.fonts && !document.fonts.check('800 20px "Inter Tight"') && !FONTED) {
+    FONTED = true;
+    document.fonts.load('800 20px "Inter Tight"').then(
+      () => location.hash === '#my-coffees' && !document.querySelector('.bgf,.modal') && renderBags(),
+      () => {}
+    );
+  }
   NEWBAG = '';
   photoPick(app.querySelector('#bg-add'), f => bagFlow(f));
   app.querySelectorAll('.bgs').forEach(x => (x.onclick = () => openBag(all[+x.dataset.i])));
