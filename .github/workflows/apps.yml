@@ -72,9 +72,6 @@ jobs:
       - run: npm ci && npm run copy && npx cap sync ios
       - name: Build for a pretend iPhone
         run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
-      - name: Build for a real iPhone (not signed)
-        if: matrix.device == 'iphone'
-        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive && ls build/App.xcarchive/Products/Applications/App.app | head -40
       - name: Open it on a pretend device
         timeout-minutes: 20
         run: |
@@ -85,9 +82,12 @@ jobs:
           id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices[][] | select(.name | test($k))][0].udid'); date
           lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; sleep 30; date
           lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
-          lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 40; date; lim 120 xcrun simctl io "$id" screenshot "build/${{ matrix.device }}.png"
+          lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 40; date; shot() { lim 120 xcrun simctl io "$id" screenshot "build/${{ matrix.device }}.png"; }; shot || { uptime; ps -Ao pcpu,pmem,comm -r | head -8; sleep 20; shot; }
           lim 60 xcrun simctl spawn "$id" launchctl list | grep app.cupgrade || { echo 'The app stopped'; exit 1; }
           set +x; for f in build/*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 360 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
+      - name: Build for a real iPhone (not signed)
+        if: matrix.device == 'iphone' && !cancelled() # after the pretend phone: with two builds first, the small machine was so busy that taking the picture hung
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive CODE_SIGNING_ALLOWED=NO -quiet archive && ls build/App.xcarchive/Products/Applications/App.app | head -40
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.device }}', path: native/build/*.png }
