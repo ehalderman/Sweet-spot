@@ -27,3 +27,7 @@ a:active,button:not(:disabled):active{opacity:.5}
 /* Text sizes: the project standard (Erwin, 26 Dec), the same list as in index.html. Phone first, then iPad. README "Text sizes" */
 :root{--t-title:31px;--t-small:14px;--t-text:16px;--t-btn:16px}@media (min-width:740px){:root{--t-title:46px;--t-small:17px;--t-text:18px;--t-btn:19px}}
 h1{font-size:var(--t-title)}.hint,label{font-size:var(--t-small)}body,input{font-size:var(--t-text)}.go{font-size:var(--t-btn)}
+/* Continue with Apple / Google: same height as the orange button, white with the black line of the boxes */
+.soc{display:grid;gap:12px;margin-top:20px}.soc .hint{margin:0}
+.or{display:flex;align-items:center;gap:12px;margin:0;color:#5b5b5b;font-size:var(--t-small)}.or::before,.or::after{content:"";flex:1;border-top:1px solid #bbb}
+.soc button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px solid #111;border-radius:0;background:#fff;color:#111;font:700 var(--t-btn) Inter,system-ui,sans-serif;cursor:pointer}.soc svg{width:22px;height:22px;flex:none}.soc button[disabled]{opacity:.45}

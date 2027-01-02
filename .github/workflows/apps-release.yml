@@ -1,7 +1,7 @@
 # Makes the real store versions. Only by hand: Actions > Apps for the stores > Run workflow. Nothing goes public here: Erwin does the last step in App Store Connect and in Play Console.
 #   iPhone: signs the app and sends it to App Store Connect, where it appears in TestFlight.
 #   Android: signs the app and leaves the .aab file under "Artifacts", to upload in Play Console.
-# NOT TRIED YET: it needs the store accounts. The secrets and how to get them are in native/README.md.
+# The iPhone part works since 2 Jan 2027 (0.42.3). The Android part is NOT TRIED YET: it needs the Google account. The secrets and how to get them are in native/README.md.
 name: Apps for the stores
 on:
   workflow_dispatch:
@@ -40,8 +40,11 @@ jobs:
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$(cat www/native/version.txt)" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" -quiet archive
+          # The archive is not signed, so it does not say what the app may use (Sign in with Apple). Without this the signed app would lose it
+          codesign --force --sign - --entitlements ios/App/App/App.entitlements --generate-entitlement-der build/App.xcarchive/Products/Applications/App.app
           sed "s/TEAMID/$TEAM/" ios/ExportOptions.plist > build/ExportOptions.plist
           xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/out "${auth[@]}"
+          ls build/out; grep -A3 applesignin build/out/DistributionSummary.plist || echo "::warning::Check by hand that Sign in with Apple is in this version"
   android:
     if: inputs.which != 'iphone'
     runs-on: ubuntu-latest

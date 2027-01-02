@@ -75,6 +75,41 @@ for (const [name, opt] of [['phone', {}], ['iPad', { viewport: { width: 1180, he
   await p.click('#pweye'); ok(await type(p) === 'text', 'the eye works here too');
   await p.click('#ago'); await p.waitForTimeout(300); ok(put?.password === 'brandnew1', 'new password saved'); slow = 0; await p.context().close() }
 
+// Continue with Apple and Continue with Google. The ids are filled in here, so the test doesn't depend on what is switched on
+{ const AJ = fs.readFileSync(path.join(root, 'auth.js'), 'utf8'), IDS = /const ID=\{[^}]*\}/; ok(IDS.test(AJ), 'auth.js has one place with the ids of Apple and Google');
+  const hash = s => require('crypto').createHash('sha256').update(s).digest('hex');
+  const open = async (ids, at, init) => { const p = await page({}, '#home'); login = null;
+    await p.context().route(/\/auth\.js/, r => r.fulfill({ contentType: 'text/javascript', body: AJ.replace(IDS, 'const ID=' + JSON.stringify(ids)) }));
+    await p.context().route(/supabase\.co\/auth\/v1\/token/, r => { const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }; if (r.request().method() === 'OPTIONS') return r.fulfill({ headers: H, body: '{}' });
+      login = JSON.parse(r.request().postData()); return r.fulfill({ headers: H, contentType: 'application/json', body: JSON.stringify({ ...SESSION, user: { ...SESSION.user, created_at: new Date(Date.now() - (p.fresh ? 0 : 9e6)).toISOString() } }) }) });
+    await p.context().route(/appleid\.cdn-apple\.com/, r => r.fulfill({ contentType: 'text/javascript', body: 'window.AppleID={auth:{init:o=>{window.ao=o},signIn:async()=>{if(window.no)throw{error:"popup_closed_by_user"};return{authorization:{id_token:"apple-note"}}}}}' }));
+    await p.context().route(/accounts\.google\.com/, r => r.fulfill({ contentType: 'text/html', body: 'Google' }));
+    if (init) await p.addInitScript(init);
+    await p.goto(U + at); await p.waitForTimeout(250); return p };
+  const NONE = { apple: '', google: '', appleApp: false, googleApp: '' }, WEB = { ...NONE, apple: 'app.cupgrade.web', google: 'web.apps.googleusercontent.com' };
+  let p = await open(NONE, 'login.html'); ok(!await p.isVisible('#soc') && !await p.isVisible('#apple') && !await p.isVisible('#google'), 'nothing switched on: no buttons'); await p.context().close();
+
+  p = await open(WEB, 'signup.html'); p.fresh = true; ok(await p.isVisible('#apple') && await p.isVisible('#google') && /Share My Email/.test(await p.innerText('#soc')), 'both buttons, and the advice about Share My Email');
+  ok(await p.evaluate(() => { const h = s => document.querySelector(s).getBoundingClientRect(); return h('#apple').height >= 56 && h('#apple').height === h('#google').height && h('#apple').width === h('#go').width && document.documentElement.scrollWidth <= innerWidth }), 'as wide and high as the orange button');
+  if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/social.png`, fullPage: true });
+  await p.evaluate(() => { window.no = 1 }); await p.click('#apple'); await p.waitForTimeout(150); ok(!(await p.innerText('#msg')) && !await p.isDisabled('#apple') && !login, 'closing the Apple window: no error, try again');
+  const ao = await p.evaluate(() => { window.no = 0; return window.ao }); await p.click('#apple'); await p.waitForURL(/#account/); await p.waitForTimeout(400);
+  ok(login?.provider === 'apple' && login.id_token === 'apple-note' && ao.nonce === hash(login.nonce) && ao.redirectURI === U + 'login.html' && ao.usePopup, 'Apple: the note and the right number go to the server');
+  ok((await sess(p))?.email === 'me@test.nl' && /Account created/.test(await p.innerText('#toast')), 'Apple: a new account is logged in and told so'); await p.context().close();
+
+  p = await open(WEB, 'login.html'); await p.click('#google'); await p.waitForURL(/accounts\.google/); let q = new URL(p.url()).searchParams;
+  ok(q.get('response_type') === 'id_token' && q.get('redirect_uri') === U + 'login.html' && q.get('client_id') === WEB.google && q.get('scope') === 'openid email', 'Google: asks only for the email address');
+  await p.goto(U + `login.html#state=${q.get('state')}&id_token=google-note`); await p.waitForURL(/#account/); await p.waitForTimeout(400);
+  ok(login?.provider === 'google' && login.id_token === 'google-note' && q.get('nonce') === hash(login.nonce), 'Google: the note and the right number go to the server');
+  ok((await sess(p))?.email === 'me@test.nl' && /Logged in\./.test(await p.innerText('#toast')) && !/note/.test(p.url()), 'Google: logged in, clean address'); await p.context().close();
+
+  p = await open(WEB, 'login.html#state=made-up&id_token=someone-else'); ok(!login && /too long/.test(await p.innerText('#msg')) && !/id_token/.test(p.url()), 'a link made by somebody else does not log you in'); await p.context().close();
+  p = await open(WEB, 'login.html#error=access_denied'); ok(!(await p.innerText('#msg')) && !await p.isDisabled('#google'), 'stopped at Google: no error'); await p.context().close();
+
+  const APPS = { ...WEB, appleApp: true, googleApp: 'ios.apps.googleusercontent.com' }, phone = () => { window.CUPAPP = 'ios-app'; window.CUPSIGN = { apple: async o => ({ token: 'sheet-' + o.nonce }), google: async o => ({ token: 'g-' + o.client + o.nonce }) } };
+  for (const w of ['apple', 'google']) { p = await open(APPS, 'login.html', phone); await p.click('#' + w); await p.waitForURL(/#account/); ok(login?.provider === w && login.id_token === (w === 'apple' ? 'sheet-' : 'g-' + APPS.googleApp) + login.nonce, 'iPhone app: ' + w + " with the phone's own sheet"); await p.context().close() }
+  p = await open(APPS, 'login.html', () => { window.CUPAPP = 'android-app' }); ok(!await p.isVisible('#soc'), 'Android app: no buttons yet'); await p.context().close() }
+
 { const p = await page({}, '#home', 'allow'); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500); await p.goto(U + 'login.html'); await p.waitForTimeout(300); // offline: every page keeps its own saved copy
   await new Promise(go => { srv.close(go); srv.closeAllConnections() });
   await p.goto(U + '#home'); await p.reload(); await p.waitForTimeout(400); ok(await p.$('#mnb') && !(await p.$('#login')), 'offline: the app still opens the app after visiting Log in');

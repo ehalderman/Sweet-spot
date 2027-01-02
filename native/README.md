@@ -30,7 +30,7 @@ GitHub does it all:
 
 - **Apps check** runs on every pull request: does the website still work as an app?
 - **Apps build** runs when something here changes, or by hand. It builds both apps, opens them on a pretend iPhone, iPad and Android phone, and keeps a picture and an Android app to install.
-- **Apps for the stores** only runs by hand. It signs the apps, sends the iPhone app to TestFlight, and leaves the Android file to upload in Play Console. **Not tried yet**, it needs the accounts.
+- **Apps for the stores** only runs by hand. It signs the apps, sends the iPhone app to TestFlight, and leaves the Android file to upload in Play Console. The iPhone part works since 2 January 2027; the Android part is **not tried yet**, it needs the Google account.
 
 The version number is the one of the website (`APPV`). The build number goes up by itself.
 

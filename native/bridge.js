@@ -8,6 +8,7 @@
   const App = P('App'), Haptics = P('Haptics'), Share = P('Share'), Files = P('Filesystem'), Notes = P('LocalNotifications'), Prefs = P('Preferences'), Awake = P('KeepAwake');
   const quiet = p => Promise.resolve(p).catch(() => {}), put = (o, k, value) => Object.defineProperty(o, k, { configurable: true, value }), get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   window.CUPAPP = IOS ? 'ios-app' : 'android-app';
+  if (IOS) window.CUPSIGN = P('SignIn'); // Continue with Apple / Google on login.html and signup.html (ios/App/App/SignIn.swift)
 
   /* ---------- things that only make sense on the website ---------- */
   try { delete Navigator.prototype.serviceWorker } catch (e) {} // everything is in the app already, no offline copy needed

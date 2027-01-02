@@ -34,6 +34,7 @@ const out = {
 <h2>Do it yourself</h2>
 <ol><li>Open <a href="/#account">My account</a> and log in.</li><li>Tap Delete my account.</li><li>Tap Delete account to confirm.</li></ol>
 <p>In the iPhone and Android apps you find it under Menu › My account.</p>
+<p>Did you use Continue with Apple or Google? They keep their own list of apps. At Apple: Settings on your iPhone, your name, Sign in with Apple. At Google: <a href="https://myaccount.google.com/connections">your connections</a>.</p>
 <h2>By email</h2>
 <p>Don’t have the app any more, or can’t log in? Email <a href="mailto:hello@cupgrade.app?subject=Delete%20my%20Cupgrade%20account">hello@cupgrade.app</a> from the address of your account.</p>
 <h2>What is deleted</h2>

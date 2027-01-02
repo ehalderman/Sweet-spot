@@ -43,6 +43,15 @@ const userF = (v = '', ro) =>
   `<div class="fld"${ro && !v ? ' hidden' : ''}><label for="username">Email</label><input id="username" name="username" type="text" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(v)}" ${ro ? 'readonly' : 'required'}></div>`;
 const passF = (label, ac, attrs = '') =>
   `<div class="fld"><label for="password">${label}</label><span class="pwb"><input id="password" name="password" type="password" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" ${attrs} required><button type="button" id="pweye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 20L20 4"/></svg></button></span></div>`;
+/* made with Continue with Apple? Apple keeps its own list of apps, which only the person can clear */
+const viaApple = () => {
+  try {
+    const p = JSON.parse(atob(SESS.access_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return (p.app_metadata.providers || []).includes('apple');
+  } catch (e) {
+    return false;
+  }
+};
 function renderAccount() {
   let body = '';
   if (acctMode === 'newpw')
@@ -96,11 +105,15 @@ function renderAccount() {
       q('#adeln').onclick = () => renderAccount();
       q('#adely').onclick = async () => {
         try {
+          const apple = viaApple();
           await sbFetch('/rest/v1/rpc/delete_me', { method: 'POST', body: '{}' });
           setSess(null);
           track('account_deleted');
           renderAccount();
           toast('Account deleted.');
+          if (apple)
+            app.querySelector('#amsg').textContent =
+              'Your account is deleted. Apple still lists Cupgrade: to remove it there, open Settings on your iPhone, tap your name, then Sign in with Apple.';
         } catch (e) {
           msg('Could not delete the account. Email hello@cupgrade.app and it will be done by hand.');
         }
