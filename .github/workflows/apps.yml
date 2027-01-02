@@ -119,8 +119,8 @@ jobs:
           lim 60 xcrun simctl boot "$id"; lim 600 xcrun simctl bootstatus "$id"; sleep 30; date
           lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
           lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 60; date; uptime
-          shot() { lim 120 xcrun simctl io "$id" screenshot build/duo.png; }; shot || { sleep 30; shot; }
-          set +x; sips -s format jpeg -s formatOptions 50 --resampleWidth 480 build/duo.png --out /tmp/p.jpg >/dev/null; echo "PICTURE build/duo.png $(base64 -i /tmp/p.jpg)"
+          for d in 1 3; do lim 120 xcrun simctl io "$id" screenshot --display=$d build/duo-$d.png || true; done # 1 is the outer screen, 3 the inner one
+          set +x; ls build/duo-*.png; for f in build/duo-*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 480 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
   # On a machine of its own: next to a pretend phone there is not enough memory for a second build
   iphone-store:
     runs-on: xcode-27
