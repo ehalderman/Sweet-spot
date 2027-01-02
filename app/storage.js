@@ -413,7 +413,12 @@ function mergeState(r) {
   S.brews = nb;
   const g = new Map();
   for (const x of r.gear || []) if (x && x.id) g.set(x.id, x);
-  for (const x of S.gear) g.set(x.id, x);
+  for (const x of S.gear) {
+    const o = g.get(x.id);
+    /* only the bags on My coffees have a time of change; there the newest wins */
+    if (!o || (x.mt || 0) >= (o.mt || 0)) g.set(x.id, x);
+    else ch = true;
+  }
   if (g.size !== S.gear.length) ch = true;
   S.gear = [...g.values()];
   S.rs = { ...(r.rs || {}), ...S.rs };
@@ -451,7 +456,7 @@ async function syncNow() {
       }
     }
     localStorage.setItem('mygrind.sync', String(lastSync));
-    if (ch && ['home', 'my-brews', 'mine', 'brew', 'profile'].includes(view)) route();
+    if (ch && ['home', 'my-brews', 'my-coffees', 'mine', 'brew', 'profile'].includes(view)) route();
     else if (view === 'account' && acctMode !== 'newpw') renderAccount();
   } catch (e) {
     if (e.status === 401) setSess(null);
@@ -473,7 +478,7 @@ function takeIn() {
   }
 }
 const takeShow = () => {
-  if (takeIn() && ['home', 'my-brews', 'mine', 'brew', 'profile'].includes(view)) route();
+  if (takeIn() && ['home', 'my-brews', 'my-coffees', 'mine', 'brew', 'profile'].includes(view)) route();
 };
 addEventListener('storage', e => {
   if (e.key === LS && e.newValue) takeShow();

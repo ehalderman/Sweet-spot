@@ -21,20 +21,35 @@ const roasterOf = c => {
   const h = allRoasters().find(r => [...r.coffees.keys()].some(k => norm(k) === norm(c)));
   return h ? h.name : '';
 };
-function newCoffee(name, roaster) {
+/* bag: what was read from a photo (app/photo.js), to check before it is added. more(image) reads the bag again together with a 2nd photo */
+function saveCoffee(cn, rn, rk) {
+  const mine = allRoasters().find(r => norm(r.name) === norm(rn)),
+    have = mine && [...mine.coffees.keys()].find(c => norm(c) === norm(cn));
+  if (have) return { coffee: have, roaster: mine.name, roast: rk, known: true };
+  if (!mine) {
+    addGear('roaster', rn);
+    suggest('roaster', rn);
+  }
+  addGear('coffee', cn, { roaster: rn, ...(rk ? { roast: rk } : {}) });
+  suggest('coffee', cn, { roaster: rn, roast: rk || 'not sure' });
+  track('coffee_added', { new_roaster: !mine });
+  return { coffee: cn, roaster: rn, roast: rk };
+}
+/* with a bag (app/photo.js, app/my-coffees.js): change what we read. That form also has the origin and the roast date, and saves nothing itself */
+function newCoffee(name, roaster, bag) {
   return new Promise(res => {
     const m = document.createElement('div');
     m.className = 'modal ncm';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-labelledby', 'nc-h');
-    let ro = '';
-    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">Add a coffee</h2><small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>
+    let ro = bag ? bag.roast || '?' : '';
+    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">${bag ? 'Change the coffee' : 'Add a coffee'}</h2>${bag ? '' : '<small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>'}
    <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off" value="${esc(roaster || '')}"></span></div>
    <div class="rcf"><label for="nc-c">Coffee name</label><span class="cw"><input id="nc-c" value="${esc(name || '')}" autocomplete="off"></span></div>
-   <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k => `<button type="button" data-r="${k}" aria-pressed="false">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?" aria-pressed="false">Not sure</button></div></div>
-   <p class="amsg" id="nc-m" role="status"></p>
-   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">Add coffee</button></div></form>`;
+   <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k => `<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?">Not sure</button></div></div>
+   ${bag ? `<div class="rcf"><label for="nc-o">From</label><span class="cw"><input id="nc-o" value="${esc(bag.origin || '')}" placeholder="Country" autocomplete="off"></span></div><div class="rcf"><label for="nc-d">Roasted on</label><span class="cw"><input type="date" id="nc-d" value="${esc(bag.roasted || '')}" max="${isoDay(Date.now())}"></span></div>` : ''}<p class="amsg" id="nc-m" role="status"></p>
+   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">${bag ? 'Save' : 'Add coffee'}</button></div></form>`;
     document.body.appendChild(m);
     const q = x => m.querySelector(x);
     combo(
@@ -43,16 +58,13 @@ function newCoffee(name, roaster) {
       () => {},
       'roaster'
     );
-    m.querySelectorAll('#nc-ro button').forEach(
-      b =>
-        (b.onclick = () => {
-          ro = b.dataset.r;
-          m.querySelectorAll('#nc-ro button').forEach(x => {
-            x.classList.toggle('on', x === b);
-            x.setAttribute('aria-pressed', x === b);
-          });
-        })
-    );
+    const paint = () =>
+      m.querySelectorAll('#nc-ro button').forEach(x => {
+        x.classList.toggle('on', x.dataset.r === ro);
+        x.setAttribute('aria-pressed', x.dataset.r === ro);
+      });
+    paint();
+    m.querySelectorAll('#nc-ro button').forEach(b => (b.onclick = () => ((ro = b.dataset.r), paint())));
     const done = v => {
       m.remove();
       res(v);
@@ -68,15 +80,23 @@ function newCoffee(name, roaster) {
       if (!rn) return (q('#nc-m').textContent = 'Add the roaster.');
       if (!cn) return (q('#nc-m').textContent = 'Add the coffee name.');
       if (!ro) return (q('#nc-m').textContent = 'Pick the roast, or Not sure.');
-      const known = allRoasters().some(r => norm(r.name) === norm(rn)),
-        rk = ro === '?' ? '' : ro;
-      if (!known) {
+      const rk = ro === '?' ? '' : ro;
+      if (bag)
+        return done({
+          coffee: cn,
+          roaster: rn,
+          roast: rk,
+          origin: q('#nc-o').value.trim(),
+          roasted: okDate(q('#nc-d').value)
+        });
+      const mine = allRoasters().find(r => norm(r.name) === norm(rn));
+      if (!mine) {
         addGear('roaster', rn);
         suggest('roaster', rn);
       }
       addGear('coffee', cn, { roaster: rn, ...(rk ? { roast: rk } : {}) });
       suggest('coffee', cn, { roaster: rn, roast: rk || 'not sure' });
-      track('coffee_added', { new_roaster: !known });
+      track('coffee_added', { new_roaster: !mine });
       toast('Coffee added. Thanks!');
       done({ coffee: cn, roaster: rn, roast: rk });
     };

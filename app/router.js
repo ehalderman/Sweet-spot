@@ -325,6 +325,10 @@ function route() {
     view = 'profile';
     return renderProfile();
   }
+  if (h === 'my-coffees') {
+    view = 'my-coffees';
+    return renderBags();
+  }
   if (h === 'my-brews') {
     view = 'my-brews';
     return renderMy();
@@ -408,7 +412,7 @@ let FRESH = false;
 function freshGo() {
   if (!/^(home|suggestions|more|my-brews|coffees|profile|log|school|method-.+)$/.test(ATH)) return false;
   if (WASBACK || window.NOSTORE || lost() || brewed || pendingDraft || logNew || actShow(actLive())) return false;
-  if (document.querySelector('.modal,.fbo')) return false;
+  if (document.querySelector('.modal,.fbo,.bgf')) return false;
   FRESH = false;
   try {
     sessionStorage.setItem('ss.upd', '1');
