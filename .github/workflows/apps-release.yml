@@ -42,9 +42,9 @@ jobs:
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$(cat www/native/version.txt)" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" -quiet archive
           # The archive is not signed, so it does not say what the app may use (Sign in with Apple). Without this the signed app would lose it
           codesign --force --sign - --entitlements ios/App/App/App.entitlements --generate-entitlement-der build/App.xcarchive/Products/Applications/App.app
+          codesign -d --entitlements - --xml build/App.xcarchive/Products/Applications/App.app | grep -q applesignin || { echo 'Sign in with Apple is not in this version'; exit 1; }
           sed "s/TEAMID/$TEAM/" ios/ExportOptions.plist > build/ExportOptions.plist
           xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/out "${auth[@]}"
-          ls build/out; grep -A3 applesignin build/out/DistributionSummary.plist || echo "::warning::Check by hand that Sign in with Apple is in this version"
   android:
     if: inputs.which != 'iphone'
     runs-on: ubuntu-latest
