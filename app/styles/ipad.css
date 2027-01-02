@@ -181,6 +181,9 @@
   .home.h3 .hb {
     padding-block: 22px 30px;
   }
+  .home.h3 .hb:last-child {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+  }
   .hb .bt {
     font-size: 68px;
   }

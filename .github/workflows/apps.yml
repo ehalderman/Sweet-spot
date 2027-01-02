@@ -64,6 +64,7 @@ jobs:
         include:
           - { device: iphone, kind: '^iPhone [0-9]+$' }
           - { device: ipad, kind: '^iPad' }
+          - { device: duo, kind: '^iPhone Duo' }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
