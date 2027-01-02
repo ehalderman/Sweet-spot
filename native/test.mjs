@@ -36,6 +36,9 @@ const calls = (p, n) => p.evaluate(n => CALLS.filter(x => x[0] === n).map(x => x
   ok(sent.some(s => s.url.endsWith('/auth/v1/signup?redirect_to=https%3A%2F%2Fcupgrade.app%2F')), 'the link in a confirmation email goes to the website');
   await p.goto(U + '?s1#settings'); await p.waitForSelector('a[href="/recipes/"]'); await p.evaluate(() => { window.open = u => { window.OPENED = u } }); await p.click('a[href="/recipes/"]');
   ok(await p.evaluate(() => window.OPENED) === 'https://cupgrade.app/recipes/' && p.url().includes('#settings'), 'web pages open in the browser, the app stays where it was');
+  // the iPhone app starts at capacitor://localhost, an address without a path: links must stay in the app (Erwin, 2 Jan 2027: everything opened Safari). The real thing is tried on the pretend iPhone in apps.yml
+  ok(await p.evaluate(() => { const R = URL; window.OPENED = ''; window.URL = function (u, b) { const r = new R(u, b); return r.pathname === '/' ? { host: r.host, protocol: r.protocol, pathname: '', search: r.search, hash: r.hash } : r };
+    const a = document.createElement('a'); a.href = '#home'; document.body.append(a); a.click(); window.URL = R; a.remove(); return window.OPENED }) === '', 'links stay in the app, also at an address without a path');
   await p.evaluate(() => navigator.share({ title: 'T', text: 'x', url: 'https://cupgrade.app/' })); await p.evaluate(() => navigator.share({ files: [new File(['{"a":1}'], 'backup.json')] }));
   const sh = await calls(p, 'Share.share'); ok(sh[0].url === 'https://cupgrade.app/' && sh[1].files[0] === 'file:///cache/backup.json', 'sharing a link and a backup file uses the phone');
   await p.evaluate(async () => { const a = await navigator.wakeLock.request('screen'), b = await navigator.wakeLock.request('screen'); await a.release(); await a.release(); window.MID = CALLS.filter(x => x[0] === 'KeepAwake.allowSleep').length; await b.release() });

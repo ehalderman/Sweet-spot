@@ -45,9 +45,9 @@
     return realFetch(u, o);
   };
   // pages that are only on the website (the recipe and grinder pages) open in the browser
-  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = new URL(a.getAttribute('href'), location.href);
-    if (h.host !== location.host || h.protocol !== location.protocol || /^\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(h.pathname)) return;
-    e.preventDefault(); e.stopPropagation(); window.open(SITE + h.pathname.slice(1) + h.search + h.hash, '_blank') }, true);
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = new URL(a.getAttribute('href'), location.href), page = h.pathname || '/'; // the iPhone app starts at capacitor://localhost, without the last /, and then there is no path at all
+    if (h.host !== location.host || h.protocol !== location.protocol || /^\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(page)) return;
+    e.preventDefault(); e.stopPropagation(); window.open(SITE + page.slice(1) + h.search + h.hash, '_blank') }, true);
 
   /* ---------- a second copy of the brews ----------
      iPhones may clear what a web page stores when they run out of room. The copy is in the app's own storage, which stays. */
