@@ -2,9 +2,12 @@
 // Add a coffee from a photo of the bag: a test for the owners and a few testers (sql/photo-v1.sql, supabase/functions/read-coffee-bag)
 
 /* may this account try it? Asked once per visit, and remembered so the button doesn't jump in next time. The server checks again with every photo */
-let PHOTO = null;
+let PHOTO = null,
+  PHOTOU = ''; /* whose answer that is */
 const photoOn = () => {
   if (!SESS) return Promise.resolve(false);
+  if (PHOTOU !== SESS.uid) PHOTO = null;
+  PHOTOU = SESS.uid;
   return (PHOTO ||= sbFetch('/rest/v1/rpc/photo_allowed', { method: 'POST', body: '{}' }).then(
     a => {
       try {
@@ -21,6 +24,11 @@ const photoWas = () => {
   } catch (e) {
     return false;
   }
+};
+/* asked as soon as someone is signed in, so My coffees is always in the menu (Erwin, 2 Jan 2027) */
+const askPhoto = () => {
+  const was = photoWas();
+  photoOn().then(a => a && !was && location.hash === '#my-brews' && renderMy());
 };
 /* phones make photos of 12 megapixels or more: small enough to send quickly, big enough for small print */
 async function shrink(file) {
@@ -398,9 +406,8 @@ function bagFlow(file, o = {}) {
   }
   file instanceof Blob ? read(file) : recipe(file, o.recipe);
 }
-/* the camera at the end of a coffee field (Erwin, 2 Jan 2027: not a separate button). use(nc): coffee, roaster and roast. rec(): the recipe of this page, if it has one */
-let GOBAG = null; /* a bag from the shelf: its recipe shows as soon as the recipe page is there */
-function photoBtn(input, known, added, rec) {
+/* the camera at the end of a coffee field (Erwin, 2 Jan 2027: not a separate button) */
+function camIn(input, got) {
   const d = document.createElement('span'),
     w = input.closest('.cw'),
     on = a => ((d.hidden = !a), w.classList.toggle('cam', a));
@@ -409,6 +416,12 @@ function photoBtn(input, known, added, rec) {
   w.append(d);
   on(photoWas());
   photoOn().then(on);
+  photoPick(d, got);
+  return d;
+}
+/* the same, on a page where you brew. use(nc): coffee, roaster and roast. rec(): the recipe of this page, if it has one */
+let GOBAG = null; /* a bag from the shelf: its recipe shows as soon as the recipe page is there */
+function photoBtn(input, known, added, rec) {
   const o = {
     recipe: rec,
     use: nc => {
@@ -419,7 +432,7 @@ function photoBtn(input, known, added, rec) {
         : added(nc);
     }
   };
-  photoPick(d, file => bagFlow(file, o));
+  const d = camIn(input, file => bagFlow(file, o));
   const b = GOBAG;
   GOBAG = null;
   if (b && rec) setTimeout(() => d.isConnected && bagFlow(b, o));

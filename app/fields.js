@@ -35,7 +35,7 @@ function saveCoffee(cn, rn, rk) {
   track('coffee_added', { new_roaster: !mine });
   return { coffee: cn, roaster: rn, roast: rk };
 }
-/* with a bag (app/photo.js, app/my-coffees.js): change what we read. That form also has the origin and the roast date, and saves nothing itself */
+/* with a bag (app/photo.js, app/my-coffees.js): change what we read, or add one by hand (fresh). That form also has the origin and the roast date, and saves nothing itself */
 function newCoffee(name, roaster, bag) {
   return new Promise(res => {
     const m = document.createElement('div');
@@ -44,12 +44,12 @@ function newCoffee(name, roaster, bag) {
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-labelledby', 'nc-h');
     let ro = bag ? bag.roast || '?' : '';
-    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">${bag ? 'Change the coffee' : 'Add a coffee'}</h2>${bag ? '' : '<small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>'}
+    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">${bag && !bag.fresh ? 'Change the coffee' : 'Add a coffee'}</h2>${bag ? '' : '<small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>'}
    <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off" value="${esc(roaster || '')}"></span></div>
    <div class="rcf"><label for="nc-c">Coffee name</label><span class="cw"><input id="nc-c" value="${esc(name || '')}" autocomplete="off"></span></div>
    <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k => `<button type="button" data-r="${k}">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?">Not sure</button></div></div>
    ${bag ? `<div class="rcf"><label for="nc-o">From</label><span class="cw"><input id="nc-o" value="${esc(bag.origin || '')}" placeholder="Country" autocomplete="off"></span></div><div class="rcf"><label for="nc-d">Roasted on</label><span class="cw"><input type="date" id="nc-d" value="${esc(bag.roasted || '')}" max="${isoDay(Date.now())}"></span></div>` : ''}<p class="amsg" id="nc-m" role="status"></p>
-   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">${bag ? 'Save' : 'Add coffee'}</button></div></form>`;
+   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">${bag && !bag.fresh ? 'Save' : 'Add coffee'}</button></div></form>`;
     document.body.appendChild(m);
     const q = x => m.querySelector(x);
     combo(
@@ -360,7 +360,12 @@ function combo(input, items, onPick, addWord, fresh, sel) {
   const outside = e => {
     if (!box.isConnected) watch(false);
     return (
-      !box.hidden && box.isConnected && !input.contains(e.target) && !box.contains(e.target) && !x.contains(e.target)
+      !box.hidden &&
+      box.isConnected &&
+      !input.contains(e.target) &&
+      !box.contains(e.target) &&
+      !x.contains(e.target) &&
+      !e.target.closest?.('.phb, .cbk') /* the camera in the field, and Close beside it, work at once */
     );
   };
   const cancel = () => {

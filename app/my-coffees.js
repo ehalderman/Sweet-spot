@@ -252,10 +252,10 @@ function renderBags() {
    <section class="band"><div class="wrap bgsh">${
      all.length
        ? `<p class="mut">${N(all.length, 'bag', 'bags')}${lands ? ', ' + N(lands, 'country', 'countries') : ''}</p>`
-       : '<h2>Your shelf is empty</h2><p>Take a photo of a bag of coffee. We read what it is and put it here.</p>'
-   }${all.length ? '' : `<div id="bg-add">${photoHTML('Photo of a bag', 'btn')}</div>`}
+       : '<h2>Your shelf is empty</h2><p>Add the coffees you have at home.</p>'
+   }
    ${open.length ? `<div class="bgg">${open.map(one).join('')}</div>` : ''}${done.length ? `<h2>Finished</h2><div class="bgg">${done.map(one).join('')}</div>` : ''}</div></section>
-   ${all.length ? `<div class="bbar"><div><span id="bg-add">${photoHTML('Photo', 'btn ghost')}</span>${open.length ? `<button type="button" class="btn" id="bg-br">Brew ${esc(open[0].coffee.length > 16 ? 'this coffee' : open[0].coffee)} ›</button>` : ''}</div></div>` : ''}`;
+   ${bbar(null, '<button type="button" class="btn" id="bg-add">+ Add a coffee</button>')}`;
   /* the names are measured to fit, so the font has to be there */
   if (document.fonts && !document.fonts.check('800 20px "Inter Tight"') && !FONTED) {
     FONTED = true;
@@ -265,9 +265,65 @@ function renderBags() {
     );
   }
   NEWBAG = '';
-  photoPick(app.querySelector('#bg-add'), f => bagFlow(f));
+  $('#bg-add').onclick = addCoffee;
   app.querySelectorAll('.bgs').forEach(x => (x.onclick = () => openBag(all[+x.dataset.i])));
-  if (open.length) $('#bg-br').onclick = () => brewBag(open[0]);
+}
+/* the one way to add a coffee (Erwin, 2 Jan 2027): search or type it, or a photo with the camera in the same field */
+function addCoffee() {
+  const m = document.createElement('div');
+  m.className = 'modal ncm adc';
+  m.setAttribute('role', 'dialog');
+  m.setAttribute('aria-modal', 'true');
+  m.setAttribute('aria-labelledby', 'ac-h');
+  m.innerHTML = `<div class="mbox"><div class="adh"><h2 id="ac-h">Add a coffee</h2><button type="button" class="lnk cbk" id="ac-x">Close</button></div>
+   <div class="rcf"><span class="cw"><input id="ac-c" aria-label="Coffee" placeholder="Search or type a coffee"></span></div></div>`;
+  document.body.append(m);
+  const i = m.querySelector('#ac-c'),
+    shut = () => {
+      removeEventListener('hashchange', shut);
+      m.remove();
+    },
+    put = nc => {
+      const had = S.gear.some(
+          g =>
+            g.kind === 'bag' &&
+            !g.gone &&
+            !g.out &&
+            bagKey({ coffee: g.name, roaster: g.roaster }) === bagKey(nc) &&
+            (!g.roasted || !nc.roasted || g.roasted === nc.roasted)
+        ),
+        b = addBag(nc);
+      NEWBAG = b.id;
+      track('bag_typed');
+      if (location.hash === '#my-coffees') renderBags();
+      toast(
+        had
+          ? 'This coffee is already on your shelf.'
+          : b.roasted
+            ? 'Added.'
+            : 'Added. Tap the bag to add its roast date.'
+      );
+    };
+  addEventListener('hashchange', shut);
+  m.querySelector('#ac-x').onclick = shut;
+  /* (a handler that returns false would block the camera and the keys) */
+  m.addEventListener('click', e => e.target === m && shut());
+  m.addEventListener('keydown', e => e.key === 'Escape' && shut());
+  combo(
+    i,
+    coffeeList,
+    async (v, isNew, item) => {
+      if (!v) return;
+      shut();
+      const r = item?.r || roasterOf(v);
+      if (!isNew && r) return put({ coffee: v, roaster: r, roast: roastInfo(r, v).def });
+      const nc = await newCoffee(v, r, { fresh: 1 });
+      if (nc) put({ ...nc, ...saveCoffee(nc.coffee, nc.roaster, nc.roast) });
+    },
+    'coffee'
+  );
+  camIn(i, f => (shut(), bagFlow(f)));
+  i.focus();
 }
 /* one bag, in a pop-up */
 function openBag(b) {
@@ -298,7 +354,7 @@ function openBag(b) {
   q('#bo-x').focus({ preventScroll: true });
   q('#bo-x').onclick = shut;
   m.onclick = e => (e.target === m || e.target.closest('a')) && shut();
-  m.onkeydown = e => e.key === 'Escape' && shut();
+  m.addEventListener('keydown', e => e.key === 'Escape' && shut());
   q('#bo-br').onclick = () => (shut(), brewBag(b));
   q('#bo-ed').onclick = async () => {
     const nc = await newCoffee(b.coffee, b.roaster, b);
