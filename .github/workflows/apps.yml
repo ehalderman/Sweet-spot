@@ -89,7 +89,7 @@ jobs:
           out="$(lim 60 xcrun simctl get_app_container "$id" app.cupgrade data)/Documents/selftest.txt"; for i in $(seq 24); do grep -q '^stock:' "$out" 2>/dev/null && break; sleep 10; done
           set +x; cat "$out"; echo
           has() { grep "^$1:" "$out" | grep -v PROBLEM | grep -q "$2" || { echo "FAIL $1: expected $2"; bad=1; }; }; bad=
-          has recipes '"at":"capacitor://localhost/*#suggestions","out":\[\]'; has method '#method-[a-z0-9]*","out":\[\]'; has 'login page' 'capacitor://localhost/login.html'; has 'logged in' 'localhost/[?]*#account.*me@test.nl'; has stock '20[0-9][0-9]'
+          has recipes '"at":"capacitor://localhost/*#suggestions","out":\[\]'; has method '#method-[a-z0-9]*","out":\[\]'; has 'login page' 'capacitor://localhost/login.html'; has 'logged in' 'localhost/[?]*#account.*Your brews are backed up'; has stock '20[0-9][0-9]'
           [ -z "$bad" ] || exit 1
           for f in build/*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 360 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
       - name: Build for a real iPhone (not signed)
