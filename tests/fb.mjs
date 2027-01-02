@@ -12,6 +12,7 @@ await c.route('https://gjpvibbsuyjriwpzpejz.supabase.co/**',async r=>{const u=ne
  if(u.pathname==='/rest/v1/rpc/admin_stats')return J({devices:2,accounts:1,by_day:[],events:{},recipes:[],methods:{},grinders:{},suggestions:[]});
  if(u.pathname==='/rest/v1/user_data'&&r.request().method()==='GET')return J([]);
  return r.fulfill({status:201,body:''})});
+await c.route('https://appleid.cdn-apple.com/**',r=>r.fulfill({contentType:'text/javascript',body:'window.AppleID={auth:{init(){}}}'}));// login.html loads Apple's script for Continue with Apple
 await p.goto(U+'home');await p.evaluate(()=>localStorage.setItem('mygrind.v1',JSON.stringify({brews:[],gear:[],rs:{},prof:{methods:['v60'],grinders:['Wilfa Svart'],done:1,ts:1}})));
 await p.goto(U+'suggestions');await p.reload();await p.waitForTimeout(400);await p.click('a[href="#recipe-v60"], a[href="#method-v60"]');await p.waitForTimeout(300);await p.goto(U+'recipe-v60');await p.waitForTimeout(400);
 console.log('font:',await p.evaluate(()=>document.fonts.check('900 20px "Inter Tight"')),'fbk:',await p.isVisible('#fbk'));
