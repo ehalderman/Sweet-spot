@@ -8,6 +8,7 @@
   const App = P('App'), Haptics = P('Haptics'), Share = P('Share'), Files = P('Filesystem'), Notes = P('LocalNotifications'), Prefs = P('Preferences'), Awake = P('KeepAwake');
   const quiet = p => Promise.resolve(p).catch(() => {}), put = (o, k, value) => Object.defineProperty(o, k, { configurable: true, value }), get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
   window.CUPAPP = IOS ? 'ios-app' : 'android-app';
+  if (IOS) window.CUPSIGN = P('SignIn'); // Continue with Apple / Google on login.html and signup.html (ios/App/App/SignIn.swift)
 
   /* ---------- things that only make sense on the website ---------- */
   try { delete Navigator.prototype.serviceWorker } catch (e) {} // everything is in the app already, no offline copy needed
@@ -44,9 +45,9 @@
     return realFetch(u, o);
   };
   // pages that are only on the website (the recipe and grinder pages) open in the browser
-  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = new URL(a.getAttribute('href'), location.href);
-    if (h.host !== location.host || h.protocol !== location.protocol || /^\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(h.pathname)) return;
-    e.preventDefault(); e.stopPropagation(); window.open(SITE + h.pathname.slice(1) + h.search + h.hash, '_blank') }, true);
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = new URL(a.getAttribute('href'), location.href), page = h.pathname || '/'; // the iPhone app starts at capacitor://localhost, without the last /, and then there is no path at all
+    if (h.host !== location.host || h.protocol !== location.protocol || /^\/(index\.html|login(\.html)?|signup(\.html)?)?$/.test(page)) return;
+    e.preventDefault(); e.stopPropagation(); window.open(SITE + page.slice(1) + h.search + h.hash, '_blank') }, true);
 
   /* ---------- a second copy of the brews ----------
      iPhones may clear what a web page stores when they run out of room. The copy is in the app's own storage, which stays. */

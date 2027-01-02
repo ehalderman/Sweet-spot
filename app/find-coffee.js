@@ -107,7 +107,7 @@ function applyStock(j) {
   FCROWS = null;
   return n;
 }
-if (/^https?:$/.test(location.protocol))
+if (/^(https?|capacitor):$/.test(location.protocol))
   fetch('data/stock.json')
     .then(r => (r.ok ? r.json() : null))
     .then(j => {
@@ -544,7 +544,7 @@ function renderCoffee(k) {
     const bb = $('#cf-buy');
     if (bb) {
       bb.addEventListener('click', () => track('roaster_link', { k: 'buy', r: x.r.slice(0, 40) }));
-      if (!linkOf(x.r, x.name) && /^https?:$/.test(location.protocol))
+      if (!linkOf(x.r, x.name) && /^(https?|capacitor):$/.test(location.protocol))
         handLinks().then(() => {
           const u = linkOf(x.r, x.name);
           if (u && bb.isConnected) bb.href = u;

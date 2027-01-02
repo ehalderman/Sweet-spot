@@ -36,4 +36,42 @@
       else{keep(await post('/auth/v1/token?grant_type=password',{email,password}));after({t:'in'})}
       leave();setTimeout(()=>{go.disabled=false},4000)
     }catch(x){msg(nice(x.message||String(x)));go.disabled=false}});
+
+  /* ---------- Continue with Apple, Continue with Google (Erwin, 2 Jan 2027) ----------
+     Apple or Google gives a signed note (id token) with the email address, Supabase checks it and answers with the same session as a password login.
+     The same email address is the same account. These ids are public. Empty = that button is not shown. They must also be in Supabase (Authentication > Sign In / Providers).
+     Nothing here needs a secret or a key that runs out. */
+  const ID={apple:'app.cupgrade.web',google:'971684598979-n0gbb4j40d0laeagdsec2stq9fgrsbhj.apps.googleusercontent.com',appleApp:true,googleApp:'971684598979-pg2merd5mfod5pusk2d7se82ionpnq8o.apps.googleusercontent.com'};// website: Apple Services ID, Google web client. iPhone app: Apple on or off, Google iOS client
+  const APP=window.CUPSIGN,native=!!window.CUPAPP,HERE=new URL('login.html',location.href).href,KEY='ss.social',soc=$('soc'),bA=$('apple'),bG=$('google');
+  const rnd=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  // Apple and Google get the scrambled number, Supabase the real one: a stolen note can't be used by somebody else. In the iPhone app SignIn.swift scrambles it
+  const scram=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const busy=on=>{go.disabled=bA.disabled=bG.disabled=on};
+  const oops=x=>{const m=String(x&&(x.error||x.message)||x);busy(false);msg(/cancel|closed|access_denied|new_signin/i.test(m)?'':nice(m))};
+  async function enter(provider,id_token,nonce){
+    const j=await post('/auth/v1/token?grant_type=id_token',{provider,id_token,nonce});keep(j);
+    after({t:Date.now()-Date.parse(j.user?.created_at||0)<12e4?'new':'in'});location.replace('./#account')}
+
+  // back from Google: the note is in the part of the address that is never sent to a server
+  const back=/^#.*(id_token|error)=/.test(location.hash)&&new URLSearchParams(location.hash.slice(1));
+  if(back){let w={};try{w=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.removeItem(KEY)}catch(e){}
+    history.replaceState(null,'',location.pathname);
+    if(back.get('error'))oops(back.get('error'));
+    else if(!w.state||w.state!==back.get('state'))msg('That took too long. Try again.');
+    else{busy(true);enter('google',back.get('id_token'),w.nonce).catch(oops)}}
+
+  if(native?APP&&ID.appleApp:ID.apple){soc.hidden=bA.hidden=$('applehint').hidden=false;
+    if(native)bA.onclick=async()=>{busy(true);msg('');try{const n=rnd(),r=await APP.apple({nonce:n});await enter('apple',r.token,n)}catch(x){oops(x)}};
+    else{// Apple's own script has to be ready before the tap, otherwise the browser blocks its window
+      const n=rnd();let ready=null;const load=()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('network'))};document.head.append(s)})
+        .then(async()=>{AppleID.auth.init({clientId:ID.apple,scope:'email',redirectURI:HERE,usePopup:true,nonce:await scram(n)});ready=true});
+      load().catch(()=>{});
+      bA.onclick=()=>{msg('');busy(true);if(!ready){load().then(()=>{busy(false);msg('Tap once more.')}).catch(oops);return}
+        AppleID.auth.signIn().then(r=>enter('apple',r.authorization.id_token,n)).catch(oops)}}}
+  if(native?APP&&ID.googleApp:ID.google){soc.hidden=bG.hidden=false;
+    bG.onclick=async()=>{busy(true);msg('');try{const nonce=rnd(),state=rnd();
+      if(native){const r=await APP.google({client:ID.googleApp,nonce,state});await enter('google',r.token,nonce);return}
+      localStorage.setItem(KEY,JSON.stringify({nonce,state}));
+      location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:ID.google,redirect_uri:HERE,response_type:'id_token',scope:'openid email',nonce:await scram(nonce),state,prompt:'select_account'}))}catch(x){oops(x)}}}
+  addEventListener('pageshow',e=>{if(e.persisted)busy(false)});// back from Google without choosing
 })();
