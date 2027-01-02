@@ -120,7 +120,7 @@ These are plain scripts, not modules: they share all names, so a name at the top
 | `app/data/roaster-details.js` | Website, Instagram, shops and opening hours of roasters | `RINFO` |
 | `app/start.js` | Starts the app. Always the last file |  |
 
-The styles are in `app/styles/`, also in a fixed order: a later file wins. `base.css` is the first design and `theme.css` lies over it. `text-sizes.css` comes last and sets the text sizes.
+The styles are in `app/styles/`, also in a fixed order: a later file wins. `base.css` is the first design and `theme.css` lies over it. `side-strip.css` keeps everything clear of the strip with the clock and camera on an iPhone Duo (test: `tests/strip.mjs`); anything new with `position: fixed` belongs in its list. `text-sizes.css` comes last and sets the text sizes.
 
 To add a file, start it with the copyright line, load it in `index.html` and run `npm run make`. `npm run format` gives all files in `app/` the same layout.
 

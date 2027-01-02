@@ -508,6 +508,10 @@ label.fl {
   flex: 1 1 0; /* never lower than its text: inside Instagram the blocks were squashed (Erwin, 27 Dec) */
   padding-bottom: 22px;
 }
+/* the last one also keeps clear of the line at the bottom of an iPhone, so its text has the same room below it as the others (Erwin, 2 Jan 2027) */
+.home.h3 .hb:last-child {
+  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
 .home.h3 .hb:first-child {
   border-top: 0;
 }

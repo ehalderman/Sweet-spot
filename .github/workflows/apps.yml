@@ -95,6 +95,32 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.device }}', path: native/build/*.png }
+  # Only by hand (Actions > Apps build > Run workflow): the iPhone Duo needs iOS 27, which is heavy for these machines and sometimes hangs, so it doesn't hold up other work
+  duo:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run copy && npx cap sync ios
+      - name: Build for a pretend iPhone
+        run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Open it on a pretend iPhone Duo
+        timeout-minutes: 30
+        run: |
+          set -x
+          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
+          trap 'lim 60 xcrun simctl shutdown all' EXIT
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone Duo"))][0].udid // empty')
+          [ -n "$id" ] || id=$(xcrun simctl create pretend "$(xcrun simctl list devicetypes | grep -oE '^iPhone Duo' | head -1)")
+          pkill -f SWBBuildService || true; pkill -f swift-frontend || true; sleep 5
+          lim 60 xcrun simctl boot "$id"; lim 600 xcrun simctl bootstatus "$id"; sleep 30; date
+          lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
+          lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 60; date; uptime
+          for d in 1 3; do lim 120 xcrun simctl io "$id" screenshot --display=$d build/duo-$d.png || true; done # 1 is the outer screen, 3 the inner one
+          set +x; ls build/duo-*.png; for f in build/duo-*.png; do sips -s format jpeg -s formatOptions 50 --resampleWidth 480 $f --out /tmp/p.jpg >/dev/null; echo "PICTURE $f $(base64 -i /tmp/p.jpg)"; done
   # On a machine of its own: next to a pretend phone there is not enough memory for a second build
   iphone-store:
     runs-on: xcode-27
