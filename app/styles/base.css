@@ -1318,3 +1318,29 @@ html body * {
   padding: 12px;
   margin-top: 10px;
 }
+/* photo of the bag, under a coffee field */
+.phb {
+  margin-top: 8px;
+}
+/* beside its label on Setup, the button goes under the field */
+.rg > .phb {
+  grid-column: 2;
+  margin-top: 0;
+}
+.phb small {
+  display: block;
+  margin-top: 4px;
+}
+.phb small:empty {
+  display: none;
+}
+#nc-near:empty,
+#nc-also:empty {
+  display: none;
+}
+#nc-also {
+  margin: 0;
+}
+.ncm .phb {
+  margin: 0;
+}

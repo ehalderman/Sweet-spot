@@ -51,6 +51,7 @@ Port 8766 must be free for the full run. Some tests measure the layout with the 
 | `tools/` | Scripts that make the generated files | Yes |
 | `tests/` | One script per subject or release | Yes |
 | `sql/` | The database, see `sql/README.md` | Add new files |
+| `supabase/functions/` | Code that runs on Supabase, not on the phone: `read-coffee-bag` reads a photo with Claude. Merging doesn't put it live, it is deployed to Supabase by hand | Yes |
 | `package.json` | Commands and the test browser, only for working on the code | Yes |
 | `vendor/` | html2canvas, for the screenshot with a feedback message | No |
 
@@ -88,6 +89,7 @@ These are plain scripts, not modules: they share all names, so a name at the top
 | `app/methods.js` | Order of recipes and methods, grind ranges per method, roast levels | `ORDER`, `DEVICES`, `ROAST` |
 | `app/storage.js` | What is kept on the phone, the account and sync, usage counting, country and °C/°F | `S`, `putBrew`, `delBrew`, `syncNow`, `mergeState`, `track`, `CO`, `inF` |
 | `app/fields.js` | Lists and input fields: coffees, grinders, the search field, the grinder dial, the scroll wheel | `combo`, `gauge`, `wheel` |
+| `app/photo.js` | Add a coffee from a photo of the bag, a test for a few accounts | `photoBtn`, `readBag`, `matchBag` |
 | `app/advice.js` | The advice after tasting a filter brew | `advise`, `learnFrom`, `triedBefore` |
 | `app/drawings.js` | Drawings of the methods and brewers | `SVG`, `ICON` |
 | `app/animation.js` | The drawing that fills up during a brew | `model`, `draw` |

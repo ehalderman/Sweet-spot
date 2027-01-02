@@ -833,48 +833,44 @@ function renderEspresso(key) {
   {
     const ci = q('#in-cf');
     ci.value = cfName;
-    combo(
-      ci,
-      coffeeList,
-      (v, isNew, item) => {
-        v = String(v || '').trim();
-        if (isNew && v) {
-          newCoffee(v).then(nc => {
-            if (!nc) {
-              ci.value = cfName;
-              return;
-            }
-            cfName = nc.coffee;
-            cfRoaster = nc.roaster;
-            ci.value = nc.coffee;
-            roast = nc.roast || '';
-            preset();
-            q('#in-ro').value = roast;
-            WD.set(r1(dose));
-            sync();
-          });
-          return;
-        }
-        cfName = v;
-        cfRoaster = item?.r || (v && norm(v) === norm(lastEsp?.coffee || '') ? lastEsp?.roaster || '' : '');
-        if (v && !item?.r) {
-          const hit = roasterOf(v);
-          if (hit) cfRoaster = hit;
-        }
-        roast = '';
-        preset();
-        if (v) {
-          const ri = roastInfo(cfRoaster, v, item?.sub);
-          if (!roast && ri.def && ROAST[ri.def]) roast = ri.def;
-        }
-        q('#in-ro').value = roast;
-        WD.set(r1(dose));
-        sync();
-      },
-      'coffee',
-      false,
-      true
-    );
+    const gotNew = nc => {
+      if (!nc) {
+        ci.value = cfName;
+        return;
+      }
+      cfName = nc.coffee;
+      cfRoaster = nc.roaster;
+      ci.value = nc.coffee;
+      roast = nc.roast || '';
+      preset();
+      q('#in-ro').value = roast;
+      WD.set(r1(dose));
+      sync();
+    };
+    const gotCoffee = (v, isNew, item) => {
+      v = String(v || '').trim();
+      if (isNew && v) {
+        newCoffee(v).then(gotNew);
+        return;
+      }
+      cfName = v;
+      cfRoaster = item?.r || (v && norm(v) === norm(lastEsp?.coffee || '') ? lastEsp?.roaster || '' : '');
+      if (v && !item?.r) {
+        const hit = roasterOf(v);
+        if (hit) cfRoaster = hit;
+      }
+      roast = '';
+      preset();
+      if (v) {
+        const ri = roastInfo(cfRoaster, v, item?.sub);
+        if (!roast && ri.def && ROAST[ri.def]) roast = ri.def;
+      }
+      q('#in-ro').value = roast;
+      WD.set(r1(dose));
+      sync();
+    };
+    combo(ci, coffeeList, gotCoffee, 'coffee', false, true);
+    photoBtn(ci, (v, r) => gotCoffee(v, false, { v, r }), gotNew);
     ci.addEventListener('change', () => {
       const v = ci.value.trim();
       if (norm(v) !== norm(cfName)) {
@@ -1398,29 +1394,25 @@ function renderCup(key, ag) {
         sync();
       };
     ci.value = cfName;
-    combo(
-      ci,
-      coffeeList,
-      (v, isNew, item) => {
-        v = String(v || '').trim();
-        if (isNew && v) {
-          newCoffee(v).then(nc => {
-            if (!nc) {
-              ci.value = cfName;
-              return;
-            }
-            ci.value = nc.coffee;
-            pick(nc.coffee, nc.roaster, nc.roast);
-          });
-          return;
-        }
-        const r = item?.r || (v && roasterOf(v)) || '';
-        pick(v, r, v ? roastInfo(r, v, item?.sub).def : '');
-      },
-      'coffee',
-      false,
-      true
-    );
+    const gotNew = nc => {
+      if (!nc) {
+        ci.value = cfName;
+        return;
+      }
+      ci.value = nc.coffee;
+      pick(nc.coffee, nc.roaster, nc.roast);
+    };
+    const gotCoffee = (v, isNew, item) => {
+      v = String(v || '').trim();
+      if (isNew && v) {
+        newCoffee(v).then(gotNew);
+        return;
+      }
+      const r = item?.r || (v && roasterOf(v)) || '';
+      pick(v, r, v ? roastInfo(r, v, item?.sub).def : '');
+    };
+    combo(ci, coffeeList, gotCoffee, 'coffee', false, true);
+    photoBtn(ci, (v, r) => gotCoffee(v, false, { v, r }), gotNew);
     ci.addEventListener('change', () => {
       const v = ci.value.trim();
       if (norm(v) !== norm(cfName)) {

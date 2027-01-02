@@ -21,7 +21,8 @@ const roasterOf = c => {
   const h = allRoasters().find(r => [...r.coffees.keys()].some(k => norm(k) === norm(c)));
   return h ? h.name : '';
 };
-function newCoffee(name, roaster) {
+/* bag: what was read from a photo (app/photo.js), to check before it is added. more(image) reads the bag again together with a 2nd photo */
+function newCoffee(name, roaster, bag, more) {
   return new Promise(res => {
     const m = document.createElement('div');
     m.className = 'modal ncm';
@@ -29,12 +30,12 @@ function newCoffee(name, roaster) {
     m.setAttribute('aria-modal', 'true');
     m.setAttribute('aria-labelledby', 'nc-h');
     let ro = '';
-    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">Add a coffee</h2><small>We don’t know this one yet. Tell us a bit more and we’ll add it.</small>
-   <div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off" value="${esc(roaster || '')}"></span></div>
+    m.innerHTML = `<form class="mbox ncf" id="ncf"><h2 id="nc-h">${bag ? 'Check the coffee' : 'Add a coffee'}</h2><small>${bag ? 'This is what we read on the bag. Change what isn’t right.' : 'We don’t know this one yet. Tell us a bit more and we’ll add it.'}</small>
+   ${bag ? '<div id="nc-near"></div>' : ''}<div class="rcf"><label for="nc-r">Roaster</label><span class="cw"><input id="nc-r" placeholder="Search or type the roaster" autocomplete="off" value="${esc(roaster || '')}"></span></div>
    <div class="rcf"><label for="nc-c">Coffee name</label><span class="cw"><input id="nc-c" value="${esc(name || '')}" autocomplete="off"></span></div>
    <div><span class="lh">Roast</span><div class="seg" id="nc-ro">${RKEYS.map(k => `<button type="button" data-r="${k}" aria-pressed="false">${ROAST[k].n}</button>`).join('')}<button type="button" data-r="?" aria-pressed="false">Not sure</button></div></div>
-   <p class="amsg" id="nc-m" role="status"></p>
-   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">Add coffee</button></div></form>`;
+   ${bag ? `<p class="hint" id="nc-also"></p><div class="phb" id="nc-ph">${photoHTML('+ Add a 2nd photo')}</div>` : ''}<p class="amsg" id="nc-m" role="status"></p>
+   <div class="row"><button class="btn alt" type="button" id="nc-x">Cancel</button><button class="btn" type="submit">${bag ? 'Use coffee' : 'Add coffee'}</button></div></form>`;
     document.body.appendChild(m);
     const q = x => m.querySelector(x);
     combo(
@@ -57,6 +58,44 @@ function newCoffee(name, roaster) {
       m.remove();
       res(v);
     };
+    if (bag) {
+      let was = { coffee: bag.coffee, roaster: bag.roaster, roast: '' };
+      /* a 2nd photo fills in the rest, but never changes what they typed or chose themselves */
+      const fill = x => {
+        const rk = ROAST[x.roast] ? x.roast : '?',
+          put = (i, k) => {
+            if (!i.value.trim() || i.value === was[k]) i.value = x[k] || i.value;
+          };
+        put(q('#nc-c'), 'coffee');
+        put(q('#nc-r'), 'roaster');
+        q('#nc-r').dispatchEvent(new Event('change'));
+        if (ro === was.roast && (rk !== '?' || !ro)) q(`#nc-ro [data-r="${rk}"]`).click();
+        was = { coffee: q('#nc-c').value, roaster: q('#nc-r').value, roast: ro };
+        q('#nc-near').innerHTML = x.near.length
+          ? `<span class="lh">Is it one of these?</span><div class="seg">${x.near.map(n => `<button type="button">${esc(n)}</button>`).join('')}</div>`
+          : '';
+        m.querySelectorAll('#nc-near button').forEach(
+          (b, i) => (b.onclick = () => done({ coffee: x.near[i], roaster: x.roaster, known: true }))
+        );
+        const dt = /^\d{4}-\d\d-\d\d$/.test(x.roast_date) ? new Date(x.roast_date + 'T12:00') : NaN,
+          also = [
+            x.origin,
+            x.process,
+            isNaN(dt)
+              ? ''
+              : 'roasted ' + dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+            x.notes
+          ].filter(Boolean);
+        q('#nc-also').textContent = also.length ? 'Also on the bag: ' + also.join(' · ') : '';
+      };
+      fill(bag);
+      photoPick(q('#nc-ph'), async image => {
+        const x = await more(image);
+        if (!m.isConnected) return;
+        fill(x);
+        q('#nc-ph').hidden = true; /* two is the most */
+      });
+    }
     q('#nc-x').onclick = () => done(null);
     m.addEventListener('click', e => {
       if (e.target === m) done(null);
@@ -68,8 +107,11 @@ function newCoffee(name, roaster) {
       if (!rn) return (q('#nc-m').textContent = 'Add the roaster.');
       if (!cn) return (q('#nc-m').textContent = 'Add the coffee name.');
       if (!ro) return (q('#nc-m').textContent = 'Pick the roast, or Not sure.');
-      const known = allRoasters().some(r => norm(r.name) === norm(rn)),
+      const mine = allRoasters().find(r => norm(r.name) === norm(rn)),
+        known = !!mine,
+        have = bag && mine && [...mine.coffees.keys()].find(c => norm(c) === norm(cn)),
         rk = ro === '?' ? '' : ro;
+      if (have) return done({ coffee: have, roaster: mine.name, known: true });
       if (!known) {
         addGear('roaster', rn);
         suggest('roaster', rn);

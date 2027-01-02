@@ -1,0 +1,36 @@
+// Add a coffee from a photo: who sees the button, one photo, an optional 2nd photo, known and new coffees, errors.
+// Run: node tests/photo.mjs   (exit code 1 on any failed check). The answers of the server are made up here; no photo leaves this computer.
+import { appHtml } from '../tools/lib/app.mjs';
+import { launch } from './lib/browser.mjs';
+const b = await launch(), HTML = appHtml('window.T={S,ROASTERS,matchBag};'), U = 'http://sweet.test/', errs = [];
+let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++ };
+const SESS = { access_token: 'x', refresh_token: 'y', expires_at: 4e9, email: 'a@b.c', uid: 'u1' }, CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' };
+const bag = x => ({ id: 7, is_coffee: true, roaster: '', coffee: '', roast: 'unknown', origin: '', process: '', roast_date: '', notes: '', ...x });
+async function open(hash, { may = true, sess = SESS, answers = [] } = {}) { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => errs.push(e.message)); p.asked = []; p.saved = []; p.sugg = [];
+  await p.route('**/*', r => { const q = r.request(), u = q.url(), j = (s, o) => r.fulfill({ status: s, headers: CORS, contentType: 'application/json', body: JSON.stringify(o) });
+    if (u.startsWith(U) && q.resourceType() === 'document') return r.fulfill({ contentType: 'text/html', body: HTML }); if (q.method() === 'OPTIONS') return r.fulfill({ status: 200, headers: CORS });
+    if (/photo_allowed/.test(u)) return j(200, may); if (/photo_saved/.test(u)) { p.saved.push(q.postDataJSON()); return j(200, null) } if (/rest\/v1\/suggestions/.test(u)) { p.sugg.push(q.postDataJSON()); return j(201, null) }
+    if (/read-coffee-bag/.test(u)) { p.asked.push(q.postDataJSON().images); const a = answers.shift(); return j(a.status || 200, a) } return r.abort() });
+  await p.addInitScript(s => { if (s) localStorage.setItem('mygrind.sess', JSON.stringify(s)); if (!localStorage.getItem('mygrind.v1')) localStorage.setItem('mygrind.v1', JSON.stringify({ brews: [], gear: [], rs: {}, prof: { methods: ['v60'], grinders: ['Wilfa Svart'], done: 1, ts: 2 } })) }, sess);
+  await p.goto(U + hash); await p.waitForTimeout(500); return p }
+// a real picture, 3000 x 2000
+const pic = await (async () => { const p = await b.newPage(), d = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 3000; c.height = 2000; c.getContext('2d').fillRect(9, 9, 900, 900); return c.toDataURL('image/png').split(',')[1] }); await p.close(); return { name: 'bag.png', mimeType: 'image/png', buffer: Buffer.from(d, 'base64') } })();
+const shoot = async (p, at = '.phb') => { await p.setInputFiles(at + ' input[type=file]', pic); await p.waitForTimeout(500) }, size = (p, i) => p.evaluate(async i => { const m = new Image(); m.src = 'data:image/jpeg;base64,' + i; await m.decode(); return m.width + 'x' + m.height }, i);
+
+{ const p = await open('#recipe-v60', { sess: null }); ok(!await p.isVisible('.phb'), 'without an account: no button'); await p.context().close() }
+{ const p = await open('#recipe-v60', { may: false }); ok(!await p.isVisible('.phb'), 'another account: no button'); await p.context().close() }
+for (const h of ['#recipe-v60', '#recipe-espresso', '#log']) { const p = await open(h); ok(await p.isVisible('.phb button'), 'a tester sees the button on ' + h); await p.context().close() }
+
+const R = await (async () => { const p = await open('#home'), r = await p.evaluate(() => { const r = T.ROASTERS.find(r => r.name === 'Friedhats'); return { r: r.name, c: r.coffees[0][0] } }); const m = await p.evaluate(r => T.matchBag({ roaster: r.r.toUpperCase() + ' Coffee Roasters', coffee: r.c.toUpperCase() }), r); ok(m.exact === r.c && m.roaster === r.r, 'finds our own name for it: ' + JSON.stringify(m)); ok(!(await p.evaluate(() => T.matchBag({ roaster: '', coffee: 'x' }))).exact, 'no roaster: no match'); await p.context().close(); return r })();
+
+{ const p = await open('#recipe-v60', { answers: [bag({ roaster: R.r.toUpperCase(), coffee: R.c.toUpperCase() })] }); await shoot(p);
+  ok(p.asked[0].length === 1 && await size(p, p.asked[0][0]) === '1600x1067', 'one photo, made smaller'); ok(await p.inputValue('#nc-c') === R.c && await p.inputValue('#nc-r') === R.r, 'known coffee: our spelling, to check');
+  await p.click('.ncm button[type=submit]'); await p.waitForTimeout(200); ok(await p.inputValue('#in-cf') === R.c && !p.sugg.length && p.saved[0].what.known, 'known coffee is filled in, nothing is suggested'); await p.context().close() }
+{ const p = await open('#recipe-v60', { answers: [bag({ roaster: 'Tiny Roasters', coffee: 'Moon <b>Blend' }), bag({ id: 8, roaster: 'Tiny Roasters', coffee: 'Moon Blend', roast: 'light', origin: 'Ethiopia', roast_date: '2026-12-20' })] }); await shoot(p);
+  ok(await p.inputValue('#nc-c') === 'Moon <b>Blend' && await p.getAttribute('#nc-ro [data-r="?"]', 'aria-pressed') === 'true', 'new coffee, roast not on the bag'); await p.fill('#nc-c', 'My Moon');
+  await shoot(p, '#nc-ph'); ok(p.asked[1].length === 2 && p.asked[1][0] === p.asked[0][0], '2nd photo: both are read together'); ok(await p.inputValue('#nc-c') === 'My Moon', 'what you typed stays'); ok(await p.getAttribute('#nc-ro [data-r=light]', 'aria-pressed') === 'true', 'the roast comes from the 2nd photo'); ok(/Ethiopia · roasted 20 Dec 2026/.test(await p.innerText('#nc-also')), 'roast date shows'); ok(!await p.isVisible('#nc-ph'), 'not more than two');
+  await p.click('.ncm button[type=submit]'); await p.waitForTimeout(300); ok(await p.inputValue('#in-cf') === 'My Moon' && await p.inputValue('#in-ro') === 'light' && p.saved[0].read_id === 8 && p.saved[0].what.coffee === 'My Moon', 'added, with the corrected name'); await p.context().close() }
+{ const p = await open('#log', { answers: [bag({ roaster: R.r, coffee: R.c.split(' ')[0] + ' Zzz' }), { status: 429, error: 'That’s the maximum for today. Try again tomorrow' }] }); await shoot(p); ok(await p.isVisible('.ncm'), 'Log a brew: to check'); await shoot(p, '#nc-ph'); ok(/maximum for today/.test(await p.innerText('#nc-ph small')) && await p.isEnabled('#nc-ph button'), 'an error shows under the button'); await p.click('#nc-x'); await p.waitForTimeout(200); ok(!await p.inputValue('#f-coffee') && p.saved[0].what.cancelled, 'Cancel fills in nothing'); await p.context().close() }
+{ const p = await open('#recipe-espresso', { answers: [bag({ is_coffee: false })] }); await shoot(p); ok(!await p.$('.ncm') && /couldn’t find a coffee/.test(await p.innerText('.phb small')), 'no coffee in the photo'); await p.setInputFiles('.phb input[type=file]', { name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('nope') }); await p.waitForTimeout(300); ok(/can’t be used/.test(await p.innerText('.phb small')) && p.asked.length === 1, 'a broken file is not sent'); await p.context().close() }
+{ const p = await open('#recipe-v60', { answers: [bag({ roaster: 'Tiny Roasters', coffee: 'Moon Blend', origin: 'Ethiopia', process: 'washed' })] }); await p.screenshot({ path: '/tmp/ph1.png' }); await shoot(p); await p.screenshot({ path: '/tmp/ph2.png' }); await p.context().close() }
+ok(!errs.length, 'no errors ' + errs.join('; ')); await b.close(); process.exit(fail ? 1 : 0);
