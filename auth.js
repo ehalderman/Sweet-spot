@@ -41,7 +41,7 @@
      Apple or Google gives a signed note (id token) with the email address, Supabase checks it and answers with the same session as a password login.
      The same email address is the same account. These ids are public. Empty = that button is not shown. They must also be in Supabase (Authentication > Sign In / Providers).
      Nothing here needs a secret or a key that runs out. */
-  const ID={apple:'',google:'',appleApp:false,googleApp:''};// website: Apple Services ID, Google web client. iPhone app: Apple on or off, Google iOS client
+  const ID={apple:'app.cupgrade.web',google:'971684598979-n0gbb4j40d0laeagdsec2stq9fgrsbhj.apps.googleusercontent.com',appleApp:true,googleApp:'971684598979-pg2merd5mfod5pusk2d7se82ionpnq8o.apps.googleusercontent.com'};// website: Apple Services ID, Google web client. iPhone app: Apple on or off, Google iOS client
   const APP=window.CUPSIGN,native=!!window.CUPAPP,HERE=new URL('login.html',location.href).href,KEY='ss.social',soc=$('soc'),bA=$('apple'),bG=$('google');
   const rnd=()=>[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   // Apple and Google get the scrambled number, Supabase the real one: a stolen note can't be used by somebody else. In the iPhone app SignIn.swift scrambles it

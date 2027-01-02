@@ -3,8 +3,8 @@
 
 /* water unit (review item 12): grams when you weigh it, ml for machines you fill by volume */
 const WU = m => (m === 'moccamaster' || m === 'moka' ? 'ml' : 'g');
-const APPV = '0.42.1';
-/* bump on every release; shown in Profile and sent with feedback */ const APPD = '1 Jan 2027';
+const APPV = '0.43.0';
+/* bump on every release; shown in Profile and sent with feedback */ const APPD = '2 Jan 2027';
 try {
   localStorage.removeItem('ss.logo');
   localStorage.removeItem('ss.logovote');
@@ -12,6 +12,11 @@ try {
 /* Release notes (Erwin 22 Dec). One list feeds both the page and the "New since your last visit" pop-up.
    With every APPV bump, add an entry on top. big = the changes worth a pop-up (0 to 4); leave it out for small fixes, then no pop-up shows. */
 const RELNOTES = [
+  {
+    v: '0.43.0',
+    d: '2 Jan 2027',
+    list: ['Log in or create an account with Apple or Google, next to email and password']
+  },
   {
     v: '0.42.1',
     d: '1 Jan 2027',
