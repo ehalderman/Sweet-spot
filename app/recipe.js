@@ -630,61 +630,69 @@ function renderRecipe(key) {
   {
     const ci = q('#in-cf');
     ci.value = cfName;
-    combo(
+    const gotNew = nc => {
+      if (!nc) {
+        ci.value = cfName;
+        return;
+      }
+      cfName = nc.coffee;
+      cfRoaster = nc.roaster;
+      ci.value = nc.coffee;
+      if (nc.roast) {
+        roast = nc.roast;
+        q('#in-ro').value = roast;
+        if (m.temp != null && !rc.cold) temp = tFor(roast);
+      }
+      sync();
+    };
+    const gotCoffee = (v, isNew, item) => {
+      v = String(v || '').trim();
+      if (isNew && v) {
+        newCoffee(v).then(gotNew);
+        return;
+      }
+      cfName = v;
+      cfRoaster = item?.r || (v && norm(v) === norm(lastC?.coffee || '') ? lastC?.roaster || '' : '');
+      if (v && !item?.r) {
+        const hit = roasterOf(v);
+        if (hit) cfRoaster = hit;
+      }
+      if (v) {
+        const ri = roastInfo(cfRoaster, v, item?.sub);
+        if (ri.def && ri.def !== roast && ROAST[ri.def]) {
+          roast = ri.def;
+          q('#in-ro').value = roast;
+          if (m.temp != null && !rc.cold) temp = tFor(roast);
+          sync();
+        }
+      }
+      if (v && !ag) {
+        const o = ownBrew();
+        if (o) {
+          RR = null;
+          takeOwn(o);
+          q('#in-ro').value = roast;
+          const gs = q('#in-g');
+          if (gs) gs.value = grinder;
+          if (!q('#gbox').hidden) openGauge();
+          sync();
+          toast('Filled in from your last brew of this coffee.');
+        }
+      }
+    };
+    combo(ci, coffeeList, gotCoffee, 'coffee', false, true);
+    photoBtn(
       ci,
-      coffeeList,
-      (v, isNew, item) => {
-        v = String(v || '').trim();
-        if (isNew && v) {
-          newCoffee(v).then(nc => {
-            if (!nc) {
-              ci.value = cfName;
-              return;
-            }
-            cfName = nc.coffee;
-            cfRoaster = nc.roaster;
-            ci.value = nc.coffee;
-            if (nc.roast) {
-              roast = nc.roast;
-              q('#in-ro').value = roast;
-              if (m.temp != null && !rc.cold) temp = tFor(roast);
-            }
-            sync();
-          });
-          return;
-        }
-        cfName = v;
-        cfRoaster = item?.r || (v && norm(v) === norm(lastC?.coffee || '') ? lastC?.roaster || '' : '');
-        if (v && !item?.r) {
-          const hit = roasterOf(v);
-          if (hit) cfRoaster = hit;
-        }
-        if (v) {
-          const ri = roastInfo(cfRoaster, v, item?.sub);
-          if (ri.def && ri.def !== roast && ROAST[ri.def]) {
-            roast = ri.def;
-            q('#in-ro').value = roast;
-            if (m.temp != null && !rc.cold) temp = tFor(roast);
-            sync();
-          }
-        }
-        if (v && !ag) {
-          const o = ownBrew();
-          if (o) {
-            RR = null;
-            takeOwn(o);
-            q('#in-ro').value = roast;
-            const gs = q('#in-g');
-            if (gs) gs.value = grinder;
-            if (!q('#gbox').hidden) openGauge();
-            sync();
-            toast('Filled in from your last brew of this coffee.');
-          }
-        }
-      },
-      'coffee',
-      false,
-      true
+      (v, r) => gotCoffee(v, false, { v, r }),
+      gotNew,
+      rc.mix || rc.base || ag
+        ? null
+        : () => ({
+            m: rc.method,
+            facts: [['Coffee', r1(dose) + ' g'], ['Water', Math.round(water) + ' ' + WU(rc.method)], ...tiles(grinder)],
+            hot: temp != null && !rc.cold && !rc.tempText,
+            go: () => setStage('brew')
+          })
     );
     ci.addEventListener('change', () => {
       const v = ci.value.trim();

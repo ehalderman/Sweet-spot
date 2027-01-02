@@ -459,39 +459,35 @@ function renderLog(edit) {
     const h = q('#rhint2');
     if (h) h.textContent = rv ? [r ? r.name : rv, r?.city].filter(Boolean).join(' · ') : '';
   };
-  combo(
-    q('#f-coffee'),
-    coffeeList,
-    (v, isNew, item) => {
-      if (isNew && v) {
-        newCoffee(v).then(nc => {
-          if (!nc) {
-            q('#f-coffee').value = '';
-            q('#f-roaster').value = '';
-          } else {
-            q('#f-coffee').value = nc.coffee;
-            q('#f-roaster').value = nc.roaster;
-            if (nc.roast) {
-              roast = nc.roast;
-              roastSet = true;
-              if (!tempTouched && METHODS[method].temp != null) q('#f-temp').value = roastTemp(method, roast);
-            }
-          }
-          rnote();
-          roastUI(!roastSet);
-          if (!touched) preset();
-          else wheels();
-          hints();
-        });
-        return;
+  const gotNew = nc => {
+    if (!nc) {
+      q('#f-coffee').value = '';
+      q('#f-roaster').value = '';
+    } else {
+      q('#f-coffee').value = nc.coffee;
+      q('#f-roaster').value = nc.roaster;
+      if (nc.roast) {
+        roast = nc.roast;
+        roastSet = true;
+        if (!tempTouched && METHODS[method].temp != null) q('#f-temp').value = roastTemp(method, roast);
       }
-      q('#f-roaster').value = item?.r || roasterOf(v) || '';
-      rnote();
-    },
-    'coffee',
-    false,
-    true
-  );
+    }
+    rnote();
+    roastUI(!roastSet);
+    if (!touched) preset();
+    else wheels();
+    hints();
+  };
+  const gotCoffee = (v, isNew, item) => {
+    if (isNew && v) {
+      newCoffee(v).then(gotNew);
+      return;
+    }
+    q('#f-roaster').value = item?.r || roasterOf(v) || '';
+    rnote();
+  };
+  combo(q('#f-coffee'), coffeeList, gotCoffee, 'coffee', false, true);
+  photoBtn(q('#f-coffee'), (v, r) => gotCoffee(v, false, { v, r }), gotNew);
   q('#f-coffee').addEventListener('change', () => {
     const v = q('#f-coffee').value.trim();
     if (!v) q('#f-roaster').value = '';
