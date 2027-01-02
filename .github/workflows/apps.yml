@@ -57,7 +57,7 @@ jobs:
             native/android/app/build/outputs/apk/debug/*.apk
   iphone:
     name: ${{ matrix.device }}
-    runs-on: xcode-27 # a slow machine: one pretend device each
+    runs-on: macos-15 # one pretend device each, with the oldest iOS there: the iOS 27 ones need more than the 7 GB these machines have (load 451, commands hung, 2 Jan 2027). The store version is built with Xcode 27 below
     strategy:
       fail-fast: false
       matrix:
@@ -71,15 +71,15 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci && npm run copy && npx cap sync ios
       - name: Build for a pretend iPhone
-        run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Open it on a pretend device
         timeout-minutes: 20
         run: |
           set -x
           lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
           trap 'lim 60 xcrun simctl shutdown all' EXIT # a pretend phone left running makes the whole machine crawl
-          sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available | grep -c iP
-          id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices[][] | select(.name | test($k))][0].udid'); date
+          sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available | grep "^--"
+          id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices | to_entries | sort_by(.key)[] | .value[] | select(.name | test($k))][0].udid'); date
           pkill -f SWBBuildService || true; pkill -f swift-frontend || true; vm_stat | head -3; sleep 5 # Xcode's helpers stay after the build and keep memory the pretend phone needs (7 GB in all)
           lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; sleep 30; date
           lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
