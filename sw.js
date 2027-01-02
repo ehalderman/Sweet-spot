@@ -1,7 +1,7 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
 // Cupgrade offline cache: the page loads from the network when it can, from the cache when offline.
 const C='cupgrade-v5';// v2: login.html and signup.html are pages of their own. v3: recipes/ stays out of the saved copies. v4: the app is downloaded once, not twice. v5: the app is index.html plus the files in app/
-const CORE=['./login.html','./signup.html','./auth.css?v=6','./auth.js?v=1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const CORE=['./login.html','./signup.html','./auth.css?v=6','./auth.js?v=1','./manifest.webmanifest','./icons/web-180.png','./icons/icon-192.png','./icons/web-192.png','./icons/web-512.png'];
 // The files of app/ carry a version number made from what is in them (tools/versions.mjs), so a saved one is always right and never fetched again.
 const APPFILE=/"(app\/[\w/.-]+\?v=\w+)"/g,files=h=>[...h.matchAll(APPFILE)].map(m=>new URL(m[1],self.registration.scope).href);
 // The page is saved only after all its files are in, so the saved copy is always complete and never a mix of two versions.
