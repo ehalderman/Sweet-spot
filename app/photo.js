@@ -190,10 +190,9 @@ function bagFlow(file, o = {}) {
         ? {
             ...now,
             ...Object.fromEntries(
-              ['coffee', 'roaster', 'roast', 'origin', 'process', 'notes', 'colour', 'roasted'].map(k => [
-                k,
-                old[k] || now[k]
-              ])
+              ['coffee', 'roaster', 'roast', 'origin', 'process', 'notes', 'colour', 'label', 'stripe', 'roasted'].map(
+                k => [k, old[k] || now[k]]
+              )
             ),
             near: edited || noNear ? [] : old.near
           }

@@ -173,12 +173,13 @@
 })();
 /* ---------- ☰ menu (Erwin 21 Dec): the top bar is only the logo, Feedback and ☰; every page lives in the menu ---------- */
 let ADM = null;
+/* a row: address, name, is it the open page, small text, 1 = not everyone sees it: orange (Erwin, 2 Jan 2027) */
 const MENU = () => [
   /* Erwin 21 Dec: same order as home; Find coffee moves to the lower part */ ['home', 'Home', h => h === 'home'],
   ['log', 'Log a brew', h => h === 'log'],
   ['suggestions', 'Recipe suggestions', (h, s) => s === 's'],
   ['my-brews', 'My Brews', (h, s) => s === 'm' && !/^(log|my-coffees)$/.test(h)],
-  ...(photoWas() ? [['my-coffees', 'My coffees', h => h === 'my-coffees']] : []),
+  ...(photoWas() ? [['my-coffees', 'My coffees', h => h === 'my-coffees', '', 1]] : []),
   null,
   ['school', 'Brew school', h => /^school(-|$)/.test(h)],
   ['coffees', 'Find coffee', (h, s) => s === 'c'],
@@ -203,7 +204,10 @@ const cafeOn = () => {
 };
 const ownRows = () =>
   ADM && SESS
-    ? [['stats', 'Usage stats', h => h === 'stats'], ...(cafeOn() ? [['cafe.html', 'Cupgrade Cafe', () => false]] : [])]
+    ? [
+        ['stats', 'Usage stats', h => h === 'stats', '', 1],
+        ...(cafeOn() ? [['cafe.html', 'Cupgrade Cafe', () => false, '', 1]] : [])
+      ]
     : [];
 const askOwner = () =>
   sbFetch('/rest/v1/rpc/is_admin', { method: 'POST', body: '{}' }).then(a => {
@@ -226,7 +230,7 @@ function openMenu() {
   const row = it =>
     !it
       ? '<li class="mnd" aria-hidden="true"></li>'
-      : `<li><a href="${it[0] === '@fb' ? '#' : /\.html$/.test(it[0]) ? it[0] : '#' + it[0]}"${it[0] === '@fb' ? ' data-fb="1"' : ''}${it[2](h, s) ? ' aria-current="page"' : ''}><span>${esc(it[1])}${it[3] ? `<small>${esc(it[3])}</small>` : ''}</span>${it[0] === '@fb' ? FB_SVG.replace('<svg ', '<svg class="mnfb" ') : CHEV}</a></li>`;
+      : `<li${it[4] ? ' class="own"' : ''}><a href="${it[0] === '@fb' ? '#' : /\.html$/.test(it[0]) ? it[0] : '#' + it[0]}"${it[0] === '@fb' ? ' data-fb="1"' : ''}${it[2](h, s) ? ' aria-current="page"' : ''}><span>${esc(it[1])}${it[3] ? `<small>${esc(it[3])}</small>` : ''}</span>${it[0] === '@fb' ? FB_SVG.replace('<svg ', '<svg class="mnfb" ') : CHEV}</a></li>`;
   const m = document.createElement('div');
   m.id = 'menu';
   m.className = 'mnu';

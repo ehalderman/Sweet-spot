@@ -1,6 +1,6 @@
 // © 2026 Erwin Halderman. All rights reserved. Please don't copy or reuse this code.
 // My coffees: a shelf with your bags (Erwin, 2 Jan 2027: "way B"). Part of the photo test, see app/photo.js
-/* a bag is an item in S.gear of kind 'bag': name, roaster, roast, origin, process, notes, roasted, colour, at (added), mt (changed), out (finished), gone (removed).
+/* a bag is an item in S.gear of kind 'bag': name, roaster, roast, origin, process, notes, roasted, colour + label + stripe (from the photo), at (added), mt (changed), out (finished), gone (removed).
    A removed bag stays as a small note, so another phone doesn't bring it back. Coffees you brewed without a photo stand on the shelf too */
 
 const bagKey = b => norm(b.coffee || '') + '|' + norm(b.roaster || '');
@@ -57,7 +57,9 @@ function addBag(x) {
       process: x.process || '',
       notes: x.notes || '',
       roasted: x.roasted || '',
-      colour: x.colour || ''
+      colour: x.colour || '',
+      label: x.label || '',
+      stripe: x.stripe || ''
     };
   /* another photo of a bag that already stands there */
   const same = S.gear.find(
@@ -120,11 +122,19 @@ const landOf = s => {
   return p.length > 1 && p.every(x => L.test(x)) ? 'Blend' : p.find(x => L.test(x)) || p[0] || '';
 };
 const PAINT = ['#d9482b', '#1f4d3a', '#e9b44c', '#2f5d8a', '#8a4f7d', '#3f7f86', '#c27a54'];
-/* a flat bag in its own colour, in the style of our other drawings */
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+/* how light a colour is, 0 to 255 */
+const lum = c => [1, 3, 5].reduce((s, i, j) => s + parseInt(c.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][j], 0);
+/* a flat bag in the style of our other drawings, in the colours of the real one: the bag, its label and a stripe (Erwin, 2 Jan 2027).
+   Without a photo: one of our own colours with a cream label */
 function bagSvg(b) {
-  const c = /^#[0-9a-f]{6}$/i.test(b.colour || '')
+  const real = isHex(b.colour),
+    c = real
       ? b.colour
       : PAINT[[...norm(b.coffee + b.roaster)].reduce((s, x) => (s * 31 + x.charCodeAt(0)) % 9973, 7) % PAINT.length],
+    lab = real && isHex(b.label) ? b.label : '#f4efe4',
+    ink = lum(lab) > 125 ? '#111' : '#fff',
+    str = real && isHex(b.stripe) && b.stripe !== lab ? b.stripe : '',
     L = [''];
   String(b.coffee)
     .split(/\s+/)
@@ -136,8 +146,8 @@ function bagSvg(b) {
     s = Math.max(...l.map(x => x.length)) > 7 ? 12.5 : 15,
     land = landOf(b.origin),
     sub = land.length > 14 || norm(b.coffee).includes(norm(land)) ? '' : land,
-    y = 74 - (l.length - 1) * 8 - (sub ? 6 : 0);
-  return `<svg class="bag" viewBox="0 0 100 136" aria-hidden="true"><path d="M8 0h84l6 30v100q0 6-6 6H8q-6 0-6-6V30z" fill="${c}"/><path d="M8 0h84l3 14H5z" fill="#111" opacity=".18"/><path d="M8.5 .5h83l6 30v99q0 6-6 6H8.5q-6 0-6-6V30.5z" fill="none" stroke="#111" stroke-opacity=".16"/><rect x="12" y="42" width="76" height="60" fill="#f4efe4"/><g text-anchor="middle" fill="#111">${l.map((x, i) => `<text x="50" y="${y + i * 16}" font-weight="800" font-size="${s}">${esc(x)}</text>`).join('')}${sub ? `<text x="50" y="${y + l.length * 16}" font-weight="600" font-size="9.5">${esc(sub)}</text>` : ''}</g></svg>`;
+    y = 74 - (l.length - 1) * 8 - (sub ? 6 : 0) + (str ? 4 : 0);
+  return `<svg class="bag" viewBox="0 0 100 136" aria-hidden="true"><path d="M8 0h84l6 30v100q0 6-6 6H8q-6 0-6-6V30z" fill="${c}"/><path d="M8 0h84l3 14H5z" fill="#111" opacity=".18"/><path d="M8.5 .5h83l6 30v99q0 6-6 6H8.5q-6 0-6-6V30.5z" fill="none" stroke="#111" stroke-opacity=".16"/><rect x="12" y="42" width="76" height="60" fill="${lab}"/>${str ? `<rect x="12" y="42" width="76" height="9" fill="${str}"/>` : ''}<g text-anchor="middle" fill="${ink}">${l.map((x, i) => `<text x="50" y="${y + i * 16}" font-weight="800" font-size="${s}">${esc(x)}</text>`).join('')}${sub ? `<text x="50" y="${y + l.length * 16}" font-weight="600" font-size="9.5">${esc(sub)}</text>` : ''}</g></svg>`;
 }
 const bagLines = b => {
   const n = b.brews.length,

@@ -336,3 +336,7 @@
     transform: translate(-20px, 50px);
   }
 }
+/* in the menu: what only the owner and testers see */
+.mnp li.own a:not([aria-current]) {
+  color: var(--acct);
+}
