@@ -38,11 +38,6 @@
   justify-content: center;
   gap: 10px;
 }
-.phb .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 /* reading: the cup fills */
 .bgf.grn {
   background: var(--bean);
@@ -127,6 +122,32 @@
 .bgr dd i {
   font-style: normal;
   color: var(--mut);
+}
+.bgr dd:has(.seg, form) {
+  flex: 1;
+}
+.bgr dd .lnk {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 0;
+}
+.bgr .seg {
+  flex-wrap: wrap;
+}
+.bgad {
+  display: flex;
+  gap: 8px;
+}
+.bgad input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 10px;
+  border: 2px solid #111;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font: inherit;
 }
 .bgr b.in {
   display: inline-block;
@@ -237,8 +258,9 @@
 .bgg {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: 24px;
-  margin-top: 24px;
+  gap: 24px 18px;
+  margin: 20px calc(-1 * max(5vw, 16px)) 0;
+  padding: 0 max(5vw, 16px);
   overflow-x: clip;
 }
 .bgs {
@@ -256,20 +278,20 @@
 .bgv {
   position: relative;
   display: block;
-  padding-bottom: 10px;
+  padding-bottom: 11px;
 }
 .bgv::after {
   content: '';
   position: absolute;
-  left: 0;
+  left: -100%;
   bottom: 0;
-  width: 400%;
-  height: 10px;
-  background: #8a5c38;
+  width: 700%;
+  height: 11px;
+  background: #d08a4b;
 }
 .bag {
   display: block;
-  width: min(74%, 150px);
+  width: min(94%, 190px);
   margin: 0 auto;
   font-family: 'Inter Tight', sans-serif;
 }

@@ -132,6 +132,7 @@ function bagFlow(file, o = {}) {
   let bag = null,
     saved = null,
     edited = false,
+    added = [],
     noNear = false,
     noDate = false,
     timer = 0;
@@ -226,11 +227,47 @@ function bagFlow(file, o = {}) {
       `<div class="bgh${images.length > 1 ? ' two' : ''}">${images.map(i => `<img src="${src(i)}" alt="Your photo">`).join('')}</div><div class="wrap bgb"><h1 role="status">${old ? 'One moment…' : 'Nice, what’s this?'}</h1><dl class="bgr">${rows
         .map(
           ([l, v, k]) =>
-            `<div><dt>${l}</dt><dd>${v ? `<b${isNew(k) ? ` class="in" style="animation-delay:${n++ * 350}ms"` : ''}>${esc(v)}</b>` : '<i>Not on the photo</i>'}</dd></div>`
+            `<div><dt>${l}</dt><dd>${v ? `<b${isNew(k) ? ` class="in" style="animation-delay:${n++ * 350}ms"` : ''}>${esc(v)}</b>` : `<button type="button" class="lnk" data-add="${k}" aria-label="Add: ${l}">+ Add</button>`}</dd></div>`
         )
         .join('')}</dl><div id="bg-n"></div></div>`
     );
+    m.querySelectorAll('[data-add]').forEach(b => (b.onclick = () => add(b.dataset.add, b.parentElement)));
     timer = setTimeout(next, still || !n ? 0 : n * 350 + 350);
+  }
+
+  /* what the photo didn't show, filled in right there in its row (Erwin, 2 Jan 2027). "Filter roast" on a bag is a light roast, see the instructions of read-coffee-bag */
+  function add(k, d) {
+    const put = (v, t) => {
+      if (!v) return;
+      bag[k] = v;
+      added.push(k);
+      d.innerHTML = `<b class="in">${esc(t || v)}</b>`;
+      clearTimeout(timer);
+      next();
+    };
+    if (k === 'roast') {
+      const R = [
+        ['light', 'Light'],
+        ['medium', 'Medium'],
+        ['dark', 'Dark'],
+        ['light', 'Filter'],
+        ['omni', 'Omni'],
+        ['espresso', 'Espresso']
+      ];
+      d.innerHTML = `<div class="seg">${R.map(x => `<button type="button">${x[1]}</button>`).join('')}</div>`;
+      d.querySelectorAll('button').forEach((b, i) => (b.onclick = () => put(...R[i])));
+      return d.querySelector('button').focus({ preventScroll: true });
+    }
+    const date = k === 'roasted',
+      name = { origin: 'Country', roaster: 'Roaster', coffee: 'Name of the coffee', roasted: 'Roast date' }[k];
+    d.innerHTML = `<form class="bgad"><input ${date ? `type="date" max="${isoDay(Date.now())}"` : `autocomplete="off" maxlength="80" placeholder="${name}"`} aria-label="${name}"><button class="btn alt sm">OK</button></form>`;
+    const i = d.querySelector('input');
+    i.focus();
+    d.firstChild.onsubmit = e => {
+      e.preventDefault();
+      const v = i.value.trim();
+      date ? put(okDate(v), okDate(v) && longDate(v)) : put(v);
+    };
   }
 
   /* 3. one question at a time, and only if we need it */
@@ -251,7 +288,7 @@ function bagFlow(file, o = {}) {
         `<div class="bga"><h2>${bag.coffee ? 'Who roasted it?' : 'What is it called?'}</h2><p>We couldn’t read that.</p><button type="button" class="btn" id="bg-fi">Fill it in</button></div>`
       );
       q('#bg-ed').hidden = true;
-      q('#bg-fi').onclick = change;
+      q('#bg-fi').onclick = () => q(`[data-add=${bag.coffee ? 'roaster' : 'coffee'}]`)?.click();
     } else if (bag.near?.length && !noNear) {
       h(
         'Is it one of these?',
@@ -276,7 +313,7 @@ function bagFlow(file, o = {}) {
       q('#bg-sk').onclick = () => ((noDate = true), next());
     } else {
       h(
-        bag.roasted ? 'Got it all' : 'Got it',
+        bag.roasted && bag.roast && bag.origin ? 'Got it all' : 'Got it',
         freshBox(bag),
         o.use && !o.recipe
           ? '<span class="bba"><button type="button" class="btn" id="bg-go">Use this coffee ›</button></span>'
@@ -300,7 +337,15 @@ function bagFlow(file, o = {}) {
     const nc = saveCoffee(bag.coffee, bag.roaster, bag.roast),
       b = addBag({ ...bag, coffee: nc.coffee, roaster: nc.roaster });
     saved = b;
-    said({ coffee: nc.coffee, roaster: nc.roaster, roast: bag.roast, roasted: bag.roasted, edited, known: !!nc.known });
+    said({
+      coffee: nc.coffee,
+      roaster: nc.roaster,
+      roast: bag.roast,
+      roasted: bag.roasted,
+      edited,
+      added,
+      known: !!nc.known
+    });
     if (!brew) {
       shut();
       NEWBAG = b.id;
@@ -353,15 +398,17 @@ function bagFlow(file, o = {}) {
   }
   file instanceof Blob ? read(file) : recipe(file, o.recipe);
 }
-/* the button under a coffee field. use(nc): coffee, roaster and roast. rec(): the recipe of this page, if it has one */
+/* the camera at the end of a coffee field (Erwin, 2 Jan 2027: not a separate button). use(nc): coffee, roaster and roast. rec(): the recipe of this page, if it has one */
 let GOBAG = null; /* a bag from the shelf: its recipe shows as soon as the recipe page is there */
 function photoBtn(input, known, added, rec) {
-  const d = document.createElement('div');
+  const d = document.createElement('span'),
+    w = input.closest('.cw'),
+    on = a => ((d.hidden = !a), w.classList.toggle('cam', a));
   d.className = 'phb';
-  d.innerHTML = photoHTML('Photo of the bag', 'btn alt sm');
-  input.closest('.rcf').append(d);
-  d.hidden = !photoWas();
-  photoOn().then(a => (d.hidden = !a));
+  d.innerHTML = `<button type="button" aria-label="Photo of the bag">${CAM_SVG}</button><input type="file" accept="image/*" hidden aria-label="Photo of the bag">`;
+  w.append(d);
+  on(photoWas());
+  photoOn().then(on);
   const o = {
     recipe: rec,
     use: nc => {
