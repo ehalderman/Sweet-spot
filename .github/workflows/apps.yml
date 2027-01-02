@@ -62,9 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iphone, kind: '^iPhone [0-9]+$', xcode: 26 }
-          - { device: ipad, kind: '^iPad', xcode: 26 }
-          - { device: duo, kind: '^iPhone Duo', xcode: 27 } # only the newest Xcode knows this phone, and apps built with an older one don't fill its screen
+          - { device: iphone, kind: '^iPhone [0-9]+$' }
+          - { device: ipad, kind: '^iPad' }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -72,7 +71,7 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci && npm run copy && npx cap sync ios
       - name: Build for a pretend iPhone
-        run: ls -d /Applications/Xcode*.app; x=$(ls -d /Applications/Xcode_${{ matrix.xcode }}*.app 2>/dev/null | sort -V | tail -1); [ -z "$x" ] || sudo xcode-select -s "$x"; xcodebuild -version | tee /dev/stderr | grep -q "^Xcode ${{ matrix.xcode }}[.]" && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
       - name: Open it on a pretend device
         timeout-minutes: 20
         run: |
@@ -80,8 +79,7 @@ jobs:
           lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
           trap 'lim 60 xcrun simctl shutdown all' EXIT # a pretend phone left running makes the whole machine crawl
           sysctl -n hw.ncpu hw.memsize; lim 60 xcrun simctl list devices available | grep "^--"
-          id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices | to_entries | sort_by(.key)[] | .value[] | select(.name | test($k))][0].udid // empty'); date
-          [ -n "$id" ] || id=$(xcrun simctl create pretend "$(xcrun simctl list devicetypes | grep -oE '^iPhone Duo' | head -1)") # the phone exists in Xcode, but none was made yet
+          id=$(xcrun simctl list devices available -j | jq -r --arg k '${{ matrix.kind }}' '[.devices | to_entries | sort_by(.key)[] | .value[] | select(.name | test($k))][0].udid'); date
           pkill -f SWBBuildService || true; pkill -f swift-frontend || true; vm_stat | head -3; sleep 5 # Xcode's helpers stay after the build and keep memory the pretend phone needs (7 GB in all)
           lim 60 xcrun simctl boot "$id"; lim 300 xcrun simctl bootstatus "$id" || { uptime; vm_stat; ps -Ao pcpu,pmem,comm -r | head -15; exit 1; }; sleep 30; date
           lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
@@ -97,6 +95,32 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: '${{ matrix.device }}', path: native/build/*.png }
+  # Only by hand (Actions > Apps build > Run workflow): the iPhone Duo needs iOS 27, which is heavy for these machines and sometimes hangs, so it doesn't hold up other work
+  duo:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci && npm run copy && npx cap sync ios
+      - name: Build for a pretend iPhone
+        run: xcodebuild -version && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Open it on a pretend iPhone Duo
+        timeout-minutes: 30
+        run: |
+          set -x
+          lim() { perl -e 'alarm shift; exec @ARGV' "$@"; } # stop a command that hangs: seconds, command
+          trap 'lim 60 xcrun simctl shutdown all' EXIT
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^iPhone Duo"))][0].udid // empty')
+          [ -n "$id" ] || id=$(xcrun simctl create pretend "$(xcrun simctl list devicetypes | grep -oE '^iPhone Duo' | head -1)")
+          pkill -f SWBBuildService || true; pkill -f swift-frontend || true; sleep 5
+          lim 60 xcrun simctl boot "$id"; lim 600 xcrun simctl bootstatus "$id"; sleep 30; date
+          lim 300 xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/App.app; date
+          lim 300 xcrun simctl launch "$id" app.cupgrade; sleep 60; date; uptime
+          shot() { lim 120 xcrun simctl io "$id" screenshot build/duo.png; }; shot || { sleep 30; shot; }
+          set +x; sips -s format jpeg -s formatOptions 50 --resampleWidth 480 build/duo.png --out /tmp/p.jpg >/dev/null; echo "PICTURE build/duo.png $(base64 -i /tmp/p.jpg)"
   # On a machine of its own: next to a pretend phone there is not enough memory for a second build
   iphone-store:
     runs-on: xcode-27
