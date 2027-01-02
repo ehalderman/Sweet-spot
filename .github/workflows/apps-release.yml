@@ -32,13 +32,16 @@ jobs:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           for v in KEY KEY_ID ISSUER TEAM; do [ -n "${!v}" ] || { echo "The secret for $v is missing, see native/README.md"; exit 1; }; done
-          p8="$RUNNER_TEMP/AuthKey.p8"; printf '%s' "$KEY" > "$p8"
+          p8="$RUNNER_TEMP/AuthKey.p8"; trap 'rm -f "$p8"' EXIT
+          # the key may be pasted on a phone: spaces and line breaks can be lost, so put it back in its own shape
+          { echo '-----BEGIN PRIVATE KEY-----'; printf '%s' "$KEY" | tr -d '\r\n\t ' | sed -E 's/-+(BEGIN|END)PRIVATEKEY-+//g' | fold -w 64; echo; echo '-----END PRIVATE KEY-----'; } > "$p8"
+          openssl pkey -in "$p8" -noout || { echo 'APPLE_API_KEY is not a complete key: paste the whole text of the .p8 file'; exit 1; }
+          KEY_ID=$(printf '%s' "$KEY_ID" | tr -d '[:space:]'); ISSUER=$(printf '%s' "$ISSUER" | tr -d '[:space:]'); TEAM=$(printf '%s' "$TEAM" | tr -d '[:space:]')
           auth=(-allowProvisioningUpdates -authenticationKeyPath "$p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/App.xcarchive \
             CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="$TEAM" MARKETING_VERSION="$(cat www/native/version.txt)" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" -quiet archive
           sed "s/TEAMID/$TEAM/" ios/ExportOptions.plist > build/ExportOptions.plist
           xcodebuild -exportArchive -archivePath build/App.xcarchive -exportOptionsPlist build/ExportOptions.plist -exportPath build/out "${auth[@]}"
-          rm -f "$p8"
   android:
     if: inputs.which != 'iphone'
     runs-on: ubuntu-latest

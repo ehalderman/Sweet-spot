@@ -36,7 +36,7 @@ The version number is the one of the website (`APPV`). The build number goes up 
 
 ## Secrets for the stores
 
-GitHub > Settings > Environments > `stores`. Never in the repository, which is public.
+GitHub > Settings > Secrets and variables > Actions. Never in the repository itself, which is public.
 
 | Name | What |
 | --- | --- |
