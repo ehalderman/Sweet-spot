@@ -1318,12 +1318,25 @@ html body * {
   padding: 12px;
   margin-top: 10px;
 }
-/* photo of the bag, under a coffee field */
-.phb {
-  margin-top: 8px;
+/* the camera at the end of a coffee field, after the × */
+.phb button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  bottom: 2px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--acct);
 }
-/* beside its label on Setup, the button goes under the field */
-.rg > .phb {
-  grid-column: 2;
-  margin-top: 0;
+.cw.cam .cx {
+  right: 44px;
+}
+.cw.cam > input {
+  padding-right: 48px !important;
+}
+.cw.cam > input:not(:placeholder-shown) {
+  padding-right: 84px !important;
 }
