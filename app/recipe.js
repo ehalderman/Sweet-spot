@@ -681,7 +681,19 @@ function renderRecipe(key) {
       }
     };
     combo(ci, coffeeList, gotCoffee, 'coffee', false, true);
-    photoBtn(ci, (v, r) => gotCoffee(v, false, { v, r }), gotNew);
+    photoBtn(
+      ci,
+      (v, r) => gotCoffee(v, false, { v, r }),
+      gotNew,
+      rc.mix || rc.base || ag
+        ? null
+        : () => ({
+            m: rc.method,
+            facts: [['Coffee', r1(dose) + ' g'], ['Water', Math.round(water) + ' ' + WU(rc.method)], ...tiles(grinder)],
+            hot: temp != null && !rc.cold && !rc.tempText,
+            go: () => setStage('brew')
+          })
+    );
     ci.addEventListener('change', () => {
       const v = ci.value.trim();
       if (norm(v) !== norm(cfName)) {

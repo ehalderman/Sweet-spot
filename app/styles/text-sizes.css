@@ -34,6 +34,7 @@
     --t-bar: 20px;
   }
 }
+.bgf h1,
 .rhead h1,
 .band.rhead h1 {
   font-size: var(--t-title) !important;
@@ -62,6 +63,8 @@ h2.insh,
 .mbox h2,
 .fbs h2,
 .ez h2.ezh,
+.bga h2,
+.bgfr h2,
 .wrap > h2,
 h2.gh,
 .now,
@@ -72,6 +75,7 @@ h2.gh,
 }
 .item.opt .t,
 .lgnew,
+.bgq dd:not(.sm),
 .shpg .wrap > b {
   font-size: var(--t-big) !important;
 }
@@ -102,6 +106,9 @@ h3.ins3,
 .agsum dt {
   font-size: var(--t-name) !important;
 }
+.bgr dd,
+.bgq dd.sm,
+.bgl2 b,
 .fci b,
 .fcr b,
 .mrt b,
@@ -155,6 +162,10 @@ h3.ins3,
 .adv,
 .adv b,
 .tips b,
+.bgr dt,
+.bgl2 small,
+.modal .mbox .bgfr p,
+.bgfr p,
 .mcn small,
 .mrt small,
 .mbox small,
@@ -188,6 +199,8 @@ label.fl,
 .fcmore {
   font-size: var(--t-small) !important;
 }
+.bga p,
+.bgf p,
 body,
 .today p,
 .today p b,
@@ -238,6 +251,7 @@ label.fl textarea,
 .num label span,
 .dl span,
 .tnums small,
+.bgq dt,
 .cfg small,
 .cfg span,
 .cbr small,

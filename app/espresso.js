@@ -870,7 +870,18 @@ function renderEspresso(key) {
       sync();
     };
     combo(ci, coffeeList, gotCoffee, 'coffee', false, true);
-    photoBtn(ci, (v, r) => gotCoffee(v, false, { v, r }), gotNew);
+    photoBtn(
+      ci,
+      (v, r) => gotCoffee(v, false, { v, r }),
+      gotNew,
+      ag
+        ? null
+        : () => ({
+            m: 'espresso',
+            facts: [['Coffee', r1(dose) + ' g'], ['In the cup', Math.round(target) + ' g'], ...tiles(grinder)],
+            go: () => setStage('shot')
+          })
+    );
     ci.addEventListener('change', () => {
       const v = ci.value.trim();
       if (norm(v) !== norm(cfName)) {

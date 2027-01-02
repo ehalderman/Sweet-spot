@@ -1327,20 +1327,3 @@ html body * {
   grid-column: 2;
   margin-top: 0;
 }
-.phb small {
-  display: block;
-  margin-top: 4px;
-}
-.phb small:empty {
-  display: none;
-}
-#nc-near:empty,
-#nc-also:empty {
-  display: none;
-}
-#nc-also {
-  margin: 0;
-}
-.ncm .phb {
-  margin: 0;
-}

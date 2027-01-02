@@ -335,7 +335,7 @@ const mbText = b =>
   mbWords = () => (MB.q.trim() ? findWords(MB.q, S.brews.map(mbText)) : null);
 function renderMy() {
   app.innerHTML = `<section class="band rhead"><div class="wrap"><div class="row" style="justify-content:space-between"><h1>My Brews</h1><a class="btn" href="#log">Log a brew ›</a></div></div></section>
-   <section class="band"><div class="wrap">${
+   <section class="band"><div class="wrap">${photoWas() ? '<a class="lnk bglk" href="#my-coffees">My coffees ›</a>' : ''}${
      S.brews.length
        ? `<div class="mtop"><div class="mby" role="group" aria-label="Show your brews">${[
            ['coffee', 'By coffee'],

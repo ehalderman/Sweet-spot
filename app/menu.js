@@ -177,7 +177,8 @@ const MENU = () => [
   /* Erwin 21 Dec: same order as home; Find coffee moves to the lower part */ ['home', 'Home', h => h === 'home'],
   ['log', 'Log a brew', h => h === 'log'],
   ['suggestions', 'Recipe suggestions', (h, s) => s === 's'],
-  ['my-brews', 'My Brews', (h, s) => s === 'm' && h !== 'log'],
+  ['my-brews', 'My Brews', (h, s) => s === 'm' && !/^(log|my-coffees)$/.test(h)],
+  ...(photoWas() ? [['my-coffees', 'My coffees', h => h === 'my-coffees']] : []),
   null,
   ['school', 'Brew school', h => /^school(-|$)/.test(h)],
   ['coffees', 'Find coffee', (h, s) => s === 'c'],
@@ -213,7 +214,7 @@ function menuSec(h) {
     ? 's'
     : /^(coffees|coffee-|roaster-)/.test(h)
       ? 'c'
-      : /^(my-brews|mine-|log|brew-|edit-|dial-)/.test(h)
+      : /^(my-brews|my-coffees|mine-|log|brew-|edit-|dial-)/.test(h)
         ? 'm'
         : '';
 }

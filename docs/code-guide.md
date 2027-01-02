@@ -89,7 +89,8 @@ These are plain scripts, not modules: they share all names, so a name at the top
 | `app/methods.js` | Order of recipes and methods, grind ranges per method, roast levels | `ORDER`, `DEVICES`, `ROAST` |
 | `app/storage.js` | What is kept on the phone, the account and sync, usage counting, country and °C/°F | `S`, `putBrew`, `delBrew`, `syncNow`, `mergeState`, `track`, `CO`, `inF` |
 | `app/fields.js` | Lists and input fields: coffees, grinders, the search field, the grinder dial, the scroll wheel | `combo`, `gauge`, `wheel` |
-| `app/photo.js` | Add a coffee from a photo of the bag, a test for a few accounts | `photoBtn`, `readBag`, `matchBag` |
+| `app/photo.js` | Add a coffee from a photo of the bag, from the photo to the recipe. A test for a few accounts | `photoBtn`, `bagFlow`, `readBag`, `matchBag` |
+| `app/my-coffees.js` | My coffees: the shelf with your bags, their roast date and their brews. Only for the same accounts | `shelf`, `addBag`, `fresh`, `renderBags` |
 | `app/advice.js` | The advice after tasting a filter brew | `advise`, `learnFrom`, `triedBefore` |
 | `app/drawings.js` | Drawings of the methods and brewers | `SVG`, `ICON` |
 | `app/animation.js` | The drawing that fills up during a brew | `model`, `draw` |
